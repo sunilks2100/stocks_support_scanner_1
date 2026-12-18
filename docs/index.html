@@ -85,7 +85,7 @@
 
       const filtered = allStocks.filter(s =>
         (!q || s.symbol.includes(q)) &&
-        (idx === 'ALL' || s.index === idx) &&
+        (idx === 'ALL' || (s.indices || [s.index]).includes(idx)) &&
         (st === 'ALL' || s.status === st)
       );
 
