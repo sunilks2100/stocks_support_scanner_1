@@ -25,7 +25,7 @@ CUSTOM_SLUGS = {
 def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     key = re.sub(r"\s+", " ", index_name.strip().upper())
     slug = CUSTOM_SLUGS.get(key, f"ind_{key.lower().replace(' ', '')}list.csv")
-    csv_url = "https://niftyindices.com" + slug
+    csv_url = "https://niftyindices.com" + "/IndexConstituent/" + slug
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
         "Referer": "https://niftyindices.com",
