@@ -8,7 +8,11 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-INDICES_TO_SCAN = ["NIFTY 50", "NIFTY MIDCAP 150"]
+INDICES_TO_SCAN = [
+    "NIFTY 50", "NIFTY NEXT 50", "NIFTY MIDCAP 150", "NIFTY SMALLCAP 250",
+    "NIFTY BANK", "NIFTY IT", "NIFTY PHARMA", "NIFTY AUTO", "NIFTY FMCG",
+    "NIFTY METAL", "NIFTY ENERGY", "NIFTY REALTY", "NIFTY PSU BANK", "NIFTY PSE"
+]
 
 CUSTOM_SLUGS = {
     "NIFTY 50": "ind_nifty50list.csv",
@@ -43,10 +47,14 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     print(f"[{key}] CSV Link -> {csv_url} ({len(syms)} stocks)")
     return syms, csv_url
 
-def find_all_close_supports(closes: pd.Series, lookback: int = 252, swing_window: int = 5,
-                            tolerance_pct: float = 0.015) -> dict:
+def find_all_close_supports(closes: pd.Series, lookback: int = 1500, swing_window: int = 15,
+                            tolerance_pct: float = 0.025) -> dict:
+    """
+    Detects major multi-year support and resistance zones across 5+ years (~1500 trading days)
+    using unadjusted daily closing prices.
+    """
     s = closes.dropna().tail(lookback).reset_index(drop=True)
-    if len(s) < (swing_window * 2 + 5):
+    if len(s) < (swing_window * 2 + 10):
         return {"supports": [], "resistances": []}
 
     troughs, peaks = [], []
@@ -57,7 +65,7 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 252, swing_window
         if s.iloc[i] == window.max():
             peaks.append(float(s.iloc[i]))
 
-    # Always anchor the 52-week (252-day) closing floor so straight-downward stocks are caught
+    # Always anchor the multi-year closing floor so straight-downward stocks at 5Y+ lows are caught
     abs_min = float(s.min())
     if not any(abs(t - abs_min) / abs_min <= tolerance_pct for t in troughs):
         troughs.append(abs_min)
@@ -81,17 +89,17 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 252, swing_window
 
     return {"supports": cluster(troughs), "resistances": cluster(peaks)}
 
-def scan_indices(index_names: list[str], near_pct: float = 0.025,
-                 breakdown_pct: float = 0.01, lookback: int = 252) -> list[dict]:
+def scan_indices(index_names: list[str], near_pct: float = 0.03,
+                 breakdown_pct: float = 0.015, lookback: int = 1500) -> list[dict]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
         for yf_sym in syms:
             meta[yf_sym.replace(".NS", "")] = {"index": idx.upper(), "url": used_url}
 
-    # auto_adjust=False keeps raw, unadjusted NSE closing prices matching TradingView/NSE charts
+    # Fetch 6 years (~1500 trading days) of unadjusted NSE daily closes
     raw = yf.download(
-        tickers=[f"{s}.NS" for s in meta], period="15mo", interval="1d",
+        tickers=[f"{s}.NS" for s in meta], period="6y", interval="1d",
         auto_adjust=False, threads=True, progress=False
     )
     closes_df = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]]
@@ -100,7 +108,7 @@ def scan_indices(index_names: list[str], near_pct: float = 0.025,
     hits = []
     for sym in closes_df.columns:
         series = closes_df[sym].dropna()
-        if len(series) < 30:
+        if len(series) < 60:
             continue
 
         curr_close, prev_close = float(series.iloc[-1]), float(series.iloc[-2])
@@ -112,8 +120,8 @@ def scan_indices(index_names: list[str], near_pct: float = 0.025,
         if not nearby:
             continue
 
-        # Pick the closest support floor to current price
-        sup = min(nearby, key=lambda z: abs(curr_close - z["level"]))
+        # Prefer multi-touch historical zones first, then closest floor
+        sup = sorted(nearby, key=lambda z: (-z["touches"], abs(curr_close - z["level"])))[0]
         above_res = [z for z in zones["resistances"] if z["level"] > curr_close]
         res = min(above_res, key=lambda x: x["level"]) if above_res else None
         dist_pct = round(((curr_close - sup["level"]) / sup["level"]) * 100, 2)
@@ -130,13 +138,13 @@ def scan_indices(index_names: list[str], near_pct: float = 0.025,
             "index_url": meta[sym]["url"],
         })
 
-    return sorted(hits, key=lambda x: (x["dist_pct"], -x["touches"]))
+    return sorted(hits, key=lambda x: (-x["touches"], x["dist_pct"]))
 
 if __name__ == "__main__":
     results = scan_indices(INDICES_TO_SCAN)
     ist = timezone(timedelta(hours=5, minutes=30))
     payload = {
-        "updated_at": datetime.now(ist).strftime("%d %b %Y, %I:%M %p IST"),
+        "updated_at": datetime.now(ist).strftime("%d %b %Y, %I:%M %p IST") + " (6Y Horizon)",
         "indices": INDICES_TO_SCAN,
         "count": len(results),
         "stocks": results,
