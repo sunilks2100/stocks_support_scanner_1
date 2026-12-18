@@ -127,7 +127,7 @@
             <strong>${s.symbol}</strong>
             ${s.strong_fundamentals ? '<span class="badge buy-tag">BUY QUALITY</span>' : ''}
           </td>
-          <td><a class="screener-btn" href="${s.screener_url || 'https://screener.in' + s.symbol + '/consolidated/'}" target="_blank" rel="noopener">Screener ↗</a></td>
+          <td><a class="screener-btn" href="${s.screener_url || 'https://www.screener.in/company/' + s.symbol + '/'}" target="_blank" rel="noopener">Screener ↗</a></td>
           <td><a href="${s.index_url}" target="_blank" rel="noopener">${(s.indices || [s.index]).join(', ')}</a></td>
           <td>₹${s.close.toLocaleString('en-IN')}</td>
           <td>₹${s.support.toLocaleString('en-IN')}</td>
