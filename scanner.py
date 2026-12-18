@@ -163,7 +163,7 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03,
         primary_idx = meta[sym]["indices"][0]
 
         fund = evaluate_fundamentals(sym)
-        screener_url = "https://screener.in" + sym + "/consolidated/"
+        screener_url = "https://www.screener.in" + "/company/" + sym + "/"
 
         hits.append({
             "index": primary_idx,
