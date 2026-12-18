@@ -1,5 +1,5 @@
 {
-  "updated_at": "18 Dec 2026, 09:51 PM IST (6Y Horizon)",
+  "updated_at": "18 Dec 2026, 10:32 PM IST (6Y Horizon)",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -17,9 +17,14 @@
     "NIFTY PSE"
   ],
   "count": 266,
+  "strong_count": 46,
   "stocks": [
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY ENERGY"
+      ],
       "symbol": "CASTROLIND",
       "close": 191.03,
       "support": 183.89,
@@ -27,10 +32,20 @@
       "dist_pct": 3.88,
       "resistance": 193.63,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCASTROLIND/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 27.3,
+      "profit_growth_pct": -22.6,
+      "debt_to_equity": 0.03,
+      "pe": 18.7
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "SHREECEM",
       "close": 23410.0,
       "support": 23280.51,
@@ -38,10 +53,20 @@
       "dist_pct": 0.56,
       "resistance": 24440.22,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inSHREECEM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.9,
+      "rev_growth_pct": 23.8,
+      "profit_growth_pct": -15.1,
+      "debt_to_equity": 0.09,
+      "pe": 53.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "NUVOCO",
       "close": 336.6,
       "support": 330.26,
@@ -49,10 +74,20 @@
       "dist_pct": 1.92,
       "resistance": 347.65,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inNUVOCO/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.2,
+      "rev_growth_pct": 13.5,
+      "profit_growth_pct": 77.5,
+      "debt_to_equity": 0.53,
+      "pe": 29.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CANFINHOME",
       "close": 740.4,
       "support": 714.95,
@@ -60,10 +95,20 @@
       "dist_pct": 3.56,
       "resistance": 744.9,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCANFINHOME/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 19.4,
+      "rev_growth_pct": 6.2,
+      "profit_growth_pct": 9.2,
+      "debt_to_equity": 6.09,
+      "pe": 8.6
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "SCHAEFFLER",
       "close": 3707.6,
       "support": 3813.18,
@@ -71,10 +116,20 @@
       "dist_pct": -2.77,
       "resistance": 4043.1,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inSCHAEFFLER/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 26.9,
+      "profit_growth_pct": 20.5,
+      "debt_to_equity": 0.01,
+      "pe": 45.4
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "VOLTAS",
       "close": 1201.0,
       "support": 1227.54,
@@ -82,10 +137,21 @@
       "dist_pct": -2.16,
       "resistance": 1267.0,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inVOLTAS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.0,
+      "rev_growth_pct": 15.3,
+      "profit_growth_pct": 54.4,
+      "debt_to_equity": 0.23,
+      "pe": 85.0
     },
     {
-      "index": "NIFTY IT",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY IT"
+      ],
       "symbol": "WIPRO",
       "close": 186.8,
       "support": 187.82,
@@ -93,10 +159,20 @@
       "dist_pct": -0.54,
       "resistance": 188.66,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyitlist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inWIPRO/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.9,
+      "rev_growth_pct": 9.1,
+      "profit_growth_pct": 4.5,
+      "debt_to_equity": 0.28,
+      "pe": 14.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "SCI",
       "close": 204.47,
       "support": 204.2,
@@ -104,10 +180,20 @@
       "dist_pct": 0.13,
       "resistance": 236.41,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inSCI/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 21.3,
+      "rev_growth_pct": 71.1,
+      "profit_growth_pct": 205.4,
+      "debt_to_equity": 0.24,
+      "pe": 4.7
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "CRISIL",
       "close": 4008.2,
       "support": 4133.52,
@@ -115,10 +201,20 @@
       "dist_pct": -3.03,
       "resistance": 4019.53,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inCRISIL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 20.2,
+      "profit_growth_pct": 5.9,
+      "debt_to_equity": 0.1,
+      "pe": 32.7
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "AIAENG",
       "close": 3133.6,
       "support": 3100.21,
@@ -126,10 +222,20 @@
       "dist_pct": 1.08,
       "resistance": 3477.15,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inAIAENG/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.6,
+      "rev_growth_pct": 6.2,
+      "profit_growth_pct": -10.0,
+      "debt_to_equity": 0.01,
+      "pe": 23.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "KAJARIACER",
       "close": 1122.3,
       "support": 1110.34,
@@ -137,10 +243,20 @@
       "dist_pct": 1.08,
       "resistance": 1183.45,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inKAJARIACER/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 20.0,
+      "rev_growth_pct": 23.8,
+      "profit_growth_pct": 43.9,
+      "debt_to_equity": 0.13,
+      "pe": 29.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "SAGILITY",
       "close": 43.05,
       "support": 42.12,
@@ -148,10 +264,21 @@
       "dist_pct": 2.21,
       "resistance": 44.71,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inSAGILITY/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.7,
+      "rev_growth_pct": 22.5,
+      "profit_growth_pct": 15.1,
+      "debt_to_equity": 0.09,
+      "pe": 19.6
     },
     {
-      "index": "NIFTY BANK",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY BANK"
+      ],
       "symbol": "INDUSINDBK",
       "close": 1015.45,
       "support": 985.83,
@@ -159,10 +286,22 @@
       "dist_pct": 3.0,
       "resistance": 1026.27,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftybanklist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inINDUSINDBK/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.5,
+      "rev_growth_pct": 63.1,
+      "profit_growth_pct": null,
+      "debt_to_equity": null,
+      "pe": 25.8
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY ENERGY",
+        "NIFTY PSE"
+      ],
       "symbol": "COALINDIA",
       "close": 388.15,
       "support": 374.48,
@@ -170,10 +309,20 @@
       "dist_pct": 3.65,
       "resistance": 396.04,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inCOALINDIA/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 28.3,
+      "rev_growth_pct": 64.2,
+      "profit_growth_pct": 49.5,
+      "debt_to_equity": 0.12,
+      "pe": 7.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CARBORUNIV",
       "close": 1088.8,
       "support": 1045.05,
@@ -181,10 +330,20 @@
       "dist_pct": 4.19,
       "resistance": 1089.5,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCARBORUNIV/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 3.2,
+      "rev_growth_pct": 13.2,
+      "profit_growth_pct": -83.2,
+      "debt_to_equity": 0.12,
+      "pe": 140.1
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "ASTRAL",
       "close": 1221.3,
       "support": 1253.54,
@@ -192,10 +351,20 @@
       "dist_pct": -2.57,
       "resistance": 1426.79,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inASTRAL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.2,
+      "rev_growth_pct": 26.0,
+      "profit_growth_pct": -5.8,
+      "debt_to_equity": 0.08,
+      "pe": 57.8
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "KEI",
       "close": 3641.6,
       "support": 3731.57,
@@ -203,10 +372,20 @@
       "dist_pct": -2.41,
       "resistance": 3990.3,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inKEI/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 15.8,
+      "rev_growth_pct": 38.5,
+      "profit_growth_pct": 28.9,
+      "debt_to_equity": 0.05,
+      "pe": 33.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TIMKEN",
       "close": 3060.3,
       "support": 3109.24,
@@ -214,10 +393,20 @@
       "dist_pct": -1.57,
       "resistance": 3147.21,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTIMKEN/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 15.4,
+      "rev_growth_pct": 27.6,
+      "profit_growth_pct": 35.2,
+      "debt_to_equity": 0.0,
+      "pe": 50.8
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "LICHSGFIN",
       "close": 569.9,
       "support": 578.22,
@@ -225,10 +414,20 @@
       "dist_pct": -1.44,
       "resistance": 592.77,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inLICHSGFIN/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.3,
+      "rev_growth_pct": 12.2,
+      "profit_growth_pct": 11.7,
+      "debt_to_equity": 6.27,
+      "pe": 5.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "RAINBOW",
       "close": 1331.8,
       "support": 1324.42,
@@ -236,10 +435,20 @@
       "dist_pct": 0.56,
       "resistance": 1387.65,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inRAINBOW/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 18.3,
+      "rev_growth_pct": 23.2,
+      "profit_growth_pct": 9.3,
+      "debt_to_equity": 0.56,
+      "pe": 46.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TBOTEK",
       "close": 1507.1,
       "support": 1493.96,
@@ -247,10 +456,20 @@
       "dist_pct": 0.88,
       "resistance": 1526.3,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTBOTEK/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 17.5,
+      "rev_growth_pct": 52.5,
+      "profit_growth_pct": 12.4,
+      "debt_to_equity": 0.39,
+      "pe": 58.1
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "M&MFIN",
       "close": 263.65,
       "support": 258.99,
@@ -258,10 +477,20 @@
       "dist_pct": 1.8,
       "resistance": 270.4,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inM&MFIN/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 13.8,
+      "rev_growth_pct": 34.9,
+      "profit_growth_pct": 61.1,
+      "debt_to_equity": 4.9,
+      "pe": 10.2
     },
     {
       "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50"
+      ],
       "symbol": "SBILIFE",
       "close": 1809.7,
       "support": 1772.86,
@@ -269,10 +498,20 @@
       "dist_pct": 2.08,
       "resistance": 1864.88,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inSBILIFE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 13.7,
+      "rev_growth_pct": 5.9,
+      "profit_growth_pct": 11.0,
+      "debt_to_equity": null,
+      "pe": 68.4
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "FACT",
       "close": 815.65,
       "support": 794.88,
@@ -280,10 +519,20 @@
       "dist_pct": 2.61,
       "resistance": 882.62,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inFACT/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -6.5,
+      "rev_growth_pct": -10.2,
+      "profit_growth_pct": 90.6,
+      "debt_to_equity": 3.18,
+      "pe": null
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "SUNTV",
       "close": 586.6,
       "support": 568.85,
@@ -291,10 +540,20 @@
       "dist_pct": 3.12,
       "resistance": 605.23,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inSUNTV/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.9,
+      "rev_growth_pct": -27.7,
+      "profit_growth_pct": 2.8,
+      "debt_to_equity": 0.01,
+      "pe": 15.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CIEINDIA",
       "close": 392.8,
       "support": 380.64,
@@ -302,10 +561,20 @@
       "dist_pct": 3.19,
       "resistance": 395.15,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCIEINDIA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 11.0,
+      "profit_growth_pct": 14.0,
+      "debt_to_equity": 0.07,
+      "pe": 16.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "GALLANTT",
       "close": 536.75,
       "support": 519.26,
@@ -313,10 +582,20 @@
       "dist_pct": 3.37,
       "resistance": 578.0,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inGALLANTT/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.3,
+      "rev_growth_pct": 13.1,
+      "profit_growth_pct": -30.7,
+      "debt_to_equity": 0.17,
+      "pe": 31.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "EIHOTEL",
       "close": 362.85,
       "support": 350.52,
@@ -324,10 +603,20 @@
       "dist_pct": 3.52,
       "resistance": 383.07,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inEIHOTEL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.7,
+      "rev_growth_pct": 16.1,
+      "profit_growth_pct": 19.8,
+      "debt_to_equity": 0.05,
+      "pe": 30.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "ITI",
       "close": 247.0,
       "support": 237.88,
@@ -335,10 +624,21 @@
       "dist_pct": 3.83,
       "resistance": 276.21,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inITI/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 20.8,
+      "rev_growth_pct": -11.3,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.59,
+      "pe": 118.8
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY ENERGY"
+      ],
       "symbol": "NLCINDIA",
       "close": 229.78,
       "support": 237.39,
@@ -346,10 +646,21 @@
       "dist_pct": -3.21,
       "resistance": 246.62,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inNLCINDIA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.8,
+      "rev_growth_pct": 13.3,
+      "profit_growth_pct": 90.4,
+      "debt_to_equity": 1.04,
+      "pe": 8.0
     },
     {
-      "index": "NIFTY FMCG",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY FMCG"
+      ],
       "symbol": "HINDUNILVR",
       "close": 2177.6,
       "support": 2237.0,
@@ -357,10 +668,21 @@
       "dist_pct": -2.66,
       "resistance": 2218.5,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyfmcglist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inHINDUNILVR/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 21.6,
+      "rev_growth_pct": 12.2,
+      "profit_growth_pct": 3.9,
+      "debt_to_equity": 0.03,
+      "pe": 48.3
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY ENERGY"
+      ],
       "symbol": "ATGL",
       "close": 514.15,
       "support": 527.82,
@@ -368,10 +690,22 @@
       "dist_pct": -2.59,
       "resistance": 588.07,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inATGL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 13.3,
+      "rev_growth_pct": 33.9,
+      "profit_growth_pct": 6.0,
+      "debt_to_equity": 0.53,
+      "pe": 88.2
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY ENERGY",
+        "NIFTY PSE"
+      ],
       "symbol": "NHPC",
       "close": 76.2,
       "support": 77.82,
@@ -379,10 +713,22 @@
       "dist_pct": -2.08,
       "resistance": 76.95,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inNHPC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.6,
+      "rev_growth_pct": 33.2,
+      "profit_growth_pct": 51.0,
+      "debt_to_equity": 1.18,
+      "pe": 17.7
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY ENERGY",
+        "NIFTY PSE"
+      ],
       "symbol": "NTPC",
       "close": 322.55,
       "support": 329.35,
@@ -390,10 +736,20 @@
       "dist_pct": -2.06,
       "resistance": 346.64,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inNTPC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.5,
+      "rev_growth_pct": 21.2,
+      "profit_growth_pct": 38.6,
+      "debt_to_equity": 1.26,
+      "pe": 10.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "KFINTECH",
       "close": 1015.0,
       "support": 1030.4,
@@ -401,10 +757,20 @@
       "dist_pct": -1.49,
       "resistance": 1039.3,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inKFINTECH/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 22.6,
+      "rev_growth_pct": 29.9,
+      "profit_growth_pct": 7.4,
+      "debt_to_equity": 0.05,
+      "pe": 50.5
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "BERGEPAINT",
       "close": 443.2,
       "support": 448.35,
@@ -412,10 +778,21 @@
       "dist_pct": -1.15,
       "resistance": 500.06,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inBERGEPAINT/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 18.4,
+      "rev_growth_pct": 13.2,
+      "profit_growth_pct": 5.1,
+      "debt_to_equity": 0.15,
+      "pe": 42.1
     },
     {
-      "index": "NIFTY PHARMA",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY PHARMA"
+      ],
       "symbol": "ABBOTINDIA",
       "close": 27120.0,
       "support": 27377.1,
@@ -423,10 +800,20 @@
       "dist_pct": -0.94,
       "resistance": 27560.72,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypharmalist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inABBOTINDIA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 39.9,
+      "rev_growth_pct": 11.0,
+      "profit_growth_pct": 9.2,
+      "debt_to_equity": 0.04,
+      "pe": 34.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "POLYMED",
       "close": 1834.2,
       "support": 1840.26,
@@ -434,10 +821,20 @@
       "dist_pct": -0.33,
       "resistance": 1869.4,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inPOLYMED/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.1,
+      "rev_growth_pct": 30.8,
+      "profit_growth_pct": 3.4,
+      "debt_to_equity": 0.12,
+      "pe": 58.5
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "JUBLFOOD",
       "close": 429.4,
       "support": 429.69,
@@ -445,10 +842,20 @@
       "dist_pct": -0.07,
       "resistance": 459.32,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inJUBLFOOD/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.9,
+      "rev_growth_pct": 11.4,
+      "profit_growth_pct": -44.5,
+      "debt_to_equity": 1.88,
+      "pe": 75.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "BSOFT",
       "close": 268.3,
       "support": 268.02,
@@ -456,10 +863,20 @@
       "dist_pct": 0.1,
       "resistance": 271.57,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inBSOFT/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.3,
+      "rev_growth_pct": 6.6,
+      "profit_growth_pct": 36.8,
+      "debt_to_equity": 0.04,
+      "pe": 12.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "SUMICHEM",
       "close": 370.6,
       "support": 369.75,
@@ -467,10 +884,22 @@
       "dist_pct": 0.23,
       "resistance": 417.05,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inSUMICHEM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 16.2,
+      "rev_growth_pct": -2.4,
+      "profit_growth_pct": -11.8,
+      "debt_to_equity": 0.02,
+      "pe": 32.8
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY METAL",
+        "NIFTY PSE"
+      ],
       "symbol": "NMDC",
       "close": 66.95,
       "support": 66.75,
@@ -478,10 +907,21 @@
       "dist_pct": 0.3,
       "resistance": 67.91,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inNMDC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 21.4,
+      "rev_growth_pct": 4.1,
+      "profit_growth_pct": -1.6,
+      "debt_to_equity": 0.2,
+      "pe": 7.9
     },
     {
-      "index": "NIFTY FMCG",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY FMCG"
+      ],
       "symbol": "VBL",
       "close": 436.0,
       "support": 434.5,
@@ -489,10 +929,20 @@
       "dist_pct": 0.35,
       "resistance": 442.65,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyfmcglist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inVBL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 34.9,
+      "profit_growth_pct": 11.9,
+      "debt_to_equity": 0.16,
+      "pe": 150.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CHOLAHLDNG",
       "close": 1427.5,
       "support": 1416.55,
@@ -500,10 +950,20 @@
       "dist_pct": 0.77,
       "resistance": 1462.4,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCHOLAHLDNG/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 18.8,
+      "rev_growth_pct": 6.6,
+      "profit_growth_pct": 16.9,
+      "debt_to_equity": 6.1,
+      "pe": 9.6
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "PAGEIND",
       "close": 30255.0,
       "support": 30010.74,
@@ -511,10 +971,20 @@
       "dist_pct": 0.81,
       "resistance": 30984.4,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inPAGEIND/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 52.4,
+      "rev_growth_pct": 11.5,
+      "profit_growth_pct": 4.0,
+      "debt_to_equity": 0.26,
+      "pe": 44.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "DOMS",
       "close": 2518.4,
       "support": 2491.31,
@@ -522,10 +992,20 @@
       "dist_pct": 1.09,
       "resistance": 2665.87,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inDOMS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.9,
+      "rev_growth_pct": 17.6,
+      "profit_growth_pct": -36.3,
+      "debt_to_equity": 0.19,
+      "pe": 78.1
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "BHARTIHEXA",
       "close": 1480.5,
       "support": 1463.52,
@@ -533,10 +1013,22 @@
       "dist_pct": 1.16,
       "resistance": 1531.58,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inBHARTIHEXA/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 29.0,
+      "rev_growth_pct": 11.4,
+      "profit_growth_pct": 34.4,
+      "debt_to_equity": 0.82,
+      "pe": 37.6
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY ENERGY",
+        "NIFTY PSE"
+      ],
       "symbol": "GAIL",
       "close": 189.53,
       "support": 183.12,
@@ -544,10 +1036,20 @@
       "dist_pct": 3.5,
       "resistance": 194.28,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inGAIL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 13.6,
+      "rev_growth_pct": 32.6,
+      "profit_growth_pct": 139.3,
+      "debt_to_equity": 0.25,
+      "pe": 9.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "RHIM",
       "close": 343.7,
       "support": 332.09,
@@ -555,10 +1057,21 @@
       "dist_pct": 3.5,
       "resistance": 349.65,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inRHIM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -8.6,
+      "rev_growth_pct": -0.5,
+      "profit_growth_pct": 62.7,
+      "debt_to_equity": 0.12,
+      "pe": null
     },
     {
-      "index": "NIFTY REALTY",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY REALTY"
+      ],
       "symbol": "PRESTIGE",
       "close": 1659.7,
       "support": 1599.69,
@@ -566,10 +1079,20 @@
       "dist_pct": 3.75,
       "resistance": 1660.7,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyrealtylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inPRESTIGE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.4,
+      "rev_growth_pct": -15.3,
+      "profit_growth_pct": -47.9,
+      "debt_to_equity": 0.98,
+      "pe": 76.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "ELECON",
       "close": 426.05,
       "support": 408.99,
@@ -577,10 +1100,21 @@
       "dist_pct": 4.17,
       "resistance": 453.53,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inELECON/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.3,
+      "rev_growth_pct": 10.5,
+      "profit_growth_pct": 9.7,
+      "debt_to_equity": 0.14,
+      "pe": 39.1
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY ENERGY"
+      ],
       "symbol": "JSWENERGY",
       "close": 494.8,
       "support": 474.97,
@@ -588,10 +1122,20 @@
       "dist_pct": 4.17,
       "resistance": 520.96,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inJSWENERGY/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.8,
+      "rev_growth_pct": 23.0,
+      "profit_growth_pct": 39.1,
+      "debt_to_equity": 2.07,
+      "pe": 39.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "WHIRLPOOL",
       "close": 795.45,
       "support": 763.5,
@@ -599,10 +1143,22 @@
       "dist_pct": 4.18,
       "resistance": 841.15,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inWHIRLPOOL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 5.6,
+      "rev_growth_pct": 13.7,
+      "profit_growth_pct": -39.3,
+      "debt_to_equity": 0.08,
+      "pe": 43.0
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY ENERGY",
+        "NIFTY PSE"
+      ],
       "symbol": "POWERGRID",
       "close": 266.4,
       "support": 255.46,
@@ -610,10 +1166,20 @@
       "dist_pct": 4.28,
       "resistance": 271.65,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inPOWERGRID/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.7,
+      "rev_growth_pct": 3.0,
+      "profit_growth_pct": 8.3,
+      "debt_to_equity": 1.46,
+      "pe": 15.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TATATECH",
       "close": 676.45,
       "support": 693.7,
@@ -621,10 +1187,21 @@
       "dist_pct": -2.49,
       "resistance": 683.5,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTATATECH/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.2,
+      "rev_growth_pct": 28.4,
+      "profit_growth_pct": 3.4,
+      "debt_to_equity": 0.29,
+      "pe": 48.8
     },
     {
-      "index": "NIFTY PSU BANK",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY PSU BANK"
+      ],
       "symbol": "CENTRALBK",
       "close": 33.38,
       "support": 34.17,
@@ -632,10 +1209,21 @@
       "dist_pct": -2.31,
       "resistance": 33.87,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypsubanklist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCENTRALBK/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.0,
+      "rev_growth_pct": 11.0,
+      "profit_growth_pct": 20.6,
+      "debt_to_equity": null,
+      "pe": 6.3
     },
     {
-      "index": "NIFTY METAL",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY METAL"
+      ],
       "symbol": "ADANIENT",
       "close": 2385.8,
       "support": 2438.95,
@@ -643,10 +1231,21 @@
       "dist_pct": -2.18,
       "resistance": 2395.3,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymetallist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inADANIENT/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.4,
+      "rev_growth_pct": 75.1,
+      "profit_growth_pct": -59.6,
+      "debt_to_equity": 1.14,
+      "pe": 50.9
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY ENERGY"
+      ],
       "symbol": "RPOWER",
       "close": 15.93,
       "support": 16.26,
@@ -654,10 +1253,20 @@
       "dist_pct": -2.03,
       "resistance": 16.3,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inRPOWER/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -2.3,
+      "rev_growth_pct": -7.3,
+      "profit_growth_pct": -64.4,
+      "debt_to_equity": 0.86,
+      "pe": null
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TATACHEM",
       "close": 671.95,
       "support": 685.62,
@@ -665,10 +1274,20 @@
       "dist_pct": -1.99,
       "resistance": 719.35,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTATACHEM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -9.4,
+      "rev_growth_pct": 7.7,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.34,
+      "pe": null
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "JKTYRE",
       "close": 350.85,
       "support": 357.78,
@@ -676,10 +1295,20 @@
       "dist_pct": -1.94,
       "resistance": 357.4,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inJKTYRE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 8.6,
+      "rev_growth_pct": 20.7,
+      "profit_growth_pct": -71.7,
+      "debt_to_equity": 1.01,
+      "pe": 20.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TARIL",
       "close": 282.9,
       "support": 288.29,
@@ -687,10 +1316,22 @@
       "dist_pct": -1.87,
       "resistance": 313.83,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTARIL/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 20.5,
+      "rev_growth_pct": 60.7,
+      "profit_growth_pct": 135.4,
+      "debt_to_equity": 0.34,
+      "pe": 27.9
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY ENERGY",
+        "NIFTY PSE"
+      ],
       "symbol": "ONGC",
       "close": 217.0,
       "support": 220.94,
@@ -698,10 +1339,20 @@
       "dist_pct": -1.78,
       "resistance": 237.83,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inONGC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.1,
+      "rev_growth_pct": 25.6,
+      "profit_growth_pct": 55.1,
+      "debt_to_equity": 0.42,
+      "pe": 5.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "ZFCVINDIA",
       "close": 2042.8,
       "support": 2077.4,
@@ -709,10 +1360,20 @@
       "dist_pct": -1.67,
       "resistance": 2299.47,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inZFCVINDIA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.2,
+      "rev_growth_pct": 33.1,
+      "profit_growth_pct": 18.0,
+      "debt_to_equity": 0.01,
+      "pe": 44.8
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "SRF",
       "close": 2666.5,
       "support": 2706.7,
@@ -720,10 +1381,21 @@
       "dist_pct": -1.49,
       "resistance": 2790.72,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inSRF/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 16.0,
+      "rev_growth_pct": 34.7,
+      "profit_growth_pct": 31.1,
+      "debt_to_equity": 0.35,
+      "pe": 34.6
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY ENERGY"
+      ],
       "symbol": "IGL",
       "close": 145.64,
       "support": 147.37,
@@ -731,10 +1403,20 @@
       "dist_pct": -1.17,
       "resistance": 156.33,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inIGL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 8.7,
+      "rev_growth_pct": 27.2,
+      "profit_growth_pct": -94.2,
+      "debt_to_equity": 0.01,
+      "pe": 20.4
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "MRF",
       "close": 131825.0,
       "support": 133108.1,
@@ -742,10 +1424,20 @@
       "dist_pct": -0.96,
       "resistance": 133985.73,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inMRF/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.1,
+      "rev_growth_pct": 17.4,
+      "profit_growth_pct": -26.4,
+      "debt_to_equity": 0.19,
+      "pe": 24.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TEJASNET",
       "close": 387.6,
       "support": 391.08,
@@ -753,10 +1445,21 @@
       "dist_pct": -0.89,
       "resistance": 417.5,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTEJASNET/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -27.9,
+      "rev_growth_pct": 54.9,
+      "profit_growth_pct": null,
+      "debt_to_equity": 1.97,
+      "pe": null
     },
     {
-      "index": "NIFTY BANK",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY BANK"
+      ],
       "symbol": "AUBANK",
       "close": 958.3,
       "support": 966.58,
@@ -764,10 +1467,20 @@
       "dist_pct": -0.86,
       "resistance": 1027.53,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftybanklist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inAUBANK/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 15.7,
+      "rev_growth_pct": 36.0,
+      "profit_growth_pct": 51.1,
+      "debt_to_equity": null,
+      "pe": 23.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "NBCC",
       "close": 72.29,
       "support": 72.89,
@@ -775,10 +1488,20 @@
       "dist_pct": -0.82,
       "resistance": 80.62,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inNBCC/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 26.1,
+      "rev_growth_pct": 14.6,
+      "profit_growth_pct": 33.3,
+      "debt_to_equity": 0.0,
+      "pe": 24.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "AFFLE",
       "close": 1444.9,
       "support": 1454.87,
@@ -786,10 +1509,20 @@
       "dist_pct": -0.69,
       "resistance": 1494.32,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inAFFLE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 13.3,
+      "rev_growth_pct": 21.2,
+      "profit_growth_pct": 15.5,
+      "debt_to_equity": 0.0,
+      "pe": 41.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "LEMONTREE",
       "close": 122.78,
       "support": 123.58,
@@ -797,10 +1530,21 @@
       "dist_pct": -0.65,
       "resistance": 126.95,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inLEMONTREE/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 16.3,
+      "rev_growth_pct": 18.0,
+      "profit_growth_pct": 63.6,
+      "debt_to_equity": 0.83,
+      "pe": 37.8
     },
     {
-      "index": "NIFTY PHARMA",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY PHARMA"
+      ],
       "symbol": "ALKEM",
       "close": 5392.5,
       "support": 5422.68,
@@ -808,10 +1552,20 @@
       "dist_pct": -0.56,
       "resistance": 5409.96,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypharmalist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inALKEM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.2,
+      "rev_growth_pct": 13.8,
+      "profit_growth_pct": -11.7,
+      "debt_to_equity": 0.15,
+      "pe": 31.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CAMS",
       "close": 745.9,
       "support": 749.83,
@@ -819,10 +1573,21 @@
       "dist_pct": -0.52,
       "resistance": 747.1,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCAMS/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 38.2,
+      "rev_growth_pct": 10.0,
+      "profit_growth_pct": 14.1,
+      "debt_to_equity": 0.04,
+      "pe": 36.3
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY ENERGY"
+      ],
       "symbol": "MGL",
       "close": 1119.8,
       "support": 1119.23,
@@ -830,10 +1595,20 @@
       "dist_pct": 0.05,
       "resistance": 1140.16,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inMGL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.3,
+      "rev_growth_pct": 23.8,
+      "profit_growth_pct": -29.1,
+      "debt_to_equity": 0.05,
+      "pe": 16.8
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "BALKRISIND",
       "close": 2435.0,
       "support": 2431.87,
@@ -841,10 +1616,21 @@
       "dist_pct": 0.13,
       "resistance": 2496.34,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inBALKRISIND/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.9,
+      "rev_growth_pct": 45.1,
+      "profit_growth_pct": 7.1,
+      "debt_to_equity": 0.52,
+      "pe": 33.0
     },
     {
-      "index": "NIFTY AUTO",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY AUTO"
+      ],
       "symbol": "HEROMOTOCO",
       "close": 5338.0,
       "support": 5317.67,
@@ -852,10 +1638,21 @@
       "dist_pct": 0.38,
       "resistance": 5417.5,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyautolist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inHEROMOTOCO/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 26.9,
+      "rev_growth_pct": 22.5,
+      "profit_growth_pct": 42.2,
+      "debt_to_equity": 0.06,
+      "pe": 17.8
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY ENERGY"
+      ],
       "symbol": "ABB",
       "close": 7507.5,
       "support": 7478.03,
@@ -863,10 +1660,20 @@
       "dist_pct": 0.39,
       "resistance": 7661.0,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inABB/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 12.9,
+      "profit_growth_pct": 8.2,
+      "debt_to_equity": 0.02,
+      "pe": 100.3
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "INDUSTOWER",
       "close": 368.7,
       "support": 367.0,
@@ -874,10 +1681,20 @@
       "dist_pct": 0.46,
       "resistance": 375.6,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inINDUSTOWER/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 18.8,
+      "rev_growth_pct": 4.0,
+      "profit_growth_pct": -2.4,
+      "debt_to_equity": 0.56,
+      "pe": 13.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "NIACL",
       "close": 143.82,
       "support": 143.06,
@@ -885,10 +1702,21 @@
       "dist_pct": 0.53,
       "resistance": 144.5,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inNIACL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -1.2,
+      "rev_growth_pct": 2.0,
+      "profit_growth_pct": null,
+      "debt_to_equity": null,
+      "pe": null
     },
     {
-      "index": "NIFTY FMCG",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY FMCG"
+      ],
       "symbol": "PATANJALI",
       "close": 311.4,
       "support": 308.76,
@@ -896,10 +1724,20 @@
       "dist_pct": 0.86,
       "resistance": 342.32,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyfmcglist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inPATANJALI/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.7,
+      "rev_growth_pct": 15.6,
+      "profit_growth_pct": -18.7,
+      "debt_to_equity": 0.22,
+      "pe": 18.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "ELGIEQUIP",
       "close": 568.1,
       "support": 562.3,
@@ -907,10 +1745,21 @@
       "dist_pct": 1.03,
       "resistance": 577.23,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inELGIEQUIP/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 20.6,
+      "rev_growth_pct": 17.2,
+      "profit_growth_pct": 6.3,
+      "debt_to_equity": 0.2,
+      "pe": 39.5
     },
     {
-      "index": "NIFTY FMCG",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY FMCG"
+      ],
       "symbol": "TATACONSUM",
       "close": 1166.2,
       "support": 1150.08,
@@ -918,10 +1767,20 @@
       "dist_pct": 1.4,
       "resistance": 1210.95,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyfmcglist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inTATACONSUM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.6,
+      "rev_growth_pct": 14.0,
+      "profit_growth_pct": 15.9,
+      "debt_to_equity": 0.11,
+      "pe": 67.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "AARTIIND",
       "close": 454.35,
       "support": 446.75,
@@ -929,10 +1788,21 @@
       "dist_pct": 1.7,
       "resistance": 478.73,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inAARTIIND/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.9,
+      "rev_growth_pct": 74.6,
+      "profit_growth_pct": 59.8,
+      "debt_to_equity": 0.83,
+      "pe": 27.8
     },
     {
-      "index": "NIFTY PHARMA",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY PHARMA"
+      ],
       "symbol": "LUPIN",
       "close": 2285.0,
       "support": 2238.1,
@@ -940,10 +1810,21 @@
       "dist_pct": 2.1,
       "resistance": 2288.12,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypharmalist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inLUPIN/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 23.9,
+      "rev_growth_pct": 11.1,
+      "profit_growth_pct": -22.1,
+      "debt_to_equity": 0.26,
+      "pe": 20.5
     },
     {
-      "index": "NIFTY METAL",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY METAL"
+      ],
       "symbol": "TATASTEEL",
       "close": 163.04,
       "support": 159.64,
@@ -951,10 +1832,20 @@
       "dist_pct": 2.13,
       "resistance": 166.32,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymetallist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inTATASTEEL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.7,
+      "rev_growth_pct": 11.5,
+      "profit_growth_pct": 18.1,
+      "debt_to_equity": 0.97,
+      "pe": 17.5
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "AIIL",
       "close": 516.4,
       "support": 504.84,
@@ -962,10 +1853,20 @@
       "dist_pct": 2.29,
       "resistance": 526.7,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inAIIL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.0,
+      "rev_growth_pct": -1.1,
+      "profit_growth_pct": -45.6,
+      "debt_to_equity": 0.18,
+      "pe": 25.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "PVRINOX",
       "close": 1712.7,
       "support": 1673.8,
@@ -973,10 +1874,20 @@
       "dist_pct": 2.32,
       "resistance": 1745.35,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inPVRINOX/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.0,
+      "rev_growth_pct": 15.5,
+      "profit_growth_pct": 149.2,
+      "debt_to_equity": 0.85,
+      "pe": 39.2
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "SUNDARMFIN",
       "close": 4190.9,
       "support": 4088.65,
@@ -984,10 +1895,20 @@
       "dist_pct": 2.5,
       "resistance": 4199.55,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inSUNDARMFIN/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.4,
+      "rev_growth_pct": 17.4,
+      "profit_growth_pct": 5.8,
+      "debt_to_equity": 4.14,
+      "pe": 20.7
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "GMRAIRPORT",
       "close": 93.9,
       "support": 91.35,
@@ -995,10 +1916,20 @@
       "dist_pct": 2.79,
       "resistance": 94.68,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inGMRAIRPORT/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 11.6,
+      "profit_growth_pct": null,
+      "debt_to_equity": null,
+      "pe": 229.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CAPLIPOINT",
       "close": 2042.2,
       "support": 1983.93,
@@ -1006,10 +1937,20 @@
       "dist_pct": 2.94,
       "resistance": 2067.25,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCAPLIPOINT/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 19.6,
+      "rev_growth_pct": 17.9,
+      "profit_growth_pct": 15.4,
+      "debt_to_equity": 0.0,
+      "pe": 22.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "APOLLOTYRE",
       "close": 439.1,
       "support": 426.5,
@@ -1017,10 +1958,20 @@
       "dist_pct": 2.95,
       "resistance": 441.75,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inAPOLLOTYRE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.5,
+      "rev_growth_pct": 16.6,
+      "profit_growth_pct": 13.5,
+      "debt_to_equity": 0.31,
+      "pe": 15.9
     },
     {
       "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50"
+      ],
       "symbol": "JIOFIN",
       "close": 210.12,
       "support": 204.01,
@@ -1028,10 +1979,21 @@
       "dist_pct": 2.99,
       "resistance": 231.2,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inJIOFIN/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 1.3,
+      "rev_growth_pct": 26.7,
+      "profit_growth_pct": -53.6,
+      "debt_to_equity": 0.32,
+      "pe": 79.9
     },
     {
-      "index": "NIFTY IT",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY IT"
+      ],
       "symbol": "LTM",
       "close": 4161.2,
       "support": 4029.25,
@@ -1039,10 +2001,20 @@
       "dist_pct": 3.27,
       "resistance": 4383.92,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyitlist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inLTM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 21.0,
+      "rev_growth_pct": 13.6,
+      "profit_growth_pct": -0.3,
+      "debt_to_equity": 0.09,
+      "pe": 23.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "RAMCOCEM",
       "close": 751.15,
       "support": 725.32,
@@ -1050,10 +2022,20 @@
       "dist_pct": 3.56,
       "resistance": 806.88,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inRAMCOCEM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.8,
+      "rev_growth_pct": 10.0,
+      "profit_growth_pct": -47.7,
+      "debt_to_equity": 0.49,
+      "pe": 28.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "EMAMILTD",
       "close": 404.2,
       "support": 389.9,
@@ -1061,10 +2043,20 @@
       "dist_pct": 3.67,
       "resistance": 427.97,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inEMAMILTD/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 25.5,
+      "rev_growth_pct": 36.2,
+      "profit_growth_pct": -2.9,
+      "debt_to_equity": 0.08,
+      "pe": 23.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "PFOCUS",
       "close": 251.64,
       "support": 257.97,
@@ -1072,10 +2064,20 @@
       "dist_pct": -2.45,
       "resistance": 284.74,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inPFOCUS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 8.5,
+      "rev_growth_pct": 34.7,
+      "profit_growth_pct": 550.0,
+      "debt_to_equity": 2.31,
+      "pe": 109.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "KSB",
       "close": 621.45,
       "support": 636.06,
@@ -1083,10 +2085,21 @@
       "dist_pct": -2.3,
       "resistance": 644.78,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inKSB/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 19.0,
+      "profit_growth_pct": -10.3,
+      "debt_to_equity": 0.0,
+      "pe": 45.3
     },
     {
-      "index": "NIFTY AUTO",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY AUTO"
+      ],
       "symbol": "ASHOKLEY",
       "close": 146.57,
       "support": 149.54,
@@ -1094,10 +2107,21 @@
       "dist_pct": -1.99,
       "resistance": 166.12,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyautolist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inASHOKLEY/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 22.6,
+      "rev_growth_pct": 35.4,
+      "profit_growth_pct": 10.9,
+      "debt_to_equity": 3.77,
+      "pe": 24.2
     },
     {
-      "index": "NIFTY FMCG",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY FMCG"
+      ],
       "symbol": "UBL",
       "close": 1269.4,
       "support": 1293.65,
@@ -1105,10 +2129,20 @@
       "dist_pct": -1.87,
       "resistance": 1287.53,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyfmcglist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inUBL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.9,
+      "rev_growth_pct": 23.6,
+      "profit_growth_pct": 190.9,
+      "debt_to_equity": 0.25,
+      "pe": 69.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CDSL",
       "close": 1416.3,
       "support": 1441.5,
@@ -1116,10 +2150,21 @@
       "dist_pct": -1.75,
       "resistance": 1439.25,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCDSL/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 26.4,
+      "rev_growth_pct": 22.2,
+      "profit_growth_pct": 24.0,
+      "debt_to_equity": 0.0,
+      "pe": 58.6
     },
     {
-      "index": "NIFTY METAL",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY METAL"
+      ],
       "symbol": "APLAPOLLO",
       "close": 1650.7,
       "support": 1679.25,
@@ -1127,10 +2172,21 @@
       "dist_pct": -1.7,
       "resistance": 1707.1,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymetallist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inAPLAPOLLO/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 25.3,
+      "rev_growth_pct": 34.5,
+      "profit_growth_pct": 25.3,
+      "debt_to_equity": 0.17,
+      "pe": 35.0
     },
     {
-      "index": "NIFTY REALTY",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY REALTY"
+      ],
       "symbol": "SOBHA",
       "close": 1326.6,
       "support": 1346.12,
@@ -1138,10 +2194,21 @@
       "dist_pct": -1.45,
       "resistance": 1390.4,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyrealtylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inSOBHA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.1,
+      "rev_growth_pct": -31.3,
+      "profit_growth_pct": -54.6,
+      "debt_to_equity": 0.33,
+      "pe": 74.3
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY ENERGY"
+      ],
       "symbol": "RELIANCE",
       "close": 1246.0,
       "support": 1263.25,
@@ -1149,10 +2216,20 @@
       "dist_pct": -1.37,
       "resistance": 1250.41,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inRELIANCE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 8.8,
+      "rev_growth_pct": 29.8,
+      "profit_growth_pct": 40.7,
+      "debt_to_equity": 0.44,
+      "pe": 20.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "FINCABLES",
       "close": 1079.0,
       "support": 1093.9,
@@ -1160,10 +2237,20 @@
       "dist_pct": -1.36,
       "resistance": 1101.2,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inFINCABLES/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.9,
+      "rev_growth_pct": 64.9,
+      "profit_growth_pct": 67.9,
+      "debt_to_equity": 0.0,
+      "pe": 17.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "SARDAEN",
       "close": 461.2,
       "support": 467.57,
@@ -1171,10 +2258,21 @@
       "dist_pct": -1.36,
       "resistance": 476.95,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inSARDAEN/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.9,
+      "rev_growth_pct": -4.9,
+      "profit_growth_pct": -5.3,
+      "debt_to_equity": 0.3,
+      "pe": 14.6
     },
     {
-      "index": "NIFTY METAL",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY METAL"
+      ],
       "symbol": "HINDALCO",
       "close": 925.6,
       "support": 938.05,
@@ -1182,10 +2280,20 @@
       "dist_pct": -1.33,
       "resistance": 966.88,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymetallist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inHINDALCO/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 13.0,
+      "rev_growth_pct": 38.8,
+      "profit_growth_pct": 58.8,
+      "debt_to_equity": 0.74,
+      "pe": 10.7
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "TATAINVEST",
       "close": 600.0,
       "support": 607.39,
@@ -1193,10 +2301,20 @@
       "dist_pct": -1.22,
       "resistance": 641.73,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inTATAINVEST/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 1.3,
+      "rev_growth_pct": -20.3,
+      "profit_growth_pct": -21.8,
+      "debt_to_equity": 0.0,
+      "pe": 76.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "BATAINDIA",
       "close": 600.4,
       "support": 605.42,
@@ -1204,10 +2322,20 @@
       "dist_pct": -0.83,
       "resistance": 662.4,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inBATAINDIA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.9,
+      "rev_growth_pct": 7.5,
+      "profit_growth_pct": 30.6,
+      "debt_to_equity": 1.12,
+      "pe": 51.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "BANDHANBNK",
       "close": 154.38,
       "support": 155.64,
@@ -1215,10 +2343,21 @@
       "dist_pct": -0.81,
       "resistance": 170.73,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inBANDHANBNK/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.3,
+      "rev_growth_pct": 48.7,
+      "profit_growth_pct": 459.4,
+      "debt_to_equity": null,
+      "pe": 13.5
     },
     {
-      "index": "NIFTY BANK",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY BANK"
+      ],
       "symbol": "IDFCFIRSTB",
       "close": 81.47,
       "support": 82.11,
@@ -1226,10 +2365,20 @@
       "dist_pct": -0.78,
       "resistance": 84.35,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftybanklist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inIDFCFIRSTB/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.3,
+      "rev_growth_pct": 32.5,
+      "profit_growth_pct": 245.7,
+      "debt_to_equity": null,
+      "pe": 23.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "MMTC",
       "close": 49.91,
       "support": 50.3,
@@ -1237,10 +2386,20 @@
       "dist_pct": -0.78,
       "resistance": 50.9,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inMMTC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.4,
+      "rev_growth_pct": 15.5,
+      "profit_growth_pct": -85.1,
+      "debt_to_equity": 0.0,
+      "pe": 24.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "KARURVYSYA",
       "close": 331.4,
       "support": 333.57,
@@ -1248,10 +2407,20 @@
       "dist_pct": -0.65,
       "resistance": 336.85,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inKARURVYSYA/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 21.0,
+      "rev_growth_pct": 21.0,
+      "profit_growth_pct": 37.0,
+      "debt_to_equity": null,
+      "pe": 10.8
     },
     {
       "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50"
+      ],
       "symbol": "POLYCAB",
       "close": 7337.0,
       "support": 7373.75,
@@ -1259,10 +2428,20 @@
       "dist_pct": -0.5,
       "resistance": 7515.32,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inPOLYCAB/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 26.8,
+      "rev_growth_pct": 52.8,
+      "profit_growth_pct": 42.5,
+      "debt_to_equity": 0.02,
+      "pe": 34.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TECHNOE",
       "close": 950.8,
       "support": 954.88,
@@ -1270,10 +2449,20 @@
       "dist_pct": -0.43,
       "resistance": 1023.27,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTECHNOE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.8,
+      "rev_growth_pct": 31.4,
+      "profit_growth_pct": 10.3,
+      "debt_to_equity": 0.01,
+      "pe": 22.8
     },
     {
       "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50"
+      ],
       "symbol": "HDFCAMC",
       "close": 2700.0,
       "support": 2706.88,
@@ -1281,10 +2470,20 @@
       "dist_pct": -0.25,
       "resistance": 2716.97,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inHDFCAMC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 36.4,
+      "rev_growth_pct": 10.5,
+      "profit_growth_pct": 4.2,
+      "debt_to_equity": null,
+      "pe": 39.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "GILLETTE",
       "close": 7503.0,
       "support": 7506.3,
@@ -1292,10 +2491,20 @@
       "dist_pct": -0.04,
       "resistance": 7528.75,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inGILLETTE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 61.1,
+      "rev_growth_pct": 4.4,
+      "profit_growth_pct": 10.8,
+      "debt_to_equity": 0.0,
+      "pe": 36.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "BLS",
       "close": 290.2,
       "support": 290.23,
@@ -1303,10 +2512,21 @@
       "dist_pct": -0.01,
       "resistance": 297.32,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inBLS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 27.2,
+      "rev_growth_pct": 32.0,
+      "profit_growth_pct": 6.1,
+      "debt_to_equity": 0.14,
+      "pe": 16.7
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY PSE"
+      ],
       "symbol": "RECLTD",
       "close": 286.5,
       "support": 286.12,
@@ -1314,10 +2534,21 @@
       "dist_pct": 0.13,
       "resistance": 310.5,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inRECLTD/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 16.9,
+      "rev_growth_pct": -12.9,
+      "profit_growth_pct": -21.2,
+      "debt_to_equity": 5.65,
+      "pe": 5.0
     },
     {
-      "index": "NIFTY REALTY",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY REALTY"
+      ],
       "symbol": "ANANTRAJ",
       "close": 411.15,
       "support": 410.55,
@@ -1325,10 +2556,20 @@
       "dist_pct": 0.15,
       "resistance": 484.75,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyrealtylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inANANTRAJ/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.4,
+      "rev_growth_pct": 4.9,
+      "profit_growth_pct": 8.5,
+      "debt_to_equity": 0.13,
+      "pe": 24.4
     },
     {
       "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50"
+      ],
       "symbol": "INDIGO",
       "close": 5582.0,
       "support": 5572.25,
@@ -1336,10 +2577,20 @@
       "dist_pct": 0.17,
       "resistance": 5589.0,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inINDIGO/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -60.1,
+      "rev_growth_pct": 25.9,
+      "profit_growth_pct": null,
+      "debt_to_equity": 17.39,
+      "pe": null
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "HAVELLS",
       "close": 1073.0,
       "support": 1070.85,
@@ -1347,10 +2598,21 @@
       "dist_pct": 0.2,
       "resistance": 1220.63,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inHAVELLS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 18.0,
+      "rev_growth_pct": 34.6,
+      "profit_growth_pct": 9.6,
+      "debt_to_equity": 0.02,
+      "pe": 40.5
     },
     {
-      "index": "NIFTY METAL",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY METAL"
+      ],
       "symbol": "VAML",
       "close": 349.15,
       "support": 347.75,
@@ -1358,10 +2620,21 @@
       "dist_pct": 0.4,
       "resistance": 480.65,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymetallist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inVAML/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 41.8,
+      "profit_growth_pct": 117.6,
+      "debt_to_equity": 1.05,
+      "pe": 20.6
     },
     {
-      "index": "NIFTY IT",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY IT"
+      ],
       "symbol": "INFY",
       "close": 1098.9,
       "support": 1093.45,
@@ -1369,10 +2642,20 @@
       "dist_pct": 0.5,
       "resistance": 1187.85,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyitlist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inINFY/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 30.0,
+      "rev_growth_pct": 1.4,
+      "profit_growth_pct": -0.0,
+      "debt_to_equity": 0.09,
+      "pe": 14.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "MSUMI",
       "close": 42.71,
       "support": 42.46,
@@ -1380,10 +2663,20 @@
       "dist_pct": 0.59,
       "resistance": 43.85,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inMSUMI/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 34.4,
+      "rev_growth_pct": 46.7,
+      "profit_growth_pct": 36.0,
+      "debt_to_equity": 0.14,
+      "pe": 41.1
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "UPL",
       "close": 502.15,
       "support": 497.8,
@@ -1391,10 +2684,20 @@
       "dist_pct": 0.87,
       "resistance": 534.1,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inUPL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 5.5,
+      "rev_growth_pct": -1.3,
+      "profit_growth_pct": -26.0,
+      "debt_to_equity": 0.83,
+      "pe": 22.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CEATLTD",
       "close": 3554.8,
       "support": 3523.25,
@@ -1402,10 +2705,20 @@
       "dist_pct": 0.9,
       "resistance": 3864.4,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCEATLTD/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.8,
+      "rev_growth_pct": 26.2,
+      "profit_growth_pct": -39.6,
+      "debt_to_equity": 0.82,
+      "pe": 27.8
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "ICICIGI",
       "close": 1650.0,
       "support": 1635.0,
@@ -1413,10 +2726,20 @@
       "dist_pct": 0.92,
       "resistance": 1720.01,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inICICIGI/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 13.6,
+      "rev_growth_pct": 18.9,
+      "profit_growth_pct": 15.3,
+      "debt_to_equity": 0.0,
+      "pe": 32.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "NATCOPHARM",
       "close": 881.65,
       "support": 873.03,
@@ -1424,10 +2747,20 @@
       "dist_pct": 0.99,
       "resistance": 910.36,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inNATCOPHARM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.0,
+      "rev_growth_pct": -29.0,
+      "profit_growth_pct": -60.9,
+      "debt_to_equity": 0.11,
+      "pe": 19.2
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "BLUESTARCO",
       "close": 1780.2,
       "support": 1761.82,
@@ -1435,10 +2768,20 @@
       "dist_pct": 1.04,
       "resistance": 1850.97,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inBLUESTARCO/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 16.2,
+      "rev_growth_pct": 21.0,
+      "profit_growth_pct": 25.6,
+      "debt_to_equity": 0.22,
+      "pe": 68.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CHOICEIN",
       "close": 390.75,
       "support": 386.74,
@@ -1446,10 +2789,20 @@
       "dist_pct": 1.04,
       "resistance": 411.3,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCHOICEIN/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 15.8,
+      "rev_growth_pct": 32.2,
+      "profit_growth_pct": 15.2,
+      "debt_to_equity": 0.62,
+      "pe": 32.9
     },
     {
       "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50"
+      ],
       "symbol": "HDFCLIFE",
       "close": 596.7,
       "support": 590.55,
@@ -1457,10 +2810,20 @@
       "dist_pct": 1.04,
       "resistance": 610.28,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inHDFCLIFE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.3,
+      "rev_growth_pct": 18.5,
+      "profit_growth_pct": 12.5,
+      "debt_to_equity": 0.16,
+      "pe": 63.0
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "BDL",
       "close": 1114.4,
       "support": 1102.33,
@@ -1468,10 +2831,21 @@
       "dist_pct": 1.09,
       "resistance": 1221.95,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inBDL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.2,
+      "rev_growth_pct": 45.1,
+      "profit_growth_pct": -14.9,
+      "debt_to_equity": 0.0,
+      "pe": 83.6
     },
     {
-      "index": "NIFTY FMCG",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY FMCG"
+      ],
       "symbol": "GODREJCP",
       "close": 889.6,
       "support": 880.05,
@@ -1479,10 +2853,20 @@
       "dist_pct": 1.09,
       "resistance": 937.9,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyfmcglist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inGODREJCP/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 16.0,
+      "rev_growth_pct": 15.4,
+      "profit_growth_pct": 13.8,
+      "debt_to_equity": 0.4,
+      "pe": 46.0
     },
     {
       "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50"
+      ],
       "symbol": "SHRIRAMFIN",
       "close": 889.0,
       "support": 879.17,
@@ -1490,10 +2874,20 @@
       "dist_pct": 1.12,
       "resistance": 1011.75,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inSHRIRAMFIN/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.8,
+      "rev_growth_pct": 37.9,
+      "profit_growth_pct": 27.4,
+      "debt_to_equity": 1.46,
+      "pe": 14.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "JINDALSAW",
       "close": 229.65,
       "support": 227.05,
@@ -1501,10 +2895,21 @@
       "dist_pct": 1.15,
       "resistance": 249.84,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inJINDALSAW/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.1,
+      "rev_growth_pct": 5.6,
+      "profit_growth_pct": -68.9,
+      "debt_to_equity": 0.34,
+      "pe": 26.7
     },
     {
-      "index": "NIFTY IT",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY IT"
+      ],
       "symbol": "MPHASIS",
       "close": 2394.6,
       "support": 2365.65,
@@ -1512,10 +2917,21 @@
       "dist_pct": 1.22,
       "resistance": 2424.88,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyitlist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inMPHASIS/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 19.6,
+      "rev_growth_pct": 17.4,
+      "profit_growth_pct": 19.6,
+      "debt_to_equity": 0.3,
+      "pe": 22.9
     },
     {
-      "index": "NIFTY METAL",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY METAL"
+      ],
       "symbol": "JSL",
       "close": 707.35,
       "support": 698.52,
@@ -1523,10 +2939,20 @@
       "dist_pct": 1.26,
       "resistance": 734.58,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymetallist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inJSL/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 16.9,
+      "rev_growth_pct": 18.2,
+      "profit_growth_pct": 10.8,
+      "debt_to_equity": 0.36,
+      "pe": 17.5
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "WAAREEENER",
       "close": 2119.0,
       "support": 2092.05,
@@ -1534,10 +2960,21 @@
       "dist_pct": 1.29,
       "resistance": 2568.7,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inWAAREEENER/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 26.7,
+      "rev_growth_pct": 23.9,
+      "profit_growth_pct": -14.8,
+      "debt_to_equity": 0.31,
+      "pe": 16.5
     },
     {
-      "index": "NIFTY IT",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY IT"
+      ],
       "symbol": "OFSS",
       "close": 9378.0,
       "support": 9257.75,
@@ -1545,10 +2982,20 @@
       "dist_pct": 1.3,
       "resistance": 9732.5,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyitlist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inOFSS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 47.4,
+      "rev_growth_pct": 6.6,
+      "profit_growth_pct": 28.5,
+      "debt_to_equity": 0.0,
+      "pe": 23.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "DEEPAKFERT",
       "close": 1420.7,
       "support": 1401.9,
@@ -1556,10 +3003,20 @@
       "dist_pct": 1.34,
       "resistance": 1580.3,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inDEEPAKFERT/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 15.2,
+      "rev_growth_pct": 10.9,
+      "profit_growth_pct": 84.7,
+      "debt_to_equity": 0.67,
+      "pe": 15.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TRITURBINE",
       "close": 485.4,
       "support": 477.82,
@@ -1567,10 +3024,20 @@
       "dist_pct": 1.59,
       "resistance": 547.1,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTRITURBINE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 21.3,
+      "rev_growth_pct": -3.0,
+      "profit_growth_pct": -41.5,
+      "debt_to_equity": 0.02,
+      "pe": 51.7
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "GODREJIND",
       "close": 1064.8,
       "support": 1046.72,
@@ -1578,10 +3045,20 @@
       "dist_pct": 1.73,
       "resistance": 1122.78,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inGODREJIND/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.4,
+      "rev_growth_pct": 16.2,
+      "profit_growth_pct": 131.0,
+      "debt_to_equity": 2.51,
+      "pe": 24.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "RRKABEL",
       "close": 1609.3,
       "support": 1580.88,
@@ -1589,10 +3066,20 @@
       "dist_pct": 1.8,
       "resistance": 1723.9,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inRRKABEL/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 25.0,
+      "rev_growth_pct": 51.8,
+      "profit_growth_pct": 55.4,
+      "debt_to_equity": 0.19,
+      "pe": 27.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "UTIAMC",
       "close": 820.7,
       "support": 805.27,
@@ -1600,10 +3087,20 @@
       "dist_pct": 1.92,
       "resistance": 823.65,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inUTIAMC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.0,
+      "rev_growth_pct": -0.9,
+      "profit_growth_pct": 17.3,
+      "debt_to_equity": 0.03,
+      "pe": 22.0
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "ICICILIFE",
       "close": 451.9,
       "support": 443.22,
@@ -1611,10 +3108,20 @@
       "dist_pct": 1.96,
       "resistance": 455.7,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inICICILIFE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.6,
+      "rev_growth_pct": -83.1,
+      "profit_growth_pct": 61.4,
+      "debt_to_equity": 0.19,
+      "pe": 37.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "AAVAS",
       "close": 1089.6,
       "support": 1068.4,
@@ -1622,10 +3129,20 @@
       "dist_pct": 1.98,
       "resistance": 1321.2,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inAAVAS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.0,
+      "rev_growth_pct": 8.9,
+      "profit_growth_pct": 10.9,
+      "debt_to_equity": 3.05,
+      "pe": 12.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "HOMEFIRST",
       "close": 913.6,
       "support": 894.9,
@@ -1633,10 +3150,20 @@
       "dist_pct": 2.09,
       "resistance": 962.03,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inHOMEFIRST/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.3,
+      "rev_growth_pct": 25.8,
+      "profit_growth_pct": 28.7,
+      "debt_to_equity": 2.63,
+      "pe": 15.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TEGA",
       "close": 1506.8,
       "support": 1475.75,
@@ -1644,10 +3171,21 @@
       "dist_pct": 2.1,
       "resistance": 1508.6,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTEGA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -4.3,
+      "rev_growth_pct": 949.5,
+      "profit_growth_pct": null,
+      "debt_to_equity": 3.45,
+      "pe": null
     },
     {
-      "index": "NIFTY AUTO",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY AUTO"
+      ],
       "symbol": "M&M",
       "close": 3462.0,
       "support": 3390.45,
@@ -1655,10 +3193,20 @@
       "dist_pct": 2.11,
       "resistance": 3531.0,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyautolist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inM&M/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 20.1,
+      "rev_growth_pct": 25.6,
+      "profit_growth_pct": 25.8,
+      "debt_to_equity": 1.33,
+      "pe": 19.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "MANAPPURAM",
       "close": 255.0,
       "support": 249.5,
@@ -1666,10 +3214,20 @@
       "dist_pct": 2.2,
       "resistance": 279.54,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inMANAPPURAM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.9,
+      "rev_growth_pct": 62.9,
+      "profit_growth_pct": 181.7,
+      "debt_to_equity": 3.82,
+      "pe": 12.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "HBLENGINE",
       "close": 724.3,
       "support": 707.65,
@@ -1677,10 +3235,22 @@
       "dist_pct": 2.35,
       "resistance": 827.25,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inHBLENGINE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 26.2,
+      "rev_growth_pct": -28.7,
+      "profit_growth_pct": -50.2,
+      "debt_to_equity": 0.02,
+      "pe": 34.2
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY ENERGY",
+        "NIFTY PSE"
+      ],
       "symbol": "OIL",
       "close": 431.5,
       "support": 421.57,
@@ -1688,10 +3258,20 @@
       "dist_pct": 2.36,
       "resistance": 441.15,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inOIL/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 15.8,
+      "rev_growth_pct": 37.4,
+      "profit_growth_pct": 61.6,
+      "debt_to_equity": 0.59,
+      "pe": 7.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "ARE&M",
       "close": 707.9,
       "support": 690.85,
@@ -1699,10 +3279,20 @@
       "dist_pct": 2.47,
       "resistance": 772.3,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inARE&M/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.9,
+      "rev_growth_pct": 18.5,
+      "profit_growth_pct": -44.9,
+      "debt_to_equity": 0.08,
+      "pe": 16.2
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "HEXT",
       "close": 496.5,
       "support": 484.25,
@@ -1710,10 +3300,21 @@
       "dist_pct": 2.53,
       "resistance": 549.65,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inHEXT/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 20.8,
+      "rev_growth_pct": 12.9,
+      "profit_growth_pct": 17.0,
+      "debt_to_equity": 0.09,
+      "pe": 21.7
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY ENERGY"
+      ],
       "symbol": "INOXWIND",
       "close": 49.0,
       "support": 47.71,
@@ -1721,10 +3322,20 @@
       "dist_pct": 2.7,
       "resistance": 56.14,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inINOXWIND/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.8,
+      "rev_growth_pct": 21.0,
+      "profit_growth_pct": -51.4,
+      "debt_to_equity": 0.31,
+      "pe": 25.4
     },
     {
       "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50"
+      ],
       "symbol": "AMBUJACEM",
       "close": 341.0,
       "support": 332.0,
@@ -1732,10 +3343,20 @@
       "dist_pct": 2.71,
       "resistance": 386.68,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inAMBUJACEM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.5,
+      "rev_growth_pct": 0.2,
+      "profit_growth_pct": -89.1,
+      "debt_to_equity": 0.01,
+      "pe": 30.3
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "LICI",
       "close": 414.6,
       "support": 402.78,
@@ -1743,10 +3364,20 @@
       "dist_pct": 2.93,
       "resistance": 424.18,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inLICI/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 40.6,
+      "rev_growth_pct": 9.8,
+      "profit_growth_pct": 758.3,
+      "debt_to_equity": null,
+      "pe": 8.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "STARHEALTH",
       "close": 628.4,
       "support": 609.5,
@@ -1754,10 +3385,20 @@
       "dist_pct": 3.1,
       "resistance": 642.88,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inSTARHEALTH/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.5,
+      "rev_growth_pct": 392.7,
+      "profit_growth_pct": 505.4,
+      "debt_to_equity": 0.01,
+      "pe": 35.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TITAGARH",
       "close": 702.95,
       "support": 681.2,
@@ -1765,10 +3406,20 @@
       "dist_pct": 3.19,
       "resistance": 834.57,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTITAGARH/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 8.3,
+      "rev_growth_pct": -0.8,
+      "profit_growth_pct": 69.2,
+      "debt_to_equity": 0.33,
+      "pe": 44.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "KIRLOSBROS",
       "close": 1672.8,
       "support": 1620.35,
@@ -1776,10 +3427,20 @@
       "dist_pct": 3.24,
       "resistance": 1788.67,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inKIRLOSBROS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.8,
+      "rev_growth_pct": 24.2,
+      "profit_growth_pct": 3.8,
+      "debt_to_equity": 0.11,
+      "pe": 35.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "JAINREC",
       "close": 280.2,
       "support": 271.38,
@@ -1787,10 +3448,20 @@
       "dist_pct": 3.25,
       "resistance": 293.0,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inJAINREC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 21.5,
+      "rev_growth_pct": 57.9,
+      "profit_growth_pct": -14.1,
+      "debt_to_equity": 0.65,
+      "pe": 27.2
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "GICRE",
       "close": 330.2,
       "support": 319.2,
@@ -1798,10 +3469,21 @@
       "dist_pct": 3.45,
       "resistance": 344.5,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inGICRE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.4,
+      "rev_growth_pct": 17.6,
+      "profit_growth_pct": 3.2,
+      "debt_to_equity": null,
+      "pe": 6.5
     },
     {
-      "index": "NIFTY FMCG",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY FMCG"
+      ],
       "symbol": "COLPAL",
       "close": 1715.0,
       "support": 1654.12,
@@ -1809,10 +3491,20 @@
       "dist_pct": 3.68,
       "resistance": 1727.97,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyfmcglist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inCOLPAL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 85.1,
+      "rev_growth_pct": 12.3,
+      "profit_growth_pct": 4.3,
+      "debt_to_equity": 0.03,
+      "pe": 34.3
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "PAYTM",
       "close": 1680.0,
       "support": 1618.7,
@@ -1820,10 +3512,20 @@
       "dist_pct": 3.79,
       "resistance": 1849.9,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inPAYTM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 5.3,
+      "rev_growth_pct": 28.5,
+      "profit_growth_pct": 984.4,
+      "debt_to_equity": 0.02,
+      "pe": 127.5
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "GLAXO",
       "close": 2799.5,
       "support": 2690.6,
@@ -1831,10 +3533,21 @@
       "dist_pct": 4.05,
       "resistance": 2838.72,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inGLAXO/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 63.9,
+      "rev_growth_pct": 20.8,
+      "profit_growth_pct": 30.5,
+      "debt_to_equity": 0.02,
+      "pe": 41.4
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY ENERGY"
+      ],
       "symbol": "SUZLON",
       "close": 33.46,
       "support": 33.9,
@@ -1842,10 +3555,20 @@
       "dist_pct": -1.3,
       "resistance": 42.15,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inSUZLON/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 24.9,
+      "rev_growth_pct": 26.0,
+      "profit_growth_pct": -68.8,
+      "debt_to_equity": 0.07,
+      "pe": 20.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "FSL",
       "close": 295.95,
       "support": 299.3,
@@ -1853,10 +3576,20 @@
       "dist_pct": -1.12,
       "resistance": 307.95,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inFSL/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 15.7,
+      "rev_growth_pct": 22.2,
+      "profit_growth_pct": 30.3,
+      "debt_to_equity": 0.6,
+      "pe": 28.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "PARADEEP",
       "close": 156.22,
       "support": 157.88,
@@ -1864,10 +3597,20 @@
       "dist_pct": -1.05,
       "resistance": 156.65,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inPARADEEP/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.5,
+      "rev_growth_pct": 7.2,
+      "profit_growth_pct": -64.7,
+      "debt_to_equity": 1.38,
+      "pe": 19.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "OLECTRA",
       "close": 941.8,
       "support": 951.1,
@@ -1875,10 +3618,20 @@
       "dist_pct": -0.98,
       "resistance": 1079.5,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inOLECTRA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.0,
+      "rev_growth_pct": 4.6,
+      "profit_growth_pct": 6.8,
+      "debt_to_equity": 0.21,
+      "pe": 42.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TENNIND",
       "close": 488.65,
       "support": 493.2,
@@ -1886,10 +3639,20 @@
       "dist_pct": -0.92,
       "resistance": 538.4,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTENNIND/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 50.7,
+      "rev_growth_pct": 34.2,
+      "profit_growth_pct": 15.0,
+      "debt_to_equity": 0.03,
+      "pe": 31.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "IKS",
       "close": 1483.3,
       "support": 1496.8,
@@ -1897,10 +3660,20 @@
       "dist_pct": -0.9,
       "resistance": 1623.2,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inIKS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 28.2,
+      "rev_growth_pct": 103.9,
+      "profit_growth_pct": 20.2,
+      "debt_to_equity": 1.75,
+      "pe": 31.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "IIFL",
       "close": 523.15,
       "support": 527.55,
@@ -1908,10 +3681,20 @@
       "dist_pct": -0.83,
       "resistance": 536.45,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inIIFL/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 16.6,
+      "rev_growth_pct": 44.3,
+      "profit_growth_pct": 103.4,
+      "debt_to_equity": 4.9,
+      "pe": 9.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "FIVESTAR",
       "close": 344.7,
       "support": 347.3,
@@ -1919,10 +3702,20 @@
       "dist_pct": -0.75,
       "resistance": 511.3,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inFIVESTAR/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.2,
+      "rev_growth_pct": 10.2,
+      "profit_growth_pct": 4.5,
+      "debt_to_equity": 1.01,
+      "pe": 9.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CREDITACC",
       "close": 928.9,
       "support": 935.4,
@@ -1930,10 +3723,20 @@
       "dist_pct": -0.69,
       "resistance": 995.78,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCREDITACC/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 19.7,
+      "rev_growth_pct": 108.9,
+      "profit_growth_pct": 297.4,
+      "debt_to_equity": 2.83,
+      "pe": 9.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "JUBLINGREA",
       "close": 576.7,
       "support": 580.55,
@@ -1941,10 +3744,20 @@
       "dist_pct": -0.66,
       "resistance": 586.2,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inJUBLINGREA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.0,
+      "rev_growth_pct": 24.4,
+      "profit_growth_pct": 60.5,
+      "debt_to_equity": 0.27,
+      "pe": 26.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "HONAUT",
       "close": 28880.0,
       "support": 29070.0,
@@ -1952,10 +3765,20 @@
       "dist_pct": -0.65,
       "resistance": 32785.0,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inHONAUT/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.8,
+      "rev_growth_pct": 6.5,
+      "profit_growth_pct": 11.9,
+      "debt_to_equity": 0.02,
+      "pe": 45.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "THANGAMAYL",
       "close": 3524.2,
       "support": 3546.9,
@@ -1963,10 +3786,21 @@
       "dist_pct": -0.64,
       "resistance": 3923.7,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTHANGAMAYL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 29.3,
+      "rev_growth_pct": 39.7,
+      "profit_growth_pct": 1.6,
+      "debt_to_equity": 0.99,
+      "pe": 27.9
     },
     {
-      "index": "NIFTY METAL",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY METAL"
+      ],
       "symbol": "JINDALSTEL",
       "close": 1099.3,
       "support": 1106.2,
@@ -1974,10 +3808,20 @@
       "dist_pct": -0.62,
       "resistance": 1177.73,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymetallist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inJINDALSTEL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 5.5,
+      "rev_growth_pct": 42.7,
+      "profit_growth_pct": 21.2,
+      "debt_to_equity": 0.42,
+      "pe": 39.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "AADHARHFC",
       "close": 397.85,
       "support": 400.25,
@@ -1985,10 +3829,20 @@
       "dist_pct": -0.6,
       "resistance": 440.55,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inAADHARHFC/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 15.7,
+      "rev_growth_pct": 16.5,
+      "profit_growth_pct": 14.9,
+      "debt_to_equity": 2.49,
+      "pe": 14.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "EMMVEE",
       "close": 227.7,
       "support": 229.0,
@@ -1996,10 +3850,20 @@
       "dist_pct": -0.57,
       "resistance": 238.56,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inEMMVEE/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 53.1,
+      "rev_growth_pct": 39.4,
+      "profit_growth_pct": 37.7,
+      "debt_to_equity": 0.25,
+      "pe": 11.2
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "ESCORTS",
       "close": 2388.6,
       "support": 2400.7,
@@ -2007,10 +3871,21 @@
       "dist_pct": -0.5,
       "resistance": 3002.9,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inESCORTS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.7,
+      "rev_growth_pct": 16.2,
+      "profit_growth_pct": -21.3,
+      "debt_to_equity": 0.01,
+      "pe": 20.0
     },
     {
-      "index": "NIFTY FMCG",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY FMCG"
+      ],
       "symbol": "GODFRYPHLP",
       "close": 1656.0,
       "support": 1664.0,
@@ -2018,10 +3893,21 @@
       "dist_pct": -0.48,
       "resistance": 2017.15,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyfmcglist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inGODFRYPHLP/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 21.0,
+      "rev_growth_pct": 4.1,
+      "profit_growth_pct": -37.7,
+      "debt_to_equity": 0.04,
+      "pe": 20.6
     },
     {
-      "index": "NIFTY IT",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY IT"
+      ],
       "symbol": "HCLTECH",
       "close": 1446.1,
       "support": 1452.1,
@@ -2029,10 +3915,21 @@
       "dist_pct": -0.41,
       "resistance": 1464.9,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyitlist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inHCLTECH/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 24.6,
+      "rev_growth_pct": 2.2,
+      "profit_growth_pct": 10.8,
+      "debt_to_equity": 0.08,
+      "pe": 21.4
     },
     {
-      "index": "NIFTY REALTY",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY REALTY"
+      ],
       "symbol": "LODHA",
       "close": 1230.0,
       "support": 1234.3,
@@ -2040,10 +3937,20 @@
       "dist_pct": -0.35,
       "resistance": 1265.77,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyrealtylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inLODHA/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 18.6,
+      "rev_growth_pct": 17.6,
+      "profit_growth_pct": 28.6,
+      "debt_to_equity": 0.41,
+      "pe": 28.4
     },
     {
       "index": "NIFTY PSU BANK",
+      "indices": [
+        "NIFTY PSU BANK"
+      ],
       "symbol": "PSB",
       "close": 20.6,
       "support": 20.66,
@@ -2051,10 +3958,20 @@
       "dist_pct": -0.29,
       "resistance": 21.68,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypsubanklist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypsubanklist.csv",
+      "screener_url": "https://screener.inPSB/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.7,
+      "rev_growth_pct": 24.1,
+      "profit_growth_pct": 38.1,
+      "debt_to_equity": null,
+      "pe": 9.8
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "COROMANDEL",
       "close": 2120.0,
       "support": 2124.6,
@@ -2062,10 +3979,20 @@
       "dist_pct": -0.22,
       "resistance": 2154.8,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inCOROMANDEL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.3,
+      "rev_growth_pct": 6.6,
+      "profit_growth_pct": -33.6,
+      "debt_to_equity": 0.12,
+      "pe": 40.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CMPDI",
       "close": 222.72,
       "support": 223.0,
@@ -2073,10 +4000,20 @@
       "dist_pct": -0.13,
       "resistance": 243.92,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCMPDI/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 7.5,
+      "profit_growth_pct": 10.1,
+      "debt_to_equity": 0.0,
+      "pe": 23.7
     },
     {
       "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50"
+      ],
       "symbol": "CUMMINSIND",
       "close": 4251.4,
       "support": 4252.4,
@@ -2084,10 +4021,20 @@
       "dist_pct": -0.02,
       "resistance": 4600.2,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inCUMMINSIND/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 27.8,
+      "rev_growth_pct": 4.1,
+      "profit_growth_pct": -18.5,
+      "debt_to_equity": 0.0,
+      "pe": 52.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "ACC",
       "close": 1077.4,
       "support": 1077.4,
@@ -2095,10 +4042,20 @@
       "dist_pct": 0.0,
       "resistance": 1277.0,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inACC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.3,
+      "rev_growth_pct": -3.9,
+      "profit_growth_pct": -91.7,
+      "debt_to_equity": 0.02,
+      "pe": 23.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "AFCONS",
       "close": 193.84,
       "support": 193.84,
@@ -2106,10 +4063,20 @@
       "dist_pct": -0.0,
       "resistance": 294.7,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inAFCONS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 1.5,
+      "rev_growth_pct": -11.8,
+      "profit_growth_pct": -60.7,
+      "debt_to_equity": 0.89,
+      "pe": 90.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "AWL",
       "close": 157.11,
       "support": 157.11,
@@ -2117,10 +4084,20 @@
       "dist_pct": 0.0,
       "resistance": 171.98,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inAWL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.1,
+      "rev_growth_pct": 26.1,
+      "profit_growth_pct": -2.1,
+      "debt_to_equity": 0.27,
+      "pe": 17.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "BHARATCOAL",
       "close": 28.67,
       "support": 28.67,
@@ -2128,10 +4105,21 @@
       "dist_pct": 0.0,
       "resistance": 31.86,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inBHARATCOAL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 1.0,
+      "rev_growth_pct": 39.1,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.43,
+      "pe": 220.5
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY ENERGY"
+      ],
       "symbol": "NTPCGREEN",
       "close": 79.15,
       "support": 79.15,
@@ -2139,10 +4127,20 @@
       "dist_pct": 0.0,
       "resistance": 96.59,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inNTPCGREEN/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 3.4,
+      "rev_growth_pct": 53.2,
+      "profit_growth_pct": 60.0,
+      "debt_to_equity": 1.92,
+      "pe": 102.8
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "LTTS",
       "close": 4525.2,
       "support": 4523.05,
@@ -2150,10 +4148,20 @@
       "dist_pct": 0.05,
       "resistance": 4555.05,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inLTTS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 20.2,
+      "rev_growth_pct": 2.0,
+      "profit_growth_pct": 66.6,
+      "debt_to_equity": 0.08,
+      "pe": 35.5
     },
     {
       "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50"
+      ],
       "symbol": "ULTRACEMCO",
       "close": 12119.0,
       "support": 12113.0,
@@ -2161,10 +4169,20 @@
       "dist_pct": 0.05,
       "resistance": 12473.5,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inULTRACEMCO/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.5,
+      "rev_growth_pct": 18.8,
+      "profit_growth_pct": 21.3,
+      "debt_to_equity": 0.38,
+      "pe": 41.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "VTL",
       "close": 523.95,
       "support": 523.65,
@@ -2172,10 +4190,20 @@
       "dist_pct": 0.06,
       "resistance": 561.24,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inVTL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.7,
+      "rev_growth_pct": 15.5,
+      "profit_growth_pct": 90.3,
+      "debt_to_equity": 0.16,
+      "pe": 14.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "ONESOURCE",
       "close": 1377.3,
       "support": 1376.4,
@@ -2183,10 +4211,20 @@
       "dist_pct": 0.07,
       "resistance": 1514.9,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inONESOURCE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -0.0,
+      "rev_growth_pct": 37.4,
+      "profit_growth_pct": 450.5,
+      "debt_to_equity": 0.3,
+      "pe": null
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "OLAELEC",
       "close": 29.98,
       "support": 29.93,
@@ -2194,10 +4232,21 @@
       "dist_pct": 0.17,
       "resistance": 36.66,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inOLAELEC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -43.4,
+      "rev_growth_pct": -39.0,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.59,
+      "pe": null
     },
     {
-      "index": "NIFTY BANK",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY BANK"
+      ],
       "symbol": "YESBANK",
       "close": 18.58,
       "support": 18.54,
@@ -2205,10 +4254,20 @@
       "dist_pct": 0.22,
       "resistance": 18.6,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftybanklist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inYESBANK/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 8.2,
+      "rev_growth_pct": 23.7,
+      "profit_growth_pct": 61.9,
+      "debt_to_equity": null,
+      "pe": 14.1
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "TATACOMM",
       "close": 1790.8,
       "support": 1785.55,
@@ -2216,10 +4275,20 @@
       "dist_pct": 0.29,
       "resistance": 1804.08,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inTATACOMM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 33.8,
+      "rev_growth_pct": 9.6,
+      "profit_growth_pct": 86.0,
+      "debt_to_equity": 3.71,
+      "pe": 46.3
     },
     {
       "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50"
+      ],
       "symbol": "BAJAJHLDNG",
       "close": 11838.0,
       "support": 11802.0,
@@ -2227,10 +4296,20 @@
       "dist_pct": 0.31,
       "resistance": 12561.38,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inBAJAJHLDNG/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.6,
+      "rev_growth_pct": -55.2,
+      "profit_growth_pct": 27.8,
+      "debt_to_equity": null,
+      "pe": 14.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CHAMBLFERT",
       "close": 338.8,
       "support": 337.65,
@@ -2238,10 +4317,20 @@
       "dist_pct": 0.34,
       "resistance": 368.55,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCHAMBLFERT/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 18.1,
+      "rev_growth_pct": 9.1,
+      "profit_growth_pct": -2.6,
+      "debt_to_equity": 0.16,
+      "pe": 7.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "APTUS",
       "close": 164.2,
       "support": 163.63,
@@ -2249,10 +4338,20 @@
       "dist_pct": 0.35,
       "resistance": 258.85,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inAPTUS/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 20.3,
+      "rev_growth_pct": 18.6,
+      "profit_growth_pct": 18.4,
+      "debt_to_equity": 1.54,
+      "pe": 8.0
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "IRCTC",
       "close": 437.85,
       "support": 436.2,
@@ -2260,10 +4359,21 @@
       "dist_pct": 0.38,
       "resistance": 474.6,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inIRCTC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 28.8,
+      "rev_growth_pct": 16.3,
+      "profit_growth_pct": -23.1,
+      "debt_to_equity": 0.02,
+      "pe": 26.6
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY ENERGY"
+      ],
       "symbol": "TORNTPOWER",
       "close": 1162.6,
       "support": 1157.6,
@@ -2271,10 +4381,21 @@
       "dist_pct": 0.43,
       "resistance": 1208.45,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inTORNTPOWER/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.1,
+      "rev_growth_pct": 24.4,
+      "profit_growth_pct": 13.4,
+      "debt_to_equity": 1.08,
+      "pe": 24.2
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY ENERGY"
+      ],
       "symbol": "SIEMENS",
       "close": 3757.3,
       "support": 3740.45,
@@ -2282,10 +4403,21 @@
       "dist_pct": 0.45,
       "resistance": 3767.8,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inSIEMENS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 17.0,
+      "profit_growth_pct": 3.9,
+      "debt_to_equity": 0.02,
+      "pe": 90.3
     },
     {
-      "index": "NIFTY FMCG",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY FMCG"
+      ],
       "symbol": "BRITANNIA",
       "close": 4898.2,
       "support": 4875.55,
@@ -2293,10 +4425,21 @@
       "dist_pct": 0.46,
       "resistance": 4980.0,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyfmcglist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inBRITANNIA/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 66.7,
+      "rev_growth_pct": 15.6,
+      "profit_growth_pct": 10.2,
+      "debt_to_equity": 0.61,
+      "pe": 44.2
     },
     {
-      "index": "NIFTY FMCG",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY FMCG"
+      ],
       "symbol": "UNITDSPR",
       "close": 1435.0,
       "support": 1427.7,
@@ -2304,10 +4447,21 @@
       "dist_pct": 0.51,
       "resistance": 1461.15,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyfmcglist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inUNITDSPR/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 19.2,
+      "rev_growth_pct": 2.9,
+      "profit_growth_pct": -7.7,
+      "debt_to_equity": 0.05,
+      "pe": 60.5
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY PSE"
+      ],
       "symbol": "PFC",
       "close": 315.3,
       "support": 313.6,
@@ -2315,10 +4469,20 @@
       "dist_pct": 0.54,
       "resistance": 344.45,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inPFC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 18.7,
+      "rev_growth_pct": -1.8,
+      "profit_growth_pct": 5.1,
+      "debt_to_equity": 5.31,
+      "pe": 4.0
     },
     {
       "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50"
+      ],
       "symbol": "TATACAP",
       "close": 343.45,
       "support": 341.45,
@@ -2326,10 +4490,20 @@
       "dist_pct": 0.59,
       "resistance": 359.8,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inTATACAP/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.1,
+      "rev_growth_pct": 34.4,
+      "profit_growth_pct": 43.2,
+      "debt_to_equity": 5.18,
+      "pe": 24.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "IFCI",
       "close": 53.19,
       "support": 52.85,
@@ -2337,10 +4511,20 @@
       "dist_pct": 0.64,
       "resistance": 57.95,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inIFCI/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 2.4,
+      "rev_growth_pct": 5.6,
+      "profit_growth_pct": 3.8,
+      "debt_to_equity": 0.15,
+      "pe": 79.4
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "LINDEINDIA",
       "close": 6252.0,
       "support": 6212.5,
@@ -2348,10 +4532,22 @@
       "dist_pct": 0.64,
       "resistance": 6566.34,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inLINDEINDIA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.8,
+      "rev_growth_pct": 12.3,
+      "profit_growth_pct": -30.5,
+      "debt_to_equity": 0.23,
+      "pe": 107.9
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY METAL",
+        "NIFTY PSE"
+      ],
       "symbol": "NATIONALUM",
       "close": 304.05,
       "support": 301.75,
@@ -2359,10 +4555,20 @@
       "dist_pct": 0.76,
       "resistance": 333.1,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inNATIONALUM/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 32.0,
+      "rev_growth_pct": 26.3,
+      "profit_growth_pct": 28.2,
+      "debt_to_equity": 0.0,
+      "pe": 7.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CLEAN",
       "close": 631.4,
       "support": 625.75,
@@ -2370,10 +4576,21 @@
       "dist_pct": 0.9,
       "resistance": 821.1,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCLEAN/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.7,
+      "rev_growth_pct": 22.4,
+      "profit_growth_pct": 0.6,
+      "debt_to_equity": 0.0,
+      "pe": 28.8
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY ENERGY"
+      ],
       "symbol": "TATAPOWER",
       "close": 322.95,
       "support": 320.05,
@@ -2381,10 +4598,20 @@
       "dist_pct": 0.91,
       "resistance": 338.15,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inTATAPOWER/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.0,
+      "rev_growth_pct": 26.3,
+      "profit_growth_pct": 48.3,
+      "debt_to_equity": 1.71,
+      "pe": 24.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CUB",
       "close": 209.0,
       "support": 207.0,
@@ -2392,10 +4619,20 @@
       "dist_pct": 0.97,
       "resistance": 225.26,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCUB/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.1,
+      "rev_growth_pct": 27.0,
+      "profit_growth_pct": 26.7,
+      "debt_to_equity": null,
+      "pe": 13.1
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "FORTIS",
       "close": 909.55,
       "support": 900.0,
@@ -2403,10 +4640,21 @@
       "dist_pct": 1.06,
       "resistance": 954.33,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inFORTIS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.4,
+      "rev_growth_pct": 17.3,
+      "profit_growth_pct": -2.8,
+      "debt_to_equity": 0.29,
+      "pe": 66.1
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY ENERGY"
+      ],
       "symbol": "THERMAX",
       "close": 2693.1,
       "support": 2663.4,
@@ -2414,10 +4662,20 @@
       "dist_pct": 1.12,
       "resistance": 3124.75,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inTHERMAX/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.0,
+      "rev_growth_pct": 11.4,
+      "profit_growth_pct": -4.3,
+      "debt_to_equity": 0.53,
+      "pe": 51.6
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "COCHINSHIP",
       "close": 1094.5,
       "support": 1082.0,
@@ -2425,10 +4683,20 @@
       "dist_pct": 1.16,
       "resistance": 1290.0,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inCOCHINSHIP/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 10.7,
+      "rev_growth_pct": 11.7,
+      "profit_growth_pct": -50.1,
+      "debt_to_equity": 0.39,
+      "pe": 45.5
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "PIIND",
       "close": 1327.8,
       "support": 1312.0,
@@ -2436,10 +4704,20 @@
       "dist_pct": 1.2,
       "resistance": 2784.18,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inPIIND/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.9,
+      "rev_growth_pct": -9.1,
+      "profit_growth_pct": -70.2,
+      "debt_to_equity": 0.03,
+      "pe": 22.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CCL",
       "close": 953.15,
       "support": 941.6,
@@ -2447,10 +4725,20 @@
       "dist_pct": 1.23,
       "resistance": 989.1,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCCL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 19.4,
+      "rev_growth_pct": 7.8,
+      "profit_growth_pct": 29.0,
+      "debt_to_equity": 0.46,
+      "pe": 27.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "KIMS",
       "close": 763.0,
       "support": 753.65,
@@ -2458,10 +4746,21 @@
       "dist_pct": 1.24,
       "resistance": 798.27,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inKIMS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 5.8,
+      "rev_growth_pct": 39.9,
+      "profit_growth_pct": 7.2,
+      "debt_to_equity": 0.83,
+      "pe": 146.2
     },
     {
-      "index": "NIFTY AUTO",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY AUTO"
+      ],
       "symbol": "MARUTI",
       "close": 13576.0,
       "support": 13403.0,
@@ -2469,10 +4768,21 @@
       "dist_pct": 1.29,
       "resistance": 13583.41,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyautolist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inMARUTI/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.9,
+      "rev_growth_pct": 26.0,
+      "profit_growth_pct": -26.4,
+      "debt_to_equity": 0.0,
+      "pe": 31.7
     },
     {
-      "index": "NIFTY AUTO",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY AUTO"
+      ],
       "symbol": "TIINDIA",
       "close": 2107.0,
       "support": 2080.0,
@@ -2480,10 +4790,20 @@
       "dist_pct": 1.3,
       "resistance": 2325.55,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyautolist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inTIINDIA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.3,
+      "rev_growth_pct": 32.6,
+      "profit_growth_pct": 33.4,
+      "debt_to_equity": 0.06,
+      "pe": 61.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "ZYDUSWELL",
       "close": 433.75,
       "support": 428.2,
@@ -2491,10 +4811,20 @@
       "dist_pct": 1.3,
       "resistance": 484.94,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inZYDUSWELL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.2,
+      "rev_growth_pct": 73.2,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.54,
+      "pe": 56.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "DELHIVERY",
       "close": 472.7,
       "support": 466.55,
@@ -2502,10 +4832,21 @@
       "dist_pct": 1.32,
       "resistance": 479.47,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inDELHIVERY/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 1.9,
+      "rev_growth_pct": 19.8,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.15,
+      "pe": 194.5
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY ENERGY"
+      ],
       "symbol": "CESC",
       "close": 133.1,
       "support": 131.35,
@@ -2513,10 +4854,20 @@
       "dist_pct": 1.33,
       "resistance": 143.65,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCESC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.2,
+      "rev_growth_pct": 6.5,
+      "profit_growth_pct": -0.3,
+      "debt_to_equity": 1.71,
+      "pe": 11.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "RITES",
       "close": 178.03,
       "support": 175.63,
@@ -2524,10 +4875,21 @@
       "dist_pct": 1.37,
       "resistance": 180.73,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inRITES/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 16.3,
+      "rev_growth_pct": 1.5,
+      "profit_growth_pct": -12.3,
+      "debt_to_equity": 0.0,
+      "pe": 21.1
     },
     {
-      "index": "NIFTY PHARMA",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY PHARMA"
+      ],
       "symbol": "GLAND",
       "close": 3349.5,
       "support": 3304.0,
@@ -2535,10 +4897,21 @@
       "dist_pct": 1.38,
       "resistance": 3448.7,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypharmalist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inGLAND/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.2,
+      "rev_growth_pct": 23.3,
+      "profit_growth_pct": 58.0,
+      "debt_to_equity": 0.02,
+      "pe": 44.7
     },
     {
-      "index": "NIFTY AUTO",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY AUTO"
+      ],
       "symbol": "HYUNDAI",
       "close": 1876.0,
       "support": 1850.0,
@@ -2546,10 +4919,20 @@
       "dist_pct": 1.41,
       "resistance": 1907.38,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyautolist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inHYUNDAI/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 24.1,
+      "rev_growth_pct": 18.5,
+      "profit_growth_pct": -23.9,
+      "debt_to_equity": 0.03,
+      "pe": 33.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "DEVYANI",
       "close": 127.92,
       "support": 126.11,
@@ -2557,10 +4940,20 @@
       "dist_pct": 1.44,
       "resistance": 132.03,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inDEVYANI/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -0.1,
+      "rev_growth_pct": 10.4,
+      "profit_growth_pct": null,
+      "debt_to_equity": 1.82,
+      "pe": null
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "PCBL",
       "close": 249.55,
       "support": 246.0,
@@ -2568,10 +4961,20 @@
       "dist_pct": 1.44,
       "resistance": 274.4,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inPCBL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.8,
+      "rev_growth_pct": 14.4,
+      "profit_growth_pct": 16.0,
+      "debt_to_equity": 1.25,
+      "pe": 36.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "COHANCE",
       "close": 565.05,
       "support": 556.6,
@@ -2579,10 +4982,20 @@
       "dist_pct": 1.52,
       "resistance": 574.32,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCOHANCE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -0.1,
+      "rev_growth_pct": -14.2,
+      "profit_growth_pct": -80.3,
+      "debt_to_equity": 0.11,
+      "pe": 474.8
     },
     {
       "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50"
+      ],
       "symbol": "DMART",
       "close": 3553.0,
       "support": 3499.35,
@@ -2590,10 +5003,20 @@
       "dist_pct": 1.53,
       "resistance": 3679.75,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inDMART/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.7,
+      "rev_growth_pct": 17.8,
+      "profit_growth_pct": 8.7,
+      "debt_to_equity": 0.16,
+      "pe": 74.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "NCC",
       "close": 116.28,
       "support": 114.51,
@@ -2601,10 +5024,20 @@
       "dist_pct": 1.55,
       "resistance": 126.72,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inNCC/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.7,
+      "rev_growth_pct": 32.4,
+      "profit_growth_pct": 19.1,
+      "debt_to_equity": 0.67,
+      "pe": 10.0
     },
     {
       "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50"
+      ],
       "symbol": "MAXHEALTH",
       "close": 1142.9,
       "support": 1125.2,
@@ -2612,10 +5045,20 @@
       "dist_pct": 1.57,
       "resistance": 1170.39,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inMAXHEALTH/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.8,
+      "rev_growth_pct": 20.3,
+      "profit_growth_pct": -15.5,
+      "debt_to_equity": 0.33,
+      "pe": 80.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "ATUL",
       "close": 5061.0,
       "support": 4980.0,
@@ -2623,10 +5066,20 @@
       "dist_pct": 1.63,
       "resistance": 6179.77,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inATUL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.4,
+      "rev_growth_pct": 21.0,
+      "profit_growth_pct": -13.1,
+      "debt_to_equity": 0.03,
+      "pe": 19.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "INTELLECT",
       "close": 513.2,
       "support": 504.55,
@@ -2634,10 +5087,20 @@
       "dist_pct": 1.71,
       "resistance": 601.4,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inINTELLECT/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.1,
+      "rev_growth_pct": 11.7,
+      "profit_growth_pct": 2.0,
+      "debt_to_equity": 0.03,
+      "pe": 20.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "FIRSTCRY",
       "close": 160.47,
       "support": 157.76,
@@ -2645,10 +5108,22 @@
       "dist_pct": 1.72,
       "resistance": 178.97,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inFIRSTCRY/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -2.7,
+      "rev_growth_pct": 14.1,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.33,
+      "pe": null
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY ENERGY",
+        "NIFTY PSE"
+      ],
       "symbol": "HINDPETRO",
       "close": 393.0,
       "support": 386.25,
@@ -2656,10 +5131,21 @@
       "dist_pct": 1.75,
       "resistance": 405.84,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inHINDPETRO/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 2.6,
+      "rev_growth_pct": 33.4,
+      "profit_growth_pct": -6.1,
+      "debt_to_equity": 1.4,
+      "pe": 58.2
     },
     {
-      "index": "NIFTY METAL",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY METAL"
+      ],
       "symbol": "JSWSTEEL",
       "close": 1325.4,
       "support": 1302.5,
@@ -2667,10 +5153,20 @@
       "dist_pct": 1.76,
       "resistance": 1337.0,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymetallist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inJSWSTEEL/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 31.9,
+      "rev_growth_pct": 20.7,
+      "profit_growth_pct": 225.2,
+      "debt_to_equity": 0.62,
+      "pe": 11.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "INDIAMART",
       "close": 1513.8,
       "support": 1487.2,
@@ -2678,10 +5174,21 @@
       "dist_pct": 1.79,
       "resistance": 1635.0,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inINDIAMART/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 22.5,
+      "rev_growth_pct": 9.6,
+      "profit_growth_pct": 9.8,
+      "debt_to_equity": 0.01,
+      "pe": 18.2
     },
     {
-      "index": "NIFTY AUTO",
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY AUTO"
+      ],
       "symbol": "TMPV",
       "close": 257.1,
       "support": 252.55,
@@ -2689,10 +5196,20 @@
       "dist_pct": 1.8,
       "resistance": 299.25,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyautolist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inTMPV/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": -1.9,
+      "rev_growth_pct": 34.0,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.78,
+      "pe": null
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "PNBHOUSING",
       "close": 1105.0,
       "support": 1085.0,
@@ -2700,10 +5217,20 @@
       "dist_pct": 1.84,
       "resistance": 1128.52,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inPNBHOUSING/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.3,
+      "rev_growth_pct": 8.2,
+      "profit_growth_pct": 5.8,
+      "debt_to_equity": 3.07,
+      "pe": 12.3
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "PIRAMALFIN",
       "close": 1837.7,
       "support": 1803.8,
@@ -2711,10 +5238,20 @@
       "dist_pct": 1.88,
       "resistance": 1854.1,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inPIRAMALFIN/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.5,
+      "rev_growth_pct": 15.9,
+      "profit_growth_pct": 64.8,
+      "debt_to_equity": 2.75,
+      "pe": 22.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "JMFINANCIL",
       "close": 108.2,
       "support": 106.19,
@@ -2722,10 +5259,20 @@
       "dist_pct": 1.89,
       "resistance": 113.41,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inJMFINANCIL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.6,
+      "rev_growth_pct": 1.9,
+      "profit_growth_pct": -11.3,
+      "debt_to_equity": 0.99,
+      "pe": 10.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "JSWCEMENT",
       "close": 123.33,
       "support": 120.91,
@@ -2733,10 +5280,20 @@
       "dist_pct": 2.0,
       "resistance": 123.71,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inJSWCEMENT/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.3,
+      "rev_growth_pct": 31.0,
+      "profit_growth_pct": -10.0,
+      "debt_to_equity": 0.71,
+      "pe": 21.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "SWANCORP",
       "close": 271.84,
       "support": 266.35,
@@ -2744,10 +5301,20 @@
       "dist_pct": 2.06,
       "resistance": 300.45,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inSWANCORP/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 8.6,
+      "rev_growth_pct": -8.1,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.22,
+      "pe": 10.9
     },
     {
       "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50"
+      ],
       "symbol": "GRASIM",
       "close": 3136.8,
       "support": 3072.9,
@@ -2755,10 +5322,21 @@
       "dist_pct": 2.08,
       "resistance": 3192.6,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inGRASIM/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.4,
+      "rev_growth_pct": 25.6,
+      "profit_growth_pct": null,
+      "debt_to_equity": 1.44,
+      "pe": 43.4
     },
     {
-      "index": "NIFTY REALTY",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY REALTY"
+      ],
       "symbol": "GODREJPROP",
       "close": 1844.7,
       "support": 1806.15,
@@ -2766,10 +5344,20 @@
       "dist_pct": 2.13,
       "resistance": 1892.45,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyrealtylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inGODREJPROP/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.0,
+      "rev_growth_pct": 161.4,
+      "profit_growth_pct": -61.9,
+      "debt_to_equity": 1.02,
+      "pe": 41.2
     },
     {
       "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50"
+      ],
       "symbol": "BHARTIARTL",
       "close": 2002.4,
       "support": 1957.7,
@@ -2777,10 +5365,21 @@
       "dist_pct": 2.28,
       "resistance": 2021.47,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inBHARTIARTL/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 21.4,
+      "rev_growth_pct": 16.7,
+      "profit_growth_pct": 26.0,
+      "debt_to_equity": 1.0,
+      "pe": 39.4
     },
     {
-      "index": "NIFTY METAL",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY METAL"
+      ],
       "symbol": "VEDL",
       "close": 230.74,
       "support": 225.6,
@@ -2788,10 +5387,21 @@
       "dist_pct": 2.28,
       "resistance": 243.47,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymetallist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inVEDL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 48.2,
+      "rev_growth_pct": -34.2,
+      "profit_growth_pct": 103.9,
+      "debt_to_equity": 1.34,
+      "pe": 8.1
     },
     {
-      "index": "NIFTY PSU BANK",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY PSU BANK"
+      ],
       "symbol": "IOB",
       "close": 29.35,
       "support": 28.68,
@@ -2799,10 +5409,20 @@
       "dist_pct": 2.34,
       "resistance": 32.32,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypsubanklist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inIOB/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 17.9,
+      "rev_growth_pct": 10.4,
+      "profit_growth_pct": 56.9,
+      "debt_to_equity": null,
+      "pe": 8.6
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "BAJAJHFL",
       "close": 79.27,
       "support": 77.42,
@@ -2810,10 +5430,22 @@
       "dist_pct": 2.39,
       "resistance": 85.07,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inBAJAJHFL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.4,
+      "rev_growth_pct": 17.6,
+      "profit_growth_pct": 18.2,
+      "debt_to_equity": 4.92,
+      "pe": 23.5
     },
     {
-      "index": "NIFTY PSE",
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY ENERGY",
+        "NIFTY PSE"
+      ],
       "symbol": "BPCL",
       "close": 297.2,
       "support": 290.1,
@@ -2821,10 +5453,20 @@
       "dist_pct": 2.45,
       "resistance": 307.45,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypselist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inBPCL/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 16.2,
+      "rev_growth_pct": 42.1,
+      "profit_growth_pct": -21.5,
+      "debt_to_equity": 0.62,
+      "pe": 8.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "TATAELXSI",
       "close": 3760.0,
       "support": 3670.0,
@@ -2832,10 +5474,20 @@
       "dist_pct": 2.45,
       "resistance": 3858.32,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inTATAELXSI/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 23.9,
+      "rev_growth_pct": 15.0,
+      "profit_growth_pct": 10.0,
+      "debt_to_equity": 0.05,
+      "pe": 35.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "CLEANMAX",
       "close": 1285.8,
       "support": 1254.8,
@@ -2843,10 +5495,21 @@
       "dist_pct": 2.47,
       "resistance": 1317.6,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inCLEANMAX/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.0,
+      "rev_growth_pct": 36.0,
+      "profit_growth_pct": 431.0,
+      "debt_to_equity": 2.98,
+      "pe": 83.1
     },
     {
-      "index": "NIFTY ENERGY",
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY ENERGY"
+      ],
       "symbol": "NAVA",
       "close": 518.7,
       "support": 506.0,
@@ -2854,10 +5517,20 @@
       "dist_pct": 2.51,
       "resistance": 527.55,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftyenergylist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inNAVA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.2,
+      "rev_growth_pct": 29.9,
+      "profit_growth_pct": 143.8,
+      "debt_to_equity": 0.26,
+      "pe": 15.6
     },
     {
       "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50"
+      ],
       "symbol": "CHOLAFIN",
       "close": 1760.6,
       "support": 1717.3,
@@ -2865,10 +5538,20 @@
       "dist_pct": 2.52,
       "resistance": 1805.4,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inCHOLAFIN/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 20.6,
+      "rev_growth_pct": 32.0,
+      "profit_growth_pct": 38.6,
+      "debt_to_equity": 6.72,
+      "pe": 24.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "SIGNATURE",
       "close": 840.65,
       "support": 820.0,
@@ -2876,10 +5559,20 @@
       "dist_pct": 2.52,
       "resistance": 848.85,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inSIGNATURE/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 87.5,
+      "rev_growth_pct": 141.5,
+      "profit_growth_pct": null,
+      "debt_to_equity": 1.5,
+      "pe": 10.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "IRB",
       "close": 16.13,
       "support": 15.73,
@@ -2887,10 +5580,20 @@
       "dist_pct": 2.54,
       "resistance": 17.05,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inIRB/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 5.2,
+      "rev_growth_pct": 6.5,
+      "profit_growth_pct": 91.3,
+      "debt_to_equity": 0.94,
+      "pe": 17.9
     },
     {
       "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50"
+      ],
       "symbol": "ADANIPORTS",
       "close": 1825.4,
       "support": 1776.1,
@@ -2898,10 +5601,20 @@
       "dist_pct": 2.78,
       "resistance": 1883.2,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://screener.inADANIPORTS/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.6,
+      "rev_growth_pct": 23.7,
+      "profit_growth_pct": 9.2,
+      "debt_to_equity": 0.63,
+      "pe": 30.5
     },
     {
       "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50"
+      ],
       "symbol": "IDEA",
       "close": 11.05,
       "support": 10.75,
@@ -2909,10 +5622,20 @@
       "dist_pct": 2.79,
       "resistance": 11.07,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://screener.inIDEA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 6.3,
+      "profit_growth_pct": null,
+      "debt_to_equity": null,
+      "pe": 3.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250"
+      ],
       "symbol": "NSLNISP",
       "close": 34.91,
       "support": 33.95,
@@ -2920,10 +5643,20 @@
       "dist_pct": 2.83,
       "resistance": 40.88,
       "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://screener.inNSLNISP/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 2.0,
+      "rev_growth_pct": 11.0,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.36,
+      "pe": 39.2
     },
     {
       "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150"
+      ],
       "symbol": "JSWINFRA",
       "close": 335.15,
       "support": 325.55,
@@ -2931,10 +5664,21 @@
       "dist_pct": 2.95,
       "resistance": 349.98,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inJSWINFRA/consolidated/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.9,
+      "rev_growth_pct": 17.0,
+      "profit_growth_pct": -21.5,
+      "debt_to_equity": 0.45,
+      "pe": 49.9
     },
     {
-      "index": "NIFTY PHARMA",
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY PHARMA"
+      ],
       "symbol": "AJANTPHARM",
       "close": 3357.3,
       "support": 3260.2,
@@ -2942,7 +5686,14 @@
       "dist_pct": 2.98,
       "resistance": 3410.7,
       "status": "HOLDING_SUPPORT",
-      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftypharmalist.csv"
+      "index_url": "https://niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://screener.inAJANTPHARM/consolidated/",
+      "strong_fundamentals": true,
+      "roe_pct": 27.5,
+      "rev_growth_pct": 32.5,
+      "profit_growth_pct": 49.2,
+      "debt_to_equity": 0.03,
+      "pe": 33.6
     }
   ]
 }
