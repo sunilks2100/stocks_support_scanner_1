@@ -14,45 +14,35 @@ INDICES_TO_SCAN = [
     "NIFTY METAL", "NIFTY ENERGY", "NIFTY REALTY", "NIFTY PSU BANK", "NIFTY PSE"
 ]
 
-CUSTOM_SLUGS = {
-    "NIFTY 50": "ind_nifty50list.csv",
-    "NIFTY NEXT 50": "ind_niftynext50list.csv",
-    "NIFTY 100": "ind_nifty100list.csv",
-    "NIFTY 200": "ind_nifty200list.csv",
-    "NIFTY 500": "ind_nifty500list.csv",
-    "NIFTY MIDCAP 150": "ind_niftymidcap150list.csv",
-    "NIFTY SMALLCAP 250": "ind_niftysmallcap250list.csv",
-    "NIFTY BANK": "ind_niftybanklist.csv",
-    "NIFTY IT": "ind_niftyitlist.csv",
-}
+def build_index_slug(name: str) -> str:
+    clean = re.sub(r"\s+", "", name.strip().lower())
+    return f"ind_{clean}list.csv"
 
 def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     key = re.sub(r"\s+", " ", index_name.strip().upper())
-    slug = CUSTOM_SLUGS.get(key, f"ind_{key.lower().replace(' ', '')}list.csv")
+    slug = build_index_slug(key)
     csv_url = "https://niftyindices.com" + "/IndexConstituent/" + slug
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
         "Referer": "https://niftyindices.com",
     }
 
-    resp = requests.get(csv_url, headers=headers, timeout=20)
-    resp.raise_for_status()
-    if "Symbol" not in resp.text[:300]:
-        raise RuntimeError(f"Unexpected response from {csv_url}")
+    try:
+        resp = requests.get(csv_url, headers=headers, timeout=20)
+        if resp.status_code == 200 and "Symbol" in resp.text[:300]:
+            df_const = pd.read_csv(io.StringIO(resp.text))
+            if "Series" in df_const.columns:
+                df_const = df_const[df_const["Series"] == "EQ"]
+            syms = [f"{s.strip()}.NS" for s in df_const["Symbol"].dropna().unique()]
+            print(f"[{key}] CSV Link -> {csv_url} ({len(syms)} stocks)")
+            return syms, csv_url
+    except Exception as exc:
+        print(f"[{key}] Skipped ({exc})")
 
-    df_const = pd.read_csv(io.StringIO(resp.text))
-    if "Series" in df_const.columns:
-        df_const = df_const[df_const["Series"] == "EQ"]
-    syms = [f"{s.strip()}.NS" for s in df_const["Symbol"].dropna().unique()]
-    print(f"[{key}] CSV Link -> {csv_url} ({len(syms)} stocks)")
-    return syms, csv_url
+    return [], csv_url
 
 def find_all_close_supports(closes: pd.Series, lookback: int = 1500, swing_window: int = 15,
                             tolerance_pct: float = 0.025) -> dict:
-    """
-    Detects major multi-year support and resistance zones across 5+ years (~1500 trading days)
-    using unadjusted daily closing prices.
-    """
     s = closes.dropna().tail(lookback).reset_index(drop=True)
     if len(s) < (swing_window * 2 + 10):
         return {"supports": [], "resistances": []}
@@ -65,7 +55,6 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 1500, swing_windo
         if s.iloc[i] == window.max():
             peaks.append(float(s.iloc[i]))
 
-    # Always anchor the multi-year closing floor so straight-downward stocks at 5Y+ lows are caught
     abs_min = float(s.min())
     if not any(abs(t - abs_min) / abs_min <= tolerance_pct for t in troughs):
         troughs.append(abs_min)
@@ -89,15 +78,62 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 1500, swing_windo
 
     return {"supports": cluster(troughs), "resistances": cluster(peaks)}
 
+def evaluate_fundamentals(symbol: str) -> dict:
+    """Fetches key fundamental growth & quality metrics via Yahoo Finance."""
+    try:
+        info = yf.Ticker(f"{symbol}.NS").info or {}
+        roe = info.get("returnOnEquity")
+        rev_g = info.get("revenueGrowth")
+        earn_g = info.get("earningsGrowth")
+        dte_raw = info.get("debtToEquity")
+        pe = info.get("trailingPE")
+        sector = (info.get("sector") or "").lower()
+
+        roe_pct = round(roe * 100, 1) if isinstance(roe, (int, float)) else None
+        rev_g_pct = round(rev_g * 100, 1) if isinstance(rev_g, (int, float)) else None
+        earn_g_pct = round(earn_g * 100, 1) if isinstance(earn_g, (int, float)) else None
+        dte = round(dte_raw / 100.0, 2) if isinstance(dte_raw, (int, float)) else None
+        pe_val = round(pe, 1) if isinstance(pe, (int, float)) else None
+
+        is_financial = "financial" in sector
+        roe_ok = (roe_pct is not None and roe_pct >= 15.0)
+        growth_ok = (rev_g_pct is not None and rev_g_pct >= 10.0) and (
+            earn_g_pct is None or earn_g_pct >= 10.0
+        )
+        debt_ok = True if is_financial else (dte is None or dte <= 1.0)
+
+        is_strong = bool(roe_ok and growth_ok and debt_ok)
+        return {
+            "strong_fundamentals": is_strong,
+            "roe_pct": roe_pct,
+            "rev_growth_pct": rev_g_pct,
+            "profit_growth_pct": earn_g_pct,
+            "debt_to_equity": dte,
+            "pe": pe_val,
+        }
+    except Exception:
+        return {
+            "strong_fundamentals": False,
+            "roe_pct": None,
+            "rev_growth_pct": None,
+            "profit_growth_pct": None,
+            "debt_to_equity": None,
+            "pe": None,
+        }
+
 def scan_indices(index_names: list[str], near_pct: float = 0.03,
                  breakdown_pct: float = 0.015, lookback: int = 1500) -> list[dict]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
         for yf_sym in syms:
-            meta[yf_sym.replace(".NS", "")] = {"index": idx.upper(), "url": used_url}
+            clean_sym = yf_sym.replace(".NS", "")
+            if clean_sym not in meta:
+                meta[clean_sym] = {"indices": [], "urls": {}}
+            if idx.upper() not in meta[clean_sym]["indices"]:
+                meta[clean_sym]["indices"].append(idx.upper())
+                meta[clean_sym]["urls"][idx.upper()] = used_url
 
-    # Fetch 6 years (~1500 trading days) of unadjusted NSE daily closes
     raw = yf.download(
         tickers=[f"{s}.NS" for s in meta], period="6y", interval="1d",
         auto_adjust=False, threads=True, progress=False
@@ -120,14 +156,18 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03,
         if not nearby:
             continue
 
-        # Prefer multi-touch historical zones first, then closest floor
         sup = sorted(nearby, key=lambda z: (-z["touches"], abs(curr_close - z["level"])))[0]
         above_res = [z for z in zones["resistances"] if z["level"] > curr_close]
         res = min(above_res, key=lambda x: x["level"]) if above_res else None
         dist_pct = round(((curr_close - sup["level"]) / sup["level"]) * 100, 2)
+        primary_idx = meta[sym]["indices"][0]
+
+        fund = evaluate_fundamentals(sym)
+        screener_url = "https://screener.in" + sym + "/consolidated/"
 
         hits.append({
-            "index": meta[sym]["index"],
+            "index": primary_idx,
+            "indices": meta[sym]["indices"],
             "symbol": sym,
             "close": round(curr_close, 2),
             "support": sup["level"],
@@ -135,7 +175,9 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03,
             "dist_pct": dist_pct,
             "resistance": res["level"] if res else None,
             "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
-            "index_url": meta[sym]["url"],
+            "index_url": meta[sym]["urls"][primary_idx],
+            "screener_url": screener_url,
+            **fund,
         })
 
     return sorted(hits, key=lambda x: (-x["touches"], x["dist_pct"]))
@@ -147,9 +189,10 @@ if __name__ == "__main__":
         "updated_at": datetime.now(ist).strftime("%d %b %Y, %I:%M %p IST") + " (6Y Horizon)",
         "indices": INDICES_TO_SCAN,
         "count": len(results),
+        "strong_count": sum(1 for r in results if r["strong_fundamentals"]),
         "stocks": results,
     }
     os.makedirs("docs", exist_ok=True)
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
-    print(f"Saved {len(results)} stocks to docs/data.json")
+    print(f"Saved {len(results)} stocks ({payload['strong_count']} strong fundamental buys) to docs/data.json")
