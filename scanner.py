@@ -34,7 +34,7 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     resp = requests.get(csv_url, headers=headers, timeout=20)
     resp.raise_for_status()
     if "Symbol" not in resp.text[:300]:
-        raise RuntimeError(f"Unexpected HTML response from {csv_url}")
+        raise RuntimeError(f"Unexpected response from {csv_url}")
 
     df_const = pd.read_csv(io.StringIO(resp.text))
     if "Series" in df_const.columns:
@@ -43,7 +43,7 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     print(f"[{key}] CSV Link -> {csv_url} ({len(syms)} stocks)")
     return syms, csv_url
 
-def find_all_close_supports(closes: pd.Series, lookback: int = 250, swing_window: int = 5,
+def find_all_close_supports(closes: pd.Series, lookback: int = 252, swing_window: int = 5,
                             tolerance_pct: float = 0.015) -> dict:
     s = closes.dropna().tail(lookback).reset_index(drop=True)
     if len(s) < (swing_window * 2 + 5):
@@ -57,6 +57,7 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 250, swing_window
         if s.iloc[i] == window.max():
             peaks.append(float(s.iloc[i]))
 
+    # Always anchor the 52-week (252-day) closing floor so straight-downward stocks are caught
     abs_min = float(s.min())
     if not any(abs(t - abs_min) / abs_min <= tolerance_pct for t in troughs):
         troughs.append(abs_min)
@@ -81,16 +82,17 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 250, swing_window
     return {"supports": cluster(troughs), "resistances": cluster(peaks)}
 
 def scan_indices(index_names: list[str], near_pct: float = 0.025,
-                 breakdown_pct: float = 0.01, lookback: int = 250) -> list[dict]:
+                 breakdown_pct: float = 0.01, lookback: int = 252) -> list[dict]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
         for yf_sym in syms:
             meta[yf_sym.replace(".NS", "")] = {"index": idx.upper(), "url": used_url}
 
+    # auto_adjust=False keeps raw, unadjusted NSE closing prices matching TradingView/NSE charts
     raw = yf.download(
-        tickers=[f"{s}.NS" for s in meta], period="1y", interval="1d",
-        auto_adjust=True, threads=True, progress=False
+        tickers=[f"{s}.NS" for s in meta], period="15mo", interval="1d",
+        auto_adjust=False, threads=True, progress=False
     )
     closes_df = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]]
     closes_df.columns = [c.replace(".NS", "") for c in closes_df.columns]
@@ -110,7 +112,8 @@ def scan_indices(index_names: list[str], near_pct: float = 0.025,
         if not nearby:
             continue
 
-        sup = nearby[0]
+        # Pick the closest support floor to current price
+        sup = min(nearby, key=lambda z: abs(curr_close - z["level"]))
         above_res = [z for z in zones["resistances"] if z["level"] > curr_close]
         res = min(above_res, key=lambda x: x["level"]) if above_res else None
         dist_pct = round(((curr_close - sup["level"]) / sup["level"]) * 100, 2)
