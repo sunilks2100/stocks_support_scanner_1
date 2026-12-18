@@ -65,10 +65,13 @@
         `Last updated: ${data.updated_at} | Matches found: ${data.count}`;
 
       const idxSelect = document.getElementById('indexFilter');
-      [...new Set(allStocks.map(s => s.index))].forEach(idx => {
+      const indexList = data.indices || [...new Set(allStocks.flatMap(s => s.indices || [s.index]))];
+
+      indexList.forEach(idx => {
+        const count = allStocks.filter(s => (s.indices || [s.index]).includes(idx)).length;
         const opt = document.createElement('option');
         opt.value = idx;
-        opt.textContent = idx;
+        opt.textContent = `${idx} (${count})`;
         idxSelect.appendChild(opt);
       });
 
