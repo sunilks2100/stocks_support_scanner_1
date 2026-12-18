@@ -1,0 +1,35 @@
+name: Run NSE Support Scanner
+
+on:
+  schedule:
+    - cron: '30 10 * * 1-5'   # 4:00 PM IST, Monday to Friday
+  workflow_dispatch:          # Allows manual 1-click run from GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  scan-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run support scanner
+        run: python scanner.py
+
+      - name: Commit updated results for GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add docs/data.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Update support scan data"
+          git push
