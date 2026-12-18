@@ -26,27 +26,22 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     key = re.sub(r"\s+", " ", index_name.strip().upper())
     slug = CUSTOM_SLUGS.get(key, f"ind_{key.lower().replace(' ', '')}list.csv")
     csv_url = f"https://niftyindices.com{slug}"
-    headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://niftyindices.com"}
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Referer": "https://niftyindices.com",
+    }
 
-    try:
-        resp = requests.get(csv_url, headers=headers, timeout=15)
-        if resp.status_code == 200 and "Symbol" in resp.text[:200]:
-            df_const = pd.read_csv(io.StringIO(resp.text))
-            if "Series" in df_const.columns:
-                df_const = df_const[df_const["Series"] == "EQ"]
-            syms = [f"{s.strip()}.NS" for s in df_const["Symbol"].dropna().unique()]
-            print(f"[{key}] CSV Link -> {csv_url} ({len(syms)} stocks)")
-            return syms, csv_url
-    except Exception:
-        pass
+    resp = requests.get(csv_url, headers=headers, timeout=20)
+    resp.raise_for_status()
+    if "Symbol" not in resp.text[:300]:
+        raise RuntimeError(f"Unexpected HTML response from {csv_url}")
 
-    session = requests.Session()
-    session.get("https://nseindia.com", headers=headers, timeout=10)
-    api_url = f"https://nseindia.com{requests.utils.quote(key)}"
-    data = session.get(api_url, headers=headers, timeout=15).json().get("data", [])
-    syms = [f"{item['symbol'].strip()}.NS" for item in data if item.get("series") == "EQ"]
-    print(f"[{key}] API Fallback -> {api_url} ({len(syms)} stocks)")
-    return syms, api_url
+    df_const = pd.read_csv(io.StringIO(resp.text))
+    if "Series" in df_const.columns:
+        df_const = df_const[df_const["Series"] == "EQ"]
+    syms = [f"{s.strip()}.NS" for s in df_const["Symbol"].dropna().unique()]
+    print(f"[{key}] CSV Link -> {csv_url} ({len(syms)} stocks)")
+    return syms, csv_url
 
 def find_all_close_supports(closes: pd.Series, lookback: int = 250, swing_window: int = 5,
                             tolerance_pct: float = 0.015) -> dict:
