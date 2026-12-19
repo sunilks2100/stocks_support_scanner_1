@@ -19,9 +19,7 @@ INDICES_TO_SCAN = [
 CUSTOM_SLUGS = {
     "NIFTY MICROCAP 250": "ind_niftymicrocap_250list.csv",
     "NIFTY TOTAL MARKET": "ind_niftytotalmarketlist.csv",
-    "NIFTY 500": "ind_nifty500list.csv",
 }
-
 
 def build_index_slug(name: str) -> str:
     key = re.sub(r"\s+", " ", name.strip().upper())
@@ -37,6 +35,7 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
         "Referer": "https://niftyindices.com",
+        api_url = "https://nseindia.com" + "/api/equity-stockIndices?index=" + requests.utils.quote(key),
     }
 
     try:
