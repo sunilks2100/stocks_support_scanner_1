@@ -11,13 +11,23 @@ import yfinance as yf
 
 INDICES_TO_SCAN = [
     "NIFTY 50", "NIFTY NEXT 50", "NIFTY MIDCAP 150", "NIFTY SMALLCAP 250",
-    "NIFTY MICROCAP 250", "NIFTY 500",
+    "NIFTY MICROCAP 250", "NIFTY 500", "NIFTY TOTAL MARKET",
     "NIFTY BANK", "NIFTY IT", "NIFTY PHARMA", "NIFTY AUTO", "NIFTY FMCG",
     "NIFTY METAL", "NIFTY ENERGY", "NIFTY REALTY", "NIFTY PSU BANK", "NIFTY PSE"
 ]
 
+CUSTOM_SLUGS = {
+    "NIFTY MICROCAP 250": "ind_niftymicrocap_250list.csv",
+    "NIFTY TOTAL MARKET": "ind_niftytotalmarketlist.csv",
+    "NIFTY 500": "ind_nifty500list.csv",
+}
+
+
 def build_index_slug(name: str) -> str:
-    clean = re.sub(r"\s+", "", name.strip().lower())
+    key = re.sub(r"\s+", " ", name.strip().upper())
+    if key in CUSTOM_SLUGS:
+        return CUSTOM_SLUGS[key]
+    clean = key.lower().replace(" ", "")
     return f"ind_{clean}list.csv"
 
 def get_index_symbols(index_name: str) -> tuple[list[str], str]:
