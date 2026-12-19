@@ -84,16 +84,32 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 2500, swing_windo
     s = closes.dropna().tail(lookback).reset_index(drop=True)
     if len(s) < (swing_window * 2 + 10):
         return {"supports": [], "resistances": []}
+
     troughs, peaks = [], []
     for i in range(swing_window, len(s) - swing_window):
         w = s.iloc[i - swing_window : i + swing_window + 1]
         if s.iloc[i] == w.min():
-            troughs.append(float(s.iloc[i]))
+            troughs.append((float(s.iloc[i]), i))
         if s.iloc[i] == w.max():
-            peaks.append(float(s.iloc[i]))
+            peaks.append((float(s.iloc[i]), i))
+
     abs_min = float(s.min())
-    if not any(abs(t - abs_min) / abs_min <= tolerance_pct for t in troughs):
-        troughs.append(abs_min)
+    abs_min_idx = int(s.idxmin())
+    if not any(abs(t[0] - abs_min) / abs_min <= tolerance_pct for t in troughs):
+        troughs.append((abs_min, abs_min_idx))
+
+    # Exclude any historical trough that was broken by >5% AFTER its last touch
+    # (once broken, an old support becomes resistance, not support)
+    valid_troughs = []
+    for price, idx in troughs:
+        subsequent_closes = s.iloc[idx:]
+        if subsequent_closes.min() >= price * 0.95:
+            valid_troughs.append(price)
+
+    # Always keep the 1-year (250-day) closing low as a structural floor
+    low_1y = float(s.tail(250).min())
+    if not any(abs(t - low_1y) / low_1y <= tolerance_pct for t in valid_troughs):
+        valid_troughs.append(low_1y)
 
     def cluster(levels):
         if not levels:
@@ -111,7 +127,9 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 2500, swing_windo
               "high": round(float(max(c)), 2), "touches": len(c)} for c in clusters],
             key=lambda x: (-x["touches"], x["level"]),
         )
-    return {"supports": cluster(troughs), "resistances": cluster(peaks)}
+
+    return {"supports": cluster(valid_troughs), "resistances": cluster([p[0] for p in peaks])}
+
 
 def evaluate_fundamentals(symbol: str) -> dict:
     default_res = {
@@ -170,6 +188,20 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03, breakdown_pct: 
         if len(series) < 60:
             continue
         curr_close, prev_close = float(series.iloc[-1]), float(series.iloc[-2])
+        # 1. Must be in the lower 35% of its 1-year closing range (eliminates mid-range & rallying stocks)
+        recent_1y = series.tail(250)
+        low_1y, high_1y = float(recent_1y.min()), float(recent_1y.max())
+        if high_1y <= low_1y:
+            continue
+        range_pos = (curr_close - low_1y) / (high_1y - low_1y)
+        if range_pos > 0.35:
+            continue
+
+        # 2. Must be pulling back from its 6-month high (not surging upward into resistance)
+        high_6m = float(series.tail(125).max())
+        if curr_close > high_6m * 0.90:
+            continue
+            
         zones = find_all_close_supports(series, lookback=lookback)
         nearby = [z for z in zones["supports"] if z["low"] * (1 - breakdown_pct) <= curr_close <= z["high"] * (1 + near_pct)]
         if not nearby:
