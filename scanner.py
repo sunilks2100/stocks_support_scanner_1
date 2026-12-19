@@ -17,7 +17,7 @@ INDICES_TO_SCAN = [
 ]
 
 CUSTOM_SLUGS = {
-    "NIFTY MICROCAP 250": "ind_niftymicrocap_250list.csv",
+    "NIFTY MICROCAP 250": "ind_niftymicrocap250_list.csv",
     "NIFTY TOTAL MARKET": "ind_niftytotalmarketlist.csv",
 }
 
