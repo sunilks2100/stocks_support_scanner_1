@@ -35,7 +35,7 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
         "Referer": "https://niftyindices.com",
-        api_url = "https://nseindia.com" + "/api/equity-stockIndices?index=" + requests.utils.quote(key),
+        "api_url": "https://nseindia.com" + "/api/equity-stockIndices?index=" + requests.utils.quote(key),
     }
 
     try:
