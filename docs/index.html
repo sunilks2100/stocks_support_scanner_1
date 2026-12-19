@@ -92,8 +92,10 @@
       allStocks = data.stocks || [];
       const strongCount = allStocks.filter(s => s.strong_fundamentals).length;
 
+      const scannedText = data.scanned_count ? ` | Total Scanned: ${data.scanned_count}` : '';
       document.getElementById('meta').textContent =
-        `Last updated: ${data.updated_at} | Total at support: ${allStocks.length} | Strong fundamentals: ${strongCount}`;
+        `Last updated: ${data.updated_at} | Total at support: ${allStocks.length} | Strong fundamentals: ${strongCount}${scannedText}`;
+      
       document.getElementById('tabAll').textContent = `All Support Stocks (${allStocks.length})`;
       document.getElementById('tabBuy').textContent = `Strong fundamentals (${strongCount})`;
 
