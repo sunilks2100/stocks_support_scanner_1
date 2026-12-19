@@ -2,6 +2,7 @@ import io
 import os
 import re
 import json
+import time
 from datetime import datetime, timezone, timedelta
 import requests
 import numpy as np
@@ -10,6 +11,7 @@ import yfinance as yf
 
 INDICES_TO_SCAN = [
     "NIFTY 50", "NIFTY NEXT 50", "NIFTY MIDCAP 150", "NIFTY SMALLCAP 250",
+    "NIFTY MICROCAP 250", "NIFTY 500",
     "NIFTY BANK", "NIFTY IT", "NIFTY PHARMA", "NIFTY AUTO", "NIFTY FMCG",
     "NIFTY METAL", "NIFTY ENERGY", "NIFTY REALTY", "NIFTY PSU BANK", "NIFTY PSE"
 ]
@@ -41,7 +43,29 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
 
     return [], csv_url
 
-def find_all_close_supports(closes: pd.Series, lookback: int = 1500, swing_window: int = 15,
+def download_closes_in_chunks(yf_symbols: list[str], chunk_size: int = 250) -> pd.DataFrame:
+    """Downloads 10Y split-adjusted (dividend-unadjusted) daily closes in 250-stock batches."""
+    frames = []
+    for i in range(0, len(yf_symbols), chunk_size):
+        batch = yf_symbols[i : i + chunk_size]
+        raw = yf.download(
+            tickers=batch, period="10y", interval="1d",
+            auto_adjust=False, threads=True, progress=False
+        )
+        if raw.empty:
+            continue
+        closes = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]]
+        if len(batch) == 1 and "Close" in closes.columns:
+            closes.columns = [batch[0]]
+        closes.columns = [c.replace(".NS", "") for c in closes.columns]
+        frames.append(closes)
+        time.sleep(1)
+
+    if not frames:
+        return pd.DataFrame()
+    return pd.concat(frames, axis=1).loc[:, lambda df: ~df.columns.duplicated()]
+
+def find_all_close_supports(closes: pd.Series, lookback: int = 2500, swing_window: int = 20,
                             tolerance_pct: float = 0.025) -> dict:
     s = closes.dropna().tail(lookback).reset_index(drop=True)
     if len(s) < (swing_window * 2 + 10):
@@ -120,7 +144,7 @@ def evaluate_fundamentals(symbol: str) -> dict:
         }
 
 def scan_indices(index_names: list[str], near_pct: float = 0.03,
-                 breakdown_pct: float = 0.015, lookback: int = 1500) -> tuple[list[dict], int]:
+                 breakdown_pct: float = 0.015, lookback: int = 2500) -> tuple[list[dict], int]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
@@ -132,14 +156,9 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03,
                 meta[clean_sym]["indices"].append(idx.upper())
                 meta[clean_sym]["urls"][idx.upper()] = used_url
 
-    raw = yf.download(
-        tickers=[f"{s}.NS" for s in meta], period="6y", interval="1d",
-        auto_adjust=False, threads=True, progress=False
-    )
-    closes_df = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]]
-    closes_df.columns = [c.replace(".NS", "") for c in closes_df.columns]
-
+    closes_df = download_closes_in_chunks([f"{s}.NS" for s in meta], chunk_size=250)
     scanned_count = len(closes_df.columns)
+
     hits = []
     for sym in closes_df.columns:
         series = closes_df[sym].dropna()
@@ -185,7 +204,7 @@ if __name__ == "__main__":
     results, total_scanned = scan_indices(INDICES_TO_SCAN)
     ist = timezone(timedelta(hours=5, minutes=30))
     payload = {
-        "updated_at": datetime.now(ist).strftime("%d %b %Y, %I:%M %p IST") + " (6Y Horizon)",
+        "updated_at": datetime.now(ist).strftime("%d %b %Y, %I:%M %p IST") + " (10Y Horizon)",
         "indices": INDICES_TO_SCAN,
         "scanned_count": total_scanned,
         "count": len(results),
