@@ -14,11 +14,11 @@
     .tab-btn.active { background: #2563eb; border-color: #3b82f6; color: #ffffff; }
     .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
     input, select { padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
-    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; background: #273549; border-radius: 8px; overflow: hidden; }
     th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #334155; font-size: 0.88rem; }
-    th { background: #020617; color: #94a3b8; font-weight: 600; }
+    th { background: #020617; color: #f8fafc; font-weight: 700; }
     tr.strong-row { background: #172554; }
-    tr:hover { background: #263349; }
+    tr:hover { background: #334155; }
     tr.strong-row:hover { background: #1e3a8a; }
     .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
     .holding { background: #064e3b; color: #6ee7b7; }
@@ -91,11 +91,10 @@
       const data = await res.json();
       allStocks = data.stocks || [];
       const strongCount = allStocks.filter(s => s.strong_fundamentals).length;
-
       const scannedText = data.scanned_count ? ` | Total Scanned: ${data.scanned_count}` : '';
+
       document.getElementById('meta').textContent =
         `Last updated: ${data.updated_at} | Total at support: ${allStocks.length} | Strong fundamentals: ${strongCount}${scannedText}`;
-      
       document.getElementById('tabAll').textContent = `All Support Stocks (${allStocks.length})`;
       document.getElementById('tabBuy').textContent = `Strong fundamentals (${strongCount})`;
 
@@ -132,7 +131,7 @@
       document.getElementById('rows').innerHTML = filtered.map(s => `
         <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
           <td><strong>${s.symbol}</strong></td>
-          <td><a class="screener-btn" href="${s.screener_url || ('https://screener.in' + s.symbol + '/')}" target="_blank" rel="noopener">Screener ↗</a></td>
+          <td><a class="screener-btn" href="${s.screener_url || ('https://screener.in' + '/company/' + s.symbol + '/')}" target="_blank" rel="noopener">Screener ↗</a></td>
           <td><a href="${s.index_url}" target="_blank" rel="noopener">${(s.indices || [s.index]).map(cleanIndexName).join(', ')}</a></td>
           <td>₹${s.close.toLocaleString('en-IN')}</td>
           <td>₹${s.support.toLocaleString('en-IN')}</td>
