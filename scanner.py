@@ -1,6 +1,13 @@
-import io, os, re, json, time
+import io
+import os
+import re
+import json
+import time
 from datetime import datetime, timezone, timedelta
-import requests, numpy as np, pandas as pd, yfinance as yf
+import requests
+import numpy as np
+import pandas as pd
+import yfinance as yf
 
 INDICES_TO_SCAN = [
     "NIFTY 50", "NIFTY NEXT 50", "NIFTY MIDCAP 150", "NIFTY SMALLCAP 250",
@@ -21,8 +28,9 @@ def build_index_slug(name: str) -> str:
 def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     key = re.sub(r"\s+", " ", index_name.strip().upper())
     slug = build_index_slug(key)
-    csv_url = "https://" + "niftyindices.com" + "/IndexConstituent/" + slug
-    headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://niftyindices.com"}
+    base_domain = "https://niftyindices.com"
+    csv_url = base_domain + "/IndexConstituent/" + slug
+    headers = {"User-Agent": "Mozilla/5.0", "Referer": base_domain + "/"}
 
     try:
         resp = requests.get(csv_url, headers=headers, timeout=20)
@@ -30,18 +38,25 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
             df_const = pd.read_csv(io.StringIO(resp.text))
             if "Series" in df_const.columns:
                 df_const = df_const[df_const["Series"] == "EQ"]
-            syms = [f"{s.strip()}.NS" for s in df_const["Symbol"].dropna().unique()]
+            syms = [
+                f"{s.strip()}.NS" for s in df_const["Symbol"].dropna().unique()
+                if not str(s).strip().upper().startswith("DUMMY")
+            ]
             print(f"[{key}] CSV -> {csv_url} ({len(syms)} stocks)")
             return syms, csv_url
     except Exception:
         pass
 
     try:
+        nse_domain = "https://nseindia.com"
         session = requests.Session()
-        session.get("https://nseindia.com", headers=headers, timeout=10)
-        api_url = "https://" + "nseindia.com" + "/api/equity-stockIndices?index=" + requests.utils.quote(key)
+        session.get(nse_domain, headers=headers, timeout=10)
+        api_url = nse_domain + "/api/equity-stockIndices?index=" + requests.utils.quote(key)
         data = session.get(api_url, headers=headers, timeout=15).json().get("data", [])
-        syms = [f"{item['symbol'].strip()}.NS" for item in data if item.get("series") == "EQ"]
+        syms = [
+            f"{item['symbol'].strip()}.NS" for item in data
+            if item.get("series") == "EQ" and not str(item.get("symbol", "")).upper().startswith("DUMMY")
+        ]
         if syms:
             print(f"[{key}] API -> {api_url} ({len(syms)} stocks)")
             return syms, api_url
@@ -61,7 +76,9 @@ def download_closes_in_chunks(yf_symbols: list[str], chunk_size: int = 250) -> p
         closes.columns = [c.replace(".NS", "") for c in closes.columns]
         frames.append(closes)
         time.sleep(1)
-    return pd.concat(frames, axis=1).loc[:, lambda df: ~df.columns.duplicated()] if frames else pd.DataFrame()
+    if not frames:
+        return pd.DataFrame()
+    return pd.concat(frames, axis=1).loc[:, lambda df: ~df.columns.duplicated()]
 
 def find_all_close_supports(closes: pd.Series, lookback: int = 2500, swing_window: int = 20, tolerance_pct: float = 0.025) -> dict:
     s = closes.dropna().tail(lookback).reset_index(drop=True)
@@ -70,26 +87,41 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 2500, swing_windo
     troughs, peaks = [], []
     for i in range(swing_window, len(s) - swing_window):
         w = s.iloc[i - swing_window : i + swing_window + 1]
-        if s.iloc[i] == w.min(): troughs.append(float(s.iloc[i]))
-        if s.iloc[i] == w.max(): peaks.append(float(s.iloc[i]))
+        if s.iloc[i] == w.min():
+            troughs.append(float(s.iloc[i]))
+        if s.iloc[i] == w.max():
+            peaks.append(float(s.iloc[i]))
     abs_min = float(s.min())
     if not any(abs(t - abs_min) / abs_min <= tolerance_pct for t in troughs):
         troughs.append(abs_min)
 
     def cluster(levels):
-        if not levels: return []
+        if not levels:
+            return []
         levels = sorted(levels)
         clusters = [[levels[0]]]
         for val in levels[1:]:
             mean_val = np.mean(clusters[-1])
-            if abs(val - mean_val) / mean_val <= tolerance_pct: clusters[-1].append(val)
-            else: clusters.append([val])
-        return sorted([{"level": round(float(np.mean(c)), 2), "low": round(float(min(c)), 2),
-                        "high": round(float(max(c)), 2), "touches": len(c)} for c in clusters],
-                      key=lambda x: (-x["touches"], x["level"]))
+            if abs(val - mean_val) / mean_val <= tolerance_pct:
+                clusters[-1].append(val)
+            else:
+                clusters.append([val])
+        return sorted(
+            [{"level": round(float(np.mean(c)), 2), "low": round(float(min(c)), 2),
+              "high": round(float(max(c)), 2), "touches": len(c)} for c in clusters],
+            key=lambda x: (-x["touches"], x["level"]),
+        )
     return {"supports": cluster(troughs), "resistances": cluster(peaks)}
 
 def evaluate_fundamentals(symbol: str) -> dict:
+    default_res = {
+        "strong_fundamentals": False,
+        "roe_pct": None,
+        "rev_growth_pct": None,
+        "profit_growth_pct": None,
+        "debt_to_equity": None,
+        "pe": None,
+    }
     try:
         info = yf.Ticker(f"{symbol}.NS").info or {}
         roe = info.get("returnOnEquity")
@@ -109,11 +141,16 @@ def evaluate_fundamentals(symbol: str) -> dict:
         growth_ok = (rev_g_pct is not None and rev_g_pct >= 10.0) and (earn_g_pct is None or earn_g_pct >= 10.0)
         debt_ok = True if "financial" in sector else (dte is None or dte <= 1.0)
 
-        return {"strong_fundamentals": bool(roe_ok and growth_ok and debt_ok), "roe_pct": roe_pct,
-                "rev_growth_pct": rev_g_pct, "profit_growth_pct": earn_g_pct, "debt_to_equity": dte, "pe": pe_val}
+        return {
+            "strong_fundamentals": bool(roe_ok and growth_ok and debt_ok),
+            "roe_pct": roe_pct,
+            "rev_growth_pct": rev_g_pct,
+            "profit_growth_pct": earn_g_pct,
+            "debt_to_equity": dte,
+            "pe": pe_val,
+        }
     except Exception:
-        return {"strong_fundamentals": False, "roe_pct": None, "rev_growth_pct": None,
-                "profit_growth_pct": None, "debt_to_equity": None, "pe": None}
+        return default_res
 
 def scan_indices(index_names: list[str], near_pct: float = 0.03, breakdown_pct: float = 0.015, lookback: int = 2500) -> tuple[list[dict], int]:
     meta = {}
@@ -130,26 +167,35 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03, breakdown_pct: 
     hits = []
     for sym in closes_df.columns:
         series = closes_df[sym].dropna()
-        if len(series) < 60: continue
+        if len(series) < 60:
+            continue
         curr_close, prev_close = float(series.iloc[-1]), float(series.iloc[-2])
         zones = find_all_close_supports(series, lookback=lookback)
         nearby = [z for z in zones["supports"] if z["low"] * (1 - breakdown_pct) <= curr_close <= z["high"] * (1 + near_pct)]
-        if not nearby: continue
+        if not nearby:
+            continue
 
         sup = sorted(nearby, key=lambda z: (-z["touches"], abs(curr_close - z["level"])))[0]
         above_res = [z for z in zones["resistances"] if z["level"] > curr_close]
         res = min(above_res, key=lambda x: x["level"]) if above_res else None
         primary_idx = meta[sym]["indices"][0]
         fund = evaluate_fundamentals(sym)
+        screener_base = "https://screener.in"
 
         hits.append({
-            "index": primary_idx, "indices": meta[sym]["indices"], "symbol": sym,
-            "close": round(curr_close, 2), "support": sup["level"], "touches": sup["touches"],
+            "index": primary_idx,
+            "indices": meta[sym]["indices"],
+            "symbol": sym,
+            "close": round(curr_close, 2),
+            "support": sup["level"],
+            "touches": sup["touches"],
             "dist_pct": round(((curr_close - sup["level"]) / sup["level"]) * 100, 2),
             "resistance": res["level"] if res else None,
             "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
             "index_url": meta[sym]["urls"][primary_idx],
-            "screener_url": "https://" + "www.screener.in" + "/company/" + sym + "/",
+            "screener_url": screener_base + "/company/" + sym + "/",
+            "strong_fundamentals": fund.get("strong_fundamentals", False),
+            **fund,
         })
     return sorted(hits, key=lambda x: (-x["touches"], x["dist_pct"])), len(closes_df.columns)
 
@@ -158,8 +204,11 @@ if __name__ == "__main__":
     ist = timezone(timedelta(hours=5, minutes=30))
     payload = {
         "updated_at": datetime.now(ist).strftime("%d %b %Y, %I:%M %p IST") + " (10Y Horizon)",
-        "indices": INDICES_TO_SCAN, "scanned_count": total_scanned, "count": len(results),
-        "strong_count": sum(1 for r in results if r["strong_fundamentals"]), "stocks": results,
+        "indices": INDICES_TO_SCAN,
+        "scanned_count": total_scanned,
+        "count": len(results),
+        "strong_count": sum(1 for r in results if r.get("strong_fundamentals", False)),
+        "stocks": results,
     }
     os.makedirs("docs", exist_ok=True)
     with open("docs/data.json", "w", encoding="utf-8") as f:
