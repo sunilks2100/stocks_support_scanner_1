@@ -1,5 +1,5 @@
 {
-  "updated_at": "19 Dec 2026, 04:58 PM IST (10Y Horizon)",
+  "updated_at": "19 Dec 2026, 05:11 PM IST (10Y Horizon)",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -7,6 +7,7 @@
     "NIFTY SMALLCAP 250",
     "NIFTY MICROCAP 250",
     "NIFTY 500",
+    "NIFTY TOTAL MARKET",
     "NIFTY BANK",
     "NIFTY IT",
     "NIFTY PHARMA",
