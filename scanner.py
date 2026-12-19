@@ -79,14 +79,13 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 1500, swing_windo
     return {"supports": cluster(troughs), "resistances": cluster(peaks)}
 
 def evaluate_fundamentals(symbol: str) -> dict:
-    """Fetches key fundamental growth & quality metrics via Yahoo Finance."""
     try:
         info = yf.Ticker(f"{symbol}.NS").info or {}
         roe = info.get("returnOnEquity")
         rev_g = info.get("revenueGrowth")
         earn_g = info.get("earningsGrowth")
         dte_raw = info.get("debtToEquity")
-        pe = info.get("trailingPE")
+        pe = info.get("trailingPE") or info.get("forwardPE")
         sector = (info.get("sector") or "").lower()
 
         roe_pct = round(roe * 100, 1) if isinstance(roe, (int, float)) else None
@@ -102,9 +101,8 @@ def evaluate_fundamentals(symbol: str) -> dict:
         )
         debt_ok = True if is_financial else (dte is None or dte <= 1.0)
 
-        is_strong = bool(roe_ok and growth_ok and debt_ok)
         return {
-            "strong_fundamentals": is_strong,
+            "strong_fundamentals": bool(roe_ok and growth_ok and debt_ok),
             "roe_pct": roe_pct,
             "rev_growth_pct": rev_g_pct,
             "profit_growth_pct": earn_g_pct,
@@ -122,7 +120,7 @@ def evaluate_fundamentals(symbol: str) -> dict:
         }
 
 def scan_indices(index_names: list[str], near_pct: float = 0.03,
-                 breakdown_pct: float = 0.015, lookback: int = 1500) -> list[dict]:
+                 breakdown_pct: float = 0.015, lookback: int = 1500) -> tuple[list[dict], int]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
@@ -141,6 +139,7 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03,
     closes_df = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]]
     closes_df.columns = [c.replace(".NS", "") for c in closes_df.columns]
 
+    scanned_count = len(closes_df.columns)
     hits = []
     for sym in closes_df.columns:
         series = closes_df[sym].dropna()
@@ -163,7 +162,7 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03,
         primary_idx = meta[sym]["indices"][0]
 
         fund = evaluate_fundamentals(sym)
-        screener_url = "https://www.screener.in" + "/company/" + sym + "/"
+        screener_url = "https://screener.in" + "/company/" + sym + "/"
 
         hits.append({
             "index": primary_idx,
@@ -180,14 +179,15 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03,
             **fund,
         })
 
-    return sorted(hits, key=lambda x: (-x["touches"], x["dist_pct"]))
+    return sorted(hits, key=lambda x: (-x["touches"], x["dist_pct"])), scanned_count
 
 if __name__ == "__main__":
-    results = scan_indices(INDICES_TO_SCAN)
+    results, total_scanned = scan_indices(INDICES_TO_SCAN)
     ist = timezone(timedelta(hours=5, minutes=30))
     payload = {
         "updated_at": datetime.now(ist).strftime("%d %b %Y, %I:%M %p IST") + " (6Y Horizon)",
         "indices": INDICES_TO_SCAN,
+        "scanned_count": total_scanned,
         "count": len(results),
         "strong_count": sum(1 for r in results if r["strong_fundamentals"]),
         "stocks": results,
@@ -195,4 +195,4 @@ if __name__ == "__main__":
     os.makedirs("docs", exist_ok=True)
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
-    print(f"Saved {len(results)} stocks ({payload['strong_count']} strong fundamental buys) to docs/data.json")
+    print(f"Scanned {total_scanned} unique stocks -> saved {len(results)} at support to docs/data.json")
