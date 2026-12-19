@@ -21,7 +21,7 @@ def build_index_slug(name: str) -> str:
 def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     key = re.sub(r"\s+", " ", index_name.strip().upper())
     slug = build_index_slug(key)
-    csv_url = "https://niftyindices.com" + slug
+    csv_url = "https://" + "niftyindices.com" + "/IndexConstituent/" + slug
     headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://niftyindices.com"}
 
     try:
@@ -39,7 +39,7 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     try:
         session = requests.Session()
         session.get("https://nseindia.com", headers=headers, timeout=10)
-        api_url = "https://nseindia.com" + requests.utils.quote(key)
+        api_url = "https://" + "nseindia.com" + "/api/equity-stockIndices?index=" + requests.utils.quote(key)
         data = session.get(api_url, headers=headers, timeout=15).json().get("data", [])
         syms = [f"{item['symbol'].strip()}.NS" for item in data if item.get("series") == "EQ"]
         if syms:
@@ -149,7 +149,7 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03, breakdown_pct: 
             "resistance": res["level"] if res else None,
             "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
             "index_url": meta[sym]["urls"][primary_idx],
-            "screener_url": f"https://screener.in{sym}/", **fund
+            "screener_url": "https://" + "www.screener.in" + "/company/" + sym + "/",
         })
     return sorted(hits, key=lambda x: (-x["touches"], x["dist_pct"])), len(closes_df.columns)
 
