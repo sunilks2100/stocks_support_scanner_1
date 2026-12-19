@@ -18,10 +18,11 @@
     th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #334155; font-size: 0.88rem; }
     th { background: #020617; color: #94a3b8; font-weight: 600; }
     tr:hover { background: #263349; }
+    tr.strong-row { background: rgba(37, 99, 235, 0.08); }
+    tr.strong-row td { border-top: 2px solid #3b82f6; border-bottom: 2px solid #3b82f6; }
     .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
     .holding { background: #064e3b; color: #6ee7b7; }
     .falling { background: #7f1d1d; color: #fca5a5; }
-    .buy-tag { background: #1d4ed8; color: #dbeafe; margin-left: 6px; }
     a { color: #38bdf8; text-decoration: none; }
     a:hover { text-decoration: underline; }
     .screener-btn { display: inline-block; padding: 4px 9px; background: #0f766e; color: #ecfdf5; border-radius: 4px; font-size: 0.78rem; font-weight: 600; }
@@ -127,11 +128,8 @@
       );
 
       document.getElementById('rows').innerHTML = filtered.map(s => `
-        <tr>
-          <td>
-            <strong>${s.symbol}</strong>
-            ${s.strong_fundamentals ? '<span class="badge buy-tag">BUY QUALITY</span>' : ''}
-          </td>
+        <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
+          <td><strong>${s.symbol}</strong></td>
           <td><a class="screener-btn" href="${s.screener_url || ('https://screener.in' + '/company/' + s.symbol + '/')}" target="_blank" rel="noopener">Screener ↗</a></td>
           <td><a href="${s.index_url}" target="_blank" rel="noopener">${(s.indices || [s.index]).map(cleanIndexName).join(', ')}</a></td>
           <td>₹${s.close.toLocaleString('en-IN')}</td>
