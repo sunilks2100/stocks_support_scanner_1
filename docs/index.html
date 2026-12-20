@@ -5,30 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NSE Support & Fundamental Scanner</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f6f7f9; color: #1e293b; margin: 0; padding: 24px; }
-    .container { max-width: 1300px; margin: auto; }
-    h1 { margin-bottom: 4px; font-size: 1.55rem; color: #0f172a; font-weight: 700; }
-    .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 18px; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
-    .tab-btn { padding: 8px 16px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; font-weight: 600; font-size: 0.9rem; transition: all 0.15s; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f6f7f9; color: #1e293b; margin: 0; padding: 18px 24px; }
+    .container { max-width: 1320px; margin: auto; }
+    h1 { margin: 0 0 4px 0; font-size: 1.45rem; color: #0f172a; font-weight: 700; }
+    .meta { color: #64748b; font-size: 0.86rem; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+    .tab-btn { padding: 7px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; font-weight: 600; font-size: 0.86rem; transition: all 0.15s; }
     .tab-btn:hover { border-color: #625df5; color: #625df5; }
     .tab-btn.active { background: #625df5; border-color: #625df5; color: #ffffff; }
-    .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-    input, select { padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.9rem; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    input, select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.86rem; }
     input:focus, select:focus { outline: none; border-color: #625df5; box-shadow: 0 0 0 2px rgba(98, 93, 245, 0.15); }
     table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
-    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.88rem; }
-    th { background: #f8fafc; color: #0f172a; font-weight: 700; border-bottom: 2px solid #cbd5e1; }
+    th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; line-height: 1.25; }
+    th { background: #f8fafc; color: #0f172a; font-weight: 700; border-bottom: 2px solid #cbd5e1; padding: 8px 10px; }
     tr.strong-row { background: #eef2ff; }
     tr:hover { background: #f1f5f9; }
     tr.strong-row:hover { background: #e0e7ff; }
-    .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+    .badge { padding: 3px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; display: inline-block; }
     .holding { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .falling { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     a { color: #625df5; text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
-    .screener-btn { display: inline-block; padding: 4px 9px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; font-size: 0.78rem; font-weight: 600; }
+    .screener-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 8px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; font-size: 0.76rem; font-weight: 600; }
     .screener-btn:hover { background: #625df5; color: #ffffff; border-color: #625df5; text-decoration: none; }
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; }
+    .page-btn { padding: 6px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .page-btn:hover:not(:disabled) { border-color: #625df5; color: #625df5; }
+    .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .page-info { font-size: 0.86rem; color: #475569; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -71,11 +76,19 @@
       </thead>
       <tbody id="rows"></tbody>
     </table>
+
+    <div class="pagination" id="pagination">
+      <button class="page-btn" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+      <span class="page-info" id="pageInfo">Page 1 of 1</span>
+      <button class="page-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+    </div>
   </div>
 
   <script>
     let allStocks = [];
     let currentTab = 'ALL';
+    let currentPage = 1;
+    const PAGE_SIZE = 20;
 
     function cleanIndexName(name) {
       return String(name || '').replace(/^NIFTY\s+/i, 'N-').trim();
@@ -83,8 +96,14 @@
 
     function setTab(tab) {
       currentTab = tab;
+      currentPage = 1;
       document.getElementById('tabAll').classList.toggle('active', tab === 'ALL');
       document.getElementById('tabBuy').classList.toggle('active', tab === 'BUY');
+      render();
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
       render();
     }
 
@@ -130,7 +149,14 @@
         (st === 'ALL' || s.status === st)
       );
 
-      document.getElementById('rows').innerHTML = filtered.map(s => `
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+      document.getElementById('rows').innerHTML = pageItems.map(s => `
         <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
           <td><strong>${s.symbol}</strong></td>
           <td><a class="screener-btn" href="${s.screener_url || ('https://screener.in' + s.symbol + '/')}" target="_blank" rel="noopener">Screener ↗</a></td>
@@ -147,11 +173,15 @@
           <td><span class="badge ${s.status === 'HOLDING_SUPPORT' ? 'holding' : 'falling'}">${s.status}</span></td>
         </tr>
       `).join('');
+
+      document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages} (${filtered.length} stocks)`;
+      document.getElementById('prevBtn').disabled = currentPage <= 1;
+      document.getElementById('nextBtn').disabled = currentPage >= totalPages;
     }
 
-    document.getElementById('search').addEventListener('input', render);
-    document.getElementById('indexFilter').addEventListener('change', render);
-    document.getElementById('statusFilter').addEventListener('change', render);
+    document.getElementById('search').addEventListener('input', () => { currentPage = 1; render(); });
+    document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; render(); });
+    document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; render(); });
     loadData();
   </script>
 </body>
