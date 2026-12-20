@@ -1,6 +1,7 @@
 import io
 import os
 import re
+import sys
 import json
 import time
 from datetime import datetime, timezone, timedelta
@@ -21,6 +22,14 @@ CUSTOM_SLUGS = {
     "NIFTY 1000": "ind_nifty1000_list.csv",
 }
 
+def is_nse_open_today(ist_today) -> bool:
+    if ist_today.weekday() >= 5:
+        return False
+    nifty = yf.download("^NSEI", period="5d", interval="1d", progress=False)
+    if nifty.empty:
+        return False
+    return pd.to_datetime(nifty.index[-1]).date() == ist_today.date()
+
 def build_index_slug(name: str) -> str:
     key = re.sub(r"\s+", " ", name.strip().upper())
     return CUSTOM_SLUGS.get(key, f"ind_{key.lower().replace(' ', '')}list.csv")
@@ -28,7 +37,7 @@ def build_index_slug(name: str) -> str:
 def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     key = re.sub(r"\s+", " ", index_name.strip().upper())
     slug = build_index_slug(key)
-    base_domain = "https://niftyindices.com"
+    base_domain = "https://www.niftyindices.com"
     csv_url = base_domain + "/IndexConstituent/" + slug
     headers = {"User-Agent": "Mozilla/5.0", "Referer": base_domain + "/"}
 
@@ -48,7 +57,7 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
         pass
 
     try:
-        nse_domain = "https://nseindia.com"
+        nse_domain = "https://www.nseindia.com"
         session = requests.Session()
         session.get(nse_domain, headers=headers, timeout=10)
         api_url = nse_domain + "/api/equity-stockIndices?index=" + requests.utils.quote(key)
@@ -80,9 +89,10 @@ def download_closes_in_chunks(yf_symbols: list[str], chunk_size: int = 250) -> p
         return pd.DataFrame()
     return pd.concat(frames, axis=1).loc[:, lambda df: ~df.columns.duplicated()]
 
-def find_all_close_supports(closes: pd.Series, lookback: int = 2500, swing_window: int = 20, tolerance_pct: float = 0.025) -> dict:
+def find_all_close_supports(closes: pd.Series, lookback: int, swing_window: int,
+                            tolerance_pct: float, floor_window: int) -> dict:
     s = closes.dropna().tail(lookback).reset_index(drop=True)
-    if len(s) < (swing_window * 2 + 10):
+    if len(s) < (swing_window * 2 + 6):
         return {"supports": [], "resistances": []}
 
     troughs, peaks = [], []
@@ -98,18 +108,11 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 2500, swing_windo
     if not any(abs(t[0] - abs_min) / abs_min <= tolerance_pct for t in troughs):
         troughs.append((abs_min, abs_min_idx))
 
-    # Exclude any historical trough that was broken by >5% AFTER its last touch
-    # (once broken, an old support becomes resistance, not support)
-    valid_troughs = []
-    for price, idx in troughs:
-        subsequent_closes = s.iloc[idx:]
-        if subsequent_closes.min() >= price * 0.95:
-            valid_troughs.append(price)
+    valid_troughs = [p for p, idx in troughs if s.iloc[idx:].min() >= p * 0.95]
 
-    # Always keep the 1-year (250-day) closing low as a structural floor
-    low_1y = float(s.tail(250).min())
-    if not any(abs(t - low_1y) / low_1y <= tolerance_pct for t in valid_troughs):
-        valid_troughs.append(low_1y)
+    recent_floor = float(s.tail(floor_window).min())
+    if not any(abs(t - recent_floor) / recent_floor <= tolerance_pct for t in valid_troughs):
+        valid_troughs.append(recent_floor)
 
     def cluster(levels):
         if not levels:
@@ -130,15 +133,12 @@ def find_all_close_supports(closes: pd.Series, lookback: int = 2500, swing_windo
 
     return {"supports": cluster(valid_troughs), "resistances": cluster([p[0] for p in peaks])}
 
-
-def evaluate_fundamentals(symbol: str) -> dict:
+def evaluate_fundamentals(symbol: str, cache: dict) -> dict:
+    if symbol in cache:
+        return cache[symbol]
     default_res = {
-        "strong_fundamentals": False,
-        "roe_pct": None,
-        "rev_growth_pct": None,
-        "profit_growth_pct": None,
-        "debt_to_equity": None,
-        "pe": None,
+        "strong_fundamentals": False, "roe_pct": None, "rev_growth_pct": None,
+        "profit_growth_pct": None, "debt_to_equity": None, "pe": None,
     }
     try:
         info = yf.Ticker(f"{symbol}.NS").info or {}
@@ -159,18 +159,60 @@ def evaluate_fundamentals(symbol: str) -> dict:
         growth_ok = (rev_g_pct is not None and rev_g_pct >= 10.0) and (earn_g_pct is None or earn_g_pct >= 10.0)
         debt_ok = True if "financial" in sector else (dte is None or dte <= 1.0)
 
-        return {
+        res = {
             "strong_fundamentals": bool(roe_ok and growth_ok and debt_ok),
-            "roe_pct": roe_pct,
-            "rev_growth_pct": rev_g_pct,
-            "profit_growth_pct": earn_g_pct,
-            "debt_to_equity": dte,
-            "pe": pe_val,
+            "roe_pct": roe_pct, "rev_growth_pct": rev_g_pct, "profit_growth_pct": earn_g_pct,
+            "debt_to_equity": dte, "pe": pe_val,
         }
+        cache[symbol] = res
+        return res
     except Exception:
+        cache[symbol] = default_res
         return default_res
 
-def scan_indices(index_names: list[str], near_pct: float = 0.03, breakdown_pct: float = 0.015, lookback: int = 2500) -> tuple[list[dict], int]:
+def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict,
+                     lookback: int, swing_window: int, tolerance_pct: float,
+                     near_pct: float, breakdown_pct: float, range_window: int,
+                     pullback_window: int, max_pullback_ratio: float) -> dict | None:
+    if len(series) < max(60, swing_window * 2 + 10):
+        return None
+    curr_close, prev_close = float(series.iloc[-1]), float(series.iloc[-2])
+
+    rng = series.tail(range_window)
+    low_r, high_r = float(rng.min()), float(rng.max())
+    if high_r <= low_r or ((curr_close - low_r) / (high_r - low_r)) > 0.35:
+        return None
+    if curr_close > float(series.tail(pullback_window).max()) * max_pullback_ratio:
+        return None
+
+    zones = find_all_close_supports(series, lookback, swing_window, tolerance_pct, range_window)
+    nearby = [z for z in zones["supports"] if z["low"] * (1 - breakdown_pct) <= curr_close <= z["high"] * (1 + near_pct)]
+    if not nearby:
+        return None
+
+    sup = sorted(nearby, key=lambda z: (-z["touches"], abs(curr_close - z["level"])))[0]
+    above_res = [z for z in zones["resistances"] if z["level"] > curr_close]
+    res = min(above_res, key=lambda x: x["level"]) if above_res else None
+    primary_idx = info_meta["indices"][0]
+    fund = evaluate_fundamentals(sym, fund_cache)
+
+    return {
+        "index": primary_idx,
+        "indices": info_meta["indices"],
+        "symbol": sym,
+        "close": round(curr_close, 2),
+        "support": sup["level"],
+        "touches": sup["touches"],
+        "dist_pct": round(((curr_close - sup["level"]) / sup["level"]) * 100, 2),
+        "resistance": res["level"] if res else None,
+        "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
+        "index_url": info_meta["urls"][primary_idx],
+        "screener_url": "https://www.screener.in" + "/company/" + sym + "/",
+        "strong_fundamentals": fund.get("strong_fundamentals", False),
+        **fund,
+    }
+
+def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], int]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
@@ -182,67 +224,52 @@ def scan_indices(index_names: list[str], near_pct: float = 0.03, breakdown_pct: 
                 meta[sym]["urls"][idx.upper()] = used_url
 
     closes_df = download_closes_in_chunks([f"{s}.NS" for s in meta], chunk_size=250)
-    hits = []
+    long_hits, short_hits, fund_cache = [], [], {}
+
     for sym in closes_df.columns:
         series = closes_df[sym].dropna()
-        if len(series) < 60:
-            continue
-        curr_close, prev_close = float(series.iloc[-1]), float(series.iloc[-2])
-        # 1. Must be in the lower 35% of its 1-year closing range (eliminates mid-range & rallying stocks)
-        recent_1y = series.tail(250)
-        low_1y, high_1y = float(recent_1y.min()), float(recent_1y.max())
-        if high_1y <= low_1y:
-            continue
-        range_pos = (curr_close - low_1y) / (high_1y - low_1y)
-        if range_pos > 0.35:
-            continue
+        lt = evaluate_horizon(
+            sym, series, meta[sym], fund_cache,
+            lookback=2500, swing_window=20, tolerance_pct=0.025,
+            near_pct=0.03, breakdown_pct=0.015, range_window=250,
+            pullback_window=125, max_pullback_ratio=0.90
+        )
+        if lt:
+            long_hits.append(lt)
 
-        # 2. Must be pulling back from its 6-month high (not surging upward into resistance)
-        high_6m = float(series.tail(125).max())
-        if curr_close > high_6m * 0.90:
-            continue
-            
-        zones = find_all_close_supports(series, lookback=lookback)
-        nearby = [z for z in zones["supports"] if z["low"] * (1 - breakdown_pct) <= curr_close <= z["high"] * (1 + near_pct)]
-        if not nearby:
-            continue
+        st = evaluate_horizon(
+            sym, series, meta[sym], fund_cache,
+            lookback=90, swing_window=5, tolerance_pct=0.015,
+            near_pct=0.02, breakdown_pct=0.01, range_window=65,
+            pullback_window=30, max_pullback_ratio=0.95
+        )
+        if st:
+            short_hits.append(st)
 
-        sup = sorted(nearby, key=lambda z: (-z["touches"], abs(curr_close - z["level"])))[0]
-        above_res = [z for z in zones["resistances"] if z["level"] > curr_close]
-        res = min(above_res, key=lambda x: x["level"]) if above_res else None
-        primary_idx = meta[sym]["indices"][0]
-        fund = evaluate_fundamentals(sym)
-        screener_base = "https://screener.in"
-
-        hits.append({
-            "index": primary_idx,
-            "indices": meta[sym]["indices"],
-            "symbol": sym,
-            "close": round(curr_close, 2),
-            "support": sup["level"],
-            "touches": sup["touches"],
-            "dist_pct": round(((curr_close - sup["level"]) / sup["level"]) * 100, 2),
-            "resistance": res["level"] if res else None,
-            "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
-            "index_url": meta[sym]["urls"][primary_idx],
-            "screener_url": screener_base + "/company/" + sym + "/",
-            "strong_fundamentals": fund.get("strong_fundamentals", False),
-            **fund,
-        })
-    return sorted(hits, key=lambda x: (-x["touches"], x["dist_pct"])), len(closes_df.columns)
+    long_sorted = sorted(long_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
+    short_sorted = sorted(short_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
+    return long_sorted, short_sorted, len(closes_df.columns)
 
 if __name__ == "__main__":
-    results, total_scanned = scan_indices(INDICES_TO_SCAN)
     ist = timezone(timedelta(hours=5, minutes=30))
+    now_ist = datetime.now(ist)
+    force_run = os.getenv("FORCE_RUN", "false").lower() == "true"
+
+    if not force_run and not is_nse_open_today(now_ist):
+        print(f"NSE closed on {now_ist.strftime('%d %b %Y')} (weekend/holiday). Skipping data.json update.")
+        sys.exit(0)
+
+    long_results, short_results, total_scanned = scan_indices(INDICES_TO_SCAN)
     payload = {
-        "updated_at": datetime.now(ist).strftime("%d %b %Y, %I:%M %p IST") + " (10Y Horizon)",
+        "updated_at": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
         "indices": INDICES_TO_SCAN,
         "scanned_count": total_scanned,
-        "count": len(results),
-        "strong_count": sum(1 for r in results if r.get("strong_fundamentals", False)),
-        "stocks": results,
+        "count": len(long_results),
+        "short_count": len(short_results),
+        "stocks": long_results,
+        "short_term_stocks": short_results,
     }
     os.makedirs("docs", exist_ok=True)
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
-    print(f"Scanned {total_scanned} unique stocks -> saved {len(results)} at support to docs/data.json")
+    print(f"Scanned {total_scanned} stocks -> Long-term: {len(long_results)}, Short-term: {len(short_results)}")
