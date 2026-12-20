@@ -47,6 +47,10 @@
     </div>
 
     <div class="controls">
+      <select id="horizonFilter">
+        <option value="LONG">Long Term (10Y Support)</option>
+        <option value="SHORT">Short Term (Swing / 90D)</option>
+      </select>
       <input type="text" id="search" placeholder="Search symbol (e.g. RECLTD)..." />
       <select id="indexFilter"><option value="ALL">All Indices</option></select>
       <select id="statusFilter">
@@ -85,13 +89,18 @@
   </div>
 
   <script>
-    let allStocks = [];
+    let rawData = { stocks: [], short_term_stocks: [], indices: [] };
     let currentTab = 'ALL';
     let currentPage = 1;
     const PAGE_SIZE = 15;
 
     function cleanIndexName(name) {
       return String(name || '').replace(/^NIFTY\s+/i, 'N-').trim();
+    }
+
+    function getActiveDataset() {
+      const horizon = document.getElementById('horizonFilter').value;
+      return horizon === 'SHORT' ? (rawData.short_term_stocks || []) : (rawData.stocks || []);
     }
 
     function setTab(tab) {
@@ -107,29 +116,37 @@
       render();
     }
 
-    async function loadData() {
-      const res = await fetch('./data.json?t=' + Date.now());
-      const data = await res.json();
-      allStocks = data.stocks || [];
-      const strongCount = allStocks.filter(s => s.strong_fundamentals).length;
-      const scannedText = data.scanned_count ? ` | Total Scanned: ${data.scanned_count}` : '';
+    function refreshSummaryAndDropdown() {
+      const activeStocks = getActiveDataset();
+      const strongCount = activeStocks.filter(s => s.strong_fundamentals).length;
+      const scannedText = rawData.scanned_count ? ` | Total Scanned: ${rawData.scanned_count}` : '';
 
       document.getElementById('meta').textContent =
-        `Last updated: ${data.updated_at} | Total at support: ${allStocks.length} | Strong fundamentals: ${strongCount}${scannedText}`;
-      document.getElementById('tabAll').textContent = `All Support Stocks (${allStocks.length})`;
+        `Last updated: ${rawData.updated_at} | Total at support: ${activeStocks.length} | Strong fundamentals: ${strongCount}${scannedText}`;
+      document.getElementById('tabAll').textContent = `All Support Stocks (${activeStocks.length})`;
       document.getElementById('tabBuy').textContent = `Strong fundamentals (${strongCount})`;
 
       const idxSelect = document.getElementById('indexFilter');
-      const indexList = data.indices || [...new Set(allStocks.flatMap(s => s.indices || [s.index]))];
+      const prevSelected = idxSelect.value;
+      idxSelect.innerHTML = '<option value="ALL">All Indices</option>';
+      const indexList = rawData.indices || [...new Set(activeStocks.flatMap(s => s.indices || [s.index]))];
 
       indexList.forEach(idx => {
-        const count = allStocks.filter(s => (s.indices || [s.index]).includes(idx)).length;
+        const count = activeStocks.filter(s => (s.indices || [s.index]).includes(idx)).length;
         const opt = document.createElement('option');
         opt.value = idx;
         opt.textContent = `${cleanIndexName(idx)} (${count})`;
         idxSelect.appendChild(opt);
       });
+      if ([...idxSelect.options].some(o => o.value === prevSelected)) {
+        idxSelect.value = prevSelected;
+      }
+    }
 
+    async function loadData() {
+      const res = await fetch('./data.json?t=' + Date.now());
+      rawData = await res.json();
+      refreshSummaryAndDropdown();
       render();
     }
 
@@ -138,11 +155,12 @@
     }
 
     function render() {
+      const activeStocks = getActiveDataset();
       const q = document.getElementById('search').value.trim().toUpperCase();
       const idx = document.getElementById('indexFilter').value;
       const st = document.getElementById('statusFilter').value;
 
-      const filtered = allStocks.filter(s =>
+      const filtered = activeStocks.filter(s =>
         (currentTab === 'ALL' || s.strong_fundamentals) &&
         (!q || s.symbol.includes(q)) &&
         (idx === 'ALL' || (s.indices || [s.index]).includes(idx)) &&
@@ -159,7 +177,7 @@
       document.getElementById('rows').innerHTML = pageItems.map(s => `
         <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
           <td><strong>${s.symbol}</strong></td>
-          <td><a class="screener-btn" href="${s.screener_url || ('https://screener.in' + s.symbol + '/')}" target="_blank" rel="noopener">Screener ↗</a></td>
+          <td><a class="screener-btn" href="${s.screener_url || ('https://www.screener.in' + '/company/' + s.symbol + '/')}" target="_blank" rel="noopener">Screener ↗</a></td>
           <td><a href="${s.index_url}" target="_blank" rel="noopener">${(s.indices || [s.index]).map(cleanIndexName).join(', ')}</a></td>
           <td>₹${s.close.toLocaleString('en-IN')}</td>
           <td>₹${s.support.toLocaleString('en-IN')}</td>
@@ -179,6 +197,11 @@
       document.getElementById('nextBtn').disabled = currentPage >= totalPages;
     }
 
+    document.getElementById('horizonFilter').addEventListener('change', () => {
+      currentPage = 1;
+      refreshSummaryAndDropdown();
+      render();
+    });
     document.getElementById('search').addEventListener('input', () => { currentPage = 1; render(); });
     document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; render(); });
     document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; render(); });
