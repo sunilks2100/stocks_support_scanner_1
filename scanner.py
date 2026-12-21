@@ -23,12 +23,31 @@ CUSTOM_SLUGS = {
 }
 
 def is_nse_open_today(ist_today) -> bool:
-    if ist_today.weekday() >= 5:
+    """Checks weekends and NSE's official trading holiday calendar (works 24/7, even pre-open)."""
+    if ist_today.weekday() >= 5:  # Saturday or Sunday
         return False
-    nifty = yf.download("^NSEI", period="5d", interval="1d", progress=False)
-    if nifty.empty:
-        return False
-    return pd.to_datetime(nifty.index[-1]).date() == ist_today.date()
+    try:
+        headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://nseindia.com"}
+        session = requests.Session()
+        session.get("https://nseindia.com", headers=headers, timeout=10)
+        url = "https://nseindia.com" + "/api/holiday-master?type=trading"
+        resp = session.get(url, headers=headers, timeout=15)
+        if resp.status_code == 200:
+            data = resp.json()
+            today_str = ist_today.strftime("%d-%b-%Y")  # e.g. '21-Dec-2026'
+            cm_holidays = {h.get("tradingDate", "").strip() for h in data.get("CM", [])}
+            if today_str in cm_holidays:
+                return False
+            return True
+    except Exception:
+        pass
+    # Fallback: if market is past 9:30 AM IST, verify today's ^NSEI bar exists
+    if ist_today.hour > 9 or (ist_today.hour == 9 and ist_today.minute >= 30):
+        nifty = yf.download("^NSEI", period="5d", interval="1d", progress=False)
+        if not nifty.empty:
+            return pd.to_datetime(nifty.index[-1]).date() == ist_today.date()
+    return True
+
 
 def build_index_slug(name: str) -> str:
     key = re.sub(r"\s+", " ", name.strip().upper())
