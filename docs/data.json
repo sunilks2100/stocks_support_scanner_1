@@ -1,5 +1,5 @@
 {
-  "updated_at": "21 Dec 2026, 09:07 AM IST",
+  "updated_at": "22 Dec 2026, 01:24 AM IST",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -20,7 +20,7 @@
     "NIFTY PSE"
   ],
   "scanned_count": 992,
-  "count": 184,
+  "count": 183,
   "short_count": 278,
   "stocks": [
     {
@@ -43,7 +43,7 @@
       "rev_growth_pct": 23.2,
       "profit_growth_pct": 26.3,
       "debt_to_equity": 2.31,
-      "pe": 17.1
+      "pe": 16.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -66,7 +66,7 @@
       "rev_growth_pct": 13.1,
       "profit_growth_pct": -30.7,
       "debt_to_equity": 0.17,
-      "pe": 30.8
+      "pe": 31.5
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -155,7 +155,7 @@
       "rev_growth_pct": 27.4,
       "profit_growth_pct": -7.0,
       "debt_to_equity": 0.02,
-      "pe": 13.8
+      "pe": 13.7
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -200,7 +200,7 @@
       "rev_growth_pct": 33.1,
       "profit_growth_pct": 18.0,
       "debt_to_equity": 0.01,
-      "pe": 44.9
+      "pe": 43.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -222,7 +222,7 @@
       "rev_growth_pct": 52.8,
       "profit_growth_pct": 196.8,
       "debt_to_equity": null,
-      "pe": 9.0
+      "pe": 8.8
     },
     {
       "index": "NIFTY 1000",
@@ -251,12 +251,12 @@
         "NIFTY 1000"
       ],
       "symbol": "JAICORPLTD",
-      "close": 81.25,
+      "close": 81.13,
       "support": 81.8,
       "touches": 3,
-      "dist_pct": -0.67,
+      "dist_pct": -0.82,
       "resistance": 87.85,
-      "status": "HOLDING_SUPPORT",
+      "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
       "screener_url": "https://www.screener.in/company/JAICORPLTD/",
       "strong_fundamentals": false,
@@ -264,7 +264,7 @@
       "rev_growth_pct": 21.9,
       "profit_growth_pct": 13.7,
       "debt_to_equity": 0.0,
-      "pe": 14.8
+      "pe": 14.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -287,7 +287,7 @@
       "rev_growth_pct": 6.6,
       "profit_growth_pct": 36.8,
       "debt_to_equity": 0.04,
-      "pe": 12.5
+      "pe": 12.3
     },
     {
       "index": "NIFTY 1000",
@@ -295,12 +295,12 @@
         "NIFTY 1000"
       ],
       "symbol": "SIRCA",
-      "close": 399.7,
+      "close": 398.0,
       "support": 397.07,
       "touches": 3,
-      "dist_pct": 0.66,
+      "dist_pct": 0.23,
       "resistance": 431.18,
-      "status": "HOLDING_SUPPORT",
+      "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
       "screener_url": "https://www.screener.in/company/SIRCA/",
       "strong_fundamentals": false,
@@ -308,7 +308,7 @@
       "rev_growth_pct": 22.1,
       "profit_growth_pct": 10.5,
       "debt_to_equity": 0.06,
-      "pe": 32.8
+      "pe": 32.7
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -330,7 +330,7 @@
       "rev_growth_pct": 25.5,
       "profit_growth_pct": 122.6,
       "debt_to_equity": 0.09,
-      "pe": 25.0
+      "pe": 25.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -352,7 +352,7 @@
       "rev_growth_pct": 16.8,
       "profit_growth_pct": -57.4,
       "debt_to_equity": 1.35,
-      "pe": 5.2
+      "pe": 5.3
     },
     {
       "index": "NIFTY 50",
@@ -375,7 +375,7 @@
       "rev_growth_pct": 26.7,
       "profit_growth_pct": -53.6,
       "debt_to_equity": 0.32,
-      "pe": 79.9
+      "pe": 77.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -398,7 +398,7 @@
       "rev_growth_pct": -0.5,
       "profit_growth_pct": 62.7,
       "debt_to_equity": 0.12,
-      "pe": 20.5
+      "pe": 20.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -421,7 +421,7 @@
       "rev_growth_pct": 10.0,
       "profit_growth_pct": -47.7,
       "debt_to_equity": 0.49,
-      "pe": 29.2
+      "pe": 28.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -445,7 +445,7 @@
       "rev_growth_pct": 13.3,
       "profit_growth_pct": 90.4,
       "debt_to_equity": 1.04,
-      "pe": 7.9
+      "pe": 7.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -468,7 +468,7 @@
       "rev_growth_pct": 26.0,
       "profit_growth_pct": -5.8,
       "debt_to_equity": 0.08,
-      "pe": 58.4
+      "pe": 57.4
     },
     {
       "index": "NIFTY 50",
@@ -516,7 +516,7 @@
       "rev_growth_pct": 7.5,
       "profit_growth_pct": 30.6,
       "debt_to_equity": 1.12,
-      "pe": 51.5
+      "pe": 51.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -539,7 +539,7 @@
       "rev_growth_pct": 15.5,
       "profit_growth_pct": -85.1,
       "debt_to_equity": 0.0,
-      "pe": 24.9
+      "pe": 24.5
     },
     {
       "index": "NIFTY 1000",
@@ -560,7 +560,7 @@
       "rev_growth_pct": 2.1,
       "profit_growth_pct": -10.6,
       "debt_to_equity": 0.0,
-      "pe": 26.1
+      "pe": 26.3
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -583,7 +583,7 @@
       "rev_growth_pct": 11.5,
       "profit_growth_pct": 4.0,
       "debt_to_equity": 0.26,
-      "pe": 44.9
+      "pe": 44.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -607,28 +607,7 @@
       "rev_growth_pct": 4.9,
       "profit_growth_pct": 8.5,
       "debt_to_equity": 0.13,
-      "pe": 24.4
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "GOCOLORS",
-      "close": 241.0,
-      "support": 240.5,
-      "touches": 2,
-      "dist_pct": 0.21,
-      "resistance": 353.3,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/GOCOLORS/",
-      "strong_fundamentals": false,
-      "roe_pct": 5.6,
-      "rev_growth_pct": -2.9,
-      "profit_growth_pct": -57.9,
-      "debt_to_equity": 0.74,
-      "pe": 32.0
+      "pe": 24.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -653,6 +632,27 @@
       "pe": null
     },
     {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "GOCOLORS",
+      "close": 241.3,
+      "support": 240.5,
+      "touches": 2,
+      "dist_pct": 0.33,
+      "resistance": 353.3,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/GOCOLORS/",
+      "strong_fundamentals": false,
+      "roe_pct": 5.6,
+      "rev_growth_pct": -2.9,
+      "profit_growth_pct": -57.9,
+      "debt_to_equity": 0.74,
+      "pe": 32.1
+    },
+    {
       "index": "NIFTY MIDCAP 150",
       "indices": [
         "NIFTY MIDCAP 150",
@@ -675,29 +675,7 @@
       "rev_growth_pct": 4.1,
       "profit_growth_pct": -1.6,
       "debt_to_equity": 0.2,
-      "pe": 7.9
-    },
-    {
-      "index": "NIFTY MICROCAP 250",
-      "indices": [
-        "NIFTY MICROCAP 250",
-        "NIFTY 1000"
-      ],
-      "symbol": "RATNAMANI",
-      "close": 2191.1,
-      "support": 2182.05,
-      "touches": 2,
-      "dist_pct": 0.41,
-      "resistance": 2370.2,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
-      "screener_url": "https://www.screener.in/company/RATNAMANI/",
-      "strong_fundamentals": false,
-      "roe_pct": 11.8,
-      "rev_growth_pct": 13.1,
-      "profit_growth_pct": -25.6,
-      "debt_to_equity": 0.08,
-      "pe": 38.9
+      "pe": 7.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -719,7 +697,29 @@
       "rev_growth_pct": 48.0,
       "profit_growth_pct": 41.0,
       "debt_to_equity": 0.23,
-      "pe": 19.3
+      "pe": 19.0
+    },
+    {
+      "index": "NIFTY MICROCAP 250",
+      "indices": [
+        "NIFTY MICROCAP 250",
+        "NIFTY 1000"
+      ],
+      "symbol": "RATNAMANI",
+      "close": 2209.9,
+      "support": 2182.05,
+      "touches": 2,
+      "dist_pct": 1.28,
+      "resistance": 2370.2,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
+      "screener_url": "https://www.screener.in/company/RATNAMANI/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.8,
+      "rev_growth_pct": 13.1,
+      "profit_growth_pct": -25.6,
+      "debt_to_equity": 0.08,
+      "pe": 38.7
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -742,7 +742,7 @@
       "rev_growth_pct": 4.0,
       "profit_growth_pct": -2.4,
       "debt_to_equity": 0.56,
-      "pe": 13.7
+      "pe": 14.1
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -765,7 +765,7 @@
       "rev_growth_pct": 23.9,
       "profit_growth_pct": -14.8,
       "debt_to_equity": 0.31,
-      "pe": 16.9
+      "pe": 15.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -810,7 +810,7 @@
       "rev_growth_pct": 5.4,
       "profit_growth_pct": null,
       "debt_to_equity": 0.01,
-      "pe": 7.8
+      "pe": 7.7
     },
     {
       "index": "NIFTY 1000",
@@ -823,7 +823,7 @@
       "touches": 2,
       "dist_pct": 1.88,
       "resistance": 5210.38,
-      "status": "HOLDING_SUPPORT",
+      "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
       "screener_url": "https://www.screener.in/company/ICRA/",
       "strong_fundamentals": false,
@@ -831,7 +831,7 @@
       "rev_growth_pct": 30.2,
       "profit_growth_pct": 9.1,
       "debt_to_equity": 0.01,
-      "pe": 21.6
+      "pe": 21.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -854,7 +854,7 @@
       "rev_growth_pct": -0.9,
       "profit_growth_pct": 17.3,
       "debt_to_equity": 0.03,
-      "pe": 22.1
+      "pe": 21.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -900,7 +900,7 @@
       "rev_growth_pct": 25.8,
       "profit_growth_pct": 28.7,
       "debt_to_equity": 2.63,
-      "pe": 15.6
+      "pe": 15.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -923,7 +923,28 @@
       "rev_growth_pct": 62.9,
       "profit_growth_pct": 181.7,
       "debt_to_equity": 3.82,
-      "pe": 12.1
+      "pe": 11.8
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "SWARAJENG",
+      "close": 3501.8,
+      "support": 3423.7,
+      "touches": 2,
+      "dist_pct": 2.28,
+      "resistance": 3704.77,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/SWARAJENG/",
+      "strong_fundamentals": true,
+      "roe_pct": 49.3,
+      "rev_growth_pct": 26.0,
+      "profit_growth_pct": 21.9,
+      "debt_to_equity": 0.01,
+      "pe": 19.8
     },
     {
       "index": "NIFTY 1000",
@@ -944,28 +965,7 @@
       "rev_growth_pct": 15.3,
       "profit_growth_pct": -38.7,
       "debt_to_equity": 0.28,
-      "pe": 21.8
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "SWARAJENG",
-      "close": 3509.9,
-      "support": 3423.7,
-      "touches": 2,
-      "dist_pct": 2.52,
-      "resistance": 3704.77,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/SWARAJENG/",
-      "strong_fundamentals": true,
-      "roe_pct": 49.3,
-      "rev_growth_pct": 26.0,
-      "profit_growth_pct": 21.9,
-      "debt_to_equity": 0.01,
-      "pe": 19.9
+      "pe": 21.3
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -991,27 +991,6 @@
       "pe": 21.7
     },
     {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "NOCIL",
-      "close": 132.51,
-      "support": 129.08,
-      "touches": 2,
-      "dist_pct": 2.66,
-      "resistance": 138.1,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/NOCIL/",
-      "strong_fundamentals": false,
-      "roe_pct": 4.4,
-      "rev_growth_pct": 33.2,
-      "profit_growth_pct": 97.3,
-      "debt_to_equity": 0.0,
-      "pe": 28.4
-    },
-    {
       "index": "NIFTY MIDCAP 150",
       "indices": [
         "NIFTY MIDCAP 150",
@@ -1032,7 +1011,28 @@
       "rev_growth_pct": 17.4,
       "profit_growth_pct": 5.8,
       "debt_to_equity": 4.14,
-      "pe": 20.2
+      "pe": 19.9
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "NOCIL",
+      "close": 132.73,
+      "support": 129.08,
+      "touches": 2,
+      "dist_pct": 2.83,
+      "resistance": 138.1,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/NOCIL/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.4,
+      "rev_growth_pct": 33.2,
+      "profit_growth_pct": 97.3,
+      "debt_to_equity": 0.0,
+      "pe": 27.3
     },
     {
       "index": "NIFTY 1000",
@@ -1053,7 +1053,7 @@
       "rev_growth_pct": 2.9,
       "profit_growth_pct": -5.1,
       "debt_to_equity": 0.02,
-      "pe": 18.9
+      "pe": 18.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1076,28 +1076,7 @@
       "rev_growth_pct": 57.9,
       "profit_growth_pct": -14.1,
       "debt_to_equity": 0.65,
-      "pe": 27.2
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "ORISSAMINE",
-      "close": 3249.3,
-      "support": 3142.75,
-      "touches": 2,
-      "dist_pct": 3.39,
-      "resistance": 3617.65,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/ORISSAMINE/",
-      "strong_fundamentals": false,
-      "roe_pct": null,
-      "rev_growth_pct": 47.9,
-      "profit_growth_pct": null,
-      "debt_to_equity": null,
-      "pe": 585.5
+      "pe": 26.9
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -1120,7 +1099,7 @@
       "rev_growth_pct": 17.6,
       "profit_growth_pct": 3.2,
       "debt_to_equity": null,
-      "pe": 6.5
+      "pe": 6.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1143,28 +1122,28 @@
       "rev_growth_pct": 10.5,
       "profit_growth_pct": 9.7,
       "debt_to_equity": 0.14,
-      "pe": 38.0
+      "pe": 37.8
     },
     {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
       ],
-      "symbol": "IPL",
-      "close": 110.91,
-      "support": 112.58,
+      "symbol": "JTEKTINDIA",
+      "close": 110.52,
+      "support": 112.07,
       "touches": 1,
-      "dist_pct": -1.48,
-      "resistance": 124.18,
-      "status": "FALLING_TO_SUPPORT",
+      "dist_pct": -1.38,
+      "resistance": 114.56,
+      "status": "HOLDING_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/IPL/",
+      "screener_url": "https://www.screener.in/company/JTEKTINDIA/",
       "strong_fundamentals": false,
-      "roe_pct": 9.4,
-      "rev_growth_pct": -21.2,
-      "profit_growth_pct": -41.6,
-      "debt_to_equity": 0.08,
-      "pe": 13.5
+      "roe_pct": 6.2,
+      "rev_growth_pct": 30.6,
+      "profit_growth_pct": -7.4,
+      "debt_to_equity": 0.35,
+      "pe": 43.2
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -1188,28 +1167,7 @@
       "rev_growth_pct": 26.0,
       "profit_growth_pct": -68.8,
       "debt_to_equity": 0.07,
-      "pe": 20.5
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "LGBBROSLTD",
-      "close": 1496.2,
-      "support": 1514.7,
-      "touches": 1,
-      "dist_pct": -1.22,
-      "resistance": 1500.7,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/LGBBROSLTD/",
-      "strong_fundamentals": false,
-      "roe_pct": 14.9,
-      "rev_growth_pct": 20.5,
-      "profit_growth_pct": 0.4,
-      "debt_to_equity": 0.13,
-      "pe": 15.0
+      "pe": 19.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1232,7 +1190,7 @@
       "rev_growth_pct": 19.0,
       "profit_growth_pct": -10.3,
       "debt_to_equity": 0.0,
-      "pe": 45.6
+      "pe": 44.5
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -1254,7 +1212,49 @@
       "rev_growth_pct": 6.2,
       "profit_growth_pct": 14.0,
       "debt_to_equity": null,
-      "pe": 6.9
+      "pe": 6.7
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "LGBBROSLTD",
+      "close": 1497.8,
+      "support": 1514.7,
+      "touches": 1,
+      "dist_pct": -1.12,
+      "resistance": 1500.7,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/LGBBROSLTD/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.9,
+      "rev_growth_pct": 20.5,
+      "profit_growth_pct": 0.4,
+      "debt_to_equity": 0.13,
+      "pe": 14.9
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "IPL",
+      "close": 111.46,
+      "support": 112.58,
+      "touches": 1,
+      "dist_pct": -0.99,
+      "resistance": 124.18,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/IPL/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.4,
+      "rev_growth_pct": -21.2,
+      "profit_growth_pct": -41.6,
+      "debt_to_equity": 0.08,
+      "pe": 13.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1277,7 +1277,7 @@
       "rev_growth_pct": 4.6,
       "profit_growth_pct": 6.8,
       "debt_to_equity": 0.21,
-      "pe": 43.4
+      "pe": 43.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -1299,7 +1299,7 @@
       "rev_growth_pct": 21.0,
       "profit_growth_pct": 72.7,
       "debt_to_equity": 0.09,
-      "pe": 28.4
+      "pe": 28.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -1321,7 +1321,7 @@
       "rev_growth_pct": 27.5,
       "profit_growth_pct": 125.1,
       "debt_to_equity": null,
-      "pe": 8.5
+      "pe": 8.3
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -1344,7 +1344,7 @@
       "rev_growth_pct": 13.2,
       "profit_growth_pct": 5.1,
       "debt_to_equity": 0.15,
-      "pe": 41.7
+      "pe": 41.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1367,7 +1367,7 @@
       "rev_growth_pct": 10.2,
       "profit_growth_pct": 4.5,
       "debt_to_equity": 1.01,
-      "pe": 9.5
+      "pe": 9.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -1389,7 +1389,7 @@
       "rev_growth_pct": 13.2,
       "profit_growth_pct": 65.7,
       "debt_to_equity": 0.04,
-      "pe": 22.5
+      "pe": 22.4
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -1411,28 +1411,7 @@
       "rev_growth_pct": 6.7,
       "profit_growth_pct": 14.8,
       "debt_to_equity": 0.11,
-      "pe": 11.1
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "JTEKTINDIA",
-      "close": 111.33,
-      "support": 112.07,
-      "touches": 1,
-      "dist_pct": -0.66,
-      "resistance": 114.56,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/JTEKTINDIA/",
-      "strong_fundamentals": false,
-      "roe_pct": 6.2,
-      "rev_growth_pct": 30.6,
-      "profit_growth_pct": -7.4,
-      "debt_to_equity": 0.35,
-      "pe": 43.3
+      "pe": 11.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1455,7 +1434,7 @@
       "rev_growth_pct": 6.5,
       "profit_growth_pct": 11.9,
       "debt_to_equity": 0.02,
-      "pe": 46.8
+      "pe": 44.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1501,28 +1480,7 @@
       "rev_growth_pct": 39.4,
       "profit_growth_pct": 37.7,
       "debt_to_equity": 0.25,
-      "pe": 11.1
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "SHK",
-      "close": 127.35,
-      "support": 128.07,
-      "touches": 1,
-      "dist_pct": -0.56,
-      "resistance": 137.88,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/SHK/",
-      "strong_fundamentals": false,
-      "roe_pct": 6.9,
-      "rev_growth_pct": 14.9,
-      "profit_growth_pct": 59.1,
-      "debt_to_equity": 0.82,
-      "pe": 18.8
+      "pe": 10.9
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -1545,7 +1503,7 @@
       "rev_growth_pct": 16.2,
       "profit_growth_pct": -21.3,
       "debt_to_equity": 0.01,
-      "pe": 20.0
+      "pe": 20.1
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -1569,7 +1527,7 @@
       "rev_growth_pct": 4.1,
       "profit_growth_pct": -37.7,
       "debt_to_equity": 0.04,
-      "pe": 20.9
+      "pe": 20.5
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -1591,7 +1549,7 @@
       "rev_growth_pct": 14.3,
       "profit_growth_pct": -31.6,
       "debt_to_equity": 0.24,
-      "pe": 162.3
+      "pe": 159.9
     },
     {
       "index": "NIFTY 1000",
@@ -1612,7 +1570,7 @@
       "rev_growth_pct": -18.1,
       "profit_growth_pct": null,
       "debt_to_equity": 0.53,
-      "pe": 360.3
+      "pe": 374.1
     },
     {
       "index": "NIFTY 1000",
@@ -1633,7 +1591,7 @@
       "rev_growth_pct": 32.5,
       "profit_growth_pct": 7.8,
       "debt_to_equity": 1.04,
-      "pe": 17.5
+      "pe": 17.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1656,7 +1614,7 @@
       "rev_growth_pct": -3.9,
       "profit_growth_pct": -91.7,
       "debt_to_equity": 0.02,
-      "pe": 23.7
+      "pe": 23.1
     },
     {
       "index": "NIFTY NEXT 50",
@@ -1679,7 +1637,7 @@
       "rev_growth_pct": 0.2,
       "profit_growth_pct": -89.1,
       "debt_to_equity": 0.01,
-      "pe": 30.3
+      "pe": 28.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -1703,7 +1661,7 @@
       "rev_growth_pct": 53.2,
       "profit_growth_pct": 60.0,
       "debt_to_equity": 1.92,
-      "pe": 104.0
+      "pe": 105.4
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -1727,7 +1685,7 @@
       "rev_growth_pct": 15.6,
       "profit_growth_pct": -18.7,
       "debt_to_equity": 0.22,
-      "pe": 17.5
+      "pe": 17.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1750,7 +1708,7 @@
       "rev_growth_pct": 16.5,
       "profit_growth_pct": 14.9,
       "debt_to_equity": 2.49,
-      "pe": 15.0
+      "pe": 14.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1773,7 +1731,7 @@
       "rev_growth_pct": -11.8,
       "profit_growth_pct": -60.7,
       "debt_to_equity": 0.89,
-      "pe": 90.2
+      "pe": 91.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1819,7 +1777,7 @@
       "rev_growth_pct": 39.1,
       "profit_growth_pct": null,
       "debt_to_equity": 0.43,
-      "pe": 220.6
+      "pe": 217.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1842,7 +1800,7 @@
       "rev_growth_pct": 108.9,
       "profit_growth_pct": 297.4,
       "debt_to_equity": 2.83,
-      "pe": 9.7
+      "pe": 9.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -1865,7 +1823,7 @@
       "rev_growth_pct": 8.2,
       "profit_growth_pct": null,
       "debt_to_equity": null,
-      "pe": 19.9
+      "pe": 19.5
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -1887,7 +1845,7 @@
       "rev_growth_pct": 14.2,
       "profit_growth_pct": 9.8,
       "debt_to_equity": 0.02,
-      "pe": 19.1
+      "pe": 19.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -1909,7 +1867,7 @@
       "rev_growth_pct": 11.2,
       "profit_growth_pct": 27.8,
       "debt_to_equity": 0.02,
-      "pe": 22.4
+      "pe": 22.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -1931,7 +1889,7 @@
       "rev_growth_pct": 12.0,
       "profit_growth_pct": -57.5,
       "debt_to_equity": 0.55,
-      "pe": 26.9
+      "pe": 26.3
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -1975,7 +1933,7 @@
       "rev_growth_pct": 15.2,
       "profit_growth_pct": null,
       "debt_to_equity": 3.9,
-      "pe": 129.0
+      "pe": 126.8
     },
     {
       "index": "NIFTY 1000",
@@ -1996,28 +1954,28 @@
       "rev_growth_pct": 90.0,
       "profit_growth_pct": -74.8,
       "debt_to_equity": 7.49,
-      "pe": 191.0
+      "pe": 198.8
     },
     {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
       ],
-      "symbol": "EPACK",
-      "close": 141.55,
-      "support": 141.55,
+      "symbol": "DECNGOLD",
+      "close": 148.43,
+      "support": 148.43,
       "touches": 1,
-      "dist_pct": 0.0,
-      "resistance": 207.25,
+      "dist_pct": -0.0,
+      "resistance": 192.98,
       "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/EPACK/",
+      "screener_url": "https://www.screener.in/company/DECNGOLD/",
       "strong_fundamentals": false,
-      "roe_pct": -1.1,
-      "rev_growth_pct": 106.0,
+      "roe_pct": null,
+      "rev_growth_pct": -6.8,
       "profit_growth_pct": null,
-      "debt_to_equity": 0.89,
-      "pe": 18.4
+      "debt_to_equity": 0.1,
+      "pe": null
     },
     {
       "index": "NIFTY 1000",
@@ -2038,7 +1996,28 @@
       "rev_growth_pct": 1.1,
       "profit_growth_pct": 5.2,
       "debt_to_equity": 0.35,
-      "pe": 7.0
+      "pe": 6.6
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "INDOTHAI",
+      "close": 23.32,
+      "support": 23.32,
+      "touches": 1,
+      "dist_pct": -0.0,
+      "resistance": 23.61,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/INDOTHAI/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.4,
+      "rev_growth_pct": -68.9,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.01,
+      "pe": 15.6
     },
     {
       "index": "NIFTY 1000",
@@ -2046,8 +2025,8 @@
         "NIFTY 1000"
       ],
       "symbol": "RHETAN",
-      "close": 11.32,
-      "support": 11.32,
+      "close": 11.73,
+      "support": 11.73,
       "touches": 1,
       "dist_pct": -0.0,
       "resistance": 25.05,
@@ -2059,7 +2038,7 @@
       "rev_growth_pct": -23.7,
       "profit_growth_pct": 0.0,
       "debt_to_equity": 0.26,
-      "pe": 66.6
+      "pe": 65.6
     },
     {
       "index": "NIFTY 1000",
@@ -2101,7 +2080,7 @@
       "rev_growth_pct": 606.2,
       "profit_growth_pct": null,
       "debt_to_equity": 0.99,
-      "pe": 9.9
+      "pe": 9.4
     },
     {
       "index": "NIFTY 1000",
@@ -2109,12 +2088,12 @@
         "NIFTY 1000"
       ],
       "symbol": "BAJAJELEC",
-      "close": 267.35,
+      "close": 267.4,
       "support": 267.3,
       "touches": 1,
-      "dist_pct": 0.02,
+      "dist_pct": 0.04,
       "resistance": 312.77,
-      "status": "FALLING_TO_SUPPORT",
+      "status": "HOLDING_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
       "screener_url": "https://www.screener.in/company/BAJAJELEC/",
       "strong_fundamentals": false,
@@ -2122,28 +2101,49 @@
       "rev_growth_pct": 1.5,
       "profit_growth_pct": 164.7,
       "debt_to_equity": 0.98,
-      "pe": 18.1
+      "pe": 17.8
     },
     {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
       ],
-      "symbol": "VIMTALABS",
-      "close": 445.0,
-      "support": 444.75,
+      "symbol": "KPEL",
+      "close": 156.45,
+      "support": 156.34,
       "touches": 1,
-      "dist_pct": 0.06,
-      "resistance": 510.52,
+      "dist_pct": 0.07,
+      "resistance": 212.12,
       "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/VIMTALABS/",
+      "screener_url": "https://www.screener.in/company/KPEL/",
       "strong_fundamentals": false,
-      "roe_pct": 17.7,
-      "rev_growth_pct": 10.0,
-      "profit_growth_pct": 2.9,
-      "debt_to_equity": 0.03,
-      "pe": 25.0
+      "roe_pct": 36.2,
+      "rev_growth_pct": 79.1,
+      "profit_growth_pct": -25.4,
+      "debt_to_equity": 0.88,
+      "pe": 6.1
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "SHK",
+      "close": 128.19,
+      "support": 128.07,
+      "touches": 1,
+      "dist_pct": 0.09,
+      "resistance": 137.88,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/SHK/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.9,
+      "rev_growth_pct": 14.9,
+      "profit_growth_pct": 59.1,
+      "debt_to_equity": 0.82,
+      "pe": 18.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -2165,7 +2165,7 @@
       "rev_growth_pct": 59.2,
       "profit_growth_pct": 29.7,
       "debt_to_equity": 0.91,
-      "pe": 18.4
+      "pe": 17.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -2187,7 +2187,28 @@
       "rev_growth_pct": -7.2,
       "profit_growth_pct": -2.4,
       "debt_to_equity": 0.23,
-      "pe": 7.1
+      "pe": 7.0
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "EPACK",
+      "close": 142.52,
+      "support": 142.32,
+      "touches": 1,
+      "dist_pct": 0.14,
+      "resistance": 207.25,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/EPACK/",
+      "strong_fundamentals": false,
+      "roe_pct": -1.1,
+      "rev_growth_pct": 106.0,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.89,
+      "pe": 18.3
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -2209,7 +2230,7 @@
       "rev_growth_pct": 48.7,
       "profit_growth_pct": -38.3,
       "debt_to_equity": 0.05,
-      "pe": 9.3
+      "pe": 9.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -2232,28 +2253,7 @@
       "rev_growth_pct": -39.0,
       "profit_growth_pct": null,
       "debt_to_equity": 0.59,
-      "pe": -11.9
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "BAJEL",
-      "close": 137.55,
-      "support": 137.27,
-      "touches": 1,
-      "dist_pct": 0.2,
-      "resistance": 170.75,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/BAJEL/",
-      "strong_fundamentals": false,
-      "roe_pct": 3.5,
-      "rev_growth_pct": -16.2,
-      "profit_growth_pct": 3.9,
-      "debt_to_equity": 0.55,
-      "pe": 66.4
+      "pe": -11.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -2276,7 +2276,7 @@
       "rev_growth_pct": 21.1,
       "profit_growth_pct": 11.7,
       "debt_to_equity": 1.72,
-      "pe": 44.0
+      "pe": 43.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -2298,7 +2298,28 @@
       "rev_growth_pct": 34.0,
       "profit_growth_pct": 77.5,
       "debt_to_equity": 1.11,
-      "pe": 7.5
+      "pe": 7.4
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "BAJEL",
+      "close": 137.59,
+      "support": 137.27,
+      "touches": 1,
+      "dist_pct": 0.23,
+      "resistance": 170.75,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/BAJEL/",
+      "strong_fundamentals": false,
+      "roe_pct": 3.5,
+      "rev_growth_pct": -16.2,
+      "profit_growth_pct": 3.9,
+      "debt_to_equity": 0.55,
+      "pe": 68.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -2344,7 +2365,7 @@
       "rev_growth_pct": 18.6,
       "profit_growth_pct": 18.4,
       "debt_to_equity": 1.54,
-      "pe": 8.1
+      "pe": 7.7
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -2367,7 +2388,7 @@
       "rev_growth_pct": 16.3,
       "profit_growth_pct": -23.1,
       "debt_to_equity": 0.02,
-      "pe": 26.6
+      "pe": 26.3
     },
     {
       "index": "NIFTY NEXT 50",
@@ -2390,7 +2411,28 @@
       "rev_growth_pct": 52.8,
       "profit_growth_pct": 42.5,
       "debt_to_equity": 0.02,
-      "pe": 35.6
+      "pe": 35.5
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "MANINFRA",
+      "close": 96.48,
+      "support": 96.09,
+      "touches": 1,
+      "dist_pct": 0.41,
+      "resistance": 99.05,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/MANINFRA/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.5,
+      "rev_growth_pct": 78.8,
+      "profit_growth_pct": 13.0,
+      "debt_to_equity": 0.02,
+      "pe": 18.0
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -2436,7 +2478,7 @@
       "rev_growth_pct": 51.3,
       "profit_growth_pct": 6725.0,
       "debt_to_equity": 0.05,
-      "pe": 59.2
+      "pe": 61.1
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -2459,7 +2501,7 @@
       "rev_growth_pct": -1.3,
       "profit_growth_pct": -26.0,
       "debt_to_equity": 0.83,
-      "pe": 22.2
+      "pe": 21.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -2503,7 +2545,7 @@
       "rev_growth_pct": 32.3,
       "profit_growth_pct": 14.9,
       "debt_to_equity": 0.31,
-      "pe": 13.2
+      "pe": 13.0
     },
     {
       "index": "NIFTY NEXT 50",
@@ -2527,7 +2569,7 @@
       "rev_growth_pct": -1.8,
       "profit_growth_pct": 5.1,
       "debt_to_equity": 5.31,
-      "pe": 3.9
+      "pe": 3.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -2550,7 +2592,7 @@
       "rev_growth_pct": 13.7,
       "profit_growth_pct": -39.3,
       "debt_to_equity": 0.08,
-      "pe": 43.8
+      "pe": 43.0
     },
     {
       "index": "NIFTY 50",
@@ -2574,28 +2616,7 @@
       "rev_growth_pct": 1.4,
       "profit_growth_pct": -0.0,
       "debt_to_equity": 0.09,
-      "pe": 14.7
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "BAJAJHIND",
-      "close": 16.76,
-      "support": 16.65,
-      "touches": 1,
-      "dist_pct": 0.66,
-      "resistance": 17.28,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/BAJAJHIND/",
-      "strong_fundamentals": false,
-      "roe_pct": 3.1,
-      "rev_growth_pct": -16.3,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.99,
-      "pe": 8.6
+      "pe": 14.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -2619,7 +2640,28 @@
       "rev_growth_pct": -12.9,
       "profit_growth_pct": -21.2,
       "debt_to_equity": 5.65,
-      "pe": 5.0
+      "pe": 4.9
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "BAJAJHIND",
+      "close": 16.77,
+      "support": 16.65,
+      "touches": 1,
+      "dist_pct": 0.72,
+      "resistance": 17.28,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/BAJAJHIND/",
+      "strong_fundamentals": false,
+      "roe_pct": 3.1,
+      "rev_growth_pct": -16.3,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.99,
+      "pe": 8.4
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -2643,7 +2685,7 @@
       "rev_growth_pct": 1.0,
       "profit_growth_pct": -6.8,
       "debt_to_equity": 0.08,
-      "pe": 25.1
+      "pe": 25.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -2670,27 +2712,6 @@
       "pe": null
     },
     {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "FISCHER",
-      "close": 20.97,
-      "support": 20.79,
-      "touches": 1,
-      "dist_pct": 0.87,
-      "resistance": 41.47,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/FISCHER/",
-      "strong_fundamentals": false,
-      "roe_pct": 4.0,
-      "rev_growth_pct": 24.5,
-      "profit_growth_pct": -95.3,
-      "debt_to_equity": 0.18,
-      "pe": 87.4
-    },
-    {
       "index": "NIFTY SMALLCAP 250",
       "indices": [
         "NIFTY SMALLCAP 250",
@@ -2711,7 +2732,7 @@
       "rev_growth_pct": 22.4,
       "profit_growth_pct": 0.6,
       "debt_to_equity": 0.0,
-      "pe": 29.5
+      "pe": 29.0
     },
     {
       "index": "NIFTY NEXT 50",
@@ -2742,6 +2763,27 @@
       "indices": [
         "NIFTY 1000"
       ],
+      "symbol": "FISCHER",
+      "close": 20.98,
+      "support": 20.79,
+      "touches": 1,
+      "dist_pct": 0.91,
+      "resistance": 41.47,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/FISCHER/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.0,
+      "rev_growth_pct": 24.5,
+      "profit_growth_pct": -95.3,
+      "debt_to_equity": 0.18,
+      "pe": 84.5
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
       "symbol": "VIKRAN",
       "close": 49.62,
       "support": 49.17,
@@ -2756,49 +2798,7 @@
       "rev_growth_pct": 20.2,
       "profit_growth_pct": -31.8,
       "debt_to_equity": 0.49,
-      "pe": 15.5
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "KPEL",
-      "close": 157.83,
-      "support": 156.34,
-      "touches": 1,
-      "dist_pct": 0.95,
-      "resistance": 212.12,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/KPEL/",
-      "strong_fundamentals": false,
-      "roe_pct": 36.2,
-      "rev_growth_pct": 79.1,
-      "profit_growth_pct": -25.4,
-      "debt_to_equity": 0.88,
-      "pe": 6.2
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "MANINFRA",
-      "close": 97.0,
-      "support": 96.09,
-      "touches": 1,
-      "dist_pct": 0.95,
-      "resistance": 99.05,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/MANINFRA/",
-      "strong_fundamentals": false,
-      "roe_pct": 9.5,
-      "rev_growth_pct": 78.8,
-      "profit_growth_pct": 13.0,
-      "debt_to_equity": 0.02,
-      "pe": 17.5
+      "pe": 15.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -2833,7 +2833,7 @@
       "touches": 1,
       "dist_pct": 1.02,
       "resistance": 108.05,
-      "status": "HOLDING_SUPPORT",
+      "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
       "screener_url": "https://www.screener.in/company/PRSMJOHNSN/",
       "strong_fundamentals": false,
@@ -2841,7 +2841,7 @@
       "rev_growth_pct": 0.7,
       "profit_growth_pct": 6716.7,
       "debt_to_equity": 0.47,
-      "pe": 28.6
+      "pe": 28.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -2863,7 +2863,7 @@
       "rev_growth_pct": 7.6,
       "profit_growth_pct": 54.0,
       "debt_to_equity": 1.52,
-      "pe": 11.3
+      "pe": 11.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -2909,28 +2909,7 @@
       "rev_growth_pct": 5.1,
       "profit_growth_pct": -80.0,
       "debt_to_equity": 0.23,
-      "pe": 20.8
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "DECNGOLD",
-      "close": 150.0,
-      "support": 148.43,
-      "touches": 1,
-      "dist_pct": 1.06,
-      "resistance": 192.98,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/DECNGOLD/",
-      "strong_fundamentals": false,
-      "roe_pct": null,
-      "rev_growth_pct": -6.8,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.1,
-      "pe": null
+      "pe": 19.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -2953,7 +2932,7 @@
       "rev_growth_pct": 34.9,
       "profit_growth_pct": 61.1,
       "debt_to_equity": 4.9,
-      "pe": 10.2
+      "pe": 10.0
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -2977,7 +2956,7 @@
       "rev_growth_pct": 11.4,
       "profit_growth_pct": -4.3,
       "debt_to_equity": 0.53,
-      "pe": 52.1
+      "pe": 52.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3000,7 +2979,7 @@
       "rev_growth_pct": 5.1,
       "profit_growth_pct": -63.6,
       "debt_to_equity": 0.37,
-      "pe": 67.7
+      "pe": 67.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -3022,7 +3001,28 @@
       "rev_growth_pct": 4.7,
       "profit_growth_pct": 92.7,
       "debt_to_equity": 0.07,
-      "pe": 12.7
+      "pe": 12.2
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "WELSPLSOL",
+      "close": 41.34,
+      "support": 40.87,
+      "touches": 1,
+      "dist_pct": 1.15,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/WELSPLSOL/",
+      "strong_fundamentals": false,
+      "roe_pct": 3.2,
+      "rev_growth_pct": 0.5,
+      "profit_growth_pct": null,
+      "debt_to_equity": null,
+      "pe": 195.2
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -3048,27 +3048,6 @@
       "pe": 45.8
     },
     {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "WELSPLSOL",
-      "close": 41.35,
-      "support": 40.87,
-      "touches": 1,
-      "dist_pct": 1.17,
-      "resistance": null,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/WELSPLSOL/",
-      "strong_fundamentals": false,
-      "roe_pct": 3.2,
-      "rev_growth_pct": 0.5,
-      "profit_growth_pct": null,
-      "debt_to_equity": null,
-      "pe": 196.9
-    },
-    {
       "index": "NIFTY MIDCAP 150",
       "indices": [
         "NIFTY MIDCAP 150",
@@ -3089,7 +3068,7 @@
       "rev_growth_pct": -9.1,
       "profit_growth_pct": -70.2,
       "debt_to_equity": 0.03,
-      "pe": 22.9
+      "pe": 22.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -3135,7 +3114,7 @@
       "rev_growth_pct": 32.6,
       "profit_growth_pct": 33.4,
       "debt_to_equity": 0.06,
-      "pe": 61.4
+      "pe": 59.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -3157,7 +3136,7 @@
       "rev_growth_pct": -15.6,
       "profit_growth_pct": -84.2,
       "debt_to_equity": 5.6,
-      "pe": 7.4
+      "pe": 7.3
     },
     {
       "index": "NIFTY 1000",
@@ -3178,7 +3157,7 @@
       "rev_growth_pct": 23.9,
       "profit_growth_pct": 6.1,
       "debt_to_equity": 0.16,
-      "pe": 5.7
+      "pe": 5.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3201,7 +3180,7 @@
       "rev_growth_pct": 1.5,
       "profit_growth_pct": -12.3,
       "debt_to_equity": 0.0,
-      "pe": 21.4
+      "pe": 21.2
     },
     {
       "index": "NIFTY NEXT 50",
@@ -3225,7 +3204,7 @@
       "rev_growth_pct": 41.8,
       "profit_growth_pct": 117.6,
       "debt_to_equity": 1.05,
-      "pe": 20.8
+      "pe": 20.3
     },
     {
       "index": "NIFTY NEXT 50",
@@ -3249,7 +3228,7 @@
       "rev_growth_pct": 18.5,
       "profit_growth_pct": -23.9,
       "debt_to_equity": 0.03,
-      "pe": 33.7
+      "pe": 33.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3272,7 +3251,49 @@
       "rev_growth_pct": 2.2,
       "profit_growth_pct": 346.4,
       "debt_to_equity": 0.16,
-      "pe": 66.6
+      "pe": 65.1
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "VIMTALABS",
+      "close": 451.0,
+      "support": 444.75,
+      "touches": 1,
+      "dist_pct": 1.41,
+      "resistance": 510.52,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/VIMTALABS/",
+      "strong_fundamentals": false,
+      "roe_pct": 17.7,
+      "rev_growth_pct": 10.0,
+      "profit_growth_pct": 2.9,
+      "debt_to_equity": 0.03,
+      "pe": 24.9
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "UTKARSHBNK",
+      "close": 10.37,
+      "support": 10.22,
+      "touches": 1,
+      "dist_pct": 1.47,
+      "resistance": 15.35,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/UTKARSHBNK/",
+      "strong_fundamentals": false,
+      "roe_pct": -26.3,
+      "rev_growth_pct": null,
+      "profit_growth_pct": null,
+      "debt_to_equity": null,
+      "pe": 6.4
     },
     {
       "index": "NIFTY 50",
@@ -3296,7 +3317,28 @@
       "rev_growth_pct": 11.5,
       "profit_growth_pct": 18.1,
       "debt_to_equity": 0.97,
-      "pe": 17.2
+      "pe": 17.0
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "RTNINDIA",
+      "close": 23.38,
+      "support": 23.04,
+      "touches": 1,
+      "dist_pct": 1.48,
+      "resistance": 26.3,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/RTNINDIA/",
+      "strong_fundamentals": false,
+      "roe_pct": -31.3,
+      "rev_growth_pct": -2.9,
+      "profit_growth_pct": null,
+      "debt_to_equity": 1.63,
+      "pe": null
     },
     {
       "index": "NIFTY 1000",
@@ -3317,7 +3359,7 @@
       "rev_growth_pct": 39.0,
       "profit_growth_pct": -4.6,
       "debt_to_equity": 0.66,
-      "pe": 69.8
+      "pe": 70.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3340,7 +3382,7 @@
       "rev_growth_pct": 32.4,
       "profit_growth_pct": 19.1,
       "debt_to_equity": 0.67,
-      "pe": 10.2
+      "pe": 10.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3363,28 +3405,7 @@
       "rev_growth_pct": 21.0,
       "profit_growth_pct": -13.1,
       "debt_to_equity": 0.03,
-      "pe": 19.1
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "INDOTHAI",
-      "close": 23.7,
-      "support": 23.32,
-      "touches": 1,
-      "dist_pct": 1.63,
-      "resistance": 25.14,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/INDOTHAI/",
-      "strong_fundamentals": false,
-      "roe_pct": 7.4,
-      "rev_growth_pct": -68.9,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.01,
-      "pe": 16.1
+      "pe": 18.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3407,7 +3428,7 @@
       "rev_growth_pct": 11.7,
       "profit_growth_pct": 2.0,
       "debt_to_equity": 0.03,
-      "pe": 20.5
+      "pe": 20.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3430,7 +3451,7 @@
       "rev_growth_pct": 14.1,
       "profit_growth_pct": null,
       "debt_to_equity": 0.33,
-      "pe": 49.2
+      "pe": 49.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -3453,7 +3474,7 @@
       "rev_growth_pct": 11.4,
       "profit_growth_pct": -44.5,
       "debt_to_equity": 1.88,
-      "pe": 78.3
+      "pe": 78.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -3475,7 +3496,7 @@
       "rev_growth_pct": 31.4,
       "profit_growth_pct": 804.8,
       "debt_to_equity": 1.05,
-      "pe": 7.7
+      "pe": 7.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3498,7 +3519,7 @@
       "rev_growth_pct": 9.6,
       "profit_growth_pct": 9.8,
       "debt_to_equity": 0.01,
-      "pe": 17.7
+      "pe": 17.3
     },
     {
       "index": "NIFTY 50",
@@ -3522,7 +3543,7 @@
       "rev_growth_pct": 34.0,
       "profit_growth_pct": null,
       "debt_to_equity": 0.78,
-      "pe": 6.8
+      "pe": 6.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3545,7 +3566,7 @@
       "rev_growth_pct": 1.9,
       "profit_growth_pct": -11.3,
       "debt_to_equity": 0.99,
-      "pe": 10.3
+      "pe": 10.2
     },
     {
       "index": "NIFTY 1000",
@@ -3566,28 +3587,28 @@
       "rev_growth_pct": 10.6,
       "profit_growth_pct": -43.9,
       "debt_to_equity": 0.0,
-      "pe": 20.2
+      "pe": 20.4
     },
     {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
       ],
-      "symbol": "UTKARSHBNK",
-      "close": 10.42,
-      "support": 10.22,
+      "symbol": "DREDGECORP",
+      "close": 753.05,
+      "support": 738.5,
       "touches": 1,
-      "dist_pct": 1.96,
-      "resistance": 15.35,
+      "dist_pct": 1.97,
+      "resistance": 813.15,
       "status": "HOLDING_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/UTKARSHBNK/",
+      "screener_url": "https://www.screener.in/company/DREDGECORP/",
       "strong_fundamentals": false,
-      "roe_pct": -26.3,
-      "rev_growth_pct": null,
+      "roe_pct": 6.7,
+      "rev_growth_pct": -0.2,
       "profit_growth_pct": null,
-      "debt_to_equity": null,
-      "pe": 6.5
+      "debt_to_equity": 0.98,
+      "pe": 22.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3610,7 +3631,7 @@
       "rev_growth_pct": 949.5,
       "profit_growth_pct": null,
       "debt_to_equity": 3.45,
-      "pe": 18.2
+      "pe": 17.2
     },
     {
       "index": "NIFTY 1000",
@@ -3618,12 +3639,12 @@
         "NIFTY 1000"
       ],
       "symbol": "MSPL",
-      "close": 30.2,
+      "close": 30.21,
       "support": 29.6,
       "touches": 1,
-      "dist_pct": 2.03,
+      "dist_pct": 2.06,
       "resistance": 32.55,
-      "status": "FALLING_TO_SUPPORT",
+      "status": "HOLDING_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
       "screener_url": "https://www.screener.in/company/MSPL/",
       "strong_fundamentals": false,
@@ -3631,7 +3652,28 @@
       "rev_growth_pct": 19.2,
       "profit_growth_pct": null,
       "debt_to_equity": 0.29,
-      "pe": 12.1
+      "pe": 12.0
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "NITCO",
+      "close": 69.74,
+      "support": 68.28,
+      "touches": 1,
+      "dist_pct": 2.14,
+      "resistance": 72.45,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/NITCO/",
+      "strong_fundamentals": false,
+      "roe_pct": -9.9,
+      "rev_growth_pct": 40.1,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.79,
+      "pe": null
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -3653,49 +3695,7 @@
       "rev_growth_pct": 13.2,
       "profit_growth_pct": 23.4,
       "debt_to_equity": 0.01,
-      "pe": 9.0
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "RTNINDIA",
-      "close": 23.55,
-      "support": 23.04,
-      "touches": 1,
-      "dist_pct": 2.21,
-      "resistance": 26.3,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/RTNINDIA/",
-      "strong_fundamentals": false,
-      "roe_pct": -31.3,
-      "rev_growth_pct": -2.9,
-      "profit_growth_pct": null,
-      "debt_to_equity": 1.63,
-      "pe": null
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "DREDGECORP",
-      "close": 755.0,
-      "support": 738.5,
-      "touches": 1,
-      "dist_pct": 2.23,
-      "resistance": 813.15,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/DREDGECORP/",
-      "strong_fundamentals": false,
-      "roe_pct": 6.7,
-      "rev_growth_pct": -0.2,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.98,
-      "pe": 23.3
+      "pe": 8.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -3717,7 +3717,7 @@
       "rev_growth_pct": 22.2,
       "profit_growth_pct": 87.7,
       "debt_to_equity": 0.24,
-      "pe": 9.0
+      "pe": 8.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -3740,7 +3740,7 @@
       "rev_growth_pct": 40.4,
       "profit_growth_pct": 59.3,
       "debt_to_equity": 0.01,
-      "pe": 32.9
+      "pe": 32.6
     },
     {
       "index": "NIFTY NEXT 50",
@@ -3764,7 +3764,7 @@
       "rev_growth_pct": -34.2,
       "profit_growth_pct": 103.9,
       "debt_to_equity": 1.34,
-      "pe": 7.9
+      "pe": 7.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -3786,7 +3786,7 @@
       "rev_growth_pct": 55.7,
       "profit_growth_pct": 42.1,
       "debt_to_equity": 0.03,
-      "pe": 54.1
+      "pe": 52.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3810,7 +3810,7 @@
       "rev_growth_pct": 21.0,
       "profit_growth_pct": -51.4,
       "debt_to_equity": 0.31,
-      "pe": 25.8
+      "pe": 25.3
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -3834,7 +3834,7 @@
       "rev_growth_pct": 10.4,
       "profit_growth_pct": 56.9,
       "debt_to_equity": null,
-      "pe": 8.6
+      "pe": 8.3
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -3879,7 +3879,7 @@
       "rev_growth_pct": 22.4,
       "profit_growth_pct": 48.8,
       "debt_to_equity": 0.75,
-      "pe": 16.2
+      "pe": 15.7
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -3901,7 +3901,7 @@
       "rev_growth_pct": 14.8,
       "profit_growth_pct": -11.8,
       "debt_to_equity": 0.59,
-      "pe": 31.3
+      "pe": 30.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -3924,7 +3924,7 @@
       "rev_growth_pct": 6.5,
       "profit_growth_pct": 91.3,
       "debt_to_equity": 0.94,
-      "pe": 17.4
+      "pe": 17.3
     },
     {
       "index": "NIFTY 1000",
@@ -3945,7 +3945,7 @@
       "rev_growth_pct": 9.3,
       "profit_growth_pct": 11.2,
       "debt_to_equity": 5.43,
-      "pe": 66.8
+      "pe": 67.0
     },
     {
       "index": "NIFTY 1000",
@@ -3988,7 +3988,7 @@
       "rev_growth_pct": 0.9,
       "profit_growth_pct": 20.0,
       "debt_to_equity": 0.11,
-      "pe": 130.0
+      "pe": 129.0
     },
     {
       "index": "NIFTY 1000",
@@ -4009,7 +4009,7 @@
       "rev_growth_pct": 8.7,
       "profit_growth_pct": 8.6,
       "debt_to_equity": 3.02,
-      "pe": 4.2
+      "pe": 4.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4031,7 +4031,7 @@
       "rev_growth_pct": 18.6,
       "profit_growth_pct": -38.5,
       "debt_to_equity": 0.34,
-      "pe": 28.6
+      "pe": 28.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4053,28 +4053,7 @@
       "rev_growth_pct": 60.3,
       "profit_growth_pct": null,
       "debt_to_equity": 2.86,
-      "pe": 15.8
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "NITCO",
-      "close": 70.25,
-      "support": 68.28,
-      "touches": 1,
-      "dist_pct": 2.89,
-      "resistance": 72.45,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/NITCO/",
-      "strong_fundamentals": false,
-      "roe_pct": -9.9,
-      "rev_growth_pct": 40.1,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.79,
-      "pe": null
+      "pe": 15.7
     },
     {
       "index": "NIFTY 50",
@@ -4099,7 +4078,7 @@
       "rev_growth_pct": 21.2,
       "profit_growth_pct": 38.6,
       "debt_to_equity": 1.26,
-      "pe": 10.8
+      "pe": 10.7
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -4122,7 +4101,7 @@
       "rev_growth_pct": 11.4,
       "profit_growth_pct": 34.4,
       "debt_to_equity": 0.82,
-      "pe": 37.6
+      "pe": 37.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -4145,7 +4124,7 @@
       "rev_growth_pct": 48.7,
       "profit_growth_pct": 459.4,
       "debt_to_equity": null,
-      "pe": 13.4
+      "pe": 13.2
     }
   ],
   "short_term_stocks": [
@@ -4170,7 +4149,7 @@
       "rev_growth_pct": 4.0,
       "profit_growth_pct": -2.4,
       "debt_to_equity": 0.56,
-      "pe": 13.7
+      "pe": 14.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4192,7 +4171,7 @@
       "rev_growth_pct": 21.0,
       "profit_growth_pct": 72.7,
       "debt_to_equity": 0.09,
-      "pe": 28.4
+      "pe": 28.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4258,7 +4237,7 @@
       "rev_growth_pct": -8.2,
       "profit_growth_pct": 9.1,
       "debt_to_equity": 0.43,
-      "pe": 41.8
+      "pe": 41.2
     },
     {
       "index": "NIFTY 1000",
@@ -4279,7 +4258,7 @@
       "rev_growth_pct": 3.8,
       "profit_growth_pct": 58.3,
       "debt_to_equity": 0.77,
-      "pe": 38.8
+      "pe": 37.7
     },
     {
       "index": "NIFTY 1000",
@@ -4300,28 +4279,7 @@
       "rev_growth_pct": 40.7,
       "profit_growth_pct": 127.3,
       "debt_to_equity": 2.89,
-      "pe": 52.8
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "RPGLIFE",
-      "close": 2540.0,
-      "support": 2523.23,
-      "touches": 3,
-      "dist_pct": 0.66,
-      "resistance": 2606.15,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/RPGLIFE/",
-      "strong_fundamentals": false,
-      "roe_pct": 15.6,
-      "rev_growth_pct": 16.5,
-      "profit_growth_pct": -23.4,
-      "debt_to_equity": 0.03,
-      "pe": 37.7
+      "pe": 52.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -4344,7 +4302,28 @@
       "rev_growth_pct": 14.1,
       "profit_growth_pct": null,
       "debt_to_equity": 0.33,
-      "pe": 49.2
+      "pe": 49.8
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "RPGLIFE",
+      "close": 2550.1,
+      "support": 2523.23,
+      "touches": 3,
+      "dist_pct": 1.06,
+      "resistance": 2606.15,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/RPGLIFE/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.6,
+      "rev_growth_pct": 16.5,
+      "profit_growth_pct": -23.4,
+      "debt_to_equity": 0.03,
+      "pe": 37.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4366,7 +4345,28 @@
       "rev_growth_pct": 5.4,
       "profit_growth_pct": null,
       "debt_to_equity": 0.01,
-      "pe": 7.8
+      "pe": 7.7
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "VENUSPIPES",
+      "close": 1741.6,
+      "support": 1711.67,
+      "touches": 3,
+      "dist_pct": 1.75,
+      "resistance": 1765.8,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/VENUSPIPES/",
+      "strong_fundamentals": false,
+      "roe_pct": 15.6,
+      "rev_growth_pct": 23.8,
+      "profit_growth_pct": -1.1,
+      "debt_to_equity": 0.53,
+      "pe": 36.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -4389,7 +4389,7 @@
       "rev_growth_pct": 22.5,
       "profit_growth_pct": 15.1,
       "debt_to_equity": 0.09,
-      "pe": 19.5
+      "pe": 19.7
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4411,7 +4411,7 @@
       "rev_growth_pct": 10.7,
       "profit_growth_pct": 10.9,
       "debt_to_equity": 0.34,
-      "pe": 10.2
+      "pe": 10.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -4434,7 +4434,7 @@
       "rev_growth_pct": 18.5,
       "profit_growth_pct": -44.9,
       "debt_to_equity": 0.08,
-      "pe": 16.3
+      "pe": 16.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4459,27 +4459,6 @@
       "pe": 23.4
     },
     {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "SIS",
-      "close": 355.85,
-      "support": 359.8,
-      "touches": 2,
-      "dist_pct": -1.1,
-      "resistance": 375.05,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/SIS/",
-      "strong_fundamentals": false,
-      "roe_pct": 6.8,
-      "rev_growth_pct": 28.1,
-      "profit_growth_pct": 37.7,
-      "debt_to_equity": 0.76,
-      "pe": 28.8
-    },
-    {
       "index": "NIFTY MIDCAP 150",
       "indices": [
         "NIFTY MIDCAP 150",
@@ -4500,7 +4479,7 @@
       "rev_growth_pct": 13.2,
       "profit_growth_pct": 5.1,
       "debt_to_equity": 0.15,
-      "pe": 41.7
+      "pe": 41.3
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -4523,7 +4502,7 @@
       "rev_growth_pct": 16.2,
       "profit_growth_pct": -21.3,
       "debt_to_equity": 0.01,
-      "pe": 20.0
+      "pe": 20.1
     },
     {
       "index": "NIFTY 50",
@@ -4547,7 +4526,7 @@
       "rev_growth_pct": 34.0,
       "profit_growth_pct": null,
       "debt_to_equity": 0.78,
-      "pe": 6.8
+      "pe": 6.7
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4569,7 +4548,7 @@
       "rev_growth_pct": 6.7,
       "profit_growth_pct": 14.8,
       "debt_to_equity": 0.11,
-      "pe": 11.1
+      "pe": 11.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -4592,7 +4571,7 @@
       "rev_growth_pct": 52.5,
       "profit_growth_pct": 12.4,
       "debt_to_equity": 0.39,
-      "pe": 59.8
+      "pe": 60.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4614,7 +4593,7 @@
       "rev_growth_pct": 12.0,
       "profit_growth_pct": -57.5,
       "debt_to_equity": 0.55,
-      "pe": 26.9
+      "pe": 26.3
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4636,7 +4615,7 @@
       "rev_growth_pct": 77.5,
       "profit_growth_pct": 99.2,
       "debt_to_equity": 0.05,
-      "pe": 23.7
+      "pe": 23.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -4659,7 +4638,7 @@
       "rev_growth_pct": 6.5,
       "profit_growth_pct": 11.9,
       "debt_to_equity": 0.02,
-      "pe": 46.8
+      "pe": 44.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -4682,7 +4661,7 @@
       "rev_growth_pct": 38.5,
       "profit_growth_pct": 28.9,
       "debt_to_equity": 0.05,
-      "pe": 33.6
+      "pe": 34.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -4705,7 +4684,7 @@
       "rev_growth_pct": 1.9,
       "profit_growth_pct": -11.3,
       "debt_to_equity": 0.99,
-      "pe": 10.3
+      "pe": 10.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4727,7 +4706,7 @@
       "rev_growth_pct": 13.2,
       "profit_growth_pct": 65.7,
       "debt_to_equity": 0.04,
-      "pe": 22.5
+      "pe": 22.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -4750,7 +4729,7 @@
       "rev_growth_pct": -0.5,
       "profit_growth_pct": 62.7,
       "debt_to_equity": 0.12,
-      "pe": 20.5
+      "pe": 20.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4772,7 +4751,7 @@
       "rev_growth_pct": 48.7,
       "profit_growth_pct": -38.3,
       "debt_to_equity": 0.05,
-      "pe": 9.3
+      "pe": 9.1
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -4795,7 +4774,7 @@
       "rev_growth_pct": 16.3,
       "profit_growth_pct": -23.1,
       "debt_to_equity": 0.02,
-      "pe": 26.6
+      "pe": 26.3
     },
     {
       "index": "NIFTY NEXT 50",
@@ -4819,28 +4798,7 @@
       "rev_growth_pct": -1.8,
       "profit_growth_pct": 5.1,
       "debt_to_equity": 5.31,
-      "pe": 3.9
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "RML",
-      "close": 1102.5,
-      "support": 1104.25,
-      "touches": 2,
-      "dist_pct": -0.16,
-      "resistance": 1167.65,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/RML/",
-      "strong_fundamentals": false,
-      "roe_pct": 48.7,
-      "rev_growth_pct": 34.6,
-      "profit_growth_pct": 1421.2,
-      "debt_to_equity": 1.16,
-      "pe": 7.3
+      "pe": 3.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -4863,7 +4821,7 @@
       "rev_growth_pct": 26.0,
       "profit_growth_pct": -5.8,
       "debt_to_equity": 0.08,
-      "pe": 58.4
+      "pe": 57.4
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4885,7 +4843,7 @@
       "rev_growth_pct": 22.4,
       "profit_growth_pct": 48.8,
       "debt_to_equity": 0.75,
-      "pe": 16.2
+      "pe": 15.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -4908,7 +4866,7 @@
       "rev_growth_pct": 7.5,
       "profit_growth_pct": 30.6,
       "debt_to_equity": 1.12,
-      "pe": 51.5
+      "pe": 51.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4930,7 +4888,7 @@
       "rev_growth_pct": 4.7,
       "profit_growth_pct": 92.7,
       "debt_to_equity": 0.07,
-      "pe": 12.7
+      "pe": 12.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -4952,7 +4910,7 @@
       "rev_growth_pct": 54.7,
       "profit_growth_pct": 410.0,
       "debt_to_equity": 0.34,
-      "pe": 32.5
+      "pe": 31.6
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -4976,7 +4934,28 @@
       "rev_growth_pct": -12.9,
       "profit_growth_pct": -21.2,
       "debt_to_equity": 5.65,
-      "pe": 5.0
+      "pe": 4.9
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "RML",
+      "close": 1105.9,
+      "support": 1104.25,
+      "touches": 2,
+      "dist_pct": 0.15,
+      "resistance": 1167.65,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/RML/",
+      "strong_fundamentals": false,
+      "roe_pct": 48.7,
+      "rev_growth_pct": 34.6,
+      "profit_growth_pct": 1421.2,
+      "debt_to_equity": 1.16,
+      "pe": 7.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -4999,7 +4978,7 @@
       "rev_growth_pct": 5.6,
       "profit_growth_pct": -68.9,
       "debt_to_equity": 0.34,
-      "pe": 27.1
+      "pe": 27.2
     },
     {
       "index": "NIFTY 1000",
@@ -5020,7 +4999,7 @@
       "rev_growth_pct": 64.4,
       "profit_growth_pct": 56.1,
       "debt_to_equity": 0.24,
-      "pe": 24.3
+      "pe": 24.4
     },
     {
       "index": "NIFTY NEXT 50",
@@ -5043,7 +5022,7 @@
       "rev_growth_pct": 52.8,
       "profit_growth_pct": 42.5,
       "debt_to_equity": 0.02,
-      "pe": 35.6
+      "pe": 35.5
     },
     {
       "index": "NIFTY 1000",
@@ -5051,12 +5030,12 @@
         "NIFTY 1000"
       ],
       "symbol": "WELSPLSOL",
-      "close": 41.35,
+      "close": 41.34,
       "support": 41.12,
       "touches": 2,
-      "dist_pct": 0.56,
+      "dist_pct": 0.54,
       "resistance": 45.32,
-      "status": "HOLDING_SUPPORT",
+      "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
       "screener_url": "https://www.screener.in/company/WELSPLSOL/",
       "strong_fundamentals": false,
@@ -5064,7 +5043,7 @@
       "rev_growth_pct": 0.5,
       "profit_growth_pct": null,
       "debt_to_equity": null,
-      "pe": 196.9
+      "pe": 195.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -5086,7 +5065,7 @@
       "rev_growth_pct": 25.5,
       "profit_growth_pct": 122.6,
       "debt_to_equity": 0.09,
-      "pe": 25.0
+      "pe": 25.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -5133,7 +5112,7 @@
       "rev_growth_pct": 4.1,
       "profit_growth_pct": -1.6,
       "debt_to_equity": 0.2,
-      "pe": 7.9
+      "pe": 7.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -5155,7 +5134,7 @@
       "rev_growth_pct": 17.1,
       "profit_growth_pct": 2.5,
       "debt_to_equity": 0.55,
-      "pe": 14.1
+      "pe": 13.9
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -5248,7 +5227,7 @@
       "rev_growth_pct": 11.4,
       "profit_growth_pct": -4.3,
       "debt_to_equity": 0.53,
-      "pe": 52.1
+      "pe": 52.4
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -5270,7 +5249,7 @@
       "rev_growth_pct": 7.5,
       "profit_growth_pct": null,
       "debt_to_equity": 0.79,
-      "pe": 18.0
+      "pe": 17.8
     },
     {
       "index": "NIFTY 1000",
@@ -5313,7 +5292,7 @@
       "rev_growth_pct": 60.0,
       "profit_growth_pct": -15.1,
       "debt_to_equity": 0.53,
-      "pe": 16.5
+      "pe": 16.3
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -5335,7 +5314,7 @@
       "rev_growth_pct": 10.9,
       "profit_growth_pct": 26.5,
       "debt_to_equity": 0.43,
-      "pe": 18.0
+      "pe": 17.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -5358,7 +5337,7 @@
       "rev_growth_pct": 11.7,
       "profit_growth_pct": 2.0,
       "debt_to_equity": 0.03,
-      "pe": 20.5
+      "pe": 20.1
     },
     {
       "index": "NIFTY 1000",
@@ -5379,7 +5358,7 @@
       "rev_growth_pct": 16.4,
       "profit_growth_pct": 38.8,
       "debt_to_equity": 0.02,
-      "pe": 16.0
+      "pe": 16.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -5401,7 +5380,7 @@
       "rev_growth_pct": 11.5,
       "profit_growth_pct": null,
       "debt_to_equity": 0.0,
-      "pe": 14.2
+      "pe": 14.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -5424,49 +5403,7 @@
       "rev_growth_pct": 17.9,
       "profit_growth_pct": 15.4,
       "debt_to_equity": 0.0,
-      "pe": 23.4
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "INTERARCH",
-      "close": 298.2,
-      "support": 293.66,
-      "touches": 2,
-      "dist_pct": 1.55,
-      "resistance": 319.35,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/INTERARCH/",
-      "strong_fundamentals": false,
-      "roe_pct": 15.4,
-      "rev_growth_pct": 2.9,
-      "profit_growth_pct": -5.1,
-      "debt_to_equity": 0.02,
-      "pe": 18.9
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "APCOTEXIND",
-      "close": 485.0,
-      "support": 477.15,
-      "touches": 2,
-      "dist_pct": 1.65,
-      "resistance": 496.65,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/APCOTEXIND/",
-      "strong_fundamentals": true,
-      "roe_pct": 26.4,
-      "rev_growth_pct": 48.2,
-      "profit_growth_pct": 37.7,
-      "debt_to_equity": 0.2,
-      "pe": 15.0
+      "pe": 23.1
     },
     {
       "index": "NIFTY 50",
@@ -5490,7 +5427,7 @@
       "rev_growth_pct": 11.5,
       "profit_growth_pct": 18.1,
       "debt_to_equity": 0.97,
-      "pe": 17.2
+      "pe": 17.0
     },
     {
       "index": "NIFTY 1000",
@@ -5511,49 +5448,7 @@
       "rev_growth_pct": 264.1,
       "profit_growth_pct": 395.8,
       "debt_to_equity": 0.99,
-      "pe": 83.4
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "SHK",
-      "close": 127.35,
-      "support": 124.95,
-      "touches": 2,
-      "dist_pct": 1.92,
-      "resistance": 132.6,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/SHK/",
-      "strong_fundamentals": false,
-      "roe_pct": 6.9,
-      "rev_growth_pct": 14.9,
-      "profit_growth_pct": 59.1,
-      "debt_to_equity": 0.82,
-      "pe": 18.8
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "MSPL",
-      "close": 30.2,
-      "support": 29.61,
-      "touches": 2,
-      "dist_pct": 1.99,
-      "resistance": 31.78,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/MSPL/",
-      "strong_fundamentals": false,
-      "roe_pct": 14.7,
-      "rev_growth_pct": 19.2,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.29,
-      "pe": 12.1
+      "pe": 81.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -5576,7 +5471,7 @@
       "rev_growth_pct": 10.5,
       "profit_growth_pct": 9.7,
       "debt_to_equity": 0.14,
-      "pe": 38.0
+      "pe": 37.8
     },
     {
       "index": "NIFTY 1000",
@@ -5584,10 +5479,10 @@
         "NIFTY 1000"
       ],
       "symbol": "CARYSIL",
-      "close": 871.1,
+      "close": 871.35,
       "support": 852.5,
       "touches": 2,
-      "dist_pct": 2.18,
+      "dist_pct": 2.21,
       "resistance": 963.8,
       "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
@@ -5597,7 +5492,7 @@
       "rev_growth_pct": 14.6,
       "profit_growth_pct": 4.3,
       "debt_to_equity": 0.4,
-      "pe": 22.5
+      "pe": 22.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -5620,7 +5515,28 @@
       "rev_growth_pct": -28.7,
       "profit_growth_pct": -50.2,
       "debt_to_equity": 0.02,
-      "pe": 34.8
+      "pe": 34.5
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "IPL",
+      "close": 111.46,
+      "support": 112.58,
+      "touches": 1,
+      "dist_pct": -0.99,
+      "resistance": 116.99,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/IPL/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.4,
+      "rev_growth_pct": -21.2,
+      "profit_growth_pct": -41.6,
+      "debt_to_equity": 0.08,
+      "pe": 13.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -5643,28 +5559,7 @@
       "rev_growth_pct": 4.6,
       "profit_growth_pct": 6.8,
       "debt_to_equity": 0.21,
-      "pe": 43.4
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "NOCIL",
-      "close": 132.51,
-      "support": 133.8,
-      "touches": 1,
-      "dist_pct": -0.96,
-      "resistance": 140.11,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/NOCIL/",
-      "strong_fundamentals": false,
-      "roe_pct": 4.4,
-      "rev_growth_pct": 33.2,
-      "profit_growth_pct": 97.3,
-      "debt_to_equity": 0.0,
-      "pe": 28.4
+      "pe": 43.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -5686,7 +5581,7 @@
       "rev_growth_pct": 27.5,
       "profit_growth_pct": 125.1,
       "debt_to_equity": null,
-      "pe": 8.5
+      "pe": 8.3
     },
     {
       "index": "NIFTY NEXT 50",
@@ -5710,7 +5605,7 @@
       "rev_growth_pct": -34.2,
       "profit_growth_pct": 103.9,
       "debt_to_equity": 1.34,
-      "pe": 7.9
+      "pe": 7.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -5732,7 +5627,7 @@
       "rev_growth_pct": 23.2,
       "profit_growth_pct": 26.3,
       "debt_to_equity": 2.31,
-      "pe": 17.1
+      "pe": 16.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -5755,7 +5650,7 @@
       "rev_growth_pct": 44.3,
       "profit_growth_pct": 103.4,
       "debt_to_equity": 4.9,
-      "pe": 9.0
+      "pe": 7.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -5777,7 +5672,7 @@
       "rev_growth_pct": 41.9,
       "profit_growth_pct": 39.6,
       "debt_to_equity": 0.39,
-      "pe": 38.1
+      "pe": 38.3
     },
     {
       "index": "NIFTY NEXT 50",
@@ -5803,6 +5698,27 @@
       "pe": 8.1
     },
     {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "NOCIL",
+      "close": 132.73,
+      "support": 133.8,
+      "touches": 1,
+      "dist_pct": -0.8,
+      "resistance": 140.11,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/NOCIL/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.4,
+      "rev_growth_pct": 33.2,
+      "profit_growth_pct": 97.3,
+      "debt_to_equity": 0.0,
+      "pe": 27.3
+    },
+    {
       "index": "NIFTY SMALLCAP 250",
       "indices": [
         "NIFTY SMALLCAP 250",
@@ -5823,49 +5739,7 @@
       "rev_growth_pct": 48.7,
       "profit_growth_pct": 459.4,
       "debt_to_equity": null,
-      "pe": 13.4
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "MAHLOG",
-      "close": 348.05,
-      "support": 350.45,
-      "touches": 1,
-      "dist_pct": -0.68,
-      "resistance": 369.2,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/MAHLOG/",
-      "strong_fundamentals": false,
-      "roe_pct": 7.1,
-      "rev_growth_pct": 24.3,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.58,
-      "pe": 46.6
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "GOCOLORS",
-      "close": 241.0,
-      "support": 242.6,
-      "touches": 1,
-      "dist_pct": -0.66,
-      "resistance": 282.96,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/GOCOLORS/",
-      "strong_fundamentals": false,
-      "roe_pct": 5.6,
-      "rev_growth_pct": -2.9,
-      "profit_growth_pct": -57.9,
-      "debt_to_equity": 0.74,
-      "pe": 32.0
+      "pe": 13.2
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -5888,7 +5762,7 @@
       "rev_growth_pct": 21.5,
       "profit_growth_pct": 74.9,
       "debt_to_equity": 2.79,
-      "pe": 20.4
+      "pe": 20.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -5911,7 +5785,28 @@
       "rev_growth_pct": -7.4,
       "profit_growth_pct": -31.3,
       "debt_to_equity": null,
-      "pe": 9.6
+      "pe": 9.4
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "MAHLOG",
+      "close": 348.3,
+      "support": 350.45,
+      "touches": 1,
+      "dist_pct": -0.61,
+      "resistance": 369.2,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/MAHLOG/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.1,
+      "rev_growth_pct": 24.3,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.58,
+      "pe": 45.6
     },
     {
       "index": "NIFTY NEXT 50",
@@ -5935,7 +5830,7 @@
       "rev_growth_pct": 41.8,
       "profit_growth_pct": 117.6,
       "debt_to_equity": 1.05,
-      "pe": 20.8
+      "pe": 20.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -5958,7 +5853,7 @@
       "rev_growth_pct": 39.4,
       "profit_growth_pct": 37.7,
       "debt_to_equity": 0.25,
-      "pe": 11.1
+      "pe": 10.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -5980,49 +5875,28 @@
       "rev_growth_pct": 30.5,
       "profit_growth_pct": 14.2,
       "debt_to_equity": 0.19,
-      "pe": 33.3
+      "pe": 33.4
     },
     {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
       ],
-      "symbol": "EPACK",
-      "close": 141.55,
-      "support": 142.32,
+      "symbol": "GOCOLORS",
+      "close": 241.3,
+      "support": 242.6,
       "touches": 1,
       "dist_pct": -0.54,
-      "resistance": 149.21,
+      "resistance": 282.96,
       "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/EPACK/",
+      "screener_url": "https://www.screener.in/company/GOCOLORS/",
       "strong_fundamentals": false,
-      "roe_pct": -1.1,
-      "rev_growth_pct": 106.0,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.89,
-      "pe": 18.4
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "SOTL",
-      "close": 550.0,
-      "support": 553.0,
-      "touches": 1,
-      "dist_pct": -0.54,
-      "resistance": 610.2,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/SOTL/",
-      "strong_fundamentals": true,
-      "roe_pct": 29.2,
-      "rev_growth_pct": 58.9,
-      "profit_growth_pct": 422.0,
-      "debt_to_equity": 0.0,
-      "pe": 6.6
+      "roe_pct": 5.6,
+      "rev_growth_pct": -2.9,
+      "profit_growth_pct": -57.9,
+      "debt_to_equity": 0.74,
+      "pe": 32.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6044,7 +5918,28 @@
       "rev_growth_pct": 27.4,
       "profit_growth_pct": -7.0,
       "debt_to_equity": 0.02,
-      "pe": 13.8
+      "pe": 13.7
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "SOTL",
+      "close": 550.3,
+      "support": 553.0,
+      "touches": 1,
+      "dist_pct": -0.49,
+      "resistance": 610.2,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/SOTL/",
+      "strong_fundamentals": true,
+      "roe_pct": 29.2,
+      "rev_growth_pct": 58.9,
+      "profit_growth_pct": 422.0,
+      "debt_to_equity": 0.0,
+      "pe": 6.5
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -6068,7 +5963,7 @@
       "rev_growth_pct": 4.1,
       "profit_growth_pct": -37.7,
       "debt_to_equity": 0.04,
-      "pe": 20.9
+      "pe": 20.5
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6090,7 +5985,7 @@
       "rev_growth_pct": 14.3,
       "profit_growth_pct": -31.6,
       "debt_to_equity": 0.24,
-      "pe": 162.3
+      "pe": 159.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6112,7 +6007,7 @@
       "rev_growth_pct": -34.7,
       "profit_growth_pct": -88.0,
       "debt_to_equity": 0.09,
-      "pe": 65.0
+      "pe": 64.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6135,7 +6030,7 @@
       "rev_growth_pct": 9.6,
       "profit_growth_pct": 9.8,
       "debt_to_equity": 0.01,
-      "pe": 17.7
+      "pe": 17.3
     },
     {
       "index": "NIFTY 50",
@@ -6158,7 +6053,7 @@
       "rev_growth_pct": 26.7,
       "profit_growth_pct": -53.6,
       "debt_to_equity": 0.32,
-      "pe": 79.9
+      "pe": 77.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6180,7 +6075,7 @@
       "rev_growth_pct": 24.6,
       "profit_growth_pct": -38.5,
       "debt_to_equity": 0.24,
-      "pe": 37.8
+      "pe": 36.7
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6202,7 +6097,7 @@
       "rev_growth_pct": 34.2,
       "profit_growth_pct": -30.0,
       "debt_to_equity": 0.02,
-      "pe": 17.8
+      "pe": 17.4
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6224,7 +6119,7 @@
       "rev_growth_pct": 3.6,
       "profit_growth_pct": -6.9,
       "debt_to_equity": 0.01,
-      "pe": 29.3
+      "pe": 28.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6246,28 +6141,7 @@
       "rev_growth_pct": 48.0,
       "profit_growth_pct": 41.0,
       "debt_to_equity": 0.23,
-      "pe": 19.3
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "JTEKTINDIA",
-      "close": 111.33,
-      "support": 111.75,
-      "touches": 1,
-      "dist_pct": -0.38,
-      "resistance": 119.25,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/JTEKTINDIA/",
-      "strong_fundamentals": false,
-      "roe_pct": 6.2,
-      "rev_growth_pct": 30.6,
-      "profit_growth_pct": -7.4,
-      "debt_to_equity": 0.35,
-      "pe": 43.3
+      "pe": 19.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6289,7 +6163,7 @@
       "rev_growth_pct": 30.0,
       "profit_growth_pct": 5.2,
       "debt_to_equity": 0.34,
-      "pe": 17.6
+      "pe": 17.3
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6311,7 +6185,7 @@
       "rev_growth_pct": 15.2,
       "profit_growth_pct": null,
       "debt_to_equity": 3.9,
-      "pe": 129.0
+      "pe": 126.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6334,7 +6208,7 @@
       "rev_growth_pct": 6.6,
       "profit_growth_pct": 36.8,
       "debt_to_equity": 0.04,
-      "pe": 12.5
+      "pe": 12.3
     },
     {
       "index": "NIFTY 1000",
@@ -6355,7 +6229,7 @@
       "rev_growth_pct": 68.7,
       "profit_growth_pct": 29.0,
       "debt_to_equity": 0.08,
-      "pe": 19.2
+      "pe": 18.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6377,7 +6251,7 @@
       "rev_growth_pct": 32.0,
       "profit_growth_pct": 218.1,
       "debt_to_equity": 0.59,
-      "pe": 17.0
+      "pe": 16.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6400,7 +6274,28 @@
       "rev_growth_pct": 949.5,
       "profit_growth_pct": null,
       "debt_to_equity": 3.45,
-      "pe": 18.2
+      "pe": 17.2
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "GOODLUCK",
+      "close": 507.25,
+      "support": 508.2,
+      "touches": 1,
+      "dist_pct": -0.19,
+      "resistance": 521.85,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/GOODLUCK/",
+      "strong_fundamentals": false,
+      "roe_pct": 13.1,
+      "rev_growth_pct": 37.5,
+      "profit_growth_pct": 18.3,
+      "debt_to_equity": 0.72,
+      "pe": 23.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6445,7 +6340,7 @@
       "rev_growth_pct": 108.9,
       "profit_growth_pct": 297.4,
       "debt_to_equity": 2.83,
-      "pe": 9.7
+      "pe": 9.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6468,7 +6363,7 @@
       "rev_growth_pct": 47.9,
       "profit_growth_pct": 39.5,
       "debt_to_equity": 0.58,
-      "pe": 13.4
+      "pe": 13.3
     },
     {
       "index": "NIFTY 1000",
@@ -6489,7 +6384,7 @@
       "rev_growth_pct": 32.5,
       "profit_growth_pct": 7.8,
       "debt_to_equity": 1.04,
-      "pe": 17.5
+      "pe": 17.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -6511,7 +6406,7 @@
       "rev_growth_pct": 18.6,
       "profit_growth_pct": -38.5,
       "debt_to_equity": 0.34,
-      "pe": 28.6
+      "pe": 28.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6534,7 +6429,7 @@
       "rev_growth_pct": -3.9,
       "profit_growth_pct": -91.7,
       "debt_to_equity": 0.02,
-      "pe": 23.7
+      "pe": 23.1
     },
     {
       "index": "NIFTY 50",
@@ -6558,7 +6453,7 @@
       "rev_growth_pct": 75.1,
       "profit_growth_pct": -59.6,
       "debt_to_equity": 1.14,
-      "pe": 49.4
+      "pe": 48.6
     },
     {
       "index": "NIFTY NEXT 50",
@@ -6581,7 +6476,7 @@
       "rev_growth_pct": 0.2,
       "profit_growth_pct": -89.1,
       "debt_to_equity": 0.01,
-      "pe": 30.3
+      "pe": 28.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -6605,7 +6500,7 @@
       "rev_growth_pct": 33.9,
       "profit_growth_pct": 6.0,
       "debt_to_equity": 0.53,
-      "pe": 88.5
+      "pe": 87.2
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -6628,7 +6523,7 @@
       "rev_growth_pct": 4.3,
       "profit_growth_pct": null,
       "debt_to_equity": 0.57,
-      "pe": 50.6
+      "pe": 51.3
     },
     {
       "index": "NIFTY NEXT 50",
@@ -6651,7 +6546,7 @@
       "rev_growth_pct": 6.3,
       "profit_growth_pct": null,
       "debt_to_equity": null,
-      "pe": 3.3
+      "pe": 3.2
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -6675,7 +6570,7 @@
       "rev_growth_pct": 53.2,
       "profit_growth_pct": 60.0,
       "debt_to_equity": 1.92,
-      "pe": 104.0
+      "pe": 105.4
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -6699,7 +6594,7 @@
       "rev_growth_pct": 15.6,
       "profit_growth_pct": -18.7,
       "debt_to_equity": 0.22,
-      "pe": 17.5
+      "pe": 17.9
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -6722,7 +6617,7 @@
       "rev_growth_pct": 43.3,
       "profit_growth_pct": 29.8,
       "debt_to_equity": 0.69,
-      "pe": 18.4
+      "pe": 17.2
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -6745,7 +6640,7 @@
       "rev_growth_pct": 23.9,
       "profit_growth_pct": -14.8,
       "debt_to_equity": 0.31,
-      "pe": 16.9
+      "pe": 15.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6768,7 +6663,7 @@
       "rev_growth_pct": 16.5,
       "profit_growth_pct": 14.9,
       "debt_to_equity": 2.49,
-      "pe": 15.0
+      "pe": 14.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6791,7 +6686,7 @@
       "rev_growth_pct": -11.8,
       "profit_growth_pct": -60.7,
       "debt_to_equity": 0.89,
-      "pe": 90.2
+      "pe": 91.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6837,7 +6732,7 @@
       "rev_growth_pct": 39.1,
       "profit_growth_pct": null,
       "debt_to_equity": 0.43,
-      "pe": 220.6
+      "pe": 217.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6860,7 +6755,7 @@
       "rev_growth_pct": 10.2,
       "profit_growth_pct": 4.5,
       "debt_to_equity": 1.01,
-      "pe": 9.5
+      "pe": 9.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6883,7 +6778,7 @@
       "rev_growth_pct": 103.9,
       "profit_growth_pct": 20.2,
       "debt_to_equity": 1.75,
-      "pe": 32.6
+      "pe": 33.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6907,7 +6802,7 @@
       "rev_growth_pct": 21.0,
       "profit_growth_pct": -51.4,
       "debt_to_equity": 0.31,
-      "pe": 25.8
+      "pe": 25.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6930,7 +6825,7 @@
       "rev_growth_pct": 11.0,
       "profit_growth_pct": null,
       "debt_to_equity": 0.36,
-      "pe": 39.2
+      "pe": 39.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -6953,7 +6848,7 @@
       "rev_growth_pct": 14.4,
       "profit_growth_pct": 16.0,
       "debt_to_equity": 1.25,
-      "pe": 36.7
+      "pe": 34.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -7022,7 +6917,7 @@
       "rev_growth_pct": 8.2,
       "profit_growth_pct": null,
       "debt_to_equity": null,
-      "pe": 19.9
+      "pe": 19.5
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -7068,7 +6963,7 @@
       "rev_growth_pct": 6.7,
       "profit_growth_pct": null,
       "debt_to_equity": 0.15,
-      "pe": 15.5
+      "pe": 14.4
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7112,7 +7007,7 @@
       "rev_growth_pct": 28.3,
       "profit_growth_pct": 2.0,
       "debt_to_equity": 0.75,
-      "pe": 44.6
+      "pe": 44.4
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7134,7 +7029,7 @@
       "rev_growth_pct": 6.2,
       "profit_growth_pct": 14.0,
       "debt_to_equity": null,
-      "pe": 6.9
+      "pe": 6.7
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7178,7 +7073,7 @@
       "rev_growth_pct": 8.9,
       "profit_growth_pct": -35.4,
       "debt_to_equity": 0.28,
-      "pe": 40.5
+      "pe": 40.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7200,7 +7095,7 @@
       "rev_growth_pct": 28.2,
       "profit_growth_pct": -3.1,
       "debt_to_equity": 0.14,
-      "pe": 31.2
+      "pe": 29.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7222,7 +7117,7 @@
       "rev_growth_pct": -1.4,
       "profit_growth_pct": 11.1,
       "debt_to_equity": 0.97,
-      "pe": 9.9
+      "pe": 9.7
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7244,7 +7139,7 @@
       "rev_growth_pct": 14.2,
       "profit_growth_pct": 9.8,
       "debt_to_equity": 0.02,
-      "pe": 19.1
+      "pe": 19.2
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7266,7 +7161,7 @@
       "rev_growth_pct": 87.4,
       "profit_growth_pct": -2.6,
       "debt_to_equity": 0.15,
-      "pe": 46.6
+      "pe": 45.3
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7288,7 +7183,7 @@
       "rev_growth_pct": 11.2,
       "profit_growth_pct": 27.8,
       "debt_to_equity": 0.02,
-      "pe": 22.4
+      "pe": 22.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7297,10 +7192,10 @@
         "NIFTY 1000"
       ],
       "symbol": "RATEGAIN",
-      "close": 560.0,
-      "support": 560.0,
+      "close": 560.05,
+      "support": 560.05,
       "touches": 1,
-      "dist_pct": 0.0,
+      "dist_pct": -0.0,
       "resistance": 680.85,
       "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
@@ -7310,7 +7205,7 @@
       "rev_growth_pct": 152.6,
       "profit_growth_pct": 46.2,
       "debt_to_equity": 0.34,
-      "pe": 26.5
+      "pe": 25.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7332,7 +7227,7 @@
       "rev_growth_pct": 34.0,
       "profit_growth_pct": 77.5,
       "debt_to_equity": 1.11,
-      "pe": 7.5
+      "pe": 7.4
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7354,7 +7249,7 @@
       "rev_growth_pct": 9.7,
       "profit_growth_pct": 48.5,
       "debt_to_equity": 0.39,
-      "pe": 23.1
+      "pe": 23.5
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7397,7 +7292,7 @@
       "rev_growth_pct": 90.0,
       "profit_growth_pct": -74.8,
       "debt_to_equity": 7.49,
-      "pe": 191.0
+      "pe": 198.8
     },
     {
       "index": "NIFTY 1000",
@@ -7405,10 +7300,10 @@
         "NIFTY 1000"
       ],
       "symbol": "BAJEL",
-      "close": 137.55,
-      "support": 137.55,
+      "close": 137.59,
+      "support": 137.59,
       "touches": 1,
-      "dist_pct": 0.0,
+      "dist_pct": -0.0,
       "resistance": 168.3,
       "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
@@ -7418,7 +7313,7 @@
       "rev_growth_pct": -16.2,
       "profit_growth_pct": 3.9,
       "debt_to_equity": 0.55,
-      "pe": 66.4
+      "pe": 68.7
     },
     {
       "index": "NIFTY 1000",
@@ -7439,7 +7334,28 @@
       "rev_growth_pct": 24.1,
       "profit_growth_pct": 54.0,
       "debt_to_equity": null,
-      "pe": 11.2
+      "pe": 11.0
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "DECNGOLD",
+      "close": 148.43,
+      "support": 148.43,
+      "touches": 1,
+      "dist_pct": -0.0,
+      "resistance": 168.71,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/DECNGOLD/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": -6.8,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.1,
+      "pe": null
     },
     {
       "index": "NIFTY 1000",
@@ -7460,28 +7376,7 @@
       "rev_growth_pct": 12.4,
       "profit_growth_pct": -17.0,
       "debt_to_equity": 0.16,
-      "pe": 24.2
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "GANECOS",
-      "close": 825.0,
-      "support": 825.0,
-      "touches": 1,
-      "dist_pct": 0.0,
-      "resistance": 905.45,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/GANECOS/",
-      "strong_fundamentals": false,
-      "roe_pct": 6.6,
-      "rev_growth_pct": 41.2,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.37,
-      "pe": 25.9
+      "pe": 23.6
     },
     {
       "index": "NIFTY 1000",
@@ -7502,7 +7397,7 @@
       "rev_growth_pct": 1.1,
       "profit_growth_pct": 5.2,
       "debt_to_equity": 0.35,
-      "pe": 7.0
+      "pe": 6.6
     },
     {
       "index": "NIFTY 1000",
@@ -7523,7 +7418,7 @@
       "rev_growth_pct": 10.9,
       "profit_growth_pct": -14.6,
       "debt_to_equity": 0.02,
-      "pe": 10.1
+      "pe": 9.8
     },
     {
       "index": "NIFTY 1000",
@@ -7544,7 +7439,7 @@
       "rev_growth_pct": 39.0,
       "profit_growth_pct": -4.6,
       "debt_to_equity": 0.66,
-      "pe": 69.8
+      "pe": 70.0
     },
     {
       "index": "NIFTY 1000",
@@ -7565,7 +7460,28 @@
       "rev_growth_pct": 30.4,
       "profit_growth_pct": 5.4,
       "debt_to_equity": 0.07,
-      "pe": 22.1
+      "pe": 21.4
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "INDOTHAI",
+      "close": 23.32,
+      "support": 23.32,
+      "touches": 1,
+      "dist_pct": -0.0,
+      "resistance": 31.97,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/INDOTHAI/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.4,
+      "rev_growth_pct": -68.9,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.01,
+      "pe": 15.6
     },
     {
       "index": "NIFTY 1000",
@@ -7586,28 +7502,28 @@
       "rev_growth_pct": 40.1,
       "profit_growth_pct": 117.6,
       "debt_to_equity": 0.1,
-      "pe": 22.3
+      "pe": 21.1
     },
     {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
       ],
-      "symbol": "IPL",
-      "close": 110.91,
-      "support": 110.91,
+      "symbol": "JAICORPLTD",
+      "close": 81.13,
+      "support": 81.13,
       "touches": 1,
-      "dist_pct": 0.0,
-      "resistance": 116.99,
+      "dist_pct": -0.0,
+      "resistance": 88.57,
       "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/IPL/",
+      "screener_url": "https://www.screener.in/company/JAICORPLTD/",
       "strong_fundamentals": false,
-      "roe_pct": 9.4,
-      "rev_growth_pct": -21.2,
-      "profit_growth_pct": -41.6,
-      "debt_to_equity": 0.08,
-      "pe": 13.5
+      "roe_pct": 6.4,
+      "rev_growth_pct": 21.9,
+      "profit_growth_pct": 13.7,
+      "debt_to_equity": 0.0,
+      "pe": 14.6
     },
     {
       "index": "NIFTY 1000",
@@ -7628,7 +7544,49 @@
       "rev_growth_pct": 43.0,
       "profit_growth_pct": 14.3,
       "debt_to_equity": 0.17,
-      "pe": 21.4
+      "pe": 21.3
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "KERNEX",
+      "close": 1382.8,
+      "support": 1382.8,
+      "touches": 1,
+      "dist_pct": 0.0,
+      "resistance": 1593.3,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/KERNEX/",
+      "strong_fundamentals": true,
+      "roe_pct": 95.0,
+      "rev_growth_pct": 1051.7,
+      "profit_growth_pct": 1889.1,
+      "debt_to_equity": 0.73,
+      "pe": 7.4
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "MANINFRA",
+      "close": 96.48,
+      "support": 96.48,
+      "touches": 1,
+      "dist_pct": 0.0,
+      "resistance": 112.26,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/MANINFRA/",
+      "strong_fundamentals": false,
+      "roe_pct": 9.5,
+      "rev_growth_pct": 78.8,
+      "profit_growth_pct": 13.0,
+      "debt_to_equity": 0.02,
+      "pe": 18.0
     },
     {
       "index": "NIFTY 1000",
@@ -7636,8 +7594,8 @@
         "NIFTY 1000"
       ],
       "symbol": "RHETAN",
-      "close": 11.32,
-      "support": 11.32,
+      "close": 11.73,
+      "support": 11.73,
       "touches": 1,
       "dist_pct": -0.0,
       "resistance": 12.52,
@@ -7649,7 +7607,7 @@
       "rev_growth_pct": -23.7,
       "profit_growth_pct": 0.0,
       "debt_to_equity": 0.26,
-      "pe": 66.6
+      "pe": 65.6
     },
     {
       "index": "NIFTY 1000",
@@ -7691,7 +7649,7 @@
       "rev_growth_pct": 15.0,
       "profit_growth_pct": 10.4,
       "debt_to_equity": 0.06,
-      "pe": 14.7
+      "pe": 14.1
     },
     {
       "index": "NIFTY 1000",
@@ -7733,7 +7691,7 @@
       "rev_growth_pct": 606.2,
       "profit_growth_pct": null,
       "debt_to_equity": 0.99,
-      "pe": 9.9
+      "pe": 9.4
     },
     {
       "index": "NIFTY 1000",
@@ -7761,34 +7719,13 @@
       "indices": [
         "NIFTY 1000"
       ],
-      "symbol": "VIMTALABS",
-      "close": 445.0,
-      "support": 445.0,
-      "touches": 1,
-      "dist_pct": 0.0,
-      "resistance": 493.65,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/VIMTALABS/",
-      "strong_fundamentals": false,
-      "roe_pct": 17.7,
-      "rev_growth_pct": 10.0,
-      "profit_growth_pct": 2.9,
-      "debt_to_equity": 0.03,
-      "pe": 25.0
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
       "symbol": "BAJAJELEC",
-      "close": 267.35,
+      "close": 267.4,
       "support": 267.3,
       "touches": 1,
-      "dist_pct": 0.02,
+      "dist_pct": 0.04,
       "resistance": 283.75,
-      "status": "FALLING_TO_SUPPORT",
+      "status": "HOLDING_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
       "screener_url": "https://www.screener.in/company/BAJAJELEC/",
       "strong_fundamentals": false,
@@ -7796,28 +7733,28 @@
       "rev_growth_pct": 1.5,
       "profit_growth_pct": 164.7,
       "debt_to_equity": 0.98,
-      "pe": 18.1
+      "pe": 17.8
     },
     {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
       ],
-      "symbol": "LGBBROSLTD",
-      "close": 1496.2,
-      "support": 1495.2,
+      "symbol": "KPEL",
+      "close": 156.45,
+      "support": 156.34,
       "touches": 1,
       "dist_pct": 0.07,
-      "resistance": 1644.0,
+      "resistance": 171.68,
       "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/LGBBROSLTD/",
+      "screener_url": "https://www.screener.in/company/KPEL/",
       "strong_fundamentals": false,
-      "roe_pct": 14.9,
-      "rev_growth_pct": 20.5,
-      "profit_growth_pct": 0.4,
-      "debt_to_equity": 0.13,
-      "pe": 15.0
+      "roe_pct": 36.2,
+      "rev_growth_pct": 79.1,
+      "profit_growth_pct": -25.4,
+      "debt_to_equity": 0.88,
+      "pe": 6.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7839,7 +7776,7 @@
       "rev_growth_pct": 59.2,
       "profit_growth_pct": 29.7,
       "debt_to_equity": 0.91,
-      "pe": 18.4
+      "pe": 17.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7861,7 +7798,28 @@
       "rev_growth_pct": -7.2,
       "profit_growth_pct": -2.4,
       "debt_to_equity": 0.23,
-      "pe": 7.1
+      "pe": 7.0
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "GANECOS",
+      "close": 828.6,
+      "support": 827.75,
+      "touches": 1,
+      "dist_pct": 0.1,
+      "resistance": 905.45,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/GANECOS/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.6,
+      "rev_growth_pct": 41.2,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.37,
+      "pe": 25.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -7884,7 +7842,7 @@
       "rev_growth_pct": 21.0,
       "profit_growth_pct": 37.0,
       "debt_to_equity": null,
-      "pe": 10.7
+      "pe": 10.2
     },
     {
       "index": "NIFTY 1000",
@@ -7926,7 +7884,28 @@
       "rev_growth_pct": 33.7,
       "profit_growth_pct": 13.5,
       "debt_to_equity": 0.1,
-      "pe": 18.9
+      "pe": 18.4
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "EPACK",
+      "close": 142.52,
+      "support": 142.32,
+      "touches": 1,
+      "dist_pct": 0.14,
+      "resistance": 149.21,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/EPACK/",
+      "strong_fundamentals": false,
+      "roe_pct": -1.1,
+      "rev_growth_pct": 106.0,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.89,
+      "pe": 18.3
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -7948,49 +7927,7 @@
       "rev_growth_pct": 7.6,
       "profit_growth_pct": 54.0,
       "debt_to_equity": 1.52,
-      "pe": 11.3
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "JAICORPLTD",
-      "close": 81.25,
-      "support": 81.13,
-      "touches": 1,
-      "dist_pct": 0.15,
-      "resistance": 88.57,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/JAICORPLTD/",
-      "strong_fundamentals": false,
-      "roe_pct": 6.4,
-      "rev_growth_pct": 21.9,
-      "profit_growth_pct": 13.7,
-      "debt_to_equity": 0.0,
-      "pe": 14.8
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "GOODLUCK",
-      "close": 509.0,
-      "support": 508.2,
-      "touches": 1,
-      "dist_pct": 0.16,
-      "resistance": 521.85,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/GOODLUCK/",
-      "strong_fundamentals": false,
-      "roe_pct": 13.1,
-      "rev_growth_pct": 37.5,
-      "profit_growth_pct": 18.3,
-      "debt_to_equity": 0.72,
-      "pe": 23.5
+      "pe": 11.2
     },
     {
       "index": "NIFTY 1000",
@@ -8011,7 +7948,7 @@
       "rev_growth_pct": 2.1,
       "profit_growth_pct": -10.6,
       "debt_to_equity": 0.0,
-      "pe": 26.1
+      "pe": 26.3
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -8034,7 +7971,28 @@
       "rev_growth_pct": -39.0,
       "profit_growth_pct": null,
       "debt_to_equity": 0.59,
-      "pe": -11.9
+      "pe": -11.7
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "LGBBROSLTD",
+      "close": 1497.8,
+      "support": 1495.2,
+      "touches": 1,
+      "dist_pct": 0.17,
+      "resistance": 1644.0,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/LGBBROSLTD/",
+      "strong_fundamentals": false,
+      "roe_pct": 14.9,
+      "rev_growth_pct": 20.5,
+      "profit_growth_pct": 0.4,
+      "debt_to_equity": 0.13,
+      "pe": 14.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -8057,7 +8015,7 @@
       "rev_growth_pct": 21.1,
       "profit_growth_pct": 11.7,
       "debt_to_equity": 1.72,
-      "pe": 44.0
+      "pe": 43.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8079,7 +8037,7 @@
       "rev_growth_pct": -6.7,
       "profit_growth_pct": -65.4,
       "debt_to_equity": 0.44,
-      "pe": 24.8
+      "pe": 24.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8101,7 +8059,7 @@
       "rev_growth_pct": 20.7,
       "profit_growth_pct": -44.4,
       "debt_to_equity": 0.07,
-      "pe": 45.0
+      "pe": 46.7
     },
     {
       "index": "NIFTY 1000",
@@ -8122,7 +8080,7 @@
       "rev_growth_pct": 28.2,
       "profit_growth_pct": 682.0,
       "debt_to_equity": 1.26,
-      "pe": 5.6
+      "pe": 5.5
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8144,7 +8102,7 @@
       "rev_growth_pct": 22.2,
       "profit_growth_pct": 87.7,
       "debt_to_equity": 0.24,
-      "pe": 9.0
+      "pe": 8.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8166,29 +8124,28 @@
       "rev_growth_pct": 37.3,
       "profit_growth_pct": 94.6,
       "debt_to_equity": 0.07,
-      "pe": 24.1
+      "pe": 22.4
     },
     {
-      "index": "NIFTY MICROCAP 250",
+      "index": "NIFTY 1000",
       "indices": [
-        "NIFTY MICROCAP 250",
         "NIFTY 1000"
       ],
-      "symbol": "RATNAMANI",
-      "close": 2191.1,
-      "support": 2185.7,
+      "symbol": "MSPL",
+      "close": 30.21,
+      "support": 30.13,
       "touches": 1,
-      "dist_pct": 0.25,
-      "resistance": 2501.1,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
-      "screener_url": "https://www.screener.in/company/RATNAMANI/",
+      "dist_pct": 0.27,
+      "resistance": 31.78,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/MSPL/",
       "strong_fundamentals": false,
-      "roe_pct": 11.8,
-      "rev_growth_pct": 13.1,
-      "profit_growth_pct": -25.6,
-      "debt_to_equity": 0.08,
-      "pe": 38.9
+      "roe_pct": 14.7,
+      "rev_growth_pct": 19.2,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.29,
+      "pe": 12.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8210,7 +8167,28 @@
       "rev_growth_pct": 78.4,
       "profit_growth_pct": 34.8,
       "debt_to_equity": 0.18,
-      "pe": 9.3
+      "pe": 9.0
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "SIS",
+      "close": 353.55,
+      "support": 352.5,
+      "touches": 1,
+      "dist_pct": 0.3,
+      "resistance": 375.05,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/SIS/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.8,
+      "rev_growth_pct": 28.1,
+      "profit_growth_pct": 37.7,
+      "debt_to_equity": 0.76,
+      "pe": 28.4
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -8234,7 +8212,28 @@
       "rev_growth_pct": 4.9,
       "profit_growth_pct": 8.5,
       "debt_to_equity": 0.13,
-      "pe": 24.4
+      "pe": 24.0
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "ANTELOPUS",
+      "close": 735.15,
+      "support": 732.7,
+      "touches": 1,
+      "dist_pct": 0.33,
+      "resistance": 850.42,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/ANTELOPUS/",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 116.0,
+      "profit_growth_pct": 384.4,
+      "debt_to_equity": 0.01,
+      "pe": 14.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -8257,7 +8256,7 @@
       "rev_growth_pct": 18.6,
       "profit_growth_pct": 18.4,
       "debt_to_equity": 1.54,
-      "pe": 8.1
+      "pe": 7.7
     },
     {
       "index": "NIFTY 1000",
@@ -8278,7 +8277,7 @@
       "rev_growth_pct": 31.7,
       "profit_growth_pct": 96.6,
       "debt_to_equity": 2.19,
-      "pe": 16.3
+      "pe": 15.4
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8326,27 +8325,6 @@
       "pe": 7.1
     },
     {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "BFUTILITIE",
-      "close": 429.05,
-      "support": 427.3,
-      "touches": 1,
-      "dist_pct": 0.41,
-      "resistance": 463.35,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/BFUTILITIE/",
-      "strong_fundamentals": false,
-      "roe_pct": null,
-      "rev_growth_pct": 2.0,
-      "profit_growth_pct": null,
-      "debt_to_equity": null,
-      "pe": 11.8
-    },
-    {
       "index": "NIFTY MICROCAP 250",
       "indices": [
         "NIFTY MICROCAP 250",
@@ -8366,7 +8344,7 @@
       "rev_growth_pct": 12.7,
       "profit_growth_pct": 44.3,
       "debt_to_equity": 0.36,
-      "pe": 12.0
+      "pe": 11.6
     },
     {
       "index": "NIFTY 1000",
@@ -8387,7 +8365,7 @@
       "rev_growth_pct": 35.4,
       "profit_growth_pct": 90.9,
       "debt_to_equity": 0.5,
-      "pe": 28.1
+      "pe": 28.3
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8409,28 +8387,7 @@
       "rev_growth_pct": 13.2,
       "profit_growth_pct": 23.4,
       "debt_to_equity": 0.01,
-      "pe": 9.0
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "KERNEX",
-      "close": 1389.0,
-      "support": 1382.8,
-      "touches": 1,
-      "dist_pct": 0.45,
-      "resistance": 1593.3,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/KERNEX/",
-      "strong_fundamentals": true,
-      "roe_pct": 95.0,
-      "rev_growth_pct": 1051.7,
-      "profit_growth_pct": 1889.1,
-      "debt_to_equity": 0.73,
-      "pe": 7.4
+      "pe": 8.9
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -8453,7 +8410,7 @@
       "rev_growth_pct": 11.5,
       "profit_growth_pct": 4.0,
       "debt_to_equity": 0.26,
-      "pe": 44.9
+      "pe": 44.5
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8497,28 +8454,7 @@
       "rev_growth_pct": 32.3,
       "profit_growth_pct": 14.9,
       "debt_to_equity": 0.31,
-      "pe": 13.2
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "MANINFRA",
-      "close": 97.0,
-      "support": 96.48,
-      "touches": 1,
-      "dist_pct": 0.54,
-      "resistance": 112.26,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/MANINFRA/",
-      "strong_fundamentals": false,
-      "roe_pct": 9.5,
-      "rev_growth_pct": 78.8,
-      "profit_growth_pct": 13.0,
-      "debt_to_equity": 0.02,
-      "pe": 17.5
+      "pe": 13.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -8541,7 +8477,7 @@
       "rev_growth_pct": 1.5,
       "profit_growth_pct": -12.3,
       "debt_to_equity": 0.0,
-      "pe": 21.4
+      "pe": 21.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -8564,28 +8500,70 @@
       "rev_growth_pct": 51.8,
       "profit_growth_pct": 55.4,
       "debt_to_equity": 0.19,
-      "pe": 27.1
+      "pe": 27.2
     },
     {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
       ],
-      "symbol": "ANTELOPUS",
-      "close": 737.1,
-      "support": 732.7,
+      "symbol": "BFUTILITIE",
+      "close": 430.05,
+      "support": 427.3,
       "touches": 1,
-      "dist_pct": 0.6,
-      "resistance": 850.42,
-      "status": "HOLDING_SUPPORT",
+      "dist_pct": 0.64,
+      "resistance": 463.35,
+      "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/ANTELOPUS/",
+      "screener_url": "https://www.screener.in/company/BFUTILITIE/",
       "strong_fundamentals": false,
       "roe_pct": null,
-      "rev_growth_pct": 116.0,
-      "profit_growth_pct": 384.4,
-      "debt_to_equity": 0.01,
-      "pe": 15.2
+      "rev_growth_pct": 2.0,
+      "profit_growth_pct": null,
+      "debt_to_equity": null,
+      "pe": 11.7
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "MPSLTD",
+      "close": 1990.4,
+      "support": 1977.3,
+      "touches": 1,
+      "dist_pct": 0.66,
+      "resistance": 2152.3,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/MPSLTD/",
+      "strong_fundamentals": false,
+      "roe_pct": 31.0,
+      "rev_growth_pct": 15.4,
+      "profit_growth_pct": -6.1,
+      "debt_to_equity": 0.03,
+      "pe": 18.3
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "DIVGIITTS",
+      "close": 725.15,
+      "support": 720.05,
+      "touches": 1,
+      "dist_pct": 0.71,
+      "resistance": 792.3,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/DIVGIITTS/",
+      "strong_fundamentals": false,
+      "roe_pct": 12.2,
+      "rev_growth_pct": 72.5,
+      "profit_growth_pct": 145.9,
+      "debt_to_equity": 0.0,
+      "pe": 27.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -8608,28 +8586,7 @@
       "rev_growth_pct": 10.9,
       "profit_growth_pct": 5.5,
       "debt_to_equity": 0.15,
-      "pe": 89.0
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "MPSLTD",
-      "close": 1992.0,
-      "support": 1977.3,
-      "touches": 1,
-      "dist_pct": 0.74,
-      "resistance": 2152.3,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/MPSLTD/",
-      "strong_fundamentals": false,
-      "roe_pct": 31.0,
-      "rev_growth_pct": 15.4,
-      "profit_growth_pct": -6.1,
-      "debt_to_equity": 0.03,
-      "pe": 18.3
+      "pe": 87.5
     },
     {
       "index": "NIFTY 1000",
@@ -8675,7 +8632,7 @@
       "rev_growth_pct": 26.3,
       "profit_growth_pct": 28.2,
       "debt_to_equity": 0.0,
-      "pe": 7.7
+      "pe": 7.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -8698,7 +8655,7 @@
       "rev_growth_pct": 19.0,
       "profit_growth_pct": -10.3,
       "debt_to_equity": 0.0,
-      "pe": 45.6
+      "pe": 44.5
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -8722,7 +8679,7 @@
       "rev_growth_pct": 16.8,
       "profit_growth_pct": 66.3,
       "debt_to_equity": 0.11,
-      "pe": 71.2
+      "pe": 70.6
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -8746,28 +8703,7 @@
       "rev_growth_pct": 1.0,
       "profit_growth_pct": -6.8,
       "debt_to_equity": 0.08,
-      "pe": 25.1
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "DIVGIITTS",
-      "close": 725.9,
-      "support": 720.05,
-      "touches": 1,
-      "dist_pct": 0.81,
-      "resistance": 792.3,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/DIVGIITTS/",
-      "strong_fundamentals": false,
-      "roe_pct": 12.2,
-      "rev_growth_pct": 72.5,
-      "profit_growth_pct": 145.9,
-      "debt_to_equity": 0.0,
-      "pe": 28.1
+      "pe": 25.0
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -8813,28 +8749,7 @@
       "rev_growth_pct": 44.2,
       "profit_growth_pct": 40.6,
       "debt_to_equity": 3.34,
-      "pe": 8.1
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "FISCHER",
-      "close": 20.97,
-      "support": 20.79,
-      "touches": 1,
-      "dist_pct": 0.87,
-      "resistance": 25.31,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/FISCHER/",
-      "strong_fundamentals": false,
-      "roe_pct": 4.0,
-      "rev_growth_pct": 24.5,
-      "profit_growth_pct": -95.3,
-      "debt_to_equity": 0.18,
-      "pe": 87.4
+      "pe": 8.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8855,7 +8770,7 @@
       "rev_growth_pct": 11.2,
       "profit_growth_pct": 131.6,
       "debt_to_equity": 2.46,
-      "pe": 43.7
+      "pe": 43.1
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -8878,7 +8793,7 @@
       "rev_growth_pct": -1.3,
       "profit_growth_pct": -26.0,
       "debt_to_equity": 0.83,
-      "pe": 22.2
+      "pe": 21.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -8901,7 +8816,7 @@
       "rev_growth_pct": 22.4,
       "profit_growth_pct": 0.6,
       "debt_to_equity": 0.0,
-      "pe": 29.5
+      "pe": 29.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8923,7 +8838,7 @@
       "rev_growth_pct": -66.8,
       "profit_growth_pct": -66.4,
       "debt_to_equity": 0.66,
-      "pe": 7.6
+      "pe": 7.5
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -8945,7 +8860,7 @@
       "rev_growth_pct": -6.2,
       "profit_growth_pct": -60.4,
       "debt_to_equity": 0.31,
-      "pe": 8.5
+      "pe": 8.3
     },
     {
       "index": "NIFTY NEXT 50",
@@ -8969,7 +8884,7 @@
       "rev_growth_pct": 41.6,
       "profit_growth_pct": 16.3,
       "debt_to_equity": 3.75,
-      "pe": 102.1
+      "pe": 99.5
     },
     {
       "index": "NIFTY NEXT 50",
@@ -9000,6 +8915,27 @@
       "indices": [
         "NIFTY 1000"
       ],
+      "symbol": "FISCHER",
+      "close": 20.98,
+      "support": 20.79,
+      "touches": 1,
+      "dist_pct": 0.91,
+      "resistance": 25.31,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/FISCHER/",
+      "strong_fundamentals": false,
+      "roe_pct": 4.0,
+      "rev_growth_pct": 24.5,
+      "profit_growth_pct": -95.3,
+      "debt_to_equity": 0.18,
+      "pe": 84.5
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
       "symbol": "VIKRAN",
       "close": 49.62,
       "support": 49.17,
@@ -9014,28 +8950,7 @@
       "rev_growth_pct": 20.2,
       "profit_growth_pct": -31.8,
       "debt_to_equity": 0.49,
-      "pe": 15.5
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "GARFIBRES",
-      "close": 702.0,
-      "support": 695.55,
-      "touches": 1,
-      "dist_pct": 0.93,
-      "resistance": 751.0,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/GARFIBRES/",
-      "strong_fundamentals": true,
-      "roe_pct": 17.5,
-      "rev_growth_pct": 33.0,
-      "profit_growth_pct": 86.3,
-      "debt_to_equity": 0.04,
-      "pe": 29.7
+      "pe": 15.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -9079,28 +8994,7 @@
       "rev_growth_pct": 15.4,
       "profit_growth_pct": -2.8,
       "debt_to_equity": 0.33,
-      "pe": 13.5
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "KPEL",
-      "close": 157.83,
-      "support": 156.34,
-      "touches": 1,
-      "dist_pct": 0.95,
-      "resistance": 171.68,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/KPEL/",
-      "strong_fundamentals": false,
-      "roe_pct": 36.2,
-      "rev_growth_pct": 79.1,
-      "profit_growth_pct": -25.4,
-      "debt_to_equity": 0.88,
-      "pe": 6.2
+      "pe": 13.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -9123,7 +9017,7 @@
       "rev_growth_pct": 62.9,
       "profit_growth_pct": 181.7,
       "debt_to_equity": 3.82,
-      "pe": 12.1
+      "pe": 11.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -9169,6 +9063,27 @@
       "pe": null
     },
     {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "GARFIBRES",
+      "close": 702.6,
+      "support": 695.55,
+      "touches": 1,
+      "dist_pct": 1.01,
+      "resistance": 751.0,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/GARFIBRES/",
+      "strong_fundamentals": true,
+      "roe_pct": 17.5,
+      "rev_growth_pct": 33.0,
+      "profit_growth_pct": 86.3,
+      "debt_to_equity": 0.04,
+      "pe": 29.3
+    },
+    {
       "index": "NIFTY MICROCAP 250",
       "indices": [
         "NIFTY MICROCAP 250",
@@ -9212,7 +9127,7 @@
       "rev_growth_pct": 5.1,
       "profit_growth_pct": -80.0,
       "debt_to_equity": 0.23,
-      "pe": 20.8
+      "pe": 19.8
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -9235,28 +9150,7 @@
       "rev_growth_pct": 10.2,
       "profit_growth_pct": 17.2,
       "debt_to_equity": 0.08,
-      "pe": 25.9
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "DECNGOLD",
-      "close": 150.0,
-      "support": 148.43,
-      "touches": 1,
-      "dist_pct": 1.06,
-      "resistance": 168.71,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/DECNGOLD/",
-      "strong_fundamentals": false,
-      "roe_pct": null,
-      "rev_growth_pct": -6.8,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.1,
-      "pe": null
+      "pe": 26.4
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -9279,7 +9173,7 @@
       "rev_growth_pct": 34.9,
       "profit_growth_pct": 61.1,
       "debt_to_equity": 4.9,
-      "pe": 10.2
+      "pe": 10.0
     },
     {
       "index": "NIFTY 1000",
@@ -9300,28 +9194,7 @@
       "rev_growth_pct": -10.1,
       "profit_growth_pct": -3.8,
       "debt_to_equity": 0.01,
-      "pe": 53.8
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "IBULLSLTD",
-      "close": 27.49,
-      "support": 27.19,
-      "touches": 1,
-      "dist_pct": 1.1,
-      "resistance": 29.67,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/IBULLSLTD/",
-      "strong_fundamentals": true,
-      "roe_pct": 17.2,
-      "rev_growth_pct": 31.1,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.06,
-      "pe": 11.3
+      "pe": 56.1
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -9344,7 +9217,29 @@
       "rev_growth_pct": 33.1,
       "profit_growth_pct": 18.0,
       "debt_to_equity": 0.01,
-      "pe": 44.9
+      "pe": 43.9
+    },
+    {
+      "index": "NIFTY MICROCAP 250",
+      "indices": [
+        "NIFTY MICROCAP 250",
+        "NIFTY 1000"
+      ],
+      "symbol": "RATNAMANI",
+      "close": 2209.9,
+      "support": 2185.7,
+      "touches": 1,
+      "dist_pct": 1.11,
+      "resistance": 2501.1,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
+      "screener_url": "https://www.screener.in/company/RATNAMANI/",
+      "strong_fundamentals": false,
+      "roe_pct": 11.8,
+      "rev_growth_pct": 13.1,
+      "profit_growth_pct": -25.6,
+      "debt_to_equity": 0.08,
+      "pe": 38.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -9367,7 +9262,28 @@
       "rev_growth_pct": 5.1,
       "profit_growth_pct": -63.6,
       "debt_to_equity": 0.37,
-      "pe": 67.7
+      "pe": 67.9
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "VIMTALABS",
+      "close": 451.0,
+      "support": 445.95,
+      "touches": 1,
+      "dist_pct": 1.13,
+      "resistance": 493.65,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/VIMTALABS/",
+      "strong_fundamentals": false,
+      "roe_pct": 17.7,
+      "rev_growth_pct": 10.0,
+      "profit_growth_pct": 2.9,
+      "debt_to_equity": 0.03,
+      "pe": 24.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -9389,7 +9305,28 @@
       "rev_growth_pct": 282.1,
       "profit_growth_pct": null,
       "debt_to_equity": 0.0,
-      "pe": 3.5
+      "pe": 3.3
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "IBULLSLTD",
+      "close": 27.5,
+      "support": 27.19,
+      "touches": 1,
+      "dist_pct": 1.14,
+      "resistance": 29.67,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/IBULLSLTD/",
+      "strong_fundamentals": true,
+      "roe_pct": 17.2,
+      "rev_growth_pct": 31.1,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.06,
+      "pe": 10.8
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -9450,7 +9387,7 @@
       "touches": 1,
       "dist_pct": 1.19,
       "resistance": 306.35,
-      "status": "HOLDING_SUPPORT",
+      "status": "FALLING_TO_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
       "screener_url": "https://www.screener.in/company/RAMCOIND/",
       "strong_fundamentals": false,
@@ -9481,7 +9418,7 @@
       "rev_growth_pct": -9.1,
       "profit_growth_pct": -70.2,
       "debt_to_equity": 0.03,
-      "pe": 22.9
+      "pe": 22.8
     },
     {
       "index": "NIFTY 1000",
@@ -9502,7 +9439,7 @@
       "rev_growth_pct": 48.8,
       "profit_growth_pct": 111.5,
       "debt_to_equity": 0.83,
-      "pe": 11.0
+      "pe": 10.7
     },
     {
       "index": "NIFTY 1000",
@@ -9523,7 +9460,7 @@
       "rev_growth_pct": 9.9,
       "profit_growth_pct": 17.2,
       "debt_to_equity": 0.02,
-      "pe": 13.7
+      "pe": 13.6
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -9547,7 +9484,7 @@
       "rev_growth_pct": 32.6,
       "profit_growth_pct": 33.4,
       "debt_to_equity": 0.06,
-      "pe": 61.4
+      "pe": 59.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -9569,7 +9506,7 @@
       "rev_growth_pct": -15.6,
       "profit_growth_pct": -84.2,
       "debt_to_equity": 5.6,
-      "pe": 7.4
+      "pe": 7.3
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -9591,7 +9528,7 @@
       "rev_growth_pct": 14.1,
       "profit_growth_pct": 24.2,
       "debt_to_equity": 0.02,
-      "pe": 41.7
+      "pe": 41.8
     },
     {
       "index": "NIFTY 1000",
@@ -9612,7 +9549,28 @@
       "rev_growth_pct": 23.9,
       "profit_growth_pct": 6.1,
       "debt_to_equity": 0.16,
-      "pe": 5.7
+      "pe": 5.5
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "WSTCSTPAPR",
+      "close": 649.3,
+      "support": 640.65,
+      "touches": 1,
+      "dist_pct": 1.35,
+      "resistance": 660.25,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/WSTCSTPAPR/",
+      "strong_fundamentals": false,
+      "roe_pct": 7.9,
+      "rev_growth_pct": 22.4,
+      "profit_growth_pct": 532.8,
+      "debt_to_equity": 0.11,
+      "pe": 13.4
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -9636,7 +9594,7 @@
       "rev_growth_pct": 6.6,
       "profit_growth_pct": 28.5,
       "debt_to_equity": 0.0,
-      "pe": 23.1
+      "pe": 23.3
     },
     {
       "index": "NIFTY NEXT 50",
@@ -9660,7 +9618,7 @@
       "rev_growth_pct": 18.5,
       "profit_growth_pct": -23.9,
       "debt_to_equity": 0.03,
-      "pe": 33.7
+      "pe": 33.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -9683,7 +9641,7 @@
       "rev_growth_pct": 2.2,
       "profit_growth_pct": 346.4,
       "debt_to_equity": 0.16,
-      "pe": 66.6
+      "pe": 65.1
     },
     {
       "index": "NIFTY 1000",
@@ -9704,7 +9662,7 @@
       "rev_growth_pct": 38.1,
       "profit_growth_pct": 227.3,
       "debt_to_equity": 0.06,
-      "pe": 20.8
+      "pe": 20.6
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -9749,7 +9707,28 @@
       "rev_growth_pct": 52.8,
       "profit_growth_pct": 196.8,
       "debt_to_equity": null,
-      "pe": 9.0
+      "pe": 8.8
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "RTNINDIA",
+      "close": 23.38,
+      "support": 23.04,
+      "touches": 1,
+      "dist_pct": 1.48,
+      "resistance": 25.16,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/RTNINDIA/",
+      "strong_fundamentals": false,
+      "roe_pct": -31.3,
+      "rev_growth_pct": -2.9,
+      "profit_growth_pct": null,
+      "debt_to_equity": 1.63,
+      "pe": null
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -9772,7 +9751,7 @@
       "rev_growth_pct": 25.8,
       "profit_growth_pct": 28.7,
       "debt_to_equity": 2.63,
-      "pe": 15.6
+      "pe": 15.3
     },
     {
       "index": "NIFTY 1000",
@@ -9793,7 +9772,28 @@
       "rev_growth_pct": 19.3,
       "profit_growth_pct": -7.0,
       "debt_to_equity": 0.28,
-      "pe": 7.6
+      "pe": 7.4
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "JTEKTINDIA",
+      "close": 110.52,
+      "support": 108.85,
+      "touches": 1,
+      "dist_pct": 1.53,
+      "resistance": 119.25,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/JTEKTINDIA/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.2,
+      "rev_growth_pct": 30.6,
+      "profit_growth_pct": -7.4,
+      "debt_to_equity": 0.35,
+      "pe": 43.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -9816,7 +9816,7 @@
       "rev_growth_pct": 32.4,
       "profit_growth_pct": 19.1,
       "debt_to_equity": 0.67,
-      "pe": 10.2
+      "pe": 10.0
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -9838,7 +9838,7 @@
       "rev_growth_pct": 30.5,
       "profit_growth_pct": 43.3,
       "debt_to_equity": 0.14,
-      "pe": 23.2
+      "pe": 22.9
     },
     {
       "index": "NIFTY 1000",
@@ -9859,7 +9859,7 @@
       "rev_growth_pct": -18.1,
       "profit_growth_pct": null,
       "debt_to_equity": 0.53,
-      "pe": 360.3
+      "pe": 374.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -9881,7 +9881,7 @@
       "rev_growth_pct": 11.6,
       "profit_growth_pct": 1.4,
       "debt_to_equity": 0.13,
-      "pe": 34.1
+      "pe": 33.7
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -9905,7 +9905,7 @@
       "rev_growth_pct": 35.4,
       "profit_growth_pct": 10.9,
       "debt_to_equity": 3.77,
-      "pe": 24.0
+      "pe": 23.5
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -9929,28 +9929,7 @@
       "rev_growth_pct": 13.3,
       "profit_growth_pct": 90.4,
       "debt_to_equity": 1.04,
-      "pe": 7.9
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "INDOTHAI",
-      "close": 23.7,
-      "support": 23.32,
-      "touches": 1,
-      "dist_pct": 1.63,
-      "resistance": 31.97,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/INDOTHAI/",
-      "strong_fundamentals": false,
-      "roe_pct": 7.4,
-      "rev_growth_pct": -68.9,
-      "profit_growth_pct": null,
-      "debt_to_equity": 0.01,
-      "pe": 16.1
+      "pe": 7.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -9972,28 +9951,7 @@
       "rev_growth_pct": 31.4,
       "profit_growth_pct": 804.8,
       "debt_to_equity": 1.05,
-      "pe": 7.7
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "KIRLOSIND",
-      "close": 3245.0,
-      "support": 3191.9,
-      "touches": 1,
-      "dist_pct": 1.66,
-      "resistance": 3401.2,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/KIRLOSIND/",
-      "strong_fundamentals": false,
-      "roe_pct": 3.7,
-      "rev_growth_pct": 16.4,
-      "profit_growth_pct": -1.8,
-      "debt_to_equity": 0.14,
-      "pe": 23.3
+      "pe": 7.4
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -10084,7 +10042,7 @@
       "rev_growth_pct": 17.4,
       "profit_growth_pct": 5.8,
       "debt_to_equity": 4.14,
-      "pe": 20.2
+      "pe": 19.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -10107,7 +10065,7 @@
       "rev_growth_pct": 23.8,
       "profit_growth_pct": 43.9,
       "debt_to_equity": 0.13,
-      "pe": 29.8
+      "pe": 29.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -10130,7 +10088,28 @@
       "rev_growth_pct": 8.2,
       "profit_growth_pct": 5.8,
       "debt_to_equity": 3.07,
-      "pe": 12.6
+      "pe": 12.4
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "YASHO",
+      "close": 3432.1,
+      "support": 3370.2,
+      "touches": 1,
+      "dist_pct": 1.84,
+      "resistance": 3722.9,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/YASHO/",
+      "strong_fundamentals": false,
+      "roe_pct": 18.4,
+      "rev_growth_pct": 89.7,
+      "profit_growth_pct": 593.1,
+      "debt_to_equity": 1.22,
+      "pe": 48.1
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -10155,48 +10134,6 @@
       "pe": 17.6
     },
     {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "WSTCSTPAPR",
-      "close": 652.55,
-      "support": 640.65,
-      "touches": 1,
-      "dist_pct": 1.86,
-      "resistance": 660.25,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/WSTCSTPAPR/",
-      "strong_fundamentals": false,
-      "roe_pct": 7.9,
-      "rev_growth_pct": 22.4,
-      "profit_growth_pct": 532.8,
-      "debt_to_equity": 0.11,
-      "pe": 13.5
-    },
-    {
-      "index": "NIFTY 1000",
-      "indices": [
-        "NIFTY 1000"
-      ],
-      "symbol": "YASHO",
-      "close": 3433.0,
-      "support": 3370.2,
-      "touches": 1,
-      "dist_pct": 1.86,
-      "resistance": 3722.9,
-      "status": "HOLDING_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
-      "screener_url": "https://www.screener.in/company/YASHO/",
-      "strong_fundamentals": false,
-      "roe_pct": 18.4,
-      "rev_growth_pct": 89.7,
-      "profit_growth_pct": 593.1,
-      "debt_to_equity": 1.22,
-      "pe": 47.8
-    },
-    {
       "index": "NIFTY MICROCAP 250",
       "indices": [
         "NIFTY MICROCAP 250",
@@ -10216,7 +10153,7 @@
       "rev_growth_pct": 26.1,
       "profit_growth_pct": 51.8,
       "debt_to_equity": 0.01,
-      "pe": 30.2
+      "pe": 29.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -10246,10 +10183,10 @@
         "NIFTY 1000"
       ],
       "symbol": "APOLLOPIPE",
-      "close": 436.9,
+      "close": 436.85,
       "support": 428.85,
       "touches": 1,
-      "dist_pct": 1.88,
+      "dist_pct": 1.87,
       "resistance": 490.45,
       "status": "HOLDING_SUPPORT",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
@@ -10259,7 +10196,28 @@
       "rev_growth_pct": 31.4,
       "profit_growth_pct": 52.3,
       "debt_to_equity": 0.13,
-      "pe": 35.6
+      "pe": 35.1
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "UTKARSHBNK",
+      "close": 10.37,
+      "support": 10.18,
+      "touches": 1,
+      "dist_pct": 1.87,
+      "resistance": 12.2,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/UTKARSHBNK/",
+      "strong_fundamentals": false,
+      "roe_pct": -26.3,
+      "rev_growth_pct": null,
+      "profit_growth_pct": null,
+      "debt_to_equity": null,
+      "pe": 6.4
     },
     {
       "index": "NIFTY 1000",
@@ -10280,7 +10238,7 @@
       "rev_growth_pct": 10.6,
       "profit_growth_pct": -43.9,
       "debt_to_equity": 0.0,
-      "pe": 20.2
+      "pe": 20.4
     },
     {
       "index": "NIFTY NEXT 50",
@@ -10304,7 +10262,28 @@
       "rev_growth_pct": 52.8,
       "profit_growth_pct": 148.0,
       "debt_to_equity": 1.7,
-      "pe": 42.8
+      "pe": 41.1
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "DREDGECORP",
+      "close": 753.05,
+      "support": 738.5,
+      "touches": 1,
+      "dist_pct": 1.97,
+      "resistance": 839.75,
+      "status": "HOLDING_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/DREDGECORP/",
+      "strong_fundamentals": false,
+      "roe_pct": 6.7,
+      "rev_growth_pct": -0.2,
+      "profit_growth_pct": null,
+      "debt_to_equity": 0.98,
+      "pe": 22.7
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -10327,7 +10306,7 @@
       "rev_growth_pct": 64.9,
       "profit_growth_pct": 67.9,
       "debt_to_equity": 0.0,
-      "pe": 18.1
+      "pe": 17.6
     }
   ]
 }
