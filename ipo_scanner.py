@@ -6,7 +6,6 @@ from urllib.parse import quote
 import requests
 
 IST = timezone(timedelta(hours=5, minutes=30))
-SCREENER_BASE = "https://www." + "screener.in"
 GNEWS_RSS_BASE = "https://news." + "google.com" + "/rss/search"
 NSE_BASE = "https://www." + "nseindia.com"
 
@@ -35,6 +34,27 @@ def _compute_status(open_str: str, close_str: str, now_ist: datetime) -> str:
     except Exception:
         return "UPCOMING"
 
+def _parse_single_date(text: str) -> str:
+    if not text:
+        return "—"
+    clean = re.sub(r"\s+", " ", text).strip()
+    now_ist = datetime.now(IST)
+    year = now_ist.year
+
+    # "28 Dec 2026" or "28 December 2026" or "28-Dec-2026"
+    m1 = re.search(r"(\d{1,2})[\s\-]+([A-Za-z]{3,9})[\s,\-]+(\d{4})?", clean)
+    if m1:
+        d, mon, yr = m1.groups()
+        return f"{int(d):02d} {mon[:3].title()} {int(yr) if yr else year}"
+
+    # "Dec 28, 2026" or "December 28 2026"
+    m2 = re.search(r"([A-Za-z]{3,9})[\s\-]+(\d{1,2})(?:st|nd|rd|th)?[\s,\-]+(\d{4})?", clean)
+    if m2:
+        mon, d, yr = m2.groups()
+        return f"{int(d):02d} {mon[:3].title()} {int(yr) if yr else year}"
+
+    return "—"
+
 def _parse_date_range(date_text: str) -> tuple[str, str, str]:
     if not date_text:
         return "—", "—", "UPCOMING"
@@ -42,24 +62,24 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
     now_ist = datetime.now(IST)
     year = now_ist.year
 
-    # Pattern 1: "28 - 30 Dec" or "28 Dec - 30 Dec 2026"
+    # Pattern 1: "28 - 30 Dec" or "28 Dec - 30 Dec 2026" or "28 Dec 2026 to 30 Dec 2026"
     m = re.search(
-        r"(\d{1,2})(?:\s+([A-Za-z]{3}))?\s*[-–to]+\s*(\d{1,2})\s+([A-Za-z]{3})(?:,?\s*(\d{4}))?",
+        r"(\d{1,2})(?:\s+([A-Za-z]{3,9})(?:,?\s*\d{4})?)?\s*(?:[-–]|to)+\s*(\d{1,2})\s+([A-Za-z]{3,9})(?:,?\s*(\d{4}))?",
         clean,
         re.IGNORECASE,
     )
     if m:
         d1, mon1, d2, mon2, yr = m.groups()
-        mon1 = (mon1 or mon2).title()
-        mon2 = mon2.title()
-        yr = int(yr) if yr else year
-        open_str = f"{int(d1):02d} {mon1} {yr}"
-        close_str = f"{int(d2):02d} {mon2} {yr}"
+        mon1_s = (mon1 or mon2)[:3].title()
+        mon2_s = mon2[:3].title()
+        yr_val = int(yr) if yr else year
+        open_str = f"{int(d1):02d} {mon1_s} {yr_val}"
+        close_str = f"{int(d2):02d} {mon2_s} {yr_val}"
         return open_str, close_str, _compute_status(open_str, close_str, now_ist)
 
-    # Pattern 2: "Dec 28, 2026 - Dec 30, 2026" or "December 28 to 30"
+    # Pattern 2: "Dec 28, 2026 - Dec 30, 2026" or "December 28 to 30, 2026"
     m2 = re.search(
-        r"([A-Za-z]{3,9})\s+(\d{1,2})(?:,?\s*(\d{4}))?\s*[-–to]+\s*(?:([A-Za-z]{3,9})\s+)?(\d{1,2})(?:,?\s*(\d{4}))?",
+        r"([A-Za-z]{3,9})\s+(\d{1,2})(?:,?\s*(\d{4}))?\s*(?:[-–]|to)+\s*(?:([A-Za-z]{3,9})\s+)?(\d{1,2})(?:,?\s*(\d{4}))?",
         clean,
         re.IGNORECASE,
     )
@@ -74,15 +94,112 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
 
     return "—", "—", "UPCOMING"
 
+def _scrape_article_body_text(google_news_link: str) -> str:
+    """Follows redirect (when direct) and extracts plain text from the article body."""
+    try:
+        resp = requests.get(google_news_link, headers=HEADERS, timeout=12, allow_redirects=True)
+        if resp.status_code == 200 and "google.com" not in resp.url:
+            cleaned = re.sub(r"<script[^>]*>.*?</script>", " ", resp.text, flags=re.S | re.I)
+            cleaned = re.sub(r"<style[^>]*>.*?</style>", " ", cleaned, flags=re.S | re.I)
+            plain = html.unescape(re.sub(r"<[^>]+>", " ", cleaned))
+            return re.sub(r"\s+", " ", plain).strip()[:25000]
+    except Exception:
+        pass
+    return ""
+
+def _extract_metrics_from_text(text: str, out: dict):
+    """Extracts Dates, Lot Size, Issue Size, Subscription, P/E, ROE, Growth, D/E, and GMP from text."""
+    if not text:
+        return
+    low = text.lower()
+    now_ist = datetime.now(IST)
+
+    # 1. Open / Close Dates
+    if out["open_date"] == "—":
+        od, cd, st = _parse_date_range(text)
+        if od != "—":
+            out["open_date"], out["close_date"], out["status"] = od, cd, st
+
+    if out["open_date"] == "—":
+        m_open = re.search(r"(?:open\s*date|opens\s*on|bidding\s*starts)\s*[:\-]?\s*([A-Za-z0-9,\s\-]{6,22})", text, re.I)
+        m_close = re.search(r"(?:close\s*date|closes\s*on|bidding\s*ends)\s*[:\-]?\s*([A-Za-z0-9,\s\-]{6,22})", text, re.I)
+        if m_open and m_close:
+            od = _parse_single_date(m_open.group(1))
+            cd = _parse_single_date(m_close.group(1))
+            if od != "—" and cd != "—":
+                out["open_date"] = od
+                out["close_date"] = cd
+                out["status"] = _compute_status(od, cd, now_ist)
+
+    # 2. Lot Size
+    if out["lot_size"] is None:
+        m_lot = re.search(r"(?:lot\s*size|market\s*lot|minimum\s*order\s*quantity)\s*[:\-]?\s*(\d[\d,]*)\s*(?:shares|equity)?", low)
+        if m_lot:
+            v = int(m_lot.group(1).replace(",", ""))
+            if 1 <= v <= 50000:
+                out["lot_size"] = v
+
+    # 3. Issue Size (₹ Cr)
+    if out["issue_size_cr"] is None:
+        m_sz = re.search(r"(?:issue\s*size|total\s*issue|ipo\s*size|aggregating\s*up\s*to)\s*[:\-]?\s*(?:₹|rs\.?\s*)?(\d[\d,]*\.?\d*)\s*(?:crore|cr\b)", low)
+        if m_sz:
+            v = float(m_sz.group(1).replace(",", ""))
+            if 1 <= v <= 100000:
+                out["issue_size_cr"] = round(v, 2)
+
+    # 4. Subscription
+    if out["sub_total"] is None:
+        m_sub = re.search(r"(?:subscribed|total\s*subscription)\s*[:\-]?\s*(\d+(?:\.\d+)?)\s*(?:times|x\b)", low)
+        if m_sub:
+            out["sub_total"] = round(float(m_sub.group(1)), 2)
+
+    # 5. Valuation P/E
+    if out["pe"] is None:
+        m_pe = re.search(r"(?:p/e\s*ratio|post[- ]issue\s*p/e|asking\s*p/e|p/e)\s*[:\-]?\s*(\d+(?:\.\d+)?)x?", low)
+        if m_pe:
+            v = float(m_pe.group(1))
+            if 1 <= v <= 300:
+                out["pe"] = round(v, 1)
+
+    # 6. ROE %
+    if out["roe_pct"] is None:
+        m_roe = re.search(r"(?:roe|return\s*on\s*equity|ronw)\s*[:\-]?\s*(\d+(?:\.\d+)?)\s*%", low)
+        if m_roe:
+            v = float(m_roe.group(1))
+            if 0 < v <= 150:
+                out["roe_pct"] = round(v, 1)
+
+    # 7. Revenue Growth %
+    if out["rev_growth_pct"] is None:
+        m_rev = re.search(r"(?:revenue|sales|topline)\s*(?:cagr|grew|growth|rose|increased)\s*(?:of|by)?\s*(\d+(?:\.\d+)?)\s*%", low)
+        if m_rev:
+            out["rev_growth_pct"] = round(float(m_rev.group(1)), 1)
+
+    # 8. Profit / PAT Growth %
+    if out["profit_growth_pct"] is None:
+        m_pat = re.search(r"(?:pat|net\s*profit|profit\s*after\s*tax)\s*(?:cagr|grew|growth|rose|increased)\s*(?:of|by)?\s*(\d+(?:\.\d+)?)\s*%", low)
+        if m_pat:
+            out["profit_growth_pct"] = round(float(m_pat.group(1)), 1)
+
+    # 9. Debt / Equity
+    if out["debt_to_equity"] is None:
+        m_de = re.search(r"(?:debt\s*(?:to|/)\s*equity|d/e\s*ratio)\s*[:\-]?\s*(\d+(?:\.\d+)?)", low)
+        if m_de:
+            v = float(m_de.group(1))
+            if 0 <= v <= 20:
+                out["debt_to_equity"] = round(v, 2)
+
+    # 10. GMP
+    if out["gmp_text"] == "—":
+        m_gmp = re.search(r"gmp[^₹\d]{0,14}(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)", low)
+        if m_gmp:
+            out["gmp_text"] = f"₹{m_gmp.group(1)}"
+
 def _extract_rhp_details_from_news(company_name: str) -> dict:
-    """
-    Queries Google News RSS for RHP details: Open/Close dates, Price Band, Lot Size,
-    Issue Size (₹ Cr), Subscription, Pre-IPO P/E, ROE %, Sales/PAT Growth %, D/E, GMP, and Verdict.
-    """
     short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
     queries = [
-        f'"{short_name}" IPO price band lot size issue size crore',
-        f'"{short_name}" IPO review subscribe OR avoid OR PE OR ROE OR GMP',
+        f'"{short_name}" IPO open date close date lot size issue size',
+        f'"{short_name}" IPO review subscribe OR avoid OR PE OR ROE',
     ]
 
     out = {
@@ -107,6 +224,7 @@ def _extract_rhp_details_from_news(company_name: str) -> dict:
 
     apply_hits, avoid_hits = 0, 0
     found_review_link = False
+    candidate_links = []
 
     for q in queries:
         try:
@@ -116,7 +234,7 @@ def _extract_rhp_details_from_news(company_name: str) -> dict:
                 continue
             root = ET.fromstring(r.text)
 
-            for item in root.findall(".//item")[:10]:
+            for item in root.findall(".//item")[:8]:
                 raw_t = html.unescape(item.findtext("title") or "").strip()
                 desc_t = html.unescape(re.sub(r"<[^>]+>", " ", item.findtext("description") or "")).strip()
                 link = (item.findtext("link") or "").strip()
@@ -126,79 +244,11 @@ def _extract_rhp_details_from_news(company_name: str) -> dict:
                 combined = f"{clean_t} {desc_t}"
                 low_t = combined.lower()
 
-                # 1. Dates
-                if out["open_date"] == "—":
-                    od, cd, st = _parse_date_range(combined)
-                    if od != "—":
-                        out["open_date"], out["close_date"], out["status"] = od, cd, st
+                _extract_metrics_from_text(combined, out)
 
-                # 2. Price band
-                if out["price_band"] == "—":
-                    m_pb = re.search(r"(?:₹|rs\.?\s*)(\d[\d,]*)\s*(?:[-–to]+)\s*(?:₹|rs\.?\s*)?(\d[\d,]*)", low_t)
-                    if m_pb:
-                        low_p = float(m_pb.group(1).replace(",", ""))
-                        high_p = float(m_pb.group(2).replace(",", ""))
-                        if 5 <= low_p <= high_p <= 20000:
-                            out["price_band"] = f"₹{int(low_p):,} – ₹{int(high_p):,}"
-                            out["price_high"] = high_p
+                if link and len(candidate_links) < 3:
+                    candidate_links.append(link)
 
-                # 3. Lot size
-                if out["lot_size"] is None:
-                    m_lot = re.search(r"lot\s*(?:size)?\s*(?:of|is|:|-)?\s*(\d[\d,]*)\s*shares?", low_t)
-                    if m_lot:
-                        val_lot = int(m_lot.group(1).replace(",", ""))
-                        if 1 <= val_lot <= 50000:
-                            out["lot_size"] = val_lot
-
-                # 4. Issue size in ₹ Crore
-                if out["issue_size_cr"] is None:
-                    m_sz = re.search(r"(?:issue\s*size|ipo\s*size|raise|worth|of)\s*(?:₹|rs\.?\s*)?(\d[\d,]*\.?\d*)\s*(?:crore|cr\b)", low_t)
-                    if m_sz:
-                        val_sz = float(m_sz.group(1).replace(",", ""))
-                        if 1 <= val_sz <= 100000:
-                            out["issue_size_cr"] = round(val_sz, 2)
-
-                # 5. Live subscription multiplier
-                if out["sub_total"] is None:
-                    m_sub = re.search(r"subscribed\s*(\d+(?:\.\d+)?)\s*(?:times|x\b)", low_t)
-                    if m_sub:
-                        out["sub_total"] = round(float(m_sub.group(1)), 2)
-
-                # 6. Pre-IPO Valuation & Ratios (P/E, ROE, Revenue/PAT Growth, D/E)
-                if out["pe"] is None:
-                    m_pe = re.search(r"(?:p/e|pe\s*ratio|price[- ]to[- ]earnings)\s*(?:of|at|is|:|-)?\s*(\d+(?:\.\d+)?)x?", low_t)
-                    if m_pe:
-                        pe_v = float(m_pe.group(1))
-                        if 1 <= pe_v <= 300:
-                            out["pe"] = round(pe_v, 1)
-
-                if out["roe_pct"] is None:
-                    m_roe = re.search(r"(?:roe|return on equity)\s*(?:of|at|is|stood at|:|-)?\s*(\d+(?:\.\d+)?)\s*%", low_t)
-                    if m_roe:
-                        out["roe_pct"] = round(float(m_roe.group(1)), 1)
-
-                if out["rev_growth_pct"] is None:
-                    m_rev = re.search(r"revenue\s*(?:grew|growth|rose|jumped|up)\s*(?:by)?\s*(\d+(?:\.\d+)?)\s*%", low_t)
-                    if m_rev:
-                        out["rev_growth_pct"] = round(float(m_rev.group(1)), 1)
-
-                if out["profit_growth_pct"] is None:
-                    m_pat = re.search(r"(?:pat|profit|net profit)\s*(?:grew|growth|rose|jumped|surged|up)\s*(?:by)?\s*(\d+(?:\.\d+)?)\s*%", low_t)
-                    if m_pat:
-                        out["profit_growth_pct"] = round(float(m_pat.group(1)), 1)
-
-                if out["debt_to_equity"] is None:
-                    m_de = re.search(r"debt[- ]to[- ]equity\s*(?:of|at|is|:|-)?\s*(\d+(?:\.\d+)?)", low_t)
-                    if m_de:
-                        out["debt_to_equity"] = round(float(m_de.group(1)), 2)
-
-                # 7. GMP
-                if out["gmp_text"] == "—":
-                    m_gmp = re.search(r"gmp[^₹\d]{0,14}(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)", low_t)
-                    if m_gmp:
-                        out["gmp_text"] = f"₹{m_gmp.group(1)}"
-
-                # 8. Review verdict & link
                 if not found_review_link and ("review" in low_t or "subscribe" in low_t or "avoid" in low_t):
                     out["review_url"] = link
                     out["review_source"] = src_name
@@ -210,6 +260,14 @@ def _extract_rhp_details_from_news(company_name: str) -> dict:
                     apply_hits += 1
         except Exception:
             continue
+
+    # Fetch full article text for up to 2 links if key RHP fields are still missing
+    for link in candidate_links[:2]:
+        if all(out[k] is not None and out[k] != "—" for k in ("open_date", "lot_size", "issue_size_cr", "pe")):
+            break
+        body_txt = _scrape_article_body_text(link)
+        if body_txt:
+            _extract_metrics_from_text(body_txt, out)
 
     if apply_hits > avoid_hits and apply_hits >= 1:
         out["review_verdict"] = "APPLY"
@@ -235,6 +293,7 @@ def _fetch_nse_ipo_data() -> list[dict]:
                 comp = str(item.get("companyName") or sym).strip()
                 if not comp:
                     continue
+
                 start_dt = str(item.get("issueStartDate") or item.get("bidStartDate") or "").strip()
                 end_dt = str(item.get("issueEndDate") or item.get("bidEndDate") or "").strip()
                 open_d, close_d, st = _parse_date_range(f"{start_dt} - {end_dt}" if (start_dt or end_dt) else "")
