@@ -206,7 +206,7 @@ def _normalize_company_alias(raw_name: str) -> str:
 def fetch_tv_india_fundamentals(symbols: list[str]) -> tuple[dict, dict]:
     """
     Fetches ROE %, Sales Growth %, Profit Growth %, D/E, P/E, Sector, and Company Description
-    for all NSE symbols in ONE single JSON POST request (~0.8s, never rate-limited on GitHub Actions).
+    for all NSE symbols in ONE single JSON POST request.
     """
     results = {}
     name_to_sym = {s.upper(): s.upper() for s in symbols if len(s) >= 3}
@@ -319,7 +319,6 @@ def _compute_strong_flag(roe_pct: float | None, rev_g_pct: float | None,
 def evaluate_fundamentals(symbol: str, cache: dict, tv_map: dict,
                           indices: list[str] | None = None,
                           series: pd.Series | None = None) -> dict:
-    """Looks up real ratios from the pre-fetched TradingView India bulk map in memory."""
     global _DEBUG_FUND_COUNT
     if symbol in cache:
         return cache[symbol]
@@ -378,7 +377,6 @@ def _classify_headline(title: str) -> str | None:
     return None
 
 def _parse_rss_pubdate(pub_date_str: str) -> tuple[str, str]:
-    """Parses RSS pubDate into (display_date_ist, sortable_iso_utc)."""
     ist = timezone(timedelta(hours=5, minutes=30))
     if not pub_date_str:
         return "", ""
@@ -392,7 +390,6 @@ def _parse_rss_pubdate(pub_date_str: str) -> tuple[str, str]:
         return pub_date_str[:16], ""
 
 def _parse_bse_datetime(dt_str: str) -> tuple[str, str]:
-    """Parses BSE NEWS_DT (e.g. '2026-12-24T16:12:05.123') into (display_date_ist, sortable_iso_utc)."""
     ist = timezone(timedelta(hours=5, minutes=30))
     if not dt_str:
         return "", ""
@@ -405,7 +402,6 @@ def _parse_bse_datetime(dt_str: str) -> tuple[str, str]:
         return str(dt_str)[:10], ""
 
 def _fetch_bse_official_filings(days: int = 30) -> list[dict]:
-    """Fetches official exchange corporate announcements (Acquisitions, Orders, Buybacks, Demergers) from BSE India."""
     ist = timezone(timedelta(hours=5, minutes=30))
     now_ist = datetime.now(ist)
     from_str = (now_ist - timedelta(days=days)).strftime("%Y%m%d")
@@ -454,10 +450,6 @@ def _fetch_bse_official_filings(days: int = 30) -> list[dict]:
 
 def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict,
                            tv_map: dict, name_to_sym: dict) -> list[dict]:
-    """
-    Combines Official BSE Exchange Filings (with direct PDF links) and Google News RSS split into
-    four 8-day date slices (full 30 days) to capture strictly bullish catalysts and sort newest first.
-    """
     sorted_aliases = sorted(name_to_sym.items(), key=lambda x: -len(x[0]))
     matched_by_sym = {}
 
@@ -502,7 +494,6 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
             **fund,
         }
 
-    # 1. Official Exchange Filings (BSE India API -> official PDF disclosures)
     for filing in _fetch_bse_official_filings(days=30):
         headline = filing["headline"]
         catalyst = _classify_headline(headline)
@@ -522,7 +513,6 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
             date_disp, ts_iso = _parse_bse_datetime(filing["dt_raw"])
             _register_candidate(found_sym, catalyst, headline, filing["url"], date_disp, ts_iso, source_prefix="BSE Filing • ")
 
-    # 2. Financial Media & Brand-Name Headlines (Google News RSS split into 4 x 8-day slices = full 30 days)
     ist = timezone(timedelta(hours=5, minutes=30))
     today_dt = datetime.now(ist).date()
     base_topics = [
@@ -575,6 +565,247 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
     print(f"[CATALYST NEWS] Matched {len(news_list)} positive-catalyst stocks across full 30 days (sorted newest first)")
     return news_list
 
+def _fetch_screener_ipo_metrics(company_name: str, symbol: str) -> dict:
+    """Scrapes Screener.in company page for pre-IPO ROE, Sales Growth, Profit Growth, D/E, and P/E."""
+    out = {"roe_pct": None, "rev_growth_pct": None, "profit_growth_pct": None, "debt_to_equity": None, "pe": None, "screener_url": None}
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+    slugs_to_try = []
+    if symbol:
+        slugs_to_try.append(symbol.upper())
+    try:
+        search_resp = requests.get(f"{SCREENER_BASE}/api/company/search/?q={quote(company_name)}", headers=headers, timeout=10)
+        if search_resp.status_code == 200:
+            items = search_resp.json()
+            if items and isinstance(items, list):
+                url_path = items[0].get("url", "")
+                if url_path:
+                    out["screener_url"] = f"{SCREENER_BASE}{url_path}"
+                    m_slug = re.search(r"/company/([^/]+)/", url_path)
+                    if m_slug and m_slug.group(1) not in slugs_to_try:
+                        slugs_to_try.insert(0, m_slug.group(1))
+    except Exception:
+        pass
+
+    for slug in slugs_to_try[:2]:
+        page_url = out["screener_url"] or f"{SCREENER_BASE}/company/{quote(slug)}/"
+        try:
+            r = requests.get(page_url, headers=headers, timeout=12)
+            if r.status_code != 200 or "top-ratios" not in r.text:
+                continue
+            out["screener_url"] = page_url
+            txt = r.text
+
+            def _extract_ratio(label_regex):
+                m = re.search(label_regex + r'.*?<span class="number">\s*([\-0-9.,]+)\s*</span>', txt, flags=re.S | re.I)
+                if m:
+                    try:
+                        return round(float(m.group(1).replace(",", "")), 2)
+                    except Exception:
+                        return None
+                return None
+
+            out["pe"] = _extract_ratio(r"Stock P/E")
+            out["roe_pct"] = _extract_ratio(r"ROE")
+            out["debt_to_equity"] = _extract_ratio(r"Debt to equity")
+
+            m_sales = re.search(r"Compounded Sales Growth.*?TTM:\s*</td>\s*<td[^>]*>\s*([\-0-9.]+)%", txt, flags=re.S | re.I)
+            if not m_sales:
+                m_sales = re.search(r"Compounded Sales Growth.*?3 Years:\s*</td>\s*<td[^>]*>\s*([\-0-9.]+)%", txt, flags=re.S | re.I)
+            if m_sales:
+                out["rev_growth_pct"] = round(float(m_sales.group(1)), 1)
+
+            m_pat = re.search(r"Compounded Profit Growth.*?TTM:\s*</td>\s*<td[^>]*>\s*([\-0-9.]+)%", txt, flags=re.S | re.I)
+            if not m_pat:
+                m_pat = re.search(r"Compounded Profit Growth.*?3 Years:\s*</td>\s*<td[^>]*>\s*([\-0-9.]+)%", txt, flags=re.S | re.I)
+            if m_pat:
+                out["profit_growth_pct"] = round(float(m_pat.group(1)), 1)
+            break
+        except Exception:
+            continue
+    return out
+
+def _fetch_ipo_review_and_gmp(company_name: str) -> dict:
+    """Fetches brokerage review verdict (Apply / Avoid / Neutral) and GMP % from recent IPO coverage."""
+    short_name = re.sub(r"\b(limited|ltd|india|industries|technologies)\b", "", company_name, flags=re.I).strip()
+    q = f'"{short_name}" IPO review subscribe OR avoid OR GMP'
+    headers = {"User-Agent": "Mozilla/5.0"}
+    verdict = "NEUTRAL / REVIEW"
+    verdict_tone = "NEUTRAL"
+    review_title = ""
+    review_url = f"{GNEWS_RSS_BASE}?q={quote(q)}"
+    gmp_pct = None
+
+    try:
+        rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
+        r = requests.get(rss_url, headers=headers, timeout=12)
+        if r.status_code == 200:
+            root = ET.fromstring(r.text)
+            apply_hits, avoid_hits = 0, 0
+            for item in root.findall(".//item")[:8]:
+                raw_t = html.unescape(item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                clean_t = raw_t.rsplit(" - ", 1)[0].strip()
+                low_t = clean_t.lower()
+
+                if not review_title and ("review" in low_t or "subscribe" in low_t or "avoid" in low_t or "gmp" in low_t):
+                    review_title = clean_t
+                    review_url = link
+
+                if "avoid" in low_t or "skip" in low_t or "expensive" in low_t:
+                    avoid_hits += 1
+                elif "subscribe" in low_t or "apply" in low_t:
+                    apply_hits += 1
+
+                if gmp_pct is None:
+                    m_gmp = re.search(r"gmp[^0-9]{0,18}([+\-]?\d+(?:\.\d+)?)\s*%", low_t)
+                    if m_gmp:
+                        gmp_pct = round(float(m_gmp.group(1)), 1)
+
+            if apply_hits > avoid_hits and apply_hits >= 1:
+                verdict = "APPLY"
+                verdict_tone = "APPLY"
+            elif avoid_hits > apply_hits and avoid_hits >= 1:
+                verdict = "AVOID"
+                verdict_tone = "AVOID"
+            elif apply_hits > 0 and avoid_hits > 0:
+                verdict = "LISTING GAINS / MIXED"
+                verdict_tone = "NEUTRAL"
+    except Exception:
+        pass
+
+    return {
+        "verdict": verdict,
+        "verdict_tone": verdict_tone,
+        "review_title": review_title or f"Read {short_name} IPO Reviews",
+        "review_url": review_url,
+        "gmp_pct": gmp_pct,
+    }
+
+def _score_ipo_valuation(pe: float | None, roe_pct: float | None, profit_growth_pct: float | None) -> tuple[str, str]:
+    """Classifies IPO pricing as Reasonable, Moderate, or High / Expensive."""
+    if pe is None or pe <= 0:
+        return "Unrated / Loss", "MODERATE"
+    if pe <= 24.0 or (pe <= 30.0 and (roe_pct or 0) >= 16.0 and (profit_growth_pct or 0) >= 15.0):
+        return "Reasonable", "REASONABLE"
+    if pe <= 40.0:
+        return "Moderate", "MODERATE"
+    return "High / Expensive", "HIGH"
+
+def fetch_upcoming_ipos() -> list[dict]:
+    """
+    Fetches Open & Upcoming NSE Mainboard + SME IPOs with start/end dates, subscription,
+    pre-IPO fundamentals, valuation rating (Reasonable vs High), and brokerage review verdict.
+    """
+    _warm_nse_session()
+    ist = timezone(timedelta(hours=5, minutes=30))
+    today_date = datetime.now(ist).date()
+    raw_ipos = []
+
+    for endpoint in (f"{NSE_BASE}/api/all-upcoming-issues?category=ipo", f"{NSE_BASE}/api/ipo-current-issue"):
+        try:
+            resp = NSE_SESSION.get(endpoint, timeout=15)
+            if resp.status_code == 200:
+                payload = resp.json()
+                rows = payload if isinstance(payload, list) else payload.get("data", [])
+                if rows:
+                    raw_ipos.extend(rows)
+        except Exception as exc:
+            print(f"[IPO API] {endpoint} warning: {exc}")
+
+    seen_keys = set()
+    ipo_list = []
+
+    for row in raw_ipos:
+        comp_name = str(row.get("companyName") or row.get("company") or "").strip()
+        sym = str(row.get("symbol") or "").strip().upper()
+        if not comp_name:
+            continue
+        dedup_key = sym or comp_name.upper()
+        if dedup_key in seen_keys:
+            continue
+        seen_keys.add(dedup_key)
+
+        series_raw = str(row.get("series") or row.get("issueType") or "").upper()
+        board = "SME" if ("SME" in series_raw or "EMERGE" in series_raw) else "Mainboard"
+
+        start_str = str(row.get("issueStartDate") or row.get("bidStartDate") or "").strip()
+        end_str = str(row.get("issueEndDate") or row.get("bidEndDate") or "").strip()
+        price_band = str(row.get("priceRange") or row.get("issuePrice") or "—").strip()
+
+        nums = [float(x.replace(",", "")) for x in re.findall(r"\d+(?:,\d+)*(?:\.\d+)?", price_band)]
+        upper_price = max(nums) if nums else 0.0
+
+        lot_raw = str(row.get("lotSize") or row.get("minBidQuantity") or "").strip()
+        lot_nums = re.findall(r"\d+", lot_raw.replace(",", ""))
+        lot_size = int(lot_nums[0]) if lot_nums else None
+        min_invest = round(upper_price * lot_size) if (upper_price > 0 and lot_size) else None
+
+        sub_raw = row.get("noOfTime") or row.get("subscription") or row.get("totalSubscription")
+        try:
+            sub_times = round(float(str(sub_raw).replace("x", "").strip()), 2) if sub_raw not in (None, "", "-") else None
+        except Exception:
+            sub_times = None
+
+        issue_size_raw = str(row.get("issueSize") or row.get("totalIssueSize") or "").strip()
+
+        # Determine OPEN NOW / CLOSING TODAY / UPCOMING status
+        ipo_status = "UPCOMING"
+        sort_ts = "9999-12-31"
+        try:
+            d_start = pd.to_datetime(start_str).date() if start_str else None
+            d_end = pd.to_datetime(end_str).date() if end_str else None
+            if d_start:
+                sort_ts = d_start.isoformat()
+            if d_end and d_end < today_date:
+                continue  # Skip already closed IPOs
+            if d_end and d_end == today_date:
+                ipo_status = "CLOSING TODAY"
+            elif d_start and d_start <= today_date and (not d_end or today_date <= d_end):
+                ipo_status = "OPEN NOW"
+        except Exception:
+            pass
+
+        fund = _fetch_screener_ipo_metrics(comp_name, sym)
+        val_label, val_tone = _score_ipo_valuation(fund.get("pe"), fund.get("roe_pct"), fund.get("profit_growth_pct"))
+        rev_info = _fetch_ipo_review_and_gmp(comp_name)
+
+        encoded_sym = quote(sym or re.sub(r"[^A-Za-z0-9]", "", comp_name).upper(), safe="")
+        screener_link = fund.get("screener_url") or f"{SCREENER_BASE}/company/{encoded_sym}/"
+
+        ipo_list.append({
+            "symbol": sym or comp_name[:12].upper(),
+            "company_name": comp_name,
+            "board": board,
+            "start_date": start_str or "TBA",
+            "end_date": end_str or "TBA",
+            "sort_ts": sort_ts,
+            "ipo_status": ipo_status,
+            "price_band": price_band,
+            "upper_price": upper_price,
+            "lot_size": lot_size,
+            "min_invest": min_invest,
+            "issue_size": issue_size_raw or "—",
+            "subscription_x": sub_times,
+            "roe_pct": fund.get("roe_pct"),
+            "rev_growth_pct": fund.get("rev_growth_pct"),
+            "profit_growth_pct": fund.get("profit_growth_pct"),
+            "debt_to_equity": fund.get("debt_to_equity"),
+            "pe": fund.get("pe"),
+            "valuation_label": val_label,
+            "valuation_tone": val_tone,
+            "gmp_pct": rev_info.get("gmp_pct"),
+            "verdict": rev_info.get("verdict"),
+            "verdict_tone": rev_info.get("verdict_tone"),
+            "review_title": rev_info.get("review_title"),
+            "review_url": rev_info.get("review_url"),
+            "screener_url": screener_link,
+        })
+
+    status_rank = {"CLOSING TODAY": 0, "OPEN NOW": 1, "UPCOMING": 2}
+    ipo_list.sort(key=lambda x: (status_rank.get(x["ipo_status"], 3), x["sort_ts"]))
+    print(f"[UPCOMING IPOS] Loaded {len(ipo_list)} Open & Upcoming IPOs (Mainboard + SME)")
+    return ipo_list
+
 def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict, tv_map: dict,
                        pole_range: tuple[int, int] = (6, 12),
                        flag_range: tuple[int, int] = (4, 10),
@@ -582,7 +813,6 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
                        min_up_days: float = 0.55,
                        max_retrace: float = 0.50,
                        max_flag_volatility: float = 0.08) -> dict | None:
-    """POLE + FLAG detector parameterized for both Short-Term (Swing) and Long-Term (Positional)."""
     s = series.dropna().astype(float)
     vals = s.values
     min_needed = pole_range[0] + flag_range[0] + 5
@@ -666,7 +896,6 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
 
 def detect_symmetrical_triangle(sym: str, series: pd.Series, info_meta: dict,
                                 fund_cache: dict, tv_map: dict) -> dict | None:
-    """Mathematical Symmetrical Triangle detector."""
     if len(series) < 45:
         return None
 
@@ -817,7 +1046,7 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         **fund,
     }
 
-def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[dict], list[dict], list[dict], list[dict], int]:
+def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[dict], list[dict], list[dict], list[dict], list[dict], int]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
@@ -876,6 +1105,7 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
             triangle_hits.append(tri)
 
     news_results = fetch_high_impact_news(meta, closes_df, fund_cache, tv_map, name_to_sym)
+    ipo_results = fetch_upcoming_ipos()
 
     long_sorted = sorted(long_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
     short_sorted = sorted(short_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
@@ -887,7 +1117,7 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
     strong_total = sum(1 for v in fund_cache.values() if v.get("strong_fundamentals"))
     print(f"Fundamentals populated: {populated}/{len(fund_cache)} stocks | Strong fundamentals: {strong_total}")
 
-    return long_sorted, short_sorted, short_flag_sorted, long_flag_sorted, tri_sorted, news_results, len(closes_df.columns)
+    return long_sorted, short_sorted, short_flag_sorted, long_flag_sorted, tri_sorted, news_results, ipo_results, len(closes_df.columns)
 
 if __name__ == "__main__":
     ist = timezone(timedelta(hours=5, minutes=30))
@@ -898,7 +1128,7 @@ if __name__ == "__main__":
         print(f"NSE closed on {now_ist.strftime('%d %b %Y')} (weekend/holiday). Skipping data.json update.")
         sys.exit(0)
 
-    long_results, short_results, short_flag_results, long_flag_results, tri_results, news_results, total_scanned = scan_indices(INDICES_TO_SCAN)
+    long_results, short_results, short_flag_results, long_flag_results, tri_results, news_results, ipo_results, total_scanned = scan_indices(INDICES_TO_SCAN)
     payload = {
         "updated_at": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
         "indices": INDICES_TO_SCAN,
@@ -909,18 +1139,18 @@ if __name__ == "__main__":
         "long_flag_count": len(long_flag_results),
         "triangle_count": len(tri_results),
         "news_count": len(news_results),
+        "ipo_count": len(ipo_results),
         "stocks": long_results,
         "short_term_stocks": short_results,
         "flag_stocks": short_flag_results,
         "long_flag_stocks": long_flag_results,
         "triangle_stocks": tri_results,
         "news_stocks": news_results,
+        "upcoming_ipos": ipo_results,
     }
     os.makedirs("docs", exist_ok=True)
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
     print(
         f"Scanned {total_scanned} stocks -> Long-term: {len(long_results)}, Short-term: {len(short_results)}, "
-        f"Short Flags: {len(short_flag_results)}, Long Flags: {len(long_flag_results)}, "
-        f"Triangles: {len(tri_results)}, News: {len(news_results)}"
-    )
+        f"Short Flags: {len(short_flag_results)}, Long Flags: {len(long_flag_results
