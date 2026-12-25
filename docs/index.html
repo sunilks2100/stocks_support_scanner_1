@@ -210,6 +210,20 @@
     }
     .tag-clear-btn:hover { background: #fee2e2; }
 
+    .tag-cancel-btn {
+      margin-top: 1px;
+      padding: 3px 6px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tag-cancel-btn:hover { background: #f1f5f9; color: #0f172a; }
+
     .table-wrap { flex: 1 1 auto; overflow-y: hidden; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
     th, td { padding: 5px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.83rem; line-height: 1.25; }
@@ -791,9 +805,9 @@
         <button type="button" class="tag-save-btn" onclick="savePopoverChanges('${sym}')">Save</button>
       `;
 
-      const clearBtnHtml = activeTags.length > 0
+      const secondaryBtnHtml = activeTags.length > 0
         ? `<button type="button" class="tag-clear-btn" onclick="clearAllStockTags('${sym}')">Clear all</button>`
-        : '';
+        : `<button type="button" class="tag-cancel-btn" onclick="closeTagPopover()">Cancel</button>`;
 
       pop.innerHTML = `
         <div class="tag-popover-title">${sym} Flags</div>
@@ -801,7 +815,7 @@
         ${checksHtml}
         ${alertBuilderHtml}
         ${saveBtnHtml}
-        ${clearBtnHtml}
+        ${secondaryBtnHtml}
       `;
     }
 
