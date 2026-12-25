@@ -26,6 +26,7 @@
     .badge { padding: 3px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; display: inline-block; }
     .holding { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .falling { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .bounce-tag { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; margin-left: 4px; }
     a { color: #625df5; text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
     .screener-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 8px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; font-size: 0.76rem; font-weight: 600; }
@@ -60,6 +61,13 @@
         <option value="ALL">All Statuses</option>
         <option value="HOLDING_SUPPORT">Holding Support</option>
         <option value="FALLING_TO_SUPPORT">Falling to Support</option>
+      </select>
+      <select id="bounceFilter">
+        <option value="ALL">All Bounce Setups</option>
+        <option value="ANY_BOUNCE">Double / Triple Bottom Bounce</option>
+        <option value="TRIPLE_BOTTOM">Triple Bottom Bounce (3+ Touches)</option>
+        <option value="DOUBLE_BOTTOM">Double Bottom Bounce (2 Touches)</option>
+        <option value="MULTI_BOTTOM_ALL">All Double / Triple Bottoms (2+ Touches)</option>
       </select>
     </div>
 
@@ -105,6 +113,23 @@
     function getActiveDataset() {
       const horizon = document.getElementById('horizonFilter').value;
       return horizon === 'SHORT' ? (rawData.short_term_stocks || []) : (rawData.stocks || []);
+    }
+
+    function getBounceType(s) {
+      if (s.bottom_pattern && s.bottom_pattern !== 'NONE') return s.bottom_pattern;
+      if (s.status === 'HOLDING_SUPPORT' && s.touches >= 3) return 'TRIPLE_BOTTOM_BOUNCE';
+      if (s.status === 'HOLDING_SUPPORT' && s.touches === 2) return 'DOUBLE_BOTTOM_BOUNCE';
+      return 'NONE';
+    }
+
+    function matchesBounceFilter(s, bf) {
+      if (bf === 'ALL') return true;
+      const bType = getBounceType(s);
+      if (bf === 'ANY_BOUNCE') return bType === 'TRIPLE_BOTTOM_BOUNCE' || bType === 'DOUBLE_BOTTOM_BOUNCE';
+      if (bf === 'TRIPLE_BOTTOM') return bType === 'TRIPLE_BOTTOM_BOUNCE';
+      if (bf === 'DOUBLE_BOTTOM') return bType === 'DOUBLE_BOTTOM_BOUNCE';
+      if (bf === 'MULTI_BOTTOM_ALL') return (s.touches || 0) >= 2;
+      return true;
     }
 
     function setTab(tab) {
@@ -163,12 +188,14 @@
       const q = document.getElementById('search').value.trim().toUpperCase();
       const idx = document.getElementById('indexFilter').value;
       const st = document.getElementById('statusFilter').value;
+      const bf = document.getElementById('bounceFilter').value;
 
       const filtered = activeStocks.filter(s =>
         (currentTab === 'ALL' || s.strong_fundamentals) &&
         (!q || s.symbol.includes(q)) &&
         (idx === 'ALL' || (s.indices || [s.index]).includes(idx)) &&
-        (st === 'ALL' || s.status === st)
+        (st === 'ALL' || s.status === st) &&
+        matchesBounceFilter(s, bf)
       );
 
       const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -180,11 +207,15 @@
 
       document.getElementById('rows').innerHTML = pageItems.map(s => {
         const screenerUrl = s.screener_url || ('https://screener.in' + encodeURIComponent(s.symbol) + '/');
-        const chartUrl = s.chart_url || ('https://in.tradingview.com/chart/?symbol=' + encodeURIComponent(s.symbol.toLowerCase()));
+        const chartUrl = s.chart_url || ('https://tradingview.com' + encodeURIComponent(s.symbol.toLowerCase()));
+        const bType = getBounceType(s);
+        const bounceBadge = bType === 'TRIPLE_BOTTOM_BOUNCE'
+          ? '<span class="badge bounce-tag">3x Bottom</span>'
+          : (bType === 'DOUBLE_BOTTOM_BOUNCE' ? '<span class="badge bounce-tag">2x Bottom</span>' : '');
 
         return `
           <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
-            <td><strong>${s.symbol}</strong></td>
+            <td><strong>${s.symbol}</strong>${bounceBadge}</td>
             <td><a class="screener-btn" href="${screenerUrl}" target="_blank" rel="noopener">Screener ↗</a></td>
             <td><a class="screener-btn" href="${chartUrl}" target="_blank" rel="noopener">Chart ↗</a></td>
             <td><a href="${s.index_url}" target="_blank" rel="noopener">${(s.indices || [s.index]).map(cleanIndexName).join(', ')}</a></td>
@@ -215,6 +246,7 @@
     document.getElementById('search').addEventListener('input', () => { currentPage = 1; render(); });
     document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; render(); });
     document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; render(); });
+    document.getElementById('bounceFilter').addEventListener('change', () => { currentPage = 1; render(); });
     loadData();
   </script>
 </body>
