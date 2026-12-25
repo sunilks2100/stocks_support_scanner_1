@@ -181,8 +181,22 @@
       box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15);
     }
 
-    .tag-clear-btn {
+    .tag-save-btn {
       margin-top: 2px;
+      padding: 4px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid #2f3ee6;
+      background: #2f3ee6;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tag-save-btn:hover { background: #2533cc; border-color: #2533cc; }
+
+    .tag-clear-btn {
+      margin-top: 1px;
       padding: 3px 6px;
       font-size: 0.71rem;
       font-weight: 700;
@@ -406,6 +420,16 @@
       return getEntryForSymbol(sym).alert || null;
     }
 
+    function getDefaultCloseForSymbol(sym) {
+      const target = String(sym || '').toUpperCase();
+      const all = getAllUniqueStocksAcrossHorizons();
+      const found = all.find(s => String(s.symbol || '').toUpperCase() === target);
+      if (found && found.close !== null && found.close !== undefined && !isNaN(Number(found.close))) {
+        return Number(found.close);
+      }
+      return null;
+    }
+
     function isAlertTriggeredForStock(stockObj) {
       if (!stockObj) return false;
       const sym = String(stockObj.symbol || '').toUpperCase();
@@ -620,7 +644,7 @@
         renderPopoverContent(openPopoverSymbol);
       }
       clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => { pushTrackedToGitHub(true); }, 700);
+      syncTimer = setTimeout(() => { pushTrackedToGitHub(true); }, 500);
     }
 
     function toggleStockTag(symbol, tagLabel) {
@@ -635,7 +659,8 @@
       } else {
         current.add(tagLabel);
         if (tagLabel === 'Alert' && !nextAlert) {
-          nextAlert = { dir: 'ABOVE', price: null, note: '' };
+          const defaultClose = getDefaultCloseForSymbol(sym);
+          nextAlert = { dir: 'ABOVE', price: defaultClose, note: '' };
         }
       }
 
@@ -649,37 +674,33 @@
 
       if (tagLabel === 'Alert' && current.has('Alert')) {
         const inp = document.getElementById('alertPriceInput');
-        if (inp) inp.focus();
+        if (inp) {
+          inp.focus();
+          inp.select();
+        }
       }
     }
 
-    function updateAlertFields(symbol) {
+    function savePopoverChanges(symbol) {
       const sym = String(symbol || '').toUpperCase();
       const dirEl = document.getElementById('alertDirSelect');
       const priceEl = document.getElementById('alertPriceInput');
       const noteEl = document.getElementById('alertNoteInput');
-      if (!dirEl || !priceEl || !noteEl) return;
 
-      const dir = dirEl.value === 'BELOW' ? 'BELOW' : 'ABOVE';
-      const numPrice = parseFloat(priceEl.value);
-      const price = (!isNaN(numPrice) && numPrice > 0) ? numPrice : null;
-      const note = String(noteEl.value || '').trim();
+      if (dirEl && priceEl && noteEl) {
+        const dir = dirEl.value === 'BELOW' ? 'BELOW' : 'ABOVE';
+        const numPrice = parseFloat(priceEl.value);
+        const price = (!isNaN(numPrice) && numPrice > 0) ? numPrice : getDefaultCloseForSymbol(sym);
+        const note = String(noteEl.value || '').trim();
 
-      const entry = getEntryForSymbol(sym);
-      const current = new Set(entry.tags);
-      let nextAlert = null;
-
-      if (price !== null || note || current.has('Alert')) {
+        const entry = getEntryForSymbol(sym);
+        const current = new Set(entry.tags);
         current.add('Alert');
-        nextAlert = { dir, price, note };
+        const nextArr = TRACK_STATUSES.filter(t => current.has(t));
+        trackedMap[sym] = { tags: nextArr, alert: { dir, price, note } };
       }
 
-      const nextArr = TRACK_STATUSES.filter(t => current.has(t));
-      if (nextArr.length > 0) {
-        trackedMap[sym] = { tags: nextArr, alert: nextAlert };
-      } else {
-        delete trackedMap[sym];
-      }
+      closeTagPopover();
       persistTrackedChanges(false);
     }
 
@@ -710,12 +731,15 @@
     function renderPopoverContent(sym) {
       const pop = document.getElementById('tagPopover');
       const activeTags = getTagsForSymbol(sym);
-      const alertObj = getAlertForSymbol(sym) || { dir: 'ABOVE', price: null, note: '' };
+      const defaultClose = getDefaultCloseForSymbol(sym);
+      const savedAlert = getAlertForSymbol(sym);
+      const alertObj = savedAlert || { dir: 'ABOVE', price: defaultClose, note: '' };
+      const displayPrice = (alertObj.price !== null && alertObj.price !== undefined) ? alertObj.price : (defaultClose || '');
       const showAlertBuilder = activeTags.includes('Alert');
 
       const activePillsHtml = activeTags.length > 0
         ? `<div class="pop-active-list">${activeTags.map(tag => {
-            const label = tag === 'Alert' ? formatAlertSummary(getAlertForSymbol(sym)) : tag;
+            const label = tag === 'Alert' ? formatAlertSummary(savedAlert || alertObj) : tag;
             return `
               <span class="mini-tag tag-${tag}">
                 ${label}<button type="button" class="mini-tag-x" title="Remove ${tag}" onclick="toggleStockTag('${sym}', '${tag}')">×</button>
@@ -735,7 +759,7 @@
         ? `
           <div class="alert-builder">
             <div class="alert-row-controls">
-              <select id="alertDirSelect" class="alert-dir-select" onchange="updateAlertFields('${sym}')">
+              <select id="alertDirSelect" class="alert-dir-select">
                 <option value="ABOVE" ${alertObj.dir === 'ABOVE' ? 'selected' : ''}>Above ≥</option>
                 <option value="BELOW" ${alertObj.dir === 'BELOW' ? 'selected' : ''}>Below ≤</option>
               </select>
@@ -745,9 +769,8 @@
                 id="alertPriceInput"
                 class="alert-price-input"
                 placeholder="Price (₹)..."
-                value="${alertObj.price !== null && alertObj.price !== undefined ? alertObj.price : ''}"
-                oninput="updateAlertFields('${sym}')"
-                onkeydown="if (event.key === 'Enter') { event.preventDefault(); closeTagPopover(); }"
+                value="${displayPrice}"
+                onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges('${sym}'); }"
               />
             </div>
             <input
@@ -756,12 +779,15 @@
               class="alert-note-input"
               placeholder="Note (e.g. Breakout / SL)..."
               value="${escapeHtmlAttr(alertObj.note || '')}"
-              oninput="updateAlertFields('${sym}')"
-              onkeydown="if (event.key === 'Enter') { event.preventDefault(); closeTagPopover(); }"
+              onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges('${sym}'); }"
             />
           </div>
         `
         : '';
+
+      const saveBtnHtml = `
+        <button type="button" class="tag-save-btn" onclick="savePopoverChanges('${sym}')">Save</button>
+      `;
 
       const clearBtnHtml = activeTags.length > 0
         ? `<button type="button" class="tag-clear-btn" onclick="clearAllStockTags('${sym}')">Clear all</button>`
@@ -772,6 +798,7 @@
         ${activePillsHtml}
         ${checksHtml}
         ${alertBuilderHtml}
+        ${saveBtnHtml}
         ${clearBtnHtml}
       `;
     }
@@ -791,7 +818,7 @@
       pop.classList.add('open');
 
       const rect = event.currentTarget.getBoundingClientRect();
-      const popHeight = pop.offsetHeight || 225;
+      const popHeight = pop.offsetHeight || 245;
       const topPos = (rect.bottom + popHeight + 8 > window.innerHeight)
         ? Math.max(8, rect.top - popHeight - 4)
         : (rect.bottom + 4);
