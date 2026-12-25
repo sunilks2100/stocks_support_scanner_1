@@ -1,5 +1,5 @@
 {
-  "updated_at": "25 Dec 2026, 11:38 PM IST",
+  "updated_at": "25 Dec 2026, 11:48 PM IST",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -21,7 +21,7 @@
   ],
   "scanned_count": 992,
   "count": 223,
-  "short_count": 336,
+  "short_count": 337,
   "flag_count": 59,
   "long_flag_count": 120,
   "triangle_count": 188,
@@ -7948,6 +7948,30 @@
       "profit_growth_pct": -17.5,
       "debt_to_equity": 0.39,
       "pe": 44.7
+    },
+    {
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY 500",
+        "NIFTY 1000"
+      ],
+      "symbol": "IDEA",
+      "close": 10.83,
+      "support": 10.83,
+      "touches": 1,
+      "dist_pct": -0.0,
+      "resistance": 12.03,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://www.screener.in/company/IDEA/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:IDEA",
+      "strong_fundamentals": false,
+      "roe_pct": null,
+      "rev_growth_pct": 4.2,
+      "profit_growth_pct": null,
+      "debt_to_equity": null,
+      "pe": 3.2
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -22706,10 +22730,10 @@
       "resistance": null,
       "status": "FALLING_TO_SUPPORT",
       "catalyst_type": "M&A / Acquisition",
-      "news_title": "HFCL Share Price Gains 2% as Promoter Group Entity Buys 15 Lakh Shares Days After Demerger Announcement",
-      "news_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPWXRCUzNSUVdRY09iNWV6SDdiLTlVaVpHMWNWN2M0LXVyNUd5NjRPeFdnNzRNMXdSQjNCbElkRldfbHpPdEtKNWNTLWMwdndVeXFuR3oxdmJqa1gwbTgtVkExZ1RYczlnOGJFRjF4bGp3TGVRNnRCMzBQdF84aXMwWVo1MGttM0JNM19nRkI2MThiSTdhcTNMaHpfeE9oeEZCal9GSG54QzZ3NXItb1FWT1FvNjV2ZEszQV9qcFpTV3hLdklmMlZpRG9UUWxoLXY5YlB1aEFNRGxvbjNWOFJpcnRn?oc=5",
+      "news_title": "HFCL 's promoter acquires 15,00,000 shares",
+      "news_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNS3FQZ2stRDNfYnlxR1pTUzZvT0NZMEpvMVE0MThHREhOazdUOGdUSTJ5ck9ObDNhelpwOWVycWxSSG9EU25hMVhBb1J3eURuRlJZYW9nQkhZNXBjaV9jZUhVTjhzdENwdENkQS1VRnJvWEdpNkNBSHlxTnVLY3JMNkdQaDM?oc=5",
       "news_date": "15 Dec 2026",
-      "news_ts": "2026-12-15T08:00:00+00:00",
+      "news_ts": "2026-12-15T14:53:43+00:00",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
       "screener_url": "https://www.screener.in/company/HFCL/",
       "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:HFCL",
@@ -23576,34 +23600,6 @@
       "pe": 27.6
     },
     {
-      "index": "NIFTY MICROCAP 250",
-      "indices": [
-        "NIFTY MICROCAP 250",
-        "NIFTY 1000"
-      ],
-      "symbol": "KANSAINER",
-      "close": 178.75,
-      "support": 178.75,
-      "touches": 1,
-      "dist_pct": -1.52,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "Kansai Nerolac Paints (NSE:KANSAINER): Has Nerofix Merger Become Effective?",
-      "news_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY1diSWZEX2JGTjl5a09XS0lBeldsMU53d2hLdkx3WU81dUtlX3RaZkF2N28tWkRBdXM1SWgyQmlkM05iY1hwSjZVOUc5WWdBN1N4M3RVVW5xWEhYWnBjMnkza2U5MGsyUDFUR2otWjVWa0cyUTZTNEduUW53Y3BicHYwclg4bTlFYlV2cUJGbFlIcThzQmU5dzI0eFNhZS0wTExkcHJoQ250cFdDYk1oWUpKS3JYd2d5X2c?oc=5",
-      "news_date": "30 Nov 2026",
-      "news_ts": "2026-11-30T08:00:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
-      "screener_url": "https://www.screener.in/company/KANSAINER/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:KANSAINER",
-      "strong_fundamentals": false,
-      "roe_pct": 9.2,
-      "rev_growth_pct": 9.8,
-      "profit_growth_pct": -46.6,
-      "debt_to_equity": 0.04,
-      "pe": 23.6
-    },
-    {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
@@ -23775,6 +23771,35 @@
       "pe": 7.8
     },
     {
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY 500",
+        "NIFTY 1000"
+      ],
+      "symbol": "HEGAM",
+      "close": 323.25,
+      "support": 277.37,
+      "touches": 1,
+      "dist_pct": -2.08,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "M&A / Acquisition",
+      "news_title": "HEG Advanced Materials promoter group entities acquire shares on November 25, 2026",
+      "news_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPb29ZVDQwZkhha240aEp5aTY1MThXMkJXY0lGMC1xMHE4WmpRU0d0NGNITk96aWlXazJ0RTBsQTNIZUU3S0FKNHdXTkM5WUJ2UWlHZkxCRUNldG9MYmRXN21tMHhNSUpnNk1aRldRTEQwcFZWdHp6ZUJzU0JiNDUyN3NvUUN5WTVZUDlfeWpvVWFtZFpMbURCcFRpVFNVazRZR1FEQWphSGNNZWZUZ0c2b1JXVVhIQmQ5dWc?oc=5",
+      "news_date": "25 Nov 2026",
+      "news_ts": "2026-11-25T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://www.screener.in/company/HEGAM/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:HEGAM",
+      "strong_fundamentals": false,
+      "roe_pct": 9.2,
+      "rev_growth_pct": 14.7,
+      "profit_growth_pct": 44.3,
+      "debt_to_equity": 0.21,
+      "pe": 16.8
+    },
+    {
       "index": "NIFTY 50",
       "indices": [
         "NIFTY 50",
@@ -23810,7 +23835,7 @@
       "symbol": "OSWALCABLE",
       "company": "Oswal Cables Limited",
       "board": "Mainboard",
-      "open_date": "28-Dec-2026 - 30-Dec-2026",
+      "open_date": "\u2014",
       "close_date": "\u2014",
       "status": "UPCOMING",
       "price_band": "Rs.100 to Rs.106",
@@ -23824,16 +23849,16 @@
       "debt_to_equity": null,
       "pe": null,
       "valuation_label": "Unrated / Moderate",
-      "review_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNYzd4TXZQUFhLVFh6M0tKQlZiU19RcnRFTjN2Q0x6WWVGRlF0anU3aWFpNlNNa3ZhUXhtb3hadUR6R0l1Sl9mRGdJdG1TVjQtZjNacmRfSVBVZW1QSlpPSGR4TjNOQU5lMHo3RXhQb05vY2c2WFJZQXhNVTRlcWhrNGdxeUxwWTZza2dlOGZCeW9DeXRSN0NMWnJySmNNU3lVc21sWlBsbEFheUJoNmFseWdGZWJWcG90QUtNdEFrcHlva3F4SWlORlNXcGgxcWVvanhQQXJETG04NkZOZ19iLVRFaw?oc=5",
-      "review_source": "Univest",
-      "review_verdict": "AVOID",
-      "gmp_text": "\u2014"
+      "gmp_text": "\u2014",
+      "review_verdict": "NEUTRAL",
+      "review_source": "Value Research",
+      "review_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9sQ2J4R09YemNnZUM3bzg0aEZtZGJUeExHbnRfUWh1WXdGaVN2SF9EM3RwUXc3eW1Yak54TWZzcDlpUWRyVzRVcTdBbkxkMENkX3hzR0hQNlNFZGtQQ1MxY082RmJBbkRvb2dQalhsX1IzZw?oc=5"
     },
     {
       "symbol": "SFIL",
       "company": "Shriram Food Industry Limited",
       "board": "Mainboard",
-      "open_date": "28-Dec-2026 - 30-Dec-2026",
+      "open_date": "\u2014",
       "close_date": "\u2014",
       "status": "UPCOMING",
       "price_band": "Rs.52 to Rs.57",
@@ -23847,16 +23872,16 @@
       "debt_to_equity": null,
       "pe": null,
       "valuation_label": "Unrated / Moderate",
-      "review_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTTNpSXJMd1VyWDFhUVBJdW5OaXFVeXVrTV9TRVZ5aGx3bVFvemJMQXdwa3Zxd3pFRzdlOWlSUHlXTUVGUms5Ukp5UDZYTXJoUzJZUmtTVFotMHo4ZVF1UndPOGs3dTA1dldJb0J1NEdVVjZWS1h4NFM3LWFVZ1g4dXc2X0MtTVRiSllSUC1Ic1NhNmpKdGJoZ29MMkFvMWxQeTdIZXdCUlppeGZVeTV0MzdGd3Y3Unc3d1dN?oc=5",
-      "review_source": "Alice Blue",
-      "review_verdict": "AVOID",
-      "gmp_text": "\u2014"
+      "gmp_text": "\u2014",
+      "review_verdict": "NEUTRAL",
+      "review_source": "IPO Watch",
+      "review_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5pTEtickxqRlZhdGgxb1pCZVFva2hoLTJHY0FKelNwYkU1R3lLcGp5dFd6LUF4ZzdGRUFVck5aZ2ZDSmhiVS1rejN1Q2FpYk52dENkQks4TkZqTFFfWmFFSDlGQzE?oc=5"
     },
     {
       "symbol": "TRANSLINE",
       "company": "Transline Technologies Limited",
       "board": "Mainboard",
-      "open_date": "28-Dec-2026 - 30-Dec-2026",
+      "open_date": "\u2014",
       "close_date": "\u2014",
       "status": "UPCOMING",
       "price_band": "Rs.252 to Rs.265",
@@ -23870,16 +23895,16 @@
       "debt_to_equity": null,
       "pe": null,
       "valuation_label": "Unrated / Moderate",
-      "review_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8yRThQUlNsT0xvSTNVUHFGcjd3YTBDQ24ybmZEdC1LX0RxTXFLeGZUbVl0anViMGd6bjNvcUdSTXZUZ2xzcGFieW8tVUNpbGROMUtUMHBpQnozMFBTckZzaDNpeUJoR2k4UjZUT21n?oc=5",
-      "review_source": "IPO Watch",
-      "review_verdict": "AVOID",
-      "gmp_text": "\u2014"
+      "gmp_text": "\u2014",
+      "review_verdict": "NEUTRAL",
+      "review_source": "Univest",
+      "review_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPWDJRTVdSaGVaRzJEdEFDZURoVUEzMThaeDNQVWQ5c3FjRzFFaGpoM19sdzN6VURpQlVKYjFwLUJsUVJ6U25pNGQ1S2VtTWtYS2hUdkVhZE9FN3lKaTA3ZTYtUmpTTnNITUhmTUw4Zms3X3BZZk02b1VlTF90emNrcVJYSjFqRjZhVjdIc3pzeUc4eldpZkpHSV9ZRXJ1T3g1Y1FVSWVMSTkwQU9nYVFkNmNWTnZpNzNMaW1jY2xjSHAzSUlRR3A5NVdMZnZHeUdWSWJDa1c2QmQ?oc=5"
     },
     {
       "symbol": "CONCEPTIA",
       "company": "Conceptia Technologies Limited",
       "board": "SME",
-      "open_date": "28-Dec-2026 - 30-Dec-2026",
+      "open_date": "\u2014",
       "close_date": "\u2014",
       "status": "UPCOMING",
       "price_band": "Rs.77 to Rs.81",
@@ -23893,10 +23918,10 @@
       "debt_to_equity": null,
       "pe": null,
       "valuation_label": "Unrated / Moderate",
-      "review_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSm9oVW1fczNwZVY1b0diX25zOTVsNjE4LTlfMDRNV1UwTVlEVVdVYkNBZGRBVGJ1UmdUMHBPS2pHWWlaUmJLZFFCVmVpX2NxNHNXekZ5WF9jc01RN0NzamtKdzFDWEtDX250RlNfV3dWcFZ4Yll4SkgwenNFNE1WdzNLY3VPRk16dmZoTkJGZEtxNkRvRGJMMXd0N2p4Ukp2Y1I2endnM09oOThLWVQ0MHlIQkh1NnlJRWV4aQ?oc=5",
-      "review_source": "Alice Blue",
-      "review_verdict": "AVOID",
-      "gmp_text": "\u2014"
+      "gmp_text": "\u2014",
+      "review_verdict": "NEUTRAL",
+      "review_source": "IPO Watch",
+      "review_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5XMWtxREt2bXF6dk82ZHFjQS1vOGxuTExTRUFEcE5LZDJ2RjBqVTBvb2dSU0NjY2RSLWxiWWFROXZ5U1hEOVQyMVZRbmplZVdwN2c0TG1CSTBTbEc4OFNQd3Z3ajFWQQ?oc=5"
     }
   ]
 }
