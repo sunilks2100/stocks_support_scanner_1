@@ -232,7 +232,7 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
         "index_url": info_meta["urls"][primary_idx],
         "screener_url": f"https://screener.in{requests.utils.quote(sym)}/",
-        "chart_url": f"https://tradingview.com{requests.utils.quote(sym)}",
+        "chart_url": f"https://in.tradingview.com/chart/?symbol={requests.utils.quote(sym.lower())}",
         "strong_fundamentals": fund.get("strong_fundamentals", False),
         **fund,
     }
