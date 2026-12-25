@@ -2,12 +2,13 @@ import html
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
-from urllib.parse import quote, parse_qs, urlparse
+from urllib.parse import quote, parse_qs, urlparse, unquote
 import requests
 
 IST = timezone(timedelta(hours=5, minutes=30))
-BING_NEWS_RSS = "https://bing.com"
 NSE_BASE = "https://www." + "nseindia.com"
+DDG_HTML_URL = "https://html." + "duckduckgo.com" + "/html/"
+GNEWS_RSS_BASE = "https://news." + "google.com" + "/rss/search"
 
 HEADERS = {
     "User-Agent": (
@@ -52,6 +53,13 @@ def _parse_single_date(text: str) -> str:
     now_ist = datetime.now(IST)
     year = now_ist.year
 
+    m_iso = re.search(r"(\d{4})-(\d{2})-(\d{2})", clean)
+    if m_iso:
+        try:
+            return datetime.strptime(m_iso.group(0), "%Y-%m-%d").strftime("%d %b %Y")
+        except Exception:
+            pass
+
     m1 = re.search(r"(\d{1,2})[\s\-/]+([A-Za-z]{3,9})[\s,\-/]*(\d{4})?", clean)
     if m1:
         d, mon, yr = m1.groups()
@@ -73,7 +81,7 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
     now_ist = datetime.now(IST)
     year = now_ist.year
 
-    # "28 - 30 Dec" or "28 Dec - 30 Dec 2026" or "28 to 30 December"
+    # "28 - 30 Dec" or "28 Dec - 30 Dec 2026" or "28 Dec 2026 to 30 Dec 2026"
     m = re.search(
         r"(\d{1,2})(?:[\s\-]+([A-Za-z]{3,9})(?:,?\s*\d{4})?)?\s*(?:[-–]|to)+\s*(\d{1,2})[\s\-]+([A-Za-z]{3,9})(?:,?\s*(\d{4}))?",
         clean,
@@ -107,14 +115,14 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
 
     return "—", "—", "UPCOMING"
 
-def _extract_direct_url(bing_link: str) -> str:
-    try:
-        qs = parse_qs(urlparse(bing_link).query)
-        if "url" in qs and qs["url"]:
-            return qs["url"][0]
-    except Exception:
-        pass
-    return bing_link
+def _unwrap_ddg_url(href: str) -> str:
+    if "uddg=" in href:
+        qs = parse_qs(urlparse(href).query)
+        if "uddg" in qs and qs["uddg"]:
+            return unquote(qs["uddg"][0])
+    if href.startswith("//"):
+        return "https:" + href
+    return href
 
 def _extract_metrics_from_text(text: str, out: dict):
     if not text:
@@ -146,9 +154,9 @@ def _extract_metrics_from_text(text: str, out: dict):
             if v and 1 <= v <= 50000:
                 out["lot_size"] = int(v)
 
-    # 3. Issue Size in ₹ Crore (only if not already converted from NSE share count)
+    # 3. Issue Size (₹ Cr)
     if out["issue_size_cr"] is None:
-        m_sz = re.search(r"(?:issue\s*size|ipo\s*size|raise|worth|aggregating)\s*(?:of|to|is|:|-)?\s*(?:₹|rs\.?\s*)?(\d[\d,]*\.?\d*)\s*(?:crore|cr\b)", low)
+        m_sz = re.search(r"(?:issue\s*size|ipo\s*size|raise|worth|aggregating)\s*(?:of|to|up\s*to|is|:|-)?\s*(?:₹|rs\.?\s*)?(\d[\d,]*\.?\d*)\s*(?:crore|cr\b)", low)
         if m_sz:
             v = _clean_float(m_sz.group(1))
             if v and 1 <= v <= 100000:
@@ -160,9 +168,11 @@ def _extract_metrics_from_text(text: str, out: dict):
         if m_sub:
             out["sub_total"] = round(float(m_sub.group(1)), 2)
 
-    # 5. Valuation P/E (captures post-IPO or headline P/E e.g. 26.04x or 69.28x)
+    # 5. P/E Ratio (prefers post-IPO P/E when both pre & post are mentioned)
     if out["pe"] is None:
-        m_pe = re.search(r"(?:post[- ]?ipo\s*p/e|p/e\s*ratio|asking\s*p/e|p/e|price[- ]to[- ]earnings)\s*(?:of|at|is|ratio\s*is|:|-)?\s*(\d+(?:\.\d+)?)x?", low)
+        m_post_pe = re.search(r"post[- ]?ipo\s*p/e\s*(?:ratio)?\s*(?:of|at|is|:|-)?\s*(\d+(?:\.\d+)?)x?", low)
+        m_gen_pe = re.search(r"(?:p/e\s*ratio|asking\s*p/e|p/e|price[- ]to[- ]earnings)\s*(?:of|at|is|ratio\s*is|:|-)?\s*(\d+(?:\.\d+)?)x?", low)
+        m_pe = m_post_pe or m_gen_pe
         if m_pe:
             v = float(m_pe.group(1))
             if 1 <= v <= 300:
@@ -202,45 +212,47 @@ def _extract_metrics_from_text(text: str, out: dict):
         if m_gmp:
             out["gmp_text"] = f"₹{m_gmp.group(1)}"
 
-def _enrich_from_bing_news(company_name: str, out: dict):
-    """Queries Bing News RSS (direct unencrypted URLs + rich snippets) and scrapes top article bodies."""
+def _enrich_from_web_search(company_name: str, out: dict):
+    """Queries DuckDuckGo HTML (direct destination URLs + rich RHP snippets) + Google News RSS fallback."""
     short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
-    queries = [
-        f'"{short_name}" IPO open close date lot size issue size',
-        f'"{short_name}" IPO review subscribe OR avoid OR PE OR ROE',
+    ddg_queries = [
+        f"{short_name} IPO open close date lot size issue size",
+        f"{short_name} IPO PE ratio ROE PAT growth review",
     ]
 
     apply_hits, avoid_hits = 0, 0
     found_review_link = False
     direct_urls = []
 
-    for q in queries:
+    for q in ddg_queries:
         try:
-            rss_url = f"{BING_NEWS_RSS}?q={quote(q)}&format=rss&mkt=en-IN"
-            resp = requests.get(rss_url, headers=HEADERS, timeout=14)
+            resp = requests.post(DDG_HTML_URL, data={"q": q}, headers=HEADERS, timeout=14)
             if resp.status_code != 200:
                 continue
-            root = ET.fromstring(resp.text)
+            html_txt = resp.text
 
-            for item in root.findall(".//item")[:8]:
-                title = html.unescape(item.findtext("title") or "").strip()
-                desc = html.unescape(re.sub(r"<[^>]+>", " ", item.findtext("description") or "")).strip()
-                raw_link = (item.findtext("link") or "").strip()
-                real_url = _extract_direct_url(raw_link)
-                src_el = item.find("{http://bing.com}Source")
-                src_name = src_el.text.strip() if (src_el is not None and src_el.text) else "IPO Review"
+            # Extract result links and snippets from DuckDuckGo HTML
+            links = re.findall(r'<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>(.*?)</a>', html_txt, flags=re.S | re.I)
+            snippets = re.findall(r'<a[^>]+class="result__snippet"[^>]*>(.*?)</a>', html_txt, flags=re.S | re.I)
 
-                combined = f"{title} {desc}"
+            for idx, (raw_href, raw_title) in enumerate(links[:6]):
+                real_url = _unwrap_ddg_url(raw_href)
+                title_clean = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw_title))).strip()
+                snip_clean = ""
+                if idx < len(snippets):
+                    snip_clean = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", snippets[idx]))).strip()
+
+                combined = f"{title_clean} {snip_clean}"
                 low = combined.lower()
-
                 _extract_metrics_from_text(combined, out)
 
-                if real_url and real_url.startswith("http") and len(direct_urls) < 3:
+                if real_url.startswith("http") and len(direct_urls) < 3:
                     direct_urls.append(real_url)
 
                 if not found_review_link and ("review" in low or "subscribe" in low or "avoid" in low or "ipo" in low):
                     out["review_url"] = real_url
-                    out["review_source"] = src_name
+                    domain = urlparse(real_url).netloc.replace("www.", "")
+                    out["review_source"] = domain.split(".")[0].title() if domain else "IPO Review"
                     found_review_link = True
 
                 if "avoid" in low or "skip" in low:
@@ -248,11 +260,11 @@ def _enrich_from_bing_news(company_name: str, out: dict):
                 elif "subscribe" in low or "apply" in low:
                     apply_hits += 1
         except Exception as exc:
-            print(f"[IPO] Bing RSS warning for {company_name}: {exc}")
+            print(f"[IPO] DDG search warning for {company_name}: {exc}")
 
-    # Scrape the direct article HTML for up to 2 URLs if dates/lot/PE/ROE are still missing
+    # Scrape up to 2 direct pages for any remaining fields (dates, lot size, P/E, ROE, growth)
     for url in direct_urls[:2]:
-        if all(out[k] is not None and out[k] != "—" for k in ("open_date", "lot_size", "pe", "roe_pct")):
+        if all(out[k] is not None and out[k] != "—" for k in ("open_date", "lot_size", "pe", "roe_pct", "profit_growth_pct")):
             break
         try:
             art_resp = requests.get(url, headers=HEADERS, timeout=12)
@@ -263,6 +275,25 @@ def _enrich_from_bing_news(company_name: str, out: dict):
                 _extract_metrics_from_text(plain[:25000], out)
         except Exception:
             continue
+
+    # Google News RSS fallback if no review URL or dates found yet
+    if not out["review_url"] or out["open_date"] == "—":
+        try:
+            q_rss = f'"{short_name}" IPO open close date review'
+            rss_url = f"{GNEWS_RSS_BASE}?q={quote(q_rss)}&hl=en-IN&gl=IN&ceid=IN:en"
+            r = requests.get(rss_url, headers=HEADERS, timeout=12)
+            if r.status_code == 200:
+                root = ET.fromstring(r.text)
+                for item in root.findall(".//item")[:5]:
+                    raw_t = html.unescape(item.findtext("title") or "").strip()
+                    link = (item.findtext("link") or "").strip()
+                    parts = raw_t.rsplit(" - ", 1)
+                    _extract_metrics_from_text(parts[0], out)
+                    if not out["review_url"] and link:
+                        out["review_url"] = link
+                        out["review_source"] = parts[1].strip() if len(parts) > 1 else "IPO News"
+        except Exception:
+            pass
 
     if apply_hits > avoid_hits and apply_hits >= 1:
         out["review_verdict"] = "APPLY"
@@ -304,7 +335,7 @@ def _fetch_nse_ipo_data() -> list[dict]:
                 lot_num = _clean_float(item.get("lotSize") or item.get("minBidQuantity"))
                 lot_size = int(lot_num) if (lot_num and 1 <= lot_num <= 50000) else None
 
-                # Convert NSE share count (e.g. "2,96,85,953") -> ₹ Crore (e.g. 314.67)
+                # NSE issueSize is share count (e.g. "2,96,85,953") -> convert to ₹ Cr using price_high
                 raw_size = _clean_float(item.get("issueSize") or item.get("totalIssueSize"))
                 issue_size_cr = None
                 if raw_size is not None and raw_size > 0:
@@ -335,9 +366,9 @@ def _fetch_nse_ipo_data() -> list[dict]:
 def _score_ipo_valuation(pe: float | None, roe_pct: float | None, profit_growth_pct: float | None) -> str:
     if pe is None or pe <= 0:
         return "Unrated / Moderate"
-    if pe <= 24.0 or (pe <= 30.0 and (roe_pct or 0) >= 16.0 and (profit_growth_pct or 0) >= 15.0):
+    if pe <= 28.0 or (pe <= 35.0 and (roe_pct or 0) >= 16.0 and (profit_growth_pct or 0) >= 15.0):
         return "Reasonable"
-    if pe <= 40.0:
+    if pe <= 45.0:
         return "Moderate"
     return "High Price"
 
@@ -376,7 +407,7 @@ def fetch_upcoming_ipos() -> list[dict]:
             "review_url": "",
         }
 
-        _enrich_from_bing_news(item["company"], out)
+        _enrich_from_web_search(item["company"], out)
 
         if out["status"] == "CLOSED":
             continue
