@@ -16,7 +16,7 @@
     .sync-btn:hover { border-color: #2f3ee6; color: #2f3ee6; }
     .sync-btn.connected { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
     .sync-btn.error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 7px; flex-shrink: 0; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 7px; flex-shrink: 0; flex-wrap: wrap; }
     .tab-btn { padding: 5px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; font-weight: 600; font-size: 0.84rem; transition: all 0.15s; }
     .tab-btn:hover { border-color: #625df5; color: #625df5; }
     .tab-btn.active { background: #625df5; border-color: #625df5; color: #ffffff; }
@@ -47,7 +47,6 @@
     .select-wrap select:hover { border-color: #1e3a8a; }
     input:focus, select:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.16); }
 
-    /* Single-line symbol + compact dropdown trigger */
     .sym-cell { position: relative; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .tag-trigger {
       display: inline-flex;
@@ -80,7 +79,6 @@
       color: #92400e;
     }
 
-    /* Floating Multi-Select Popover */
     .tag-popover {
       position: fixed;
       z-index: 9999;
@@ -130,7 +128,6 @@
     .tag-opt:hover { background: #f1f5f9; }
     .tag-opt input[type="checkbox"] { margin: 0; width: 13px; height: 13px; accent-color: #2f3ee6; cursor: pointer; }
 
-    /* Structured Price Alert Builder inside Popover */
     .alert-builder {
       display: flex;
       flex-direction: column;
@@ -234,6 +231,10 @@
     .badge { padding: 2px 7px; border-radius: 4px; font-size: 0.71rem; font-weight: 600; white-space: nowrap; display: inline-block; }
     .holding { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .falling { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .moderate { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .board-main { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
+    .board-sme { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+    .sub-text { font-size: 0.73rem; color: #64748b; margin-top: 2px; }
     .news-tag { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; margin-right: 4px; }
     .news-line { margin-top: 2px; font-size: 0.74rem; line-height: 1.25; max-width: 360px; width: 100%; }
     .news-date-cell { white-space: nowrap; color: #475569; font-weight: 600; font-size: 0.79rem; }
@@ -270,10 +271,11 @@
     <div class="tabs">
       <button class="tab-btn active" id="tabAll" onclick="setTab('ALL')">All Support Stocks</button>
       <button class="tab-btn" id="tabBuy" onclick="setTab('BUY')">Strong fundamentals</button>
+      <button class="tab-btn" id="tabIpo" onclick="setTab('IPO')">Upcoming & Open IPOs</button>
     </div>
 
     <div class="controls">
-      <span class="select-wrap">
+      <span class="select-wrap" id="horizonWrap">
         <select id="horizonFilter">
           <option value="LONG">Long Term (10Y Support)</option>
           <option value="LONG_BOUNCE">Long Term — Double/Triple Bottom Bounce</option>
@@ -286,10 +288,10 @@
         </select>
       </span>
       <input type="text" id="search" placeholder="Search symbol (e.g. RECLTD)..." />
-      <span class="select-wrap">
+      <span class="select-wrap" id="indexWrap">
         <select id="indexFilter"><option value="ALL">All Indices</option></select>
       </span>
-      <span class="select-wrap">
+      <span class="select-wrap" id="statusWrap">
         <select id="statusFilter">
           <option value="ALL">All Statuses</option>
           <option value="HOLDING_SUPPORT">Holding Support</option>
@@ -301,11 +303,16 @@
           <option value="ALL">All Watchlist</option>
         </select>
       </span>
+      <span class="select-wrap" id="boardWrap" style="display:none;">
+        <select id="boardFilter">
+          <option value="ALL">All Boards</option>
+        </select>
+      </span>
     </div>
 
     <div class="table-wrap" id="tableWrap">
       <table id="stockTable">
-        <thead>
+        <thead id="tableHead">
           <tr>
             <th>Symbol</th>
             <th id="newsDateHeader" style="display:none;">News Date</th>
@@ -357,8 +364,16 @@
     const LOCAL_TRACK_KEY = 'nse_scanner_tracked_v1';
     const GH_CFG_KEY = 'nse_scanner_gh_sync_v1';
 
-    let rawData = { stocks: [], short_term_stocks: [], flag_stocks: [], long_flag_stocks: [], triangle_stocks: [], news_stocks: [], indices: [] };
-    // Schema: { "RECLTD": { "tags": ["Watch", "Alert"], "alert": { "dir": "ABOVE", "price": 410, "note": "Breakout" } } }
+    let rawData = {
+      stocks: [],
+      short_term_stocks: [],
+      flag_stocks: [],
+      long_flag_stocks: [],
+      triangle_stocks: [],
+      news_stocks: [],
+      upcoming_ipos: [],
+      indices: []
+    };
     let trackedMap = {};
     let currentTab = 'ALL';
     let currentPage = 1;
@@ -442,15 +457,20 @@
       if (found && found.close !== null && found.close !== undefined && !isNaN(Number(found.close))) {
         return Number(found.close);
       }
+      const ipoFound = (rawData.upcoming_ipos || []).find(i => String(i.symbol || i.company || '').toUpperCase() === target);
+      if (ipoFound) {
+        const p = Number(ipoFound.price_high || ipoFound.price_low || 0);
+        if (!isNaN(p) && p > 0) return p;
+      }
       return null;
     }
 
     function isAlertTriggeredForStock(stockObj) {
       if (!stockObj) return false;
-      const sym = String(stockObj.symbol || '').toUpperCase();
+      const sym = String(stockObj.symbol || stockObj.company || '').toUpperCase();
       const alert = getAlertForSymbol(sym);
       if (!alert || alert.price === null || alert.price === undefined) return false;
-      const closeVal = Number(stockObj.close);
+      const closeVal = Number(stockObj.close !== undefined ? stockObj.close : (stockObj.price_high || stockObj.price_low));
       if (isNaN(closeVal)) return false;
       if (alert.dir === 'BELOW') {
         return closeVal <= Number(alert.price);
@@ -522,71 +542,7 @@
     async function configureGitHubSync() {
       const detected = detectGitHubRepo();
       const existing = getGitHubConfig() || {};
-      const defaultRepo = existing.repoPath || (detected.owner && detected.repo ? `${detected.owner}/${detected.repo}` : '');
-
-      const repoInput = prompt(
-        'Enter GitHub repository (owner/repo) to save docs/tracked.json:\n(Leave blank to disable GitHub sync)',
-        defaultRepo
-      );
-      if (repoInput === null) return;
-      const trimmedRepo = repoInput
-        .trim()
-        .replace(/^https?:\/\/github\.com\//i, '')
-        .replace(/\.git$/i, '')
-        .replace(/^\/+|\/+$/g, '');
-      if (!trimmedRepo) {
-        localStorage.removeItem(GH_CFG_KEY);
-        updateSyncButtonUI();
-        return;
-      }
-
-      const tokenInput = prompt(
-        'Paste your GitHub Fine-Grained Personal Access Token (with Contents: Read & Write permission on this repo):',
-        existing.token || ''
-      );
-      if (tokenInput === null) return;
-      const trimmedToken = tokenInput.trim();
-      if (!trimmedToken) {
-        localStorage.removeItem(GH_CFG_KEY);
-        updateSyncButtonUI();
-        return;
-      }
-
-      localStorage.setItem(GH_CFG_KEY, JSON.stringify({ repoPath: trimmedRepo, token: trimmedToken }));
-      updateSyncButtonUI('Syncing...');
-      await pushTrackedToGitHub();
-    }
-
-    async function loadTrackedState() {
-      try {
-        const localSaved = JSON.parse(localStorage.getItem(LOCAL_TRACK_KEY) || '{}');
-        trackedMap = normalizeTrackedObject(localSaved);
-      } catch (e) {}
-
-      try {
-        const res = await fetch('./tracked.json?t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-          const remoteData = normalizeTrackedObject(await res.json());
-          trackedMap = { ...remoteData, ...trackedMap };
-          localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
-        }
-      } catch (e) {}
-      updateSyncButtonUI();
-    }
-
-    async function pushTrackedToGitHub() {
-      const cfg = getGitHubConfig();
-      if (!cfg || !cfg.repoPath || !cfg.token) return;
-
-      if (isSyncingToGitHub) {
-        pendingSyncAfterCurrent = true;
-        return;
-      }
-
-      isSyncingToGitHub = true;
-      const apiUrl = `${GH_API_BASE}/repos/${cfg.repoPath}/contents/docs/tracked.json`;
-      const headers = {
-        'Authorization': `Bearer ${cfg.token}`,
+      const defaultRepo = existing.repoPath || (detected.owner && detected.repo ? `\${detected.owner}/\({detected.repo}` : '');  const repoInput = prompt( 'Enter GitHub repository (owner/repo) to save docs/tracked.json:\n(Leave blank to disable GitHub sync)', defaultRepo ); if (repoInput === null) return; const trimmedRepo = repoInput .trim() .replace(/^https?:\/\/github\.com\//i, '') .replace(/\.git$/i, '') .replace(/^\/+\vert{}\/+$/g, ''); if (!trimmedRepo) { localStorage.removeItem(GH_CFG_KEY); updateSyncButtonUI(); return; }  const tokenInput = prompt( 'Paste your GitHub Fine-Grained Personal Access Token (with Contents: Read & Write permission on this repo):', existing.token \vert{}\vert{} '' ); if (tokenInput === null) return; const trimmedToken = tokenInput.trim(); if (!trimmedToken) { localStorage.removeItem(GH_CFG_KEY); updateSyncButtonUI(); return; }  localStorage.setItem(GH_CFG_KEY, JSON.stringify({ repoPath: trimmedRepo, token: trimmedToken })); updateSyncButtonUI('Syncing...'); await pushTrackedToGitHub(); }  async function loadTrackedState() { try { const localSaved = JSON.parse(localStorage.getItem(LOCAL_TRACK_KEY) \vert{}\vert{} '{}'); trackedMap = normalizeTrackedObject(localSaved); } catch (e) {}  try { const res = await fetch('./tracked.json?t=' + Date.now(), { cache: 'no-store' }); if (res.ok) { const remoteData = normalizeTrackedObject(await res.json()); trackedMap = { ...remoteData, ...trackedMap }; localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap)); } } catch (e) {} updateSyncButtonUI(); }  async function pushTrackedToGitHub() { const cfg = getGitHubConfig(); if (!cfg \vert{}\vert{} !cfg.repoPath \vert{}\vert{} !cfg.token) return;  if (isSyncingToGitHub) { pendingSyncAfterCurrent = true; return; }  isSyncingToGitHub = true; const apiUrl = `\){GH_API_BASE}/repos/\({cfg.repoPath}/contents/docs/tracked.json`; const headers = { 'Authorization': `Bearer \){cfg.token}`,
         'Accept': 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28',
         'Content-Type': 'application/json'
@@ -594,7 +550,7 @@
 
       const attemptPut = async () => {
         let sha = null;
-        const getResp = await fetch(`${apiUrl}?ref=main&t=${Date.now()}`, {
+        const getResp = await fetch(`\({apiUrl}?ref=main&t=\){Date.now()}`, {
           headers,
           cache: 'no-store'
         });
@@ -603,7 +559,7 @@
           sha = existingFile.sha;
         } else if (getResp.status !== 404) {
           const errJson = await getResp.json().catch(() => ({}));
-          throw new Error(`GET ${getResp.status}: ${errJson.message || getResp.statusText}`);
+          throw new Error(`GET getResp.status: {errJson.message || getResp.statusText}`);
         }
 
         const cleanSorted = {};
@@ -637,111 +593,12 @@
         }
         if (!putResp.ok) {
           const errJson = await putResp.json().catch(() => ({}));
-          throw new Error(`PUT ${putResp.status}: ${errJson.message || putResp.statusText}`);
+          throw new Error(`PUT putResp.status: {errJson.message || putResp.statusText}`);
         }
         updateSyncButtonUI('Synced');
       } catch (e) {
         console.error('GitHub Sync Error:', e);
-        updateSyncButtonUI('Sync Error', `Sync Error: ${e.message}`);
-      } finally {
-        isSyncingToGitHub = false;
-        if (pendingSyncAfterCurrent) {
-          pendingSyncAfterCurrent = false;
-          pushTrackedToGitHub();
-        }
-      }
-    }
-
-    function persistTrackedChanges(reRenderPopover = true) {
-      localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
-      refreshSummaryAndDropdown();
-      render();
-      if (reRenderPopover && openPopoverSymbol) {
-        renderPopoverContent(openPopoverSymbol);
-      }
-      clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => { pushTrackedToGitHub(); }, 500);
-    }
-
-    function toggleStockTag(symbol, tagLabel) {
-      const sym = String(symbol || '').toUpperCase();
-      const entry = getEntryForSymbol(sym);
-      const current = new Set(entry.tags);
-      let nextAlert = entry.alert;
-
-      if (current.has(tagLabel)) {
-        current.delete(tagLabel);
-        if (tagLabel === 'Alert') nextAlert = null;
-      } else {
-        current.add(tagLabel);
-        if (tagLabel === 'Alert' && !nextAlert) {
-          const defaultClose = getDefaultCloseForSymbol(sym);
-          nextAlert = { dir: 'ABOVE', price: defaultClose, note: '' };
-        }
-      }
-
-      const nextArr = TRACK_STATUSES.filter(t => current.has(t));
-      if (nextArr.length > 0) {
-        trackedMap[sym] = { tags: nextArr, alert: nextAlert };
-      } else {
-        delete trackedMap[sym];
-      }
-      persistTrackedChanges(true);
-
-      if (tagLabel === 'Alert' && current.has('Alert')) {
-        const inp = document.getElementById('alertPriceInput');
-        if (inp) {
-          inp.focus();
-          inp.select();
-        }
-      }
-    }
-
-    function savePopoverChanges(symbol) {
-      const sym = String(symbol || '').toUpperCase();
-      const dirEl = document.getElementById('alertDirSelect');
-      const priceEl = document.getElementById('alertPriceInput');
-      const noteEl = document.getElementById('alertNoteInput');
-
-      if (dirEl && priceEl && noteEl) {
-        const dir = dirEl.value === 'BELOW' ? 'BELOW' : 'ABOVE';
-        const numPrice = parseFloat(priceEl.value);
-        const price = (!isNaN(numPrice) && numPrice > 0) ? numPrice : getDefaultCloseForSymbol(sym);
-        const note = String(noteEl.value || '').trim();
-
-        const entry = getEntryForSymbol(sym);
-        const current = new Set(entry.tags);
-        current.add('Alert');
-        const nextArr = TRACK_STATUSES.filter(t => current.has(t));
-        trackedMap[sym] = { tags: nextArr, alert: { dir, price, note } };
-      }
-
-      closeTagPopover();
-      persistTrackedChanges(false);
-    }
-
-    function clearAllStockTags(symbol) {
-      const sym = String(symbol || '').toUpperCase();
-      delete trackedMap[sym];
-      closeTagPopover();
-      persistTrackedChanges(false);
-    }
-
-    function escapeHtmlAttr(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    function formatAlertSummary(alert) {
-      if (!alert) return 'Alert';
-      const arrow = alert.dir === 'BELOW' ? '≤' : '≥';
-      if (alert.price !== null && alert.price !== undefined) {
-        return `${arrow} ₹${Number(alert.price).toLocaleString('en-IN')}`;
-      }
-      return alert.note ? `Alert: ${alert.note}` : 'Alert';
+        updateSyncButtonUI('Sync Error', `Sync Error: \({e.message}`); } finally { isSyncingToGitHub = false; if (pendingSyncAfterCurrent) { pendingSyncAfterCurrent = false; pushTrackedToGitHub(); } } }  function persistTrackedChanges(reRenderPopover = true) { localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap)); refreshSummaryAndDropdown(); render(); if (reRenderPopover && openPopoverSymbol) { renderPopoverContent(openPopoverSymbol); } clearTimeout(syncTimer); syncTimer = setTimeout(() => { pushTrackedToGitHub(); }, 500); }  function toggleStockTag(symbol, tagLabel) { const sym = String(symbol \vert{}\vert{} '').toUpperCase(); const entry = getEntryForSymbol(sym); const current = new Set(entry.tags); let nextAlert = entry.alert;  if (current.has(tagLabel)) { current.delete(tagLabel); if (tagLabel === 'Alert') nextAlert = null; } else { current.add(tagLabel); if (tagLabel === 'Alert' && !nextAlert) { const defaultClose = getDefaultCloseForSymbol(sym); nextAlert = { dir: 'ABOVE', price: defaultClose, note: '' }; } }  const nextArr = TRACK_STATUSES.filter(t => current.has(t)); if (nextArr.length > 0) { trackedMap[sym] = { tags: nextArr, alert: nextAlert }; } else { delete trackedMap[sym]; } persistTrackedChanges(true);  if (tagLabel === 'Alert' && current.has('Alert')) { const inp = document.getElementById('alertPriceInput'); if (inp) { inp.focus(); inp.select(); } } }  function savePopoverChanges(symbol) { const sym = String(symbol \vert{}\vert{} '').toUpperCase(); const dirEl = document.getElementById('alertDirSelect'); const priceEl = document.getElementById('alertPriceInput'); const noteEl = document.getElementById('alertNoteInput');  if (dirEl && priceEl && noteEl) { const dir = dirEl.value === 'BELOW' ? 'BELOW' : 'ABOVE'; const numPrice = parseFloat(priceEl.value); const price = (!isNaN(numPrice) && numPrice > 0) ? numPrice : getDefaultCloseForSymbol(sym); const note = String(noteEl.value \vert{}\vert{} '').trim();  const entry = getEntryForSymbol(sym); const current = new Set(entry.tags); current.add('Alert'); const nextArr = TRACK_STATUSES.filter(t => current.has(t)); trackedMap[sym] = { tags: nextArr, alert: { dir, price, note } }; }  closeTagPopover(); persistTrackedChanges(false); }  function clearAllStockTags(symbol) { const sym = String(symbol \vert{}\vert{} '').toUpperCase(); delete trackedMap[sym]; closeTagPopover(); persistTrackedChanges(false); }  function escapeHtmlAttr(str) { return String(str \vert{}\vert{} '') .replace(/&/g, '&amp;') .replace(/"/g, '&quot;') .replace(/</g, '&lt;') .replace(/>/g, '&gt;'); }  function formatAlertSummary(alert) { if (!alert) return 'Alert'; const arrow = alert.dir === 'BELOW' ? '≤' : '≥'; if (alert.price !== null && alert.price !== undefined) { return `\){arrow} ₹\({Number(alert.price).toLocaleString('en-IN')}`; } return alert.note ? `Alert: \){alert.note}` : 'Alert';
     }
 
     function renderPopoverContent(sym) {
@@ -754,7 +611,7 @@
       const showAlertBuilder = activeTags.includes('Alert');
 
       const activePillsHtml = activeTags.length > 0
-        ? `<div class="pop-active-list">${activeTags.map(tag => {
+        ? `<div class="pop-active-list">\${activeTags.map(tag => {
             const label = tag === 'Alert' ? formatAlertSummary(savedAlert || alertObj) : tag;
             return `
               <span class="mini-tag tag-${tag}">
@@ -766,8 +623,8 @@
 
       const checksHtml = TRACK_STATUSES.map(st => `
         <label class="tag-opt">
-          <input type="checkbox" ${activeTags.includes(st) ? 'checked' : ''} onchange="toggleStockTag('${sym}', '${st}')" />
-          <span>${st}</span>
+          <input type="checkbox" \${activeTags.includes(st) ? 'checked' : ''} onchange="toggleStockTag('sym', '{st}')" />
+          <span>\${st}</span>
         </label>
       `).join('');
 
@@ -776,8 +633,8 @@
           <div class="alert-builder">
             <div class="alert-row-controls">
               <select id="alertDirSelect" class="alert-dir-select">
-                <option value="ABOVE" ${alertObj.dir === 'ABOVE' ? 'selected' : ''}>Above ≥</option>
-                <option value="BELOW" ${alertObj.dir === 'BELOW' ? 'selected' : ''}>Below ≤</option>
+                <option value="ABOVE" \${alertObj.dir === 'ABOVE' ? 'selected' : ''}>Above ≥</option>
+                <option value="BELOW" \${alertObj.dir === 'BELOW' ? 'selected' : ''}>Below ≤</option>
               </select>
               <input
                 type="number"
@@ -785,8 +642,8 @@
                 id="alertPriceInput"
                 class="alert-price-input"
                 placeholder="Price (₹)..."
-                value="${displayPrice}"
-                onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges('${sym}'); }"
+                value="\${displayPrice}"
+                onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges('\${sym}'); }"
               />
             </div>
             <input
@@ -794,8 +651,8 @@
               id="alertNoteInput"
               class="alert-note-input"
               placeholder="Note (e.g. Breakout / SL)..."
-              value="${escapeHtmlAttr(alertObj.note || '')}"
-              onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges('${sym}'); }"
+              value="\${escapeHtmlAttr(alertObj.note || '')}"
+              onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges('\${sym}'); }"
             />
           </div>
         `
@@ -803,17 +660,15 @@
 
       const actionsHtml = activeTags.length > 0
         ? `
-          <button type="button" class="tag-save-btn" onclick="savePopoverChanges('${sym}')">Save</button>
-          <button type="button" class="tag-clear-btn" onclick="clearAllStockTags('${sym}')">Clear all</button>
+          <button type="button" class="tag-save-btn" onclick="savePopoverChanges('\${sym}')">Save</button>
+          <button type="button" class="tag-clear-btn" onclick="clearAllStockTags('\${sym}')">Clear all</button>
         `
         : `<button type="button" class="tag-cancel-btn" onclick="closeTagPopover()">Cancel</button>`;
 
       pop.innerHTML = `
-        <div class="tag-popover-title">${sym} Flags</div>
-        ${activePillsHtml}
-        ${checksHtml}
-        ${alertBuilderHtml}
-        ${actionsHtml}
+        <div class="tag-popover-title">\${sym} Flags</div>
+        \({activePillsHtml}\){checksHtml}
+        \({alertBuilderHtml}\){actionsHtml}
       `;
     }
 
@@ -838,8 +693,7 @@
         : (rect.bottom + 4);
       const leftPos = Math.min(window.innerWidth - 230, Math.max(8, rect.left));
 
-      pop.style.top = `${topPos}px`;
-      pop.style.left = `${leftPos}px`;
+      pop.style.top = `\({topPos}px`; pop.style.left = `\){leftPos}px`;
     }
 
     function closeTagPopover() {
@@ -882,20 +736,23 @@
       return window.innerWidth < 900 || window.innerHeight < 640;
     }
 
-    function calculatePageSize(isNewsMode) {
+    function calculatePageSize(isTallRowMode) {
       if (isCompactOrMobileViewport()) {
-        return isNewsMode ? 12 : 20;
+        return isTallRowMode ? 12 : 20;
       }
       const wrap = document.getElementById('tableWrap');
       const thead = document.querySelector('#stockTable thead');
       const wrapHeight = wrap ? wrap.clientHeight : (window.innerHeight - 190);
       const theadHeight = thead ? thead.offsetHeight : 34;
       const usableHeight = Math.max(120, wrapHeight - theadHeight - 6);
-      const rowHeight = isNewsMode ? 76 : 33;
+      const rowHeight = isTallRowMode ? 68 : 33;
       return Math.max(3, Math.floor(usableHeight / rowHeight));
     }
 
     function getActiveDataset() {
+      if (currentTab === 'IPO') {
+        return rawData.upcoming_ipos || [];
+      }
       const horizon = document.getElementById('horizonFilter').value;
       if (horizon === 'LONG_BOUNCE') {
         return (rawData.stocks || []).filter(s => (s.touches || 0) >= 2 && s.status === 'HOLDING_SUPPORT');
@@ -921,11 +778,24 @@
       return rawData.stocks || [];
     }
 
+    function updateControlsVisibility() {
+      const isIpoTab = currentTab === 'IPO';
+      document.getElementById('horizonWrap').style.display = isIpoTab ? 'none' : '';
+      document.getElementById('indexWrap').style.display = isIpoTab ? 'none' : '';
+      document.getElementById('statusWrap').style.display = isIpoTab ? 'none' : '';
+      document.getElementById('boardWrap').style.display = isIpoTab ? '' : 'none';
+      document.getElementById('search').placeholder = isIpoTab
+        ? 'Search IPO company or symbol...'
+        : 'Search symbol (e.g. RECLTD)...';
+    }
+
     function setTab(tab) {
       currentTab = tab;
       currentPage = 1;
       document.getElementById('tabAll').classList.toggle('active', tab === 'ALL');
       document.getElementById('tabBuy').classList.toggle('active', tab === 'BUY');
+      document.getElementById('tabIpo').classList.toggle('active', tab === 'IPO');
+      updateControlsVisibility();
       refreshSummaryAndDropdown();
       render();
     }
@@ -939,19 +809,54 @@
     }
 
     function refreshSummaryAndDropdown() {
+      const ipoList = rawData.upcoming_ipos || [];
+      document.getElementById('tabIpo').textContent = `Upcoming & Open IPOs (\${ipoList.length})`;
+
+      if (currentTab === 'IPO') {
+        const openCount = ipoList.filter(i => ['OPEN', 'OPEN NOW', 'CLOSING TODAY'].includes(String(i.status || '').toUpperCase())).length;
+        const mainCount = ipoList.filter(i => String(i.board || i.issue_type || '').toUpperCase() === 'MAINBOARD').length;
+        const smeCount = ipoList.filter(i => String(i.board || i.issue_type || '').toUpperCase() === 'SME').length;
+
+        document.getElementById('meta').textContent =
+          `Last updated: \${rawData.updated_at} | Total IPOs: \({ipoList.length} \vert{} Open Now:\){openCount} | Mainboard: \({mainCount} \vert{} SME:\){smeCount}`;
+
+        const trackSelect = document.getElementById('trackFilter');
+        const prevTrack = trackSelect.value;
+        const anyMarkedIpo = ipoList.filter(i => getTagsForSymbol(i.symbol || i.company).length > 0).length;
+        let trackOptionsHtml = `<option value="ALL">All Watchlist</option>`;
+        if (anyMarkedIpo > 0) {
+          trackOptionsHtml += `<option value="ANY_TRACKED">Any Marked (\${anyMarkedIpo})</option>`;
+        }
+        TRACK_STATUSES.forEach(stLabel => {
+          const stCount = ipoList.filter(i => getTagsForSymbol(i.symbol || i.company).includes(stLabel)).length;
+          if (stCount === 0) return;
+          trackOptionsHtml += `<option value="\${stLabel}">stLabel ({stCount})</option>`;
+        });
+        trackSelect.innerHTML = trackOptionsHtml;
+        trackSelect.value = [...trackSelect.options].some(o => o.value === prevTrack) ? prevTrack : 'ALL';
+
+        const boardSelect = document.getElementById('boardFilter');
+        const prevBoard = boardSelect.value;
+        let boardHtml = `<option value="ALL">All Boards (\${ipoList.length})</option>`;
+        if (mainCount > 0) boardHtml += `<option value="MAINBOARD">Mainboard (\${mainCount})</option>`;
+        if (smeCount > 0) boardHtml += `<option value="SME">SME (\${smeCount})</option>`;
+        boardSelect.innerHTML = boardHtml;
+        boardSelect.value = [...boardSelect.options].some(o => o.value === prevBoard) ? prevBoard : 'ALL';
+        return;
+      }
+
       const activeStocks = getActiveDataset();
       const strongCount = activeStocks.filter(s => s.strong_fundamentals).length;
-      const scannedText = rawData.scanned_count ? ` | Total Scanned: ${rawData.scanned_count}` : '';
+      const scannedText = rawData.scanned_count ? ` | Total Scanned: \${rawData.scanned_count}` : '';
 
       document.getElementById('meta').textContent =
-        `Last updated: ${rawData.updated_at} | Total at support: ${activeStocks.length} | Strong fundamentals: ${strongCount}${scannedText}`;
-      document.getElementById('tabAll').textContent = `All Support Stocks (${activeStocks.length})`;
-      document.getElementById('tabBuy').textContent = `Strong fundamentals (${strongCount})`;
+        `Last updated: \({rawData.updated_at} \vert{} Total at support:\){activeStocks.length} | Strong fundamentals: strongCount{scannedText}`;
+      document.getElementById('tabAll').textContent = `All Support Stocks (\${activeStocks.length})`;
+      document.getElementById('tabBuy').textContent = `Strong fundamentals (\${strongCount})`;
 
       const tabFilteredStocks = activeStocks.filter(s => currentTab === 'ALL' || s.strong_fundamentals);
       const allUniqueStocks = getAllUniqueStocksAcrossHorizons().filter(s => currentTab === 'ALL' || s.strong_fundamentals);
 
-      // Update Indices dropdown (hide 0-count indices)
       const idxSelect = document.getElementById('indexFilter');
       const prevIdx = idxSelect.value;
       idxSelect.innerHTML = '<option value="ALL">All Indices</option>';
@@ -962,12 +867,11 @@
         if (count === 0) return;
         const opt = document.createElement('option');
         opt.value = idx;
-        opt.textContent = `${cleanIndexName(idx)} (${count})`;
+        opt.textContent = `cleanIndexName(idx) ({count})`;
         idxSelect.appendChild(opt);
       });
       idxSelect.value = [...idxSelect.options].some(o => o.value === prevIdx) ? prevIdx : 'ALL';
 
-      // Update Watchlist dropdown: hide any option with 0 stocks
       const trackSelect = document.getElementById('trackFilter');
       const prevTrack = trackSelect.value;
       const anyMarkedCount = tabFilteredStocks.filter(s => getTagsForSymbol(s.symbol).length > 0).length;
@@ -975,15 +879,15 @@
 
       let trackOptionsHtml = `<option value="ALL">All Watchlist</option>`;
       if (triggeredAlertCount > 0) {
-        trackOptionsHtml += `<option value="ALERT_TRIGGERED">Alert Triggered (${triggeredAlertCount})</option>`;
+        trackOptionsHtml += `<option value="ALERT_TRIGGERED">Alert Triggered (\${triggeredAlertCount})</option>`;
       }
       if (anyMarkedCount > 0) {
-        trackOptionsHtml += `<option value="ANY_TRACKED">Any Marked (${anyMarkedCount})</option>`;
+        trackOptionsHtml += `<option value="ANY_TRACKED">Any Marked (\${anyMarkedCount})</option>`;
       }
       TRACK_STATUSES.forEach(stLabel => {
         const stCount = tabFilteredStocks.filter(s => getTagsForSymbol(s.symbol).includes(stLabel)).length;
         if (stCount === 0) return;
-        trackOptionsHtml += `<option value="${stLabel}">${stLabel} (${stCount})</option>`;
+        trackOptionsHtml += `<option value="\${stLabel}">stLabel ({stCount})</option>`;
       });
 
       trackSelect.innerHTML = trackOptionsHtml;
@@ -994,15 +898,168 @@
       await loadTrackedState();
       const res = await fetch('./data.json?t=' + Date.now());
       rawData = await res.json();
+      updateControlsVisibility();
       refreshSummaryAndDropdown();
       render();
     }
 
     function fmtNum(val, suffix = '') {
-      return (val !== null && val !== undefined) ? `${val}${suffix}` : '—';
+      return (val !== null && val !== undefined) ? `val{suffix}` : '—';
     }
 
-    function renderRows(items, isNewsMode) {
+    function renderIpoTableHeader() {
+      document.getElementById('tableHead').innerHTML = `
+        <tr>
+          <th>Company / Board</th>
+          <th>Start – End Date</th>
+          <th>Price Band & Lot</th>
+          <th>Issue Size</th>
+          <th>Subscription</th>
+          <th>ROE %</th>
+          <th>Sales Gr %</th>
+          <th>Profit Gr %</th>
+          <th>D/E</th>
+          <th>Valuation (P/E)</th>
+          <th>GMP / Est.</th>
+          <th>Review Verdict</th>
+        </tr>
+      `;
+    }
+
+    function renderStockTableHeader(isNewsMode) {
+      document.getElementById('tableHead').innerHTML = `
+        <tr>
+          <th>Symbol</th>
+          <th id="newsDateHeader" style="display:\${isNewsMode ? '' : 'none'};">News Date</th>
+          <th>Screener</th>
+          <th>Chart</th>
+          <th>Indices</th>
+          <th>Close (₹)</th>
+          <th>Support (₹)</th>
+          <th>Dist %</th>
+          <th>Touches</th>
+          <th>ROE %</th>
+          <th>Sales Gr %</th>
+          <th>Profit Gr %</th>
+          <th>D/E</th>
+          <th>P/E</th>
+          <th>Status</th>
+        </tr>
+      `;
+    }
+
+    function getValuationBadgeClass(valLabel) {
+      const v = String(valLabel || '').toLowerCase();
+      if (v.includes('reason') || v.includes('cheap') || v.includes('under') || v.includes('fair')) return 'holding';
+      if (v.includes('high') || v.includes('expens') || v.includes('over')) return 'falling';
+      return 'moderate';
+    }
+
+    function getVerdictBadgeClass(verdict) {
+      const v = String(verdict || '').toUpperCase();
+      if (v.includes('APPLY') && !v.includes('NOT') && !v.includes('AVOID')) return 'holding';
+      if (v.includes('AVOID') || v.includes('NOT')) return 'falling';
+      return 'moderate';
+    }
+
+    function getIpoStatusBadgeClass(status) {
+      const st = String(status || '').toUpperCase();
+      if (st.includes('OPEN') || st.includes('CLOSING')) return 'holding';
+      if (st.includes('CLOSED')) return 'falling';
+      return 'moderate';
+    }
+
+    function renderIpoRows(items) {
+      if (!items.length) {
+        document.getElementById('rows').innerHTML = `
+          <tr>
+            <td colspan="12" style="text-align:center; padding: 20px; color: #64748b; font-weight: 600;">
+              No upcoming or open IPOs match the current filter.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      document.getElementById('rows').innerHTML = items.map(ipo => {
+        const sym = String(ipo.symbol || ipo.company || '').toUpperCase().trim();
+        const companyName = ipo.company || sym;
+        const boardRaw = String(ipo.board || ipo.issue_type || 'Mainboard').trim();
+        const isSme = boardRaw.toUpperCase() === 'SME';
+        const activeTags = getTagsForSymbol(sym);
+        const triggerLabel = activeTags.length > 0 ? activeTags.join(', ') : '+';
+
+        const openDate = ipo.open_date || '—';
+        const closeDate = ipo.close_date || '—';
+        const statusText = ipo.status || 'UPCOMING';
+
+        const priceBand = ipo.price_band || (
+          (ipo.price_low && ipo.price_high)
+            ? `₹\${Number(ipo.price_low).toLocaleString('en-IN')} – ₹\({Number(ipo.price_high).toLocaleString('en-IN')}` : (ipo.price_high ? `₹\){Number(ipo.price_high).toLocaleString('en-IN')}` : '—')
+        );
+        const minLotText = ipo.min_investment
+          ? `Min Lot: ₹\${Number(ipo.min_investment).toLocaleString('en-IN')}`
+          : (ipo.lot_size ? `Lot: \({ipo.lot_size} sh` : '');  const issueSizeText = ipo.issue_size_cr ? `₹\){Number(ipo.issue_size_cr).toLocaleString('en-IN')} Cr` : (ipo.issue_size || '—');
+        const ofsText = (ipo.ofs_pct !== null && ipo.ofs_pct !== undefined) ? `OFS: \({ipo.ofs_pct}\%` : '';  const totalSub = (ipo.sub_total !== null && ipo.sub_total !== undefined) ? `\){ipo.sub_total}x` : (ipo.subscription || '—');
+        const subBreakdown = [
+          ipo.sub_qib !== null && ipo.sub_qib !== undefined ? `QIB \({ipo.sub_qib}x` : '', ipo.sub_nii !== null && ipo.sub_nii !== undefined ? `NII \){ipo.sub_nii}x` : '',
+          ipo.sub_retail !== null && ipo.sub_retail !== undefined ? `RII \({ipo.sub_retail}x` : '' ].filter(Boolean).join(' \vert{} ');  const peText = (ipo.pe !== null && ipo.pe !== undefined) ? `\){ipo.pe}x` : '—';
+        const valTag = ipo.valuation_label || ipo.price_valuation || 'Moderate';
+
+        const gmpText = ipo.gmp_text || (
+          (ipo.gmp_rs !== null && ipo.gmp_rs !== undefined)
+            ? `₹\({ipo.gmp_rs} (\){ipo.gmp_pct || 0}%)`
+            : '—'
+        );
+
+        const verdictText = ipo.review_verdict || 'NEUTRAL';
+        const reviewLink = ipo.review_url
+          ? `<div class="sub-text"><a href="\({ipo.review_url}" target="_blank" rel="noopener">\){ipo.review_source || 'Read Review'} ↗</a></div>`
+          : '';
+
+        const isStrong = Boolean(ipo.strong_fundamentals) || getVerdictBadgeClass(verdictText) === 'holding';
+
+        return `
+          <tr class="\${isStrong ? 'strong-row' : ''}">
+            <td>
+              <div class="sym-cell">
+                <strong>\${companyName}</strong>
+                <span class="badge isSme ? 'board-sme' : 'board-main'">{isSme ? 'SME' : 'Mainboard'}</span>
+                <button type="button" class="tag-trigger \${activeTags.length > 0 ? 'has-tags' : ''}" title="Watchlist flags" onclick="openTagPopover(event, 'escapeHtmlAttr(sym)')">{triggerLabel} ▾</button>
+              </div>
+              \${ipo.symbol ? `<div class="sub-text">${sym}</div>` : ''}
+            </td>
+            <td style="white-space:nowrap;">
+              <div><strong>openDate</strong> → <strong>{closeDate}</strong></div>
+              <div style="margin-top:2px;"><span class="badge getIpoStatusBadgeClass(statusText)">{statusText}</span></div>
+            </td>
+            <td style="white-space:nowrap;">
+              <div><strong>\({priceBand}</strong></div>\){minLotText ? `<div class="sub-text">${minLotText}</div>` : ''}
+            </td>
+            <td style="white-space:nowrap;">
+              <div><strong>\({issueSizeText}</strong></div>\){ofsText ? `<div class="sub-text">${ofsText}</div>` : ''}
+            </td>
+            <td>
+              <div><strong>\({totalSub}</strong></div>\){subBreakdown ? `<div class="sub-text">${subBreakdown}</div>` : ''}
+            </td>
+            <td>\${fmtNum(ipo.roe_pct, '%')}</td>
+            <td>\${fmtNum(ipo.rev_growth_pct, '%')}</td>
+            <td>\${fmtNum(ipo.profit_growth_pct, '%')}</td>
+            <td>\${fmtNum(ipo.debt_to_equity)}</td>
+            <td style="white-space:nowrap;">
+              <div><strong>\${peText}</strong></div>
+              <div style="margin-top:2px;"><span class="badge getValuationBadgeClass(valTag)">{valTag}</span></div>
+            </td>
+            <td style="white-space:nowrap;"><strong>\${gmpText}</strong></td>
+            <td>
+              <div><span class="badge \${getVerdictBadgeClass(verdictText)}">\({verdictText}</span></div>\){reviewLink}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+        function renderRows(items, isNewsMode) {
       document.getElementById('rows').innerHTML = items.map(s => {
         const sym = String(s.symbol || '').toUpperCase();
         const encodedSym = encodeURIComponent(sym);
@@ -1066,11 +1123,62 @@
 
     function render() {
       const trk = document.getElementById('trackFilter').value;
+      const q = document.getElementById('search').value.trim().toUpperCase();
+
+      if (currentTab === 'IPO') {
+        renderIpoTableHeader();
+        const boardVal = document.getElementById('boardFilter').value;
+        const ipos = getActiveDataset();
+
+        const filteredIpos = ipos.filter(ipo => {
+          const sym = String(ipo.symbol || ipo.company || '').toUpperCase();
+          const comp = String(ipo.company || '').toUpperCase();
+          const board = String(ipo.board || ipo.issue_type || 'MAINBOARD').toUpperCase();
+          const itemTags = getTagsForSymbol(sym);
+
+          const matchesTrack =
+            trk === 'ALL' ||
+            (trk === 'ANY_TRACKED' && itemTags.length > 0) ||
+            itemTags.includes(trk);
+
+          const matchesBoard = boardVal === 'ALL' || board === boardVal;
+          const matchesSearch = !q || sym.includes(q) || comp.includes(q);
+
+          return matchesTrack && matchesBoard && matchesSearch;
+        });
+
+        let pageSize = calculatePageSize(true);
+        let totalPages = Math.max(1, Math.ceil(filteredIpos.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        let startIdx = (currentPage - 1) * pageSize;
+        let pageItems = filteredIpos.slice(startIdx, startIdx + pageSize);
+        renderIpoRows(pageItems);
+
+        if (!isCompactOrMobileViewport()) {
+          const wrap = document.getElementById('tableWrap');
+          const table = document.getElementById('stockTable');
+          while (pageItems.length > 3 && table && wrap && table.offsetHeight > wrap.clientHeight) {
+            pageSize -= 1;
+            totalPages = Math.max(1, Math.ceil(filteredIpos.length / pageSize));
+            if (currentPage > totalPages) currentPage = totalPages;
+            startIdx = (currentPage - 1) * pageSize;
+            pageItems = filteredIpos.slice(startIdx, startIdx + pageSize);
+            renderIpoRows(pageItems);
+          }
+        }
+
+        document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages} (${filteredIpos.length} IPOs)`;
+        document.getElementById('prevBtn').disabled = currentPage <= 1;
+        document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+        return;
+      }
+
       const isNewsMode = (trk !== 'ALERT_TRIGGERED') && (document.getElementById('horizonFilter').value === 'NEWS');
-      document.getElementById('newsDateHeader').style.display = isNewsMode ? '' : 'none';
+      renderStockTableHeader(isNewsMode);
 
       const sourcePool = (trk === 'ALERT_TRIGGERED') ? getAllUniqueStocksAcrossHorizons() : getActiveDataset();
-      const q = document.getElementById('search').value.trim().toUpperCase();
       const idx = document.getElementById('indexFilter').value;
       const st = document.getElementById('statusFilter').value;
 
@@ -1131,6 +1239,7 @@
     document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; render(); });
     document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; render(); });
     document.getElementById('trackFilter').addEventListener('change', () => { currentPage = 1; render(); });
+    document.getElementById('boardFilter').addEventListener('change', () => { currentPage = 1; render(); });
     window.addEventListener('resize', () => { closeTagPopover(); render(); });
     loadData();
   </script>
