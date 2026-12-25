@@ -68,6 +68,7 @@
         <tr>
           <th>Symbol</th>
           <th>Screener</th>
+          <th>Chart</th>
           <th>Indices</th>
           <th>Close (₹)</th>
           <th>Support (₹)</th>
@@ -181,6 +182,7 @@
         <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
           <td><strong>${s.symbol}</strong></td>
           <td><a class="screener-btn" href="${s.screener_url || ('https://screener.in' + s.symbol + '/')}" target="_blank" rel="noopener">Screener ↗</a></td>
+          <td><a class="screener-btn" href="${s.chart_url || ('https://tradingview.com' + s.symbol)}" target="_blank" rel="noopener">Chart ↗</a></td>
           <td><a href="${s.index_url}" target="_blank" rel="noopener">${(s.indices || [s.index]).map(cleanIndexName).join(', ')}</a></td>
           <td>₹${s.close.toLocaleString('en-IN')}</td>
           <td>₹${s.support.toLocaleString('en-IN')}</td>
