@@ -30,7 +30,7 @@ def is_nse_open_today(ist_today) -> bool:
         headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://nseindia.com"}
         session = requests.Session()
         session.get("https://nseindia.com", headers=headers, timeout=10)
-        url = "https://nseindia.com" + "/api/holiday-master?type=trading"
+        url = "https://nseindia.com"
         resp = session.get(url, headers=headers, timeout=15)
         if resp.status_code == 200:
             data = resp.json()
@@ -53,12 +53,13 @@ def build_index_slug(name: str) -> str:
     key = re.sub(r"\s+", " ", name.strip().upper())
     return CUSTOM_SLUGS.get(key, f"ind_{key.lower().replace(' ', '')}list.csv")
 
+
 def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     key = re.sub(r"\s+", " ", index_name.strip().upper())
     slug = build_index_slug(key)
     base_domain = "https://niftyindices.com"
-    csv_url = base_domain + "/IndexConstituent/" + slug
-    headers = {"User-Agent": "Mozilla/5.0", "Referer": base_domain + "/"}
+    csv_url = f"{base_domain}/IndexConstituent/{slug}"
+    headers = {"User-Agent": "Mozilla/5.0", "Referer": f"{base_domain}/"}
 
     try:
         resp = requests.get(csv_url, headers=headers, timeout=20)
@@ -79,7 +80,7 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
         nse_domain = "https://nseindia.com"
         session = requests.Session()
         session.get(nse_domain, headers=headers, timeout=10)
-        api_url = nse_domain + "/api/equity-stockIndices?index=" + requests.utils.quote(key)
+        api_url = f"{nse_domain}/api/equity-stockIndices?index={requests.utils.quote(key)}"
         data = session.get(api_url, headers=headers, timeout=15).json().get("data", [])
         syms = [
             f"{item['symbol'].strip()}.NS" for item in data
@@ -92,6 +93,7 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
         print(f"[{key}] Skipped ({exc})")
 
     return [], csv_url
+
 
 def download_closes_in_chunks(yf_symbols: list[str], chunk_size: int = 250) -> pd.DataFrame:
     frames = []
@@ -107,6 +109,7 @@ def download_closes_in_chunks(yf_symbols: list[str], chunk_size: int = 250) -> p
     if not frames:
         return pd.DataFrame()
     return pd.concat(frames, axis=1).loc[:, lambda df: ~df.columns.duplicated()]
+
 
 def find_all_close_supports(closes: pd.Series, lookback: int, swing_window: int,
                             tolerance_pct: float, floor_window: int) -> dict:
@@ -152,6 +155,7 @@ def find_all_close_supports(closes: pd.Series, lookback: int, swing_window: int,
 
     return {"supports": cluster(valid_troughs), "resistances": cluster([p[0] for p in peaks])}
 
+
 def evaluate_fundamentals(symbol: str, cache: dict) -> dict:
     if symbol in cache:
         return cache[symbol]
@@ -188,6 +192,7 @@ def evaluate_fundamentals(symbol: str, cache: dict) -> dict:
     except Exception:
         cache[symbol] = default_res
         return default_res
+
 
 def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict,
                      lookback: int, swing_window: int, tolerance_pct: float,
@@ -226,11 +231,12 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         "resistance": res["level"] if res else None,
         "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
         "index_url": info_meta["urls"][primary_idx],
-        "screener_url": "https://screener.in" + sym + "/",
-        "chart_url": "https://tradingview.com" + sym,
+        "screener_url": f"https://screener.in{requests.utils.quote(sym)}/",
+        "chart_url": f"https://tradingview.com{requests.utils.quote(sym)}",
         "strong_fundamentals": fund.get("strong_fundamentals", False),
         **fund,
     }
+
 
 def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], int]:
     meta = {}
@@ -269,6 +275,7 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], int]:
     long_sorted = sorted(long_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
     short_sorted = sorted(short_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
     return long_sorted, short_sorted, len(closes_df.columns)
+
 
 if __name__ == "__main__":
     ist = timezone(timedelta(hours=5, minutes=30))
