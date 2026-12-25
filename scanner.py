@@ -11,11 +11,6 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-try:
-    from bs4 import BeautifulSoup
-except ImportError:
-    BeautifulSoup = None
-
 SCREENER_BASE = "https://www." + "screener.in"
 TV_BASE = "https://in." + "tradingview.com"
 NSE_BASE = "https://www." + "nseindia.com"
@@ -32,13 +27,6 @@ CUSTOM_SLUGS = {
     "NIFTY MICROCAP 250": "ind_niftymicrocap250_list.csv",
     "NIFTY 1000": "ind_nifty1000_list.csv",
 }
-
-SCREENER_SESSION = requests.Session()
-SCREENER_SESSION.headers.update({
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-})
 
 NSE_SESSION = requests.Session()
 NSE_SESSION.headers.update({
@@ -184,221 +172,34 @@ def find_all_close_supports(closes: pd.Series, lookback: int, swing_window: int,
     return {"supports": cluster(valid_troughs), "resistances": cluster([p[0] for p in peaks])}
 
 def _parse_float(text: str) -> float | None:
-    if not text:
+    if text is None:
         return None
     cleaned = re.sub(r"[,%₹\s]", "", str(text))
     match = re.search(r"-?\d+(?:\.\d+)?", cleaned)
     return float(match.group(0)) if match else None
 
-def _extract_table_row_numbers(soup, section_id: str, row_keywords: tuple[str, ...]) -> list[float]:
-    sec = soup.find("section", {"id": section_id})
-    if not sec:
-        return []
-    for tr in sec.find_all("tr"):
-        cells = [td.get_text(" ", strip=True) for td in tr.find_all(["th", "td"])]
-        if not cells:
-            continue
-        label = cells[0].lower().rstrip("+").strip()
-        if any(kw in label for kw in row_keywords):
-            nums = [_parse_float(c) for c in cells[1:]]
-            return [n for n in nums if n is not None]
-    return []
-
-def fetch_nse_fundamentals(symbol: str) -> dict:
-    """Fetches P/E, Sector, and YoY Quarterly Sales/Profit growth from NSE India APIs."""
-    out = {
-        "rev_growth_pct": None,
-        "profit_growth_pct": None,
-        "pe": None,
-        "is_financial": False,
-    }
-    _warm_nse_session()
-    enc = quote(symbol.upper(), safe="")
-
-    # 1. Equity Quote API -> P/E and Sector
-    try:
-        time.sleep(0.18)
-        r = NSE_SESSION.get(f"{NSE_BASE}/api/quote-equity?symbol={enc}", timeout=10)
-        if r.status_code == 401 or r.status_code == 403:
-            global _NSE_COOKIE_WARMED
-            _NSE_COOKIE_WARMED = False
-            _warm_nse_session()
-            r = NSE_SESSION.get(f"{NSE_BASE}/api/quote-equity?symbol={enc}", timeout=10)
-        if r.status_code == 200:
-            data = r.json()
-            meta = data.get("metadata", {})
-            ind = data.get("industryInfo", {})
-            pe_raw = meta.get("pdSymbolPe")
-            if isinstance(pe_raw, (int, float)) and pe_raw > 0:
-                out["pe"] = round(float(pe_raw), 1)
-            sec_txt = f"{ind.get('macro', '')} {ind.get('sector', '')} {ind.get('industry', '')}".lower()
-            if any(w in sec_txt for w in ("financial", "bank", "nbfc", "insurance", "housing")):
-                out["is_financial"] = True
-    except Exception:
-        pass
-
-    # 2. Integrated Filing / Financial Results API -> YoY Sales & Net Profit Growth
-    try:
-        time.sleep(0.18)
-        r2 = NSE_SESSION.get(f"{NSE_BASE}/api/corporates-financial-results?index=equities&symbol={enc}", timeout=10)
-        if r2.status_code == 200:
-            rows = r2.json()
-            if isinstance(rows, list) and len(rows) >= 2:
-                # Filter quarterly audited/unaudited rows (<= 100 days period)
-                q_rows = []
-                for row in rows:
-                    inc = _parse_float(row.get("re_total_inc") or row.get("re_net_sale"))
-                    pat = _parse_float(row.get("re_net_profit"))
-                    if inc is not None and pat is not None:
-                        q_rows.append((inc, pat))
-                # Compare latest quarter vs same quarter last year (index 0 vs index 4) or prior quarter
-                if len(q_rows) >= 5 and q_rows[4][0] != 0 and q_rows[4][1] != 0:
-                    out["rev_growth_pct"] = round(((q_rows[0][0] - q_rows[4][0]) / abs(q_rows[4][0])) * 100, 1)
-                    out["profit_growth_pct"] = round(((q_rows[0][1] - q_rows[4][1]) / abs(q_rows[4][1])) * 100, 1)
-                elif len(q_rows) >= 2 and q_rows[1][0] != 0 and q_rows[1][1] != 0:
-                    out["rev_growth_pct"] = round(((q_rows[0][0] - q_rows[1][0]) / abs(q_rows[1][0])) * 100, 1)
-                    out["profit_growth_pct"] = round(((q_rows[0][1] - q_rows[1][1]) / abs(q_rows[1][1])) * 100, 1)
-    except Exception:
-        pass
-
-    return out
-
-def fetch_screener_fundamentals(symbol: str) -> dict:
-    """Backup scraper for Screener.in (uses optional SCREENER_COOKIE if set)."""
-    out = {
-        "roe_pct": None,
-        "rev_growth_pct": None,
-        "profit_growth_pct": None,
-        "debt_to_equity": None,
-        "pe": None,
-        "is_financial": False,
-    }
-    cookie_hdr = os.getenv("SCREENER_COOKIE", "").strip()
-    if cookie_hdr:
-        SCREENER_SESSION.headers["Cookie"] = cookie_hdr
-
-    encoded_sym = quote(symbol.upper(), safe="")
-    urls = [
-        f"{SCREENER_BASE}/company/{encoded_sym}/consolidated/",
-        f"{SCREENER_BASE}/company/{encoded_sym}/",
-    ]
-
-    for url in urls:
-        try:
-            time.sleep(0.4)
-            resp = SCREENER_SESSION.get(url, timeout=12)
-            if resp.status_code != 200 or 'id="top-ratios"' not in resp.text:
-                continue
-
-            html = resp.text
-            if BeautifulSoup is not None:
-                soup = BeautifulSoup(html, "html.parser")
-                roce_val = None
-                for li in soup.select("#top-ratios li"):
-                    name_el = li.select_one(".name")
-                    val_el = li.select_one(".number") or li.select_one(".value")
-                    if not name_el or not val_el:
-                        continue
-                    metric_name = name_el.get_text(" ", strip=True).lower()
-                    val = _parse_float(val_el.get_text(" ", strip=True))
-                    if val is None:
-                        continue
-                    if "stock p/e" in metric_name and out["pe"] is None:
-                        out["pe"] = round(val, 1)
-                    elif metric_name == "roe" and out["roe_pct"] is None:
-                        out["roe_pct"] = round(val, 1)
-                    elif metric_name == "roce" and roce_val is None:
-                        roce_val = round(val, 1)
-
-                if out["roe_pct"] is None and roce_val is not None:
-                    out["roe_pct"] = roce_val
-
-                peers_sec = soup.find("section", {"id": "peers"})
-                if peers_sec:
-                    peers_txt = peers_sec.get_text(" ", strip=True).lower()
-                    if any(w in peers_txt for w in ("bank", "nbfc", "finance", "financial", "insurance", "housing")):
-                        out["is_financial"] = True
-
-                sales_vals = _extract_table_row_numbers(soup, "profit-loss", ("sales", "revenue", "interest earned"))
-                if len(sales_vals) >= 2 and sales_vals[-2] != 0 and out["rev_growth_pct"] is None:
-                    out["rev_growth_pct"] = round(((sales_vals[-1] - sales_vals[-2]) / abs(sales_vals[-2])) * 100, 1)
-
-                profit_vals = _extract_table_row_numbers(soup, "profit-loss", ("net profit",))
-                if len(profit_vals) >= 2 and profit_vals[-2] != 0 and out["profit_growth_pct"] is None:
-                    out["profit_growth_pct"] = round(((profit_vals[-1] - profit_vals[-2]) / abs(profit_vals[-2])) * 100, 1)
-
-                borrowings = _extract_table_row_numbers(soup, "balance-sheet", ("borrowings",))
-                eq_cap = _extract_table_row_numbers(soup, "balance-sheet", ("equity capital", "share capital"))
-                reserves = _extract_table_row_numbers(soup, "balance-sheet", ("reserves",))
-                if borrowings and eq_cap and reserves and out["debt_to_equity"] is None:
-                    total_equity = eq_cap[-1] + reserves[-1]
-                    if total_equity > 0:
-                        out["debt_to_equity"] = round(borrowings[-1] / total_equity, 2)
-
-            if any(out[k] is not None for k in ("roe_pct", "pe", "rev_growth_pct")):
-                break
-        except Exception:
-            continue
-
-    return out
-
 def _compute_strong_flag(roe_pct: float | None, rev_g_pct: float | None,
                          earn_g_pct: float | None, dte: float | None,
                          pe_val: float | None, is_financial: bool) -> bool:
-    """
-    Scores fundamental strength using all available metrics so rate-limited fields
-    never force Strong Fundamentals to 0.
-    """
+    """Evaluates fundamental quality from NSE P/E and quarterly YoY Sales/Profit growth."""
     if not is_financial and dte is not None and dte > 1.0:
         return False
+    if pe_val is None or pe_val <= 0 or pe_val > 35.0:
+        return False
 
-    pillars = []
-    if roe_pct is not None:
-        pillars.append(roe_pct >= 14.0)
-    if rev_g_pct is not None:
-        pillars.append(rev_g_pct >= 10.0)
-    if earn_g_pct is not None:
-        pillars.append(earn_g_pct >= 10.0)
-    if pe_val is not None:
-        pillars.append(0 < pe_val <= 30.0)
-
-    if len(pillars) >= 3:
-        return sum(pillars) >= 2
-    if len(pillars) >= 1:
-        return all(pillars)
-    return False
-
-def load_previous_fundamentals(json_path: str = "docs/data.json") -> dict:
-    """Preserves valid non-null fundamentals from previous runs."""
-    cache = {}
-    if not os.path.exists(json_path):
-        return cache
-    try:
-        with open(json_path, "r", encoding="utf-8") as f:
-            old_data = json.load(f)
-        for group in ("stocks", "short_term_stocks", "flag_stocks", "triangle_stocks"):
-            for item in old_data.get(group, []):
-                roe = item.get("roe_pct")
-                rev_g = item.get("rev_growth_pct")
-                earn_g = item.get("profit_growth_pct")
-                dte = item.get("debt_to_equity")
-                pe = item.get("pe")
-                if any(v is not None for v in (roe, rev_g, earn_g, pe)):
-                    is_fin = any(idx in ("NIFTY BANK", "NIFTY PSU BANK") for idx in item.get("indices", []))
-                    cache[item["symbol"]] = {
-                        "strong_fundamentals": _compute_strong_flag(roe, rev_g, earn_g, dte, pe, is_fin),
-                        "roe_pct": roe,
-                        "rev_growth_pct": rev_g,
-                        "profit_growth_pct": earn_g,
-                        "debt_to_equity": dte,
-                        "pe": pe,
-                    }
-    except Exception:
-        pass
-    return cache
+    has_strong_growth = (
+        (rev_g_pct is not None and rev_g_pct >= 10.0) or
+        (earn_g_pct is not None and earn_g_pct >= 10.0)
+    )
+    has_positive_growth = (
+        (rev_g_pct is not None and rev_g_pct > 0) and
+        (earn_g_pct is not None and earn_g_pct > 0)
+    )
+    return bool(has_strong_growth or (has_positive_growth and pe_val <= 25.0))
 
 def evaluate_fundamentals(symbol: str, cache: dict, indices: list[str] | None = None) -> dict:
-    global _DEBUG_FUND_COUNT
+    """Fetches P/E, Sector, and YoY Sales/Profit growth directly from NSE India (zero Yahoo calls)."""
+    global _DEBUG_FUND_COUNT, _NSE_COOKIE_WARMED
     if symbol in cache:
         return cache[symbol]
 
@@ -409,55 +210,51 @@ def evaluate_fundamentals(symbol: str, cache: dict, indices: list[str] | None = 
     pe_val = None
     is_financial = any(idx in ("NIFTY BANK", "NIFTY PSU BANK") for idx in (indices or []))
 
-    # 1. Primary: NSE India Official APIs (reliable on cloud runners)
-    nse = fetch_nse_fundamentals(symbol)
-    pe_val = nse["pe"]
-    rev_g_pct = nse["rev_growth_pct"]
-    earn_g_pct = nse["profit_growth_pct"]
-    if nse["is_financial"]:
-        is_financial = True
+    _warm_nse_session()
+    enc = quote(symbol.upper(), safe="")
 
-    # 2. Secondary: Yahoo Finance Financial Statements (fundamentals-timeseries endpoint)
+    # 1. NSE Equity Quote API -> P/E and Sector
     try:
-        tk = yf.Ticker(f"{symbol}.NS")
-        inc = tk.get_income_stmt()
-        bs = tk.get_balance_sheet()
-        if inc is not None and not inc.empty and inc.shape[1] >= 2:
-            if rev_g_pct is None and "TotalRevenue" in inc.index:
-                r0, r1 = inc.loc["TotalRevenue"].iloc[0], inc.loc["TotalRevenue"].iloc[1]
-                if pd.notna(r0) and pd.notna(r1) and r1 != 0:
-                    rev_g_pct = round(float((r0 - r1) / abs(r1)) * 100, 1)
-            if "NetIncome" in inc.index:
-                n0, n1 = inc.loc["NetIncome"].iloc[0], inc.loc["NetIncome"].iloc[1]
-                if earn_g_pct is None and pd.notna(n0) and pd.notna(n1) and n1 != 0:
-                    earn_g_pct = round(float((n0 - n1) / abs(n1)) * 100, 1)
-                if bs is not None and not bs.empty and "StockholdersEquity" in bs.index:
-                    eq = bs.loc["StockholdersEquity"].iloc[0]
-                    if pd.notna(n0) and pd.notna(eq) and eq > 0:
-                        roe_pct = round(float(n0 / eq) * 100, 1)
-        if bs is not None and not bs.empty and "TotalDebt" in bs.index and "StockholdersEquity" in bs.index:
-            debt = bs.loc["TotalDebt"].iloc[0]
-            eq = bs.loc["StockholdersEquity"].iloc[0]
-            if pd.notna(debt) and pd.notna(eq) and eq > 0:
-                dte = round(float(debt / eq), 2)
+        time.sleep(0.15)
+        r = NSE_SESSION.get(f"{NSE_BASE}/api/quote-equity?symbol={enc}", timeout=10)
+        if r.status_code in (401, 403):
+            _NSE_COOKIE_WARMED = False
+            _warm_nse_session()
+            r = NSE_SESSION.get(f"{NSE_BASE}/api/quote-equity?symbol={enc}", timeout=10)
+        if r.status_code == 200:
+            data = r.json()
+            meta = data.get("metadata", {})
+            ind = data.get("industryInfo", {})
+            pe_raw = meta.get("pdSymbolPe")
+            if isinstance(pe_raw, (int, float)) and pe_raw > 0:
+                pe_val = round(float(pe_raw), 1)
+            sec_txt = f"{ind.get('macro', '')} {ind.get('sector', '')} {ind.get('industry', '')}".lower()
+            if any(w in sec_txt for w in ("financial", "bank", "nbfc", "insurance", "housing")):
+                is_financial = True
     except Exception:
         pass
 
-    # 3. Backup: Screener.in if key fields are still missing
-    if roe_pct is None or pe_val is None or rev_g_pct is None:
-        scr = fetch_screener_fundamentals(symbol)
-        if roe_pct is None:
-            roe_pct = scr["roe_pct"]
-        if rev_g_pct is None:
-            rev_g_pct = scr["rev_growth_pct"]
-        if earn_g_pct is None:
-            earn_g_pct = scr["profit_growth_pct"]
-        if dte is None:
-            dte = scr["debt_to_equity"]
-        if pe_val is None:
-            pe_val = scr["pe"]
-        if scr["is_financial"]:
-            is_financial = True
+    # 2. NSE Corporate Financial Results API -> YoY Quarterly Sales & Profit Growth
+    try:
+        time.sleep(0.15)
+        r2 = NSE_SESSION.get(f"{NSE_BASE}/api/corporates-financial-results?index=equities&symbol={enc}", timeout=10)
+        if r2.status_code == 200:
+            rows = r2.json()
+            if isinstance(rows, list) and len(rows) >= 2:
+                q_rows = []
+                for row in rows:
+                    inc = _parse_float(row.get("re_total_inc") or row.get("re_net_sale"))
+                    pat = _parse_float(row.get("re_net_profit"))
+                    if inc is not None and pat is not None:
+                        q_rows.append((inc, pat))
+                if len(q_rows) >= 5 and q_rows[4][0] != 0 and q_rows[4][1] != 0:
+                    rev_g_pct = round(((q_rows[0][0] - q_rows[4][0]) / abs(q_rows[4][0])) * 100, 1)
+                    earn_g_pct = round(((q_rows[0][1] - q_rows[4][1]) / abs(q_rows[4][1])) * 100, 1)
+                elif len(q_rows) >= 2 and q_rows[1][0] != 0 and q_rows[1][1] != 0:
+                    rev_g_pct = round(((q_rows[0][0] - q_rows[1][0]) / abs(q_rows[1][0])) * 100, 1)
+                    earn_g_pct = round(((q_rows[0][1] - q_rows[1][1]) / abs(q_rows[1][1])) * 100, 1)
+    except Exception:
+        pass
 
     res = {
         "strong_fundamentals": _compute_strong_flag(roe_pct, rev_g_pct, earn_g_pct, dte, pe_val, is_financial),
@@ -469,7 +266,7 @@ def evaluate_fundamentals(symbol: str, cache: dict, indices: list[str] | None = 
     }
 
     if _DEBUG_FUND_COUNT < 5:
-        print(f"[FUND DEBUG] {symbol}: {res}")
+        print(f"[NSE FUND] {symbol}: {res}")
         _DEBUG_FUND_COUNT += 1
 
     cache[symbol] = res
@@ -762,7 +559,7 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
 
     closes_df = download_closes_in_chunks([f"{s}.NS" for s in meta], chunk_size=250)
     long_hits, short_hits, flag_hits, triangle_hits = [], [], [], []
-    fund_cache = load_previous_fundamentals("docs/data.json")
+    fund_cache = {}
 
     for sym in closes_df.columns:
         series = closes_df[sym].dropna()
@@ -797,9 +594,9 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
     flag_sorted = sorted(flag_hits, key=lambda x: (-x.get("pole_gain_pct", 0), x["dist_pct"]))
     tri_sorted = sorted(triangle_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
 
-    populated = sum(1 for v in fund_cache.values() if v.get("roe_pct") is not None or v.get("pe") is not None)
+    populated = sum(1 for v in fund_cache.values() if v.get("pe") is not None or v.get("rev_growth_pct") is not None)
     strong_total = sum(1 for v in fund_cache.values() if v.get("strong_fundamentals"))
-    print(f"Fundamentals populated: {populated}/{len(fund_cache)} stocks | Strong fundamentals: {strong_total}")
+    print(f"NSE Fundamentals populated: {populated}/{len(fund_cache)} stocks | Strong fundamentals: {strong_total}")
 
     return long_sorted, short_sorted, flag_sorted, tri_sorted, len(closes_df.columns)
 
