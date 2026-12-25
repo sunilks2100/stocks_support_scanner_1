@@ -455,8 +455,8 @@ def _fetch_bse_official_filings(days: int = 30) -> list[dict]:
 def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict,
                            tv_map: dict, name_to_sym: dict) -> list[dict]:
     """
-    Combines Official BSE Exchange Filings (with direct PDF links) and Google News RSS (30-day window)
-    to capture strictly bullish corporate catalysts and sort newest first.
+    Combines Official BSE Exchange Filings (with direct PDF links) and Google News RSS split into
+    four 8-day date slices (full 30 days) to capture strictly bullish catalysts and sort newest first.
     """
     sorted_aliases = sorted(name_to_sym.items(), key=lambda x: -len(x[0]))
     matched_by_sym = {}
@@ -497,7 +497,7 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
             "news_ts": news_ts,
             "index_url": meta[found_sym]["urls"][primary_idx],
             "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
-            "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
+            "chart_url": f"{TV_BASE}/chart/?symbol=NSE:{encoded_sym}",
             "strong_fundamentals": fund.get("strong_fundamentals", False),
             **fund,
         }
@@ -522,47 +522,57 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
             date_disp, ts_iso = _parse_bse_datetime(filing["dt_raw"])
             _register_candidate(found_sym, catalyst, headline, filing["url"], date_disp, ts_iso, source_prefix="BSE Filing • ")
 
-    # 2. Financial Media & Brand-Name Headlines (Google News RSS, 30-day window)
-    queries = [
-        "NSE stock acquisition OR merger OR takeover when:30d",
-        "NSE stock bags order OR wins order OR contract worth when:30d",
-        "NSE stock buyback OR demerger OR USFDA approval when:30d",
+    # 2. Financial Media & Brand-Name Headlines (Google News RSS split into 4 x 8-day slices = full 30 days)
+    ist = timezone(timedelta(hours=5, minutes=30))
+    today_dt = datetime.now(ist).date()
+    base_topics = [
+        "NSE stock acquisition OR merger OR takeover",
+        "NSE stock bags order OR wins order OR contract worth",
+        "NSE stock buyback OR demerger OR USFDA approval",
     ]
+    date_windows = []
+    for start_ago in (0, 8, 16, 24):
+        d_end = (today_dt - timedelta(days=start_ago - 1)).isoformat()
+        d_start = (today_dt - timedelta(days=start_ago + 8)).isoformat()
+        date_windows.append(f"after:{d_start} before:{d_end}")
+
     headers = {"User-Agent": "Mozilla/5.0"}
 
-    for q in queries:
-        try:
-            rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
-            r = requests.get(rss_url, headers=headers, timeout=15)
-            if r.status_code != 200:
-                continue
-            root = ET.fromstring(r.text)
-            for item in root.findall(".//item"):
-                raw_title = html.unescape(item.findtext("title") or "").strip()
-                link = (item.findtext("link") or "").strip()
-                pub_date_raw = (item.findtext("pubDate") or "").strip()
-                news_date_disp, news_ts = _parse_rss_pubdate(pub_date_raw)
-                headline = raw_title.rsplit(" - ", 1)[0].strip()
-
-                catalyst = _classify_headline(headline)
-                if not catalyst:
+    for win_filter in date_windows:
+        for topic in base_topics:
+            q = f"{topic} {win_filter}"
+            try:
+                rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
+                r = requests.get(rss_url, headers=headers, timeout=15)
+                if r.status_code != 200:
                     continue
+                root = ET.fromstring(r.text)
+                for item in root.findall(".//item"):
+                    raw_title = html.unescape(item.findtext("title") or "").strip()
+                    link = (item.findtext("link") or "").strip()
+                    pub_date_raw = (item.findtext("pubDate") or "").strip()
+                    news_date_disp, news_ts = _parse_rss_pubdate(pub_date_raw)
+                    headline = raw_title.rsplit(" - ", 1)[0].strip()
 
-                cleaned_for_match = re.sub(r"\(\s*(?:BSE|NSE)\s*:[^)]+\)", " ", headline, flags=re.I)
-                upper_head = " " + re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9\s]", " ", cleaned_for_match.upper())).strip() + " "
-                found_sym = None
-                for alias, sym in sorted_aliases:
-                    if f" {alias} " in upper_head:
-                        found_sym = sym
-                        break
+                    catalyst = _classify_headline(headline)
+                    if not catalyst:
+                        continue
 
-                if found_sym:
-                    _register_candidate(found_sym, catalyst, headline, link, news_date_disp, news_ts)
-        except Exception:
-            continue
+                    cleaned_for_match = re.sub(r"\(\s*(?:BSE|NSE)\s*:[^)]+\)", " ", headline, flags=re.I)
+                    upper_head = " " + re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9\s]", " ", cleaned_for_match.upper())).strip() + " "
+                    found_sym = None
+                    for alias, sym in sorted_aliases:
+                        if f" {alias} " in upper_head:
+                            found_sym = sym
+                            break
+
+                    if found_sym:
+                        _register_candidate(found_sym, catalyst, headline, link, news_date_disp, news_ts)
+            except Exception:
+                continue
 
     news_list = sorted(matched_by_sym.values(), key=lambda x: x.get("news_ts", ""), reverse=True)
-    print(f"[CATALYST NEWS] Matched {len(news_list)} positive-catalyst stocks (sorted newest first)")
+    print(f"[CATALYST NEWS] Matched {len(news_list)} positive-catalyst stocks across full 30 days (sorted newest first)")
     return news_list
 
 def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict, tv_map: dict,
@@ -649,7 +659,7 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
         "status": best_setup["status"],
         "index_url": info_meta["urls"][primary_idx],
         "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
-        "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
+        "chart_url": f"{TV_BASE}/chart/?symbol=NSE:{encoded_sym}",
         "strong_fundamentals": fund.get("strong_fundamentals", False),
         **fund,
     }
@@ -758,7 +768,7 @@ def detect_symmetrical_triangle(sym: str, series: pd.Series, info_meta: dict,
         "status": best_setup["status"],
         "index_url": info_meta["urls"][primary_idx],
         "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
-        "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
+        "chart_url": f"{TV_BASE}/chart/?symbol=NSE:{encoded_sym}",
         "strong_fundamentals": fund.get("strong_fundamentals", False),
         **fund,
     }
@@ -802,7 +812,7 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
         "index_url": info_meta["urls"][primary_idx],
         "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
-        "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
+        "chart_url": f"{TV_BASE}/chart/?symbol=NSE:{encoded_sym}",
         "strong_fundamentals": fund.get("strong_fundamentals", False),
         **fund,
     }
