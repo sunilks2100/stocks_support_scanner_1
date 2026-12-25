@@ -5,6 +5,7 @@ import sys
 import json
 import time
 from datetime import datetime, timezone, timedelta
+from urllib.parse import quote
 import requests
 import numpy as np
 import pandas as pd
@@ -14,6 +15,11 @@ try:
     from bs4 import BeautifulSoup
 except ImportError:
     BeautifulSoup = None
+
+SCREENER_BASE = "https://www." + "screener.in"
+TV_BASE = "https://in." + "tradingview.com"
+NSE_BASE = "https://www." + "nseindia.com"
+NIFTY_BASE = "https://www." + "niftyindices.com"
 
 INDICES_TO_SCAN = [
     "NIFTY 50", "NIFTY NEXT 50", "NIFTY MIDCAP 150", "NIFTY SMALLCAP 250",
@@ -39,14 +45,14 @@ def is_nse_open_today(ist_today) -> bool:
     if ist_today.weekday() >= 5:  # Saturday or Sunday
         return False
     try:
-        headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://nseindia.com"}
+        headers = {"User-Agent": "Mozilla/5.0", "Referer": NSE_BASE}
         session = requests.Session()
-        session.get("https://nseindia.com", headers=headers, timeout=10)
-        url = "https://nseindia.com"
+        session.get(NSE_BASE, headers=headers, timeout=10)
+        url = f"{NSE_BASE}/api/holiday-master?type=trading"
         resp = session.get(url, headers=headers, timeout=15)
         if resp.status_code == 200:
             data = resp.json()
-            today_str = ist_today.strftime("%d-%b-%Y")  # e.g. '21-Dec-2026'
+            today_str = ist_today.strftime("%d-%b-%Y")  # e.g. '25-Dec-2026'
             cm_holidays = {h.get("tradingDate", "").strip() for h in data.get("CM", [])}
             if today_str in cm_holidays:
                 return False
@@ -69,9 +75,8 @@ def build_index_slug(name: str) -> str:
 def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     key = re.sub(r"\s+", " ", index_name.strip().upper())
     slug = build_index_slug(key)
-    base_domain = "https://niftyindices.com"
-    csv_url = f"{base_domain}/IndexConstituent/{slug}"
-    headers = {"User-Agent": "Mozilla/5.0", "Referer": f"{base_domain}/"}
+    csv_url = f"{NIFTY_BASE}/IndexConstituent/{slug}"
+    headers = {"User-Agent": "Mozilla/5.0", "Referer": f"{NIFTY_BASE}/"}
 
     try:
         resp = requests.get(csv_url, headers=headers, timeout=20)
@@ -89,10 +94,9 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
         pass
 
     try:
-        nse_domain = "https://nseindia.com"
         session = requests.Session()
-        session.get(nse_domain, headers=headers, timeout=10)
-        api_url = f"{nse_domain}/api/equity-stockIndices?index={requests.utils.quote(key)}"
+        session.get(NSE_BASE, headers=headers, timeout=10)
+        api_url = f"{NSE_BASE}/api/equity-stockIndices?index={quote(key)}"
         data = session.get(api_url, headers=headers, timeout=15).json().get("data", [])
         syms = [
             f"{item['symbol'].strip()}.NS" for item in data
@@ -192,7 +196,7 @@ def _extract_table_row_numbers(soup, section_id: str, row_keywords: tuple[str, .
 
 
 def fetch_screener_fundamentals(symbol: str) -> dict:
-    """Fetches ROE, Sales Growth, Profit Growth, D/E, and P/E from Screener.in as a fallback."""
+    """Fetches ROE, Sales Growth, Profit Growth, D/E, and P/E from Screener.in as a backup."""
     out = {
         "roe_pct": None,
         "rev_growth_pct": None,
@@ -201,20 +205,20 @@ def fetch_screener_fundamentals(symbol: str) -> dict:
         "pe": None,
         "is_financial": False,
     }
-    encoded_sym = requests.utils.quote(symbol)
+    encoded_sym = quote(symbol.upper(), safe="")
     urls = [
-        f"https://screener.in{encoded_sym}/consolidated/",
-        f"https://screener.in{encoded_sym}/",
+        f"{SCREENER_BASE}/company/{encoded_sym}/consolidated/",
+        f"{SCREENER_BASE}/company/{encoded_sym}/",
     ]
 
     for url in urls:
         try:
-            time.sleep(0.6)  # Polite delay to avoid Screener 429 rate-limit
+            time.sleep(0.6)
             resp = SCREENER_SESSION.get(url, timeout=15)
             if resp.status_code == 429:
                 time.sleep(5)
                 resp = SCREENER_SESSION.get(url, timeout=15)
-            if resp.status_code != 200 or "id=\"top-ratios\"" not in resp.text:
+            if resp.status_code != 200 or 'id="top-ratios"' not in resp.text:
                 continue
 
             html = resp.text
@@ -236,7 +240,7 @@ def fetch_screener_fundamentals(symbol: str) -> dict:
                     elif metric_name == "roe" and out["roe_pct"] is None:
                         out["roe_pct"] = round(val, 1)
 
-                # 2. Sector detection (for financial D/E rule)
+                # 2. Sector detection (for financial D/E exemption)
                 peers_sec = soup.find("section", {"id": "peers"})
                 if peers_sec:
                     peers_txt = peers_sec.get_text(" ", strip=True).lower()
@@ -261,15 +265,13 @@ def fetch_screener_fundamentals(symbol: str) -> dict:
                     if total_equity > 0:
                         out["debt_to_equity"] = round(borrowings[-1] / total_equity, 2)
             else:
-                # Regex fallback if BeautifulSoup is not installed
-                pe_m = re.search(r"Stock P/E.*?<span class=\"number\">\s*([-\d.,]+)", html, re.S | re.I)
-                roe_m = re.search(r">\s*ROE\s*<.*?<span class=\"number\">\s*([-\d.,]+)", html, re.S | re.I)
+                pe_m = re.search(r'Stock P/E.*?<span class="number">\s*([-\d.,]+)', html, re.S | re.I)
+                roe_m = re.search(r'>\s*ROE\s*<.*?<span class="number">\s*([-\d.,]+)', html, re.S | re.I)
                 if pe_m:
                     out["pe"] = round(float(pe_m.group(1).replace(",", "")), 1)
                 if roe_m:
                     out["roe_pct"] = round(float(roe_m.group(1).replace(",", "")), 1)
 
-            # Stop if consolidated page already yielded valid data
             if any(out[k] is not None for k in ("roe_pct", "pe", "rev_growth_pct")):
                 break
         except Exception:
@@ -313,7 +315,7 @@ def evaluate_fundamentals(symbol: str, cache: dict) -> dict:
     pe_val = None
     is_financial = False
 
-    # 1. Primary: Yahoo Finance (.info + statement fallback)
+    # 1. Primary: Yahoo Finance (.info)
     try:
         time.sleep(0.25)
         tk = yf.Ticker(f"{symbol}.NS")
@@ -392,6 +394,7 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
     res = min(above_res, key=lambda x: x["level"]) if above_res else None
     primary_idx = info_meta["indices"][0]
     fund = evaluate_fundamentals(sym, fund_cache)
+    encoded_sym = quote(sym.upper(), safe="")
 
     return {
         "index": primary_idx,
@@ -404,8 +407,8 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         "resistance": res["level"] if res else None,
         "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
         "index_url": info_meta["urls"][primary_idx],
-        "screener_url": f"https://screener.in{requests.utils.quote(sym)}/",
-        "chart_url": f"https://tradingview.com{requests.utils.quote(sym.lower())}",
+        "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
+        "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
         "strong_fundamentals": fund.get("strong_fundamentals", False),
         **fund,
     }
