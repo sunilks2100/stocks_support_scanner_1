@@ -10,6 +10,7 @@ SCREENER_BASE = "https://www." + "screener.in"
 GNEWS_RSS_BASE = "https://news." + "google.com" + "/rss/search"
 NSE_BASE = "https://www." + "nseindia.com"
 IPOWATCH_BASE = "https://ipowatch.in"
+GROWW_IPO_BASE = "https://groww.in"
 
 HEADERS = {
     "User-Agent": (
@@ -43,15 +44,19 @@ def _parse_single_date(text: str) -> str:
     now_ist = datetime.now(IST)
     year = now_ist.year
 
-    m1 = re.search(r"(\d{1,2})[\s\-]+([A-Za-z]{3,9})[\s,\-]+(\d{4})?", clean)
+    # "28 Dec 2026" or "28-Dec-2026" or "28 December, 2026"
+    m1 = re.search(r"(\d{1,2})[\s\-/]+([A-Za-z]{3,9})[\s,\-/]*(\d{4})?", clean)
     if m1:
         d, mon, yr = m1.groups()
-        return f"{int(d):02d} {mon[:3].title()} {int(yr) if yr else year}"
+        if mon[:3].lower() in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"):
+            return f"{int(d):02d} {mon[:3].title()} {int(yr) if yr else year}"
 
+    # "Dec 28, 2026" or "December 28 2026"
     m2 = re.search(r"([A-Za-z]{3,9})[\s\-]+(\d{1,2})(?:st|nd|rd|th)?[\s,\-]+(\d{4})?", clean)
     if m2:
         mon, d, yr = m2.groups()
-        return f"{int(d):02d} {mon[:3].title()} {int(yr) if yr else year}"
+        if mon[:3].lower() in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"):
+            return f"{int(d):02d} {mon[:3].title()} {int(yr) if yr else year}"
 
     return "—"
 
@@ -62,9 +67,9 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
     now_ist = datetime.now(IST)
     year = now_ist.year
 
-    # Pattern 1: "28 - 30 Dec" or "28 Dec - 30 Dec 2026"
+    # Pattern 1: "28 - 30 Dec" or "28 Dec - 30 Dec 2026" or "28-Dec-2026 to 30-Dec-2026"
     m = re.search(
-        r"(\d{1,2})(?:\s+([A-Za-z]{3,9})(?:,?\s*\d{4})?)?\s*(?:[-–]|to)+\s*(\d{1,2})\s+([A-Za-z]{3,9})(?:,?\s*(\d{4}))?",
+        r"(\d{1,2})(?:[\s\-]+([A-Za-z]{3,9})(?:,?\s*\d{4})?)?\s*(?:[-–]|to)+\s*(\d{1,2})[\s\-]+([A-Za-z]{3,9})(?:,?\s*(\d{4}))?",
         clean,
         re.IGNORECASE,
     )
@@ -72,10 +77,11 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
         d1, mon1, d2, mon2, yr = m.groups()
         mon1_s = (mon1 or mon2)[:3].title()
         mon2_s = mon2[:3].title()
-        yr_val = int(yr) if yr else year
-        open_str = f"{int(d1):02d} {mon1_s} {yr_val}"
-        close_str = f"{int(d2):02d} {mon2_s} {yr_val}"
-        return open_str, close_str, _compute_status(open_str, close_str, now_ist)
+        if mon2_s.lower() in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"):
+            yr_val = int(yr) if yr else year
+            open_str = f"{int(d1):02d} {mon1_s} {yr_val}"
+            close_str = f"{int(d2):02d} {mon2_s} {yr_val}"
+            return open_str, close_str, _compute_status(open_str, close_str, now_ist)
 
     # Pattern 2: "Dec 28, 2026 - Dec 30, 2026" or "December 28 to 30"
     m2 = re.search(
@@ -87,15 +93,15 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
         mon1, d1, yr1, mon2, d2, yr2 = m2.groups()
         mon1_s = mon1[:3].title()
         mon2_s = (mon2[:3] if mon2 else mon1[:3]).title()
-        yr_final = int(yr2 or yr1 or year)
-        open_str = f"{int(d1):02d} {mon1_s} {yr_final}"
-        close_str = f"{int(d2):02d} {mon2_s} {yr_final}"
-        return open_str, close_str, _compute_status(open_str, close_str, now_ist)
+        if mon1_s.lower() in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"):
+            yr_final = int(yr2 or yr1 or year)
+            open_str = f"{int(d1):02d} {mon1_s} {yr_final}"
+            close_str = f"{int(d2):02d} {mon2_s} {yr_final}"
+            return open_str, close_str, _compute_status(open_str, close_str, now_ist)
 
     return "—", "—", "UPCOMING"
 
 def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
-    """Extracts all HTML tables as lists of rows -> cells."""
     tables = []
     for tbl_html in re.findall(r"<table[^>]*>(.*?)</table>", html_text, flags=re.S | re.I):
         rows = []
@@ -123,28 +129,18 @@ def _extract_num_list(cells: list[str]) -> list[float]:
     return nums
 
 def _extract_from_rhp_tables(tables: list[list[list[str]]], out: dict):
-    """
-    Parses IPO Detail tables (Open Date, Close Date, Lot Size, Issue Size)
-    and Financial Summary tables (Revenue, PAT, Net Worth, Debt -> computes Sales Gr %, Profit Gr %, ROE %, D/E).
-    """
     now_ist = datetime.now(IST)
-    rev_series = []
-    pat_series = []
-    nw_series = []
-    debt_series = []
+    rev_series, pat_series, nw_series, debt_series = [], [], [], []
 
     for tbl in tables:
-        # Check if columns are fiscal years (e.g., Period Ended | 31 Mar 2026 | 31 Mar 2025 | 31 Mar 2024)
         header_row = tbl[0] if tbl else []
         fy_cols = [i for i, h in enumerate(header_row) if re.search(r"(?:202\d|fy\d{2}|mar|sep|dec|jun)", h, re.I)]
 
         if len(fy_cols) >= 2:
-            # Determine chronological order (left-to-right or right-to-left)
             years_found = []
             for idx in fy_cols:
                 ym = re.search(r"(202\d)", header_row[idx])
                 years_found.append((idx, int(ym.group(1)) if ym else idx))
-            # Sort oldest -> newest
             years_sorted = sorted(years_found, key=lambda x: x[1])
             ordered_col_indices = [x[0] for x in years_sorted]
 
@@ -169,33 +165,31 @@ def _extract_from_rhp_tables(tables: list[list[list[str]]], out: dict):
                 elif any(k in label for k in ("borrowing", "total debt", "debt")):
                     debt_series = valid_vals
 
-        # Key-value rows (Open Date, Close Date, Lot Size, Issue Size, ROE, RONW, P/E, EPS, D/E)
         for row in tbl:
             if len(row) < 2:
                 continue
             k = row[0].lower()
             v = row[1]
-            v_low = v.lower()
 
-            if out["open_date"] == "—" and ("open date" in k or "ipo open" in k):
+            if out["open_date"] == "—" and ("open date" in k or "ipo open" in k or "issue open" in k):
                 d = _parse_single_date(v)
                 if d != "—":
                     out["open_date"] = d
 
-            if out["close_date"] == "—" and ("close date" in k or "ipo close" in k):
+            if out["close_date"] == "—" and ("close date" in k or "ipo close" in k or "issue close" in k):
                 d = _parse_single_date(v)
                 if d != "—":
                     out["close_date"] = d
 
-            if out["lot_size"] is None and ("lot size" in k or "market lot" in k):
+            if out["open_date"] == "—" and ("ipo date" in k or "issue period" in k):
+                od, cd, st = _parse_date_range(v)
+                if od != "—":
+                    out["open_date"], out["close_date"], out["status"] = od, cd, st
+
+            if out["lot_size"] is None and ("lot size" in k or "market lot" in k or "min lot" in k):
                 nums = _extract_num_list([v])
                 if nums and 1 <= nums[0] <= 50000:
                     out["lot_size"] = int(nums[0])
-
-            if out["issue_size_cr"] is None and ("issue size" in k or "total issue" in k):
-                nums = _extract_num_list([v])
-                if nums and 1 <= nums[0] <= 100000:
-                    out["issue_size_cr"] = round(nums[0], 2)
 
             if out["roe_pct"] is None and ("roe" in k or "ronw" in k or "return on net worth" in k):
                 nums = _extract_num_list([v])
@@ -220,56 +214,63 @@ def _extract_from_rhp_tables(tables: list[list[list[str]]], out: dict):
     if out["open_date"] != "—" and out["close_date"] != "—":
         out["status"] = _compute_status(out["open_date"], out["close_date"], now_ist)
 
-    # Compute YoY Sales Growth % from latest 2 fiscal years
     if out["rev_growth_pct"] is None and len(rev_series) >= 2 and abs(rev_series[-2]) > 0:
         out["rev_growth_pct"] = round(((rev_series[-1] - rev_series[-2]) / abs(rev_series[-2])) * 100, 1)
 
-    # Compute YoY Profit Growth % from latest 2 fiscal years
     if out["profit_growth_pct"] is None and len(pat_series) >= 2 and abs(pat_series[-2]) > 0:
         out["profit_growth_pct"] = round(((pat_series[-1] - pat_series[-2]) / abs(pat_series[-2])) * 100, 1)
 
-    # Compute ROE % = PAT / Net Worth if not explicitly stated
     if out["roe_pct"] is None and pat_series and nw_series and nw_series[-1] > 0:
         out["roe_pct"] = round((pat_series[-1] / nw_series[-1]) * 100, 1)
 
-    # Compute D/E = Debt / Net Worth if not explicitly stated
     if out["debt_to_equity"] is None and debt_series and nw_series and nw_series[-1] > 0:
         out["debt_to_equity"] = round(debt_series[-1] / nw_series[-1], 2)
 
-    # Compute P/E = Upper Price / EPS if not explicitly stated
     if out["pe"] is None and out.get("price_high") and out.get("_eps") and out["_eps"] > 0:
         out["pe"] = round(out["price_high"] / out["_eps"], 1)
 
-def _fetch_ipowatch_direct_page(company_name: str, out: dict) -> str:
-    """Fetches IPOWatch IPO page directly via WordPress REST search API (bypasses Google News redirect)."""
-    clean_q = re.sub(r"\b(limited|ltd)\b", "", company_name, flags=re.I).strip()
-    try:
-        wp_api = f"{IPOWATCH_BASE}/wp-json/wp/v2/posts?search={quote(clean_q + ' IPO')}&per_page=3"
-        resp = requests.get(wp_api, headers=HEADERS, timeout=14)
-        if resp.status_code == 200:
-            posts = resp.json()
-            for post in posts:
-                title = html.unescape(post.get("title", {}).get("rendered", ""))
-                if clean_q.split()[0].lower() not in title.lower():
-                    continue
-                link = post.get("link", "")
-                content_html = post.get("content", {}).get("rendered", "")
-                if content_html:
-                    tables = _parse_html_tables(content_html)
-                    _extract_from_rhp_tables(tables, out)
-                    plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", content_html))).strip()
-                    if out["open_date"] == "—":
-                        od, cd, st = _parse_date_range(plain)
-                        if od != "—":
-                            out["open_date"], out["close_date"], out["status"] = od, cd, st
-                    if out["gmp_text"] == "—":
-                        m_gmp = re.search(r"gmp[^₹\d]{0,14}(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)", plain.lower())
-                        if m_gmp:
-                            out["gmp_text"] = f"₹{m_gmp.group(1)}"
-                    return link
-    except Exception as exc:
-        print(f"[IPO] IPOWatch WP API warning for {company_name}: {exc}")
-    return ""
+def _company_slug(company_name: str) -> str:
+    base = re.sub(r"\b(limited|ltd)\b", "", company_name, flags=re.I).strip()
+    return re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-")
+
+def _fetch_direct_ipo_pages(company_name: str, out: dict):
+    """Fetches clean slug pages directly on IPOWatch and Groww to parse RHP tables & dates."""
+    slug = _company_slug(company_name)
+    candidate_urls = [
+        (f"{IPOWATCH_BASE}/{slug}-ipo-date-review-price-allotment-details/", "IPO Watch"),
+        (f"{GROWW_IPO_BASE}/{slug}-ipo", "Groww IPO"),
+    ]
+
+    for url, src_label in candidate_urls:
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=12)
+            if resp.status_code != 200:
+                continue
+            html_txt = resp.text
+            tables = _parse_html_tables(html_txt)
+            _extract_from_rhp_tables(tables, out)
+
+            cleaned = re.sub(r"<script[^>]*>.*?</script>", " ", html_txt, flags=re.S | re.I)
+            cleaned = re.sub(r"<style[^>]*>.*?</style>", " ", cleaned, flags=re.S | re.I)
+            plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cleaned))).strip()
+
+            if out["open_date"] == "—":
+                od, cd, st = _parse_date_range(plain[:15000])
+                if od != "—":
+                    out["open_date"], out["close_date"], out["status"] = od, cd, st
+
+            if out["lot_size"] is None:
+                m_lot = re.search(r"(?:lot\s*size|market\s*lot)\s*[:\-]?\s*(\d[\d,]*)\s*shares?", plain.lower())
+                if m_lot:
+                    v = int(m_lot.group(1).replace(",", ""))
+                    if 1 <= v <= 50000:
+                        out["lot_size"] = v
+
+            if not out["review_url"]:
+                out["review_url"] = url
+                out["review_source"] = src_label
+        except Exception:
+            continue
 
 def _fetch_screener_ipo_metrics(company_name: str, symbol: str, out: dict):
     slugs_to_try = [symbol.upper()] if symbol else []
@@ -354,7 +355,7 @@ def _fetch_review_verdict_from_rss(company_name: str, out: dict):
                 out["review_source"] = src_name
                 found_link = True
 
-            if "avoid" in low_t or "skip" in low_t or "expensive" in low_t:
+            if "avoid" in low_t or "skip" in low_t:
                 avoid_hits += 1
             elif "subscribe" in low_t or "apply" in low_t:
                 apply_hits += 1
@@ -366,7 +367,7 @@ def _fetch_review_verdict_from_rss(company_name: str, out: dict):
 
         if apply_hits > avoid_hits and apply_hits >= 1:
             out["review_verdict"] = "APPLY"
-        elif avoid_hits > apply_hits and avoid_hits >= 1:
+        elif avoid_hits > apply_hits and avoid_hits >= 2:
             out["review_verdict"] = "AVOID"
     except Exception:
         pass
@@ -406,9 +407,16 @@ def _fetch_nse_ipo_data() -> list[dict]:
                 lot_nums = re.findall(r"\d+", lot_raw.replace(",", ""))
                 lot_size = int(lot_nums[0]) if lot_nums else None
 
+                # NSE issueSize is number of shares (e.g., 2,96,85,953) -> convert to ₹ Cr using price_high
                 size_raw = str(item.get("issueSize") or item.get("totalIssueSize") or "").strip()
                 size_nums = re.findall(r"\d+(?:,\d+)*(?:\.\d+)?", size_raw.replace(",", ""))
-                issue_size_cr = round(float(size_nums[0]), 2) if size_nums else None
+                issue_size_cr = None
+                if size_nums:
+                    raw_val = float(size_nums[0])
+                    if raw_val > 100000 and price_high:
+                        issue_size_cr = round((raw_val * price_high) / 10_000_000, 2)
+                    elif raw_val <= 100000:
+                        issue_size_cr = round(raw_val, 2)
 
                 sub_val = item.get("noOfTime") or item.get("subscription") or item.get("totalSubscription")
                 try:
@@ -477,16 +485,8 @@ def fetch_upcoming_ipos() -> list[dict]:
             "review_url": "",
         }
 
-        # 1. Fetch full RHP tables directly from IPOWatch WordPress JSON API (no Google redirect wall)
-        wp_link = _fetch_ipowatch_direct_page(item["company"], out)
-        if wp_link:
-            out["review_url"] = wp_link
-            out["review_source"] = "IPO Watch"
-
-        # 2. Fill any remaining ratios from Screener.in
+        _fetch_direct_ipo_pages(item["company"], out)
         _fetch_screener_ipo_metrics(item["company"], item["symbol"], out)
-
-        # 3. Aggregate brokerage review consensus & GMP from Google News RSS
         _fetch_review_verdict_from_rss(item["company"], out)
 
         if out["status"] == "CLOSED":
