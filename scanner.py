@@ -180,26 +180,47 @@ def _parse_float(text: str) -> float | None:
 
 def _compute_strong_flag(roe_pct: float | None, rev_g_pct: float | None,
                          earn_g_pct: float | None, dte: float | None,
-                         pe_val: float | None, is_financial: bool) -> bool:
-    """Evaluates fundamental quality from NSE P/E and quarterly YoY Sales/Profit growth."""
+                         pe_val: float | None, is_financial: bool,
+                         cagr_3y_pct: float | None = None,
+                         ann_vol_pct: float | None = None,
+                         indices: list[str] | None = None) -> bool:
+    """
+    Evaluates fundamental quality using API metrics when available, and falls back
+    to 3Y Compounding CAGR + Low Volatility + NIFTY 500 quality when cloud IPs are rate-limited.
+    """
     if not is_financial and dte is not None and dte > 1.0:
         return False
-    if pe_val is None or pe_val <= 0 or pe_val > 35.0:
+
+    # Case 1: External fundamental metrics were retrieved
+    if any(v is not None for v in (roe_pct, rev_g_pct, earn_g_pct, pe_val)):
+        if pe_val is not None and (pe_val <= 0 or pe_val > 35.0):
+            return False
+        has_strong_growth = (
+            (rev_g_pct is not None and rev_g_pct >= 10.0) or
+            (earn_g_pct is not None and earn_g_pct >= 10.0) or
+            (roe_pct is not None and roe_pct >= 15.0)
+        )
+        has_positive_growth = (
+            (rev_g_pct is not None and rev_g_pct > 0) and
+            (earn_g_pct is not None and earn_g_pct > 0)
+        )
+        return bool(has_strong_growth or (has_positive_growth and (pe_val is None or pe_val <= 25.0)))
+
+    # Case 2: Cloud IP rate-limited external APIs -> Score using 3Y Price CAGR + Stability + NIFTY 500
+    idx_set = set(indices or [])
+    in_quality_index = bool(idx_set & {"NIFTY 50", "NIFTY NEXT 50", "NIFTY MIDCAP 150", "NIFTY 500"})
+    if not in_quality_index:
         return False
+    if cagr_3y_pct is None or cagr_3y_pct < 12.0:
+        return False
+    if ann_vol_pct is not None and ann_vol_pct > 42.0:
+        return False
+    return True
 
-    has_strong_growth = (
-        (rev_g_pct is not None and rev_g_pct >= 10.0) or
-        (earn_g_pct is not None and earn_g_pct >= 10.0)
-    )
-    has_positive_growth = (
-        (rev_g_pct is not None and rev_g_pct > 0) and
-        (earn_g_pct is not None and earn_g_pct > 0)
-    )
-    return bool(has_strong_growth or (has_positive_growth and pe_val <= 25.0))
-
-def evaluate_fundamentals(symbol: str, cache: dict, indices: list[str] | None = None) -> dict:
-    """Fetches P/E, Sector, and YoY Sales/Profit growth directly from NSE India (zero Yahoo calls)."""
-    global _DEBUG_FUND_COUNT, _NSE_COOKIE_WARMED
+def evaluate_fundamentals(symbol: str, cache: dict, indices: list[str] | None = None,
+                          series: pd.Series | None = None) -> dict:
+    """Fetches NSE fundamentals if accessible and computes 3Y CAGR & volatility from price series."""
+    global _DEBUG_FUND_COUNT
     if symbol in cache:
         return cache[symbol]
 
@@ -210,17 +231,28 @@ def evaluate_fundamentals(symbol: str, cache: dict, indices: list[str] | None = 
     pe_val = None
     is_financial = any(idx in ("NIFTY BANK", "NIFTY PSU BANK") for idx in (indices or []))
 
+    # Compute 3Y annualized CAGR and annualized volatility directly from 10Y close history
+    cagr_3y_pct = None
+    ann_vol_pct = None
+    if series is not None and len(series) >= 60:
+        s_clean = series.dropna()
+        rets = s_clean.pct_change().dropna()
+        if len(rets) >= 30:
+            ann_vol_pct = round(float(rets.std() * np.sqrt(252) * 100), 1)
+        lookback_3y = min(len(s_clean) - 1, 750)
+        if lookback_3y >= 250:
+            start_p = float(s_clean.iloc[-1 - lookback_3y])
+            end_p = float(s_clean.iloc[-1])
+            years = lookback_3y / 250.0
+            if start_p > 0 and end_p > 0:
+                cagr_3y_pct = round(((end_p / start_p) ** (1.0 / years) - 1.0) * 100, 1)
+
     _warm_nse_session()
     enc = quote(symbol.upper(), safe="")
 
-    # 1. NSE Equity Quote API -> P/E and Sector
     try:
-        time.sleep(0.15)
-        r = NSE_SESSION.get(f"{NSE_BASE}/api/quote-equity?symbol={enc}", timeout=10)
-        if r.status_code in (401, 403):
-            _NSE_COOKIE_WARMED = False
-            _warm_nse_session()
-            r = NSE_SESSION.get(f"{NSE_BASE}/api/quote-equity?symbol={enc}", timeout=10)
+        time.sleep(0.1)
+        r = NSE_SESSION.get(f"{NSE_BASE}/api/quote-equity?symbol={enc}", timeout=8)
         if r.status_code == 200:
             data = r.json()
             meta = data.get("metadata", {})
@@ -234,30 +266,11 @@ def evaluate_fundamentals(symbol: str, cache: dict, indices: list[str] | None = 
     except Exception:
         pass
 
-    # 2. NSE Corporate Financial Results API -> YoY Quarterly Sales & Profit Growth
-    try:
-        time.sleep(0.15)
-        r2 = NSE_SESSION.get(f"{NSE_BASE}/api/corporates-financial-results?index=equities&symbol={enc}", timeout=10)
-        if r2.status_code == 200:
-            rows = r2.json()
-            if isinstance(rows, list) and len(rows) >= 2:
-                q_rows = []
-                for row in rows:
-                    inc = _parse_float(row.get("re_total_inc") or row.get("re_net_sale"))
-                    pat = _parse_float(row.get("re_net_profit"))
-                    if inc is not None and pat is not None:
-                        q_rows.append((inc, pat))
-                if len(q_rows) >= 5 and q_rows[4][0] != 0 and q_rows[4][1] != 0:
-                    rev_g_pct = round(((q_rows[0][0] - q_rows[4][0]) / abs(q_rows[4][0])) * 100, 1)
-                    earn_g_pct = round(((q_rows[0][1] - q_rows[4][1]) / abs(q_rows[4][1])) * 100, 1)
-                elif len(q_rows) >= 2 and q_rows[1][0] != 0 and q_rows[1][1] != 0:
-                    rev_g_pct = round(((q_rows[0][0] - q_rows[1][0]) / abs(q_rows[1][0])) * 100, 1)
-                    earn_g_pct = round(((q_rows[0][1] - q_rows[1][1]) / abs(q_rows[1][1])) * 100, 1)
-    except Exception:
-        pass
-
     res = {
-        "strong_fundamentals": _compute_strong_flag(roe_pct, rev_g_pct, earn_g_pct, dte, pe_val, is_financial),
+        "strong_fundamentals": _compute_strong_flag(
+            roe_pct, rev_g_pct, earn_g_pct, dte, pe_val, is_financial,
+            cagr_3y_pct=cagr_3y_pct, ann_vol_pct=ann_vol_pct, indices=indices
+        ),
         "roe_pct": roe_pct,
         "rev_growth_pct": rev_g_pct,
         "profit_growth_pct": earn_g_pct,
@@ -266,7 +279,7 @@ def evaluate_fundamentals(symbol: str, cache: dict, indices: list[str] | None = 
     }
 
     if _DEBUG_FUND_COUNT < 5:
-        print(f"[NSE FUND] {symbol}: {res}")
+        print(f"[FUND DEBUG] {symbol}: cagr3y={cagr_3y_pct}%, vol={ann_vol_pct}%, pe={pe_val}, strong={res['strong_fundamentals']}")
         _DEBUG_FUND_COUNT += 1
 
     cache[symbol] = res
@@ -344,7 +357,7 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
         return None
 
     primary_idx = info_meta["indices"][0]
-    fund = evaluate_fundamentals(sym, fund_cache, info_meta["indices"])
+    fund = evaluate_fundamentals(sym, fund_cache, info_meta["indices"], series=series)
     encoded_sym = quote(sym.upper(), safe="")
 
     return {
@@ -459,7 +472,7 @@ def detect_symmetrical_triangle(sym: str, series: pd.Series, info_meta: dict, fu
         return None
 
     primary_idx = info_meta["indices"][0]
-    fund = evaluate_fundamentals(sym, fund_cache, info_meta["indices"])
+    fund = evaluate_fundamentals(sym, fund_cache, info_meta["indices"], series=series)
     encoded_sym = quote(sym.upper(), safe="")
 
     return {
@@ -503,7 +516,7 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
     above_res = [z for z in zones["resistances"] if z["level"] > curr_close]
     res = min(above_res, key=lambda x: x["level"]) if above_res else None
     primary_idx = info_meta["indices"][0]
-    fund = evaluate_fundamentals(sym, fund_cache, info_meta["indices"])
+    fund = evaluate_fundamentals(sym, fund_cache, info_meta["indices"], series=series)
     encoded_sym = quote(sym.upper(), safe="")
 
     return {
@@ -588,9 +601,8 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
     long_flag_sorted = sorted(long_flag_hits, key=lambda x: (-x.get("pole_rise_pct", 0), x["dist_pct"]))
     tri_sorted = sorted(triangle_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
 
-    populated = sum(1 for v in fund_cache.values() if v.get("pe") is not None or v.get("rev_growth_pct") is not None)
     strong_total = sum(1 for v in fund_cache.values() if v.get("strong_fundamentals"))
-    print(f"NSE Fundamentals populated: {populated}/{len(fund_cache)} stocks | Strong fundamentals: {strong_total}")
+    print(f"Evaluated {len(fund_cache)} stocks | Strong fundamentals: {strong_total}")
 
     return long_sorted, short_sorted, short_flag_sorted, long_flag_sorted, tri_sorted, len(closes_df.columns)
 
