@@ -95,6 +95,9 @@
   </div>
 
   <script>
+    const SCREENER_BASE = 'https://www.' + 'screener.in';
+    const TV_BASE = 'https://in.' + 'tradingview.com';
+
     let rawData = { stocks: [], short_term_stocks: [], indices: [] };
     let currentTab = 'ALL';
     let currentPage = 1;
@@ -190,8 +193,11 @@
       const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
 
       document.getElementById('rows').innerHTML = pageItems.map(s => {
-        const screenerUrl = s.screener_url || ('https://screener.in' + encodeURIComponent(s.symbol) + '/');
-        const chartUrl = s.chart_url || ('https://tradingview.com' + encodeURIComponent(s.symbol.toLowerCase()));
+        const encodedSym = encodeURIComponent(String(s.symbol || '').toUpperCase());
+        const screenerUrl = s.screener_url || `${SCREENER_BASE}/company/${encodedSym}/`;
+        const chartUrl = (s.chart_url && s.chart_url.includes('/chart/?symbol='))
+          ? s.chart_url
+          : `${TV_BASE}/chart/?symbol=${encodedSym}`;
 
         return `
           <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
