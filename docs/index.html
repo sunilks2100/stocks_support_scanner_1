@@ -68,7 +68,6 @@
         <tr>
           <th>Symbol</th>
           <th>Screener</th>
-          <th>Chart</th>
           <th>Indices</th>
           <th>Close (₹)</th>
           <th>Support (₹)</th>
@@ -178,24 +177,28 @@
       const startIdx = (currentPage - 1) * PAGE_SIZE;
       const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
 
-      document.getElementById('rows').innerHTML = pageItems.map(s => `
-        <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
-          <td><strong>${s.symbol}</strong></td>
-          <td><a class="screener-btn" href="${s.screener_url || ('https://screener.in' + s.symbol + '/')}" target="_blank" rel="noopener">Screener ↗</a></td>
-          <td><a class="screener-btn" href="${s.chart_url || ('https://tradingview.com' + s.symbol)}" target="_blank" rel="noopener">Chart ↗</a></td>
-          <td><a href="${s.index_url}" target="_blank" rel="noopener">${(s.indices || [s.index]).map(cleanIndexName).join(', ')}</a></td>
-          <td>₹${s.close.toLocaleString('en-IN')}</td>
-          <td>₹${s.support.toLocaleString('en-IN')}</td>
-          <td>${s.dist_pct}%</td>
-          <td>${s.touches}</td>
-          <td>${fmtNum(s.roe_pct, '%')}</td>
-          <td>${fmtNum(s.rev_growth_pct, '%')}</td>
-          <td>${fmtNum(s.profit_growth_pct, '%')}</td>
-          <td>${fmtNum(s.debt_to_equity)}</td>
-          <td>${fmtNum(s.pe)}</td>
-          <td><span class="badge ${s.status === 'HOLDING_SUPPORT' ? 'holding' : 'falling'}">${s.status}</span></td>
-        </tr>
-      `).join('');
+      document.getElementById('rows').innerHTML = pageItems.map(s => {
+        const tvUrl = s.chart_url || `https://tradingview.com{encodeURIComponent(s.symbol)}`;
+        const screenerUrl = s.screener_url || `https://screener.in{encodeURIComponent(s.symbol)}/`;
+
+        return `
+          <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
+            <td><a href="${tvUrl}" target="_blank" rel="noopener" title="Open TradingView Chart"><strong>${s.symbol}</strong></a></td>
+            <td><a class="screener-btn" href="${screenerUrl}" target="_blank" rel="noopener">Screener ↗</a></td>
+            <td><a href="${s.index_url}" target="_blank" rel="noopener">${(s.indices || [s.index]).map(cleanIndexName).join(', ')}</a></td>
+            <td>₹${s.close.toLocaleString('en-IN')}</td>
+            <td>₹${s.support.toLocaleString('en-IN')}</td>
+            <td>${s.dist_pct}%</td>
+            <td>${s.touches}</td>
+            <td>${fmtNum(s.roe_pct, '%')}</td>
+            <td>${fmtNum(s.rev_growth_pct, '%')}</td>
+            <td>${fmtNum(s.profit_growth_pct, '%')}</td>
+            <td>${fmtNum(s.debt_to_equity)}</td>
+            <td>${fmtNum(s.pe)}</td>
+            <td><span class="badge ${s.status === 'HOLDING_SUPPORT' ? 'holding' : 'falling'}">${s.status}</span></td>
+          </tr>
+        `;
+      }).join('');
 
       document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages} (${filtered.length} stocks)`;
       document.getElementById('prevBtn').disabled = currentPage <= 1;
