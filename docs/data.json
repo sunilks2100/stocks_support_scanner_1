@@ -1,5 +1,5 @@
 {
-  "updated_at": "25 Dec 2026, 07:40 PM IST",
+  "updated_at": "25 Dec 2026, 07:47 PM IST",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -23,9 +23,9 @@
   "count": 223,
   "short_count": 337,
   "flag_count": 59,
-  "long_flag_count": 119,
+  "long_flag_count": 120,
   "triangle_count": 188,
-  "news_count": 20,
+  "news_count": 18,
   "stocks": [
     {
       "index": "NIFTY MICROCAP 250",
@@ -16865,6 +16865,31 @@
       "pe": 39.5
     },
     {
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY 500",
+        "NIFTY 1000"
+      ],
+      "symbol": "GLAXO",
+      "close": 2749.3,
+      "support": 2734.3,
+      "touches": 4,
+      "dist_pct": 0.55,
+      "resistance": 2958.0,
+      "pole_rise_pct": 24.1,
+      "status": "FALLING_TO_SUPPORT",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://www.screener.in/company/GLAXO/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=GLAXO",
+      "strong_fundamentals": true,
+      "roe_pct": 63.9,
+      "rev_growth_pct": 12.1,
+      "profit_growth_pct": 20.0,
+      "debt_to_equity": 0.02,
+      "pe": 40.6
+    },
+    {
       "index": "NIFTY 50",
       "indices": [
         "NIFTY 50",
@@ -22174,35 +22199,6 @@
       "pe": 24.5
     },
     {
-      "index": "NIFTY 50",
-      "indices": [
-        "NIFTY 50",
-        "NIFTY 500",
-        "NIFTY 1000"
-      ],
-      "symbol": "LT",
-      "close": 4220.0,
-      "support": 4108.5,
-      "touches": 1,
-      "dist_pct": -1.53,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "Larsen & Toubro to Acquire 100% Ownership of Two Power Equipment JVs for \u20b9661.50 Crore by March 2027",
-      "news_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNRE1rXzZtWTByNXM2dS02UHFHazFTZWdBZXVWR0pObXpnRjh5a2xoZ3F4eTdJRldMbWkyX3oxeXF0b0hMdkY4QzJibTM1U21iNERMV3ZPeDh6NzdhemhYVmo2TTBWX3BwYW9GM0o4S2RQUkZPNU1KV0FYeGp1U2JXZnh3UlNuc0JFODZnSmR3dGpFY2Y0VVJOb1R3Y2pmRjA5Y09wSmdmVlc5SldkWVp2bUpNOXV1YTM0RzhfcVg5TDh6bzdMa3UweDQyYXJjWW5CQUVrSFVRTmVLWEFI?oc=5",
-      "news_date": "22 Dec 2026",
-      "news_ts": "2026-12-22T13:47:49+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
-      "screener_url": "https://www.screener.in/company/LT/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=LT",
-      "strong_fundamentals": false,
-      "roe_pct": 17.9,
-      "rev_growth_pct": 11.1,
-      "profit_growth_pct": 8.9,
-      "debt_to_equity": 1.24,
-      "pe": 32.5
-    },
-    {
       "index": "NIFTY MICROCAP 250",
       "indices": [
         "NIFTY MICROCAP 250",
@@ -22344,35 +22340,6 @@
       "profit_growth_pct": 20.9,
       "debt_to_equity": 0.26,
       "pe": 61.1
-    },
-    {
-      "index": "NIFTY 50",
-      "indices": [
-        "NIFTY 50",
-        "NIFTY 500",
-        "NIFTY 1000"
-      ],
-      "symbol": "BSE",
-      "close": 4251.0,
-      "support": 3945.0,
-      "touches": 1,
-      "dist_pct": -1.42,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "Race Eco Chain (BSE: RACE) Advances Demerger Plan with NCLT Meeting Approval Application",
-      "news_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTjMyZVYyS3F4cy13VVpsdjhnTXhYMFgzNk0wR2pPa3NJRmpteFppZmxoaGRKNEVscFpPd3RPa0xCNE5qc3NWS2ZxQ3RIS1p3NTNoQXE1UjJhSml3X3JuMjIxekJkbVk1V3p4eFBkNkZrUVN4UVdCTGg3bDFZczN3bTM2Zlc3TFdpZG5pczhWcEJDemNNdFNkQ0w1MlNZeER1NmV6Z1JQOExKTlI2RjRqMV9nQU05dzVLRndxTHRWYjd2RDNQckxPUDVKT1Q?oc=5",
-      "news_date": "21 Dec 2026",
-      "news_ts": "2026-12-21T08:57:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
-      "screener_url": "https://www.screener.in/company/BSE/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=BSE",
-      "strong_fundamentals": false,
-      "roe_pct": 46.8,
-      "rev_growth_pct": 57.7,
-      "profit_growth_pct": 69.5,
-      "debt_to_equity": 0.0,
-      "pe": 56.3
     },
     {
       "index": "NIFTY MIDCAP 150",
