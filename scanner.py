@@ -1156,9 +1156,3 @@ if __name__ == "__main__":
         f"Short Flags: {len(short_flag_results)}, Long Flags: {len(long_flag_results)}, "
         f"Triangles: {len(tri_results)}, News: {len(news_results)}, IPOs: {len(ipo_results)}"
     )
-
-
-if __name__ == "__main__":
-    main()
-ong_results)}, Short-term: {len(short_results)}, "
-        f"Short Flags: {len(short_flag_results)}, Long Flags: {len(long_flag_results
