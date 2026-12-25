@@ -20,6 +20,8 @@ TV_SCAN_URL = "https://scanner." + "tradingview.com" + "/india/scan"
 NSE_BASE = "https://www." + "nseindia.com"
 NIFTY_BASE = "https://www." + "niftyindices.com"
 GNEWS_RSS_BASE = "https://news." + "google.com" + "/rss/search"
+BSE_ANN_URL = "https://api." + "bseindia.com" + "/BseIndiaAPI/api/AnnSubCategoryGetData/w"
+BSE_PDF_BASE = "https://www." + "bseindia.com" + "/xml-data/corpfiling/AttachLive/"
 
 INDICES_TO_SCAN = [
     "NIFTY 50", "NIFTY NEXT 50", "NIFTY MIDCAP 150", "NIFTY SMALLCAP 250",
@@ -35,11 +37,19 @@ CUSTOM_SLUGS = {
 
 CATALYST_RULES = [
     ("M&A / Acquisition", ("acquir", "acquisition", "merger", "merges", "takeover", "buyout", "stake buy", "strategic investment")),
-    ("Order / Contract Win", ("order win", "bags order", "wins order", "contract worth", "loa ", "letter of award", "work order")),
+    ("Order / Contract Win", ("order win", "bags order", "wins order", "contract worth", "loa ", "letter of award", "work order", "receipt of order", "award of order")),
     ("Demerger / Spin-off", ("demerger", "demerge", "spin-off", "spinoff", "restructuring")),
     ("Buyback / Bonus / Split", ("buyback", "share repurchase", "bonus issue", "stock split")),
     ("Regulatory / FDA", ("usfda", "fda approval", "regulatory approval", "nod for", "clearance")),
 ]
+
+NEGATIVE_NEWS_BLOCKLIST = (
+    "cancel", "terminat", "call off", "called off", "withdraw", "reject",
+    "penalty", "fine ", "sebi order", "court order", "show cause", "fraud",
+    "default", "insolvency", "nclt insolvency", "bankrupt", "fire ",
+    "accident", "raid", "probe", "investigation", "plunge", "crash",
+    "tumble", "slump", "drop", "fall ", "falls", "loss widens", "downgrade",
+)
 
 NSE_SESSION = requests.Session()
 NSE_SESSION.headers.update({
@@ -183,6 +193,16 @@ def find_all_close_supports(closes: pd.Series, lookback: int, swing_window: int,
 
     return {"supports": cluster(valid_troughs), "resistances": cluster([p[0] for p in peaks])}
 
+def _normalize_company_alias(raw_name: str) -> str:
+    cleaned = re.sub(
+        r"\b(limited|ltd|india|industries|enterprises|corporation|corp|technologies|tech)\b",
+        "",
+        str(raw_name),
+        flags=re.I,
+    )
+    cleaned = re.sub(r"[^A-Za-z0-9\s]", " ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip().upper()
+
 def fetch_tv_india_fundamentals(symbols: list[str]) -> tuple[dict, dict]:
     """
     Fetches ROE %, Sales Growth %, Profit Growth %, D/E, P/E, Sector, and Company Description
@@ -239,13 +259,7 @@ def fetch_tv_india_fundamentals(symbols: list[str]) -> tuple[dict, dict]:
                 }
 
                 if len(d) >= 8 and d[7]:
-                    desc = re.sub(
-                        r"\b(limited|ltd|india|industries|enterprises|corporation|corp|technologies|tech)\b",
-                        "",
-                        str(d[7]),
-                        flags=re.I,
-                    )
-                    clean_name = re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9\s]", " ", desc)).strip().upper()
+                    clean_name = _normalize_company_alias(d[7])
                     if len(clean_name) >= 4:
                         name_to_sym[clean_name] = sym
             print(f"[TV FUNDAMENTALS] Loaded real ratios for {len(results)}/{len(symbols)} NSE stocks in 1 request")
@@ -356,6 +370,8 @@ def evaluate_fundamentals(symbol: str, cache: dict, tv_map: dict,
 
 def _classify_headline(title: str) -> str | None:
     low = f" {title.lower()} "
+    if any(bad in low for bad in NEGATIVE_NEWS_BLOCKLIST):
+        return None
     for label, keywords in CATALYST_RULES:
         if any(kw in low for kw in keywords):
             return label
@@ -375,20 +391,143 @@ def _parse_rss_pubdate(pub_date_str: str) -> tuple[str, str]:
     except Exception:
         return pub_date_str[:16], ""
 
+def _parse_bse_datetime(dt_str: str) -> tuple[str, str]:
+    """Parses BSE NEWS_DT (e.g. '2026-12-24T16:12:05.123') into (display_date_ist, sortable_iso_utc)."""
+    ist = timezone(timedelta(hours=5, minutes=30))
+    if not dt_str:
+        return "", ""
+    try:
+        clean = str(dt_str).strip().split(".")[0]
+        dt_naive = datetime.fromisoformat(clean)
+        dt_ist = dt_naive.replace(tzinfo=ist)
+        return dt_ist.strftime("%d %b %Y"), dt_ist.astimezone(timezone.utc).isoformat()
+    except Exception:
+        return str(dt_str)[:10], ""
+
+def _fetch_bse_official_filings(days: int = 30) -> list[dict]:
+    """Fetches official exchange corporate announcements (Acquisitions, Orders, Buybacks, Demergers) from BSE India."""
+    ist = timezone(timedelta(hours=5, minutes=30))
+    now_ist = datetime.now(ist)
+    from_str = (now_ist - timedelta(days=days)).strftime("%Y%m%d")
+    to_str = now_ist.strftime("%Y%m%d")
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Referer": "https://bseindia.com",
+        "Accept": "application/json",
+    }
+    filings = []
+    for page in range(1, 7):
+        params = {
+            "pageno": page,
+            "strCat": "Company Update",
+            "strPrevDate": from_str,
+            "strScrip": "",
+            "strSearch": "P",
+            "strToDate": to_str,
+            "strType": "C",
+            "subcategory": "-1",
+        }
+        try:
+            r = requests.get(BSE_ANN_URL, params=params, headers=headers, timeout=15)
+            if r.status_code != 200:
+                break
+            rows = r.json().get("Table", [])
+            if not rows:
+                break
+            for row in rows:
+                subj = str(row.get("HEADLINE") or row.get("NEWSSUB") or "").strip()
+                comp = str(row.get("SLONGNAME") or "").strip()
+                dt_raw = str(row.get("NEWS_DT") or "").strip()
+                att = str(row.get("ATTACHMENTNAME") or "").strip()
+                pdf_url = f"{BSE_PDF_BASE}{att}" if att else "https://bseindia.com"
+                filings.append({
+                    "company": comp,
+                    "headline": subj,
+                    "dt_raw": dt_raw,
+                    "url": pdf_url,
+                })
+        except Exception:
+            break
+    print(f"[BSE FILINGS] Retrieved {len(filings)} official exchange disclosures")
+    return filings
+
 def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict,
                            tv_map: dict, name_to_sym: dict) -> list[dict]:
     """
-    Fetches recent price-moving catalyst news (Acquisitions, Mergers, Order Wins, Buybacks, Demergers)
-    over the past 30 days from Google News RSS (Indian edition), attaches IST dates, and sorts newest first.
+    Combines Official BSE Exchange Filings (with direct PDF links) and Google News RSS (30-day window)
+    to capture strictly bullish corporate catalysts and sort newest first.
     """
+    sorted_aliases = sorted(name_to_sym.items(), key=lambda x: -len(x[0]))
+    matched_by_sym = {}
+
+    def _register_candidate(found_sym: str, catalyst: str, headline: str, link: str,
+                            news_date_disp: str, news_ts: str, source_prefix: str = ""):
+        if not found_sym or found_sym not in closes_df.columns or found_sym not in meta:
+            return
+        existing = matched_by_sym.get(found_sym)
+        if existing and existing.get("news_ts", "") >= news_ts:
+            return
+
+        series = closes_df[found_sym].dropna()
+        if len(series) < 2:
+            return
+        curr_close = float(series.iloc[-1])
+        prev_close = float(series.iloc[-2])
+        day_chg_pct = round(((curr_close - prev_close) / prev_close) * 100, 2) if prev_close > 0 else 0.0
+        support_20d = round(float(series.tail(20).min()), 2)
+        primary_idx = meta[found_sym]["indices"][0]
+        fund = evaluate_fundamentals(found_sym, fund_cache, tv_map, meta[found_sym]["indices"], series=series)
+        encoded_sym = quote(found_sym.upper(), safe="")
+
+        matched_by_sym[found_sym] = {
+            "index": primary_idx,
+            "indices": meta[found_sym]["indices"],
+            "symbol": found_sym,
+            "close": round(curr_close, 2),
+            "support": support_20d,
+            "touches": 1,
+            "dist_pct": day_chg_pct,
+            "resistance": None,
+            "status": "HOLDING_SUPPORT" if day_chg_pct >= 0 else "FALLING_TO_SUPPORT",
+            "catalyst_type": f"{source_prefix}{catalyst}",
+            "news_title": headline,
+            "news_url": link,
+            "news_date": news_date_disp,
+            "news_ts": news_ts,
+            "index_url": meta[found_sym]["urls"][primary_idx],
+            "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
+            "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
+            "strong_fundamentals": fund.get("strong_fundamentals", False),
+            **fund,
+        }
+
+    # 1. Official Exchange Filings (BSE India API -> official PDF disclosures)
+    for filing in _fetch_bse_official_filings(days=30):
+        headline = filing["headline"]
+        catalyst = _classify_headline(headline)
+        if not catalyst:
+            continue
+
+        comp_alias = _normalize_company_alias(filing["company"])
+        found_sym = name_to_sym.get(comp_alias)
+        if not found_sym and comp_alias:
+            padded_comp = f" {comp_alias} "
+            for alias, sym in sorted_aliases:
+                if len(alias) >= 4 and f" {alias} " in padded_comp:
+                    found_sym = sym
+                    break
+
+        if found_sym:
+            date_disp, ts_iso = _parse_bse_datetime(filing["dt_raw"])
+            _register_candidate(found_sym, catalyst, headline, filing["url"], date_disp, ts_iso, source_prefix="BSE Filing • ")
+
+    # 2. Financial Media & Brand-Name Headlines (Google News RSS, 30-day window)
     queries = [
         "NSE stock acquisition OR merger OR takeover when:30d",
         "NSE stock bags order OR wins order OR contract worth when:30d",
         "NSE stock buyback OR demerger OR USFDA approval when:30d",
     ]
-
-    sorted_aliases = sorted(name_to_sym.items(), key=lambda x: -len(x[0]))
-    matched_by_sym = {}
     headers = {"User-Agent": "Mozilla/5.0"}
 
     for q in queries:
@@ -417,48 +556,13 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
                         found_sym = sym
                         break
 
-                if found_sym and found_sym in closes_df.columns and found_sym in meta:
-                    existing = matched_by_sym.get(found_sym)
-                    if existing and existing.get("news_ts", "") >= news_ts:
-                        continue
-
-                    series = closes_df[found_sym].dropna()
-                    if len(series) < 2:
-                        continue
-                    curr_close = float(series.iloc[-1])
-                    prev_close = float(series.iloc[-2])
-                    day_chg_pct = round(((curr_close - prev_close) / prev_close) * 100, 2) if prev_close > 0 else 0.0
-                    support_20d = round(float(series.tail(20).min()), 2)
-                    primary_idx = meta[found_sym]["indices"][0]
-                    fund = evaluate_fundamentals(found_sym, fund_cache, tv_map, meta[found_sym]["indices"], series=series)
-                    encoded_sym = quote(found_sym.upper(), safe="")
-
-                    matched_by_sym[found_sym] = {
-                        "index": primary_idx,
-                        "indices": meta[found_sym]["indices"],
-                        "symbol": found_sym,
-                        "close": round(curr_close, 2),
-                        "support": support_20d,
-                        "touches": 1,
-                        "dist_pct": day_chg_pct,
-                        "resistance": None,
-                        "status": "HOLDING_SUPPORT" if day_chg_pct >= 0 else "FALLING_TO_SUPPORT",
-                        "catalyst_type": catalyst,
-                        "news_title": headline,
-                        "news_url": link,
-                        "news_date": news_date_disp,
-                        "news_ts": news_ts,
-                        "index_url": meta[found_sym]["urls"][primary_idx],
-                        "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
-                        "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
-                        "strong_fundamentals": fund.get("strong_fundamentals", False),
-                        **fund,
-                    }
+                if found_sym:
+                    _register_candidate(found_sym, catalyst, headline, link, news_date_disp, news_ts)
         except Exception:
             continue
 
     news_list = sorted(matched_by_sym.values(), key=lambda x: x.get("news_ts", ""), reverse=True)
-    print(f"[CATALYST NEWS] Matched {len(news_list)} stocks with price-moving news (sorted newest first)")
+    print(f"[CATALYST NEWS] Matched {len(news_list)} positive-catalyst stocks (sorted newest first)")
     return news_list
 
 def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict, tv_map: dict,
