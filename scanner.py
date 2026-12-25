@@ -409,7 +409,9 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
                 if not catalyst:
                     continue
 
-                upper_head = " " + re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9\s]", " ", headline.upper())).strip() + " "
+                # Strip exchange ticker tags like "(BSE: RACE)" or "(NSE: XYZ)" so BSE/NSE don't false-match
+                cleaned_for_match = re.sub(r"\(\s*(?:BSE|NSE)\s*:[^)]+\)", " ", headline, flags=re.I)
+                upper_head = " " + re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9\s]", " ", cleaned_for_match.upper())).strip() + " "
                 found_sym = None
                 for alias, sym in sorted_aliases:
                     if f" {alias} " in upper_head:
