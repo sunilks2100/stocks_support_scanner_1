@@ -21,10 +21,10 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt beautifulsoup4
+        run: pip install -r requirements.txt
 
       - name: Run support scanner
-            run: python scanner.py
+        run: python scanner.py
 
       - name: Commit updated results for GitHub Pages
         run: |
