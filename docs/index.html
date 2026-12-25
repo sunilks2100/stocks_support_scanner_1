@@ -211,7 +211,7 @@
     .tag-clear-btn:hover { background: #fee2e2; }
 
     .tag-cancel-btn {
-      margin-top: 1px;
+      margin-top: 2px;
       padding: 3px 6px;
       font-size: 0.71rem;
       font-weight: 700;
@@ -801,12 +801,11 @@
         `
         : '';
 
-      const saveBtnHtml = `
-        <button type="button" class="tag-save-btn" onclick="savePopoverChanges('${sym}')">Save</button>
-      `;
-
-      const secondaryBtnHtml = activeTags.length > 0
-        ? `<button type="button" class="tag-clear-btn" onclick="clearAllStockTags('${sym}')">Clear all</button>`
+      const actionsHtml = activeTags.length > 0
+        ? `
+          <button type="button" class="tag-save-btn" onclick="savePopoverChanges('${sym}')">Save</button>
+          <button type="button" class="tag-clear-btn" onclick="clearAllStockTags('${sym}')">Clear all</button>
+        `
         : `<button type="button" class="tag-cancel-btn" onclick="closeTagPopover()">Cancel</button>`;
 
       pop.innerHTML = `
@@ -814,8 +813,7 @@
         ${activePillsHtml}
         ${checksHtml}
         ${alertBuilderHtml}
-        ${saveBtnHtml}
-        ${secondaryBtnHtml}
+        ${actionsHtml}
       `;
     }
 
