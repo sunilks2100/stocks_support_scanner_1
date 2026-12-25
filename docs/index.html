@@ -15,6 +15,7 @@
     .sync-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
     .sync-btn:hover { border-color: #2f3ee6; color: #2f3ee6; }
     .sync-btn.connected { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .sync-btn.error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
     .tabs { display: flex; gap: 10px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 7px; flex-shrink: 0; }
     .tab-btn { padding: 5px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; font-weight: 600; font-size: 0.84rem; transition: all 0.15s; }
     .tab-btn:hover { border-color: #625df5; color: #625df5; }
@@ -483,12 +484,16 @@
       }
     }
 
-    function updateSyncButtonUI(statusText = null) {
+    function updateSyncButtonUI(statusText = null, errorTitle = null) {
       const btn = document.getElementById('syncBtn');
       const cfg = getGitHubConfig();
+      const isErr = statusText === 'Sync Error';
+      btn.classList.toggle('error', isErr);
+      btn.title = errorTitle || 'Configure GitHub token to sync docs/tracked.json across devices';
+
       if (statusText) {
         btn.textContent = statusText;
-        btn.classList.toggle('connected', Boolean(cfg && cfg.token));
+        btn.classList.toggle('connected', !isErr && Boolean(cfg && cfg.token));
         return;
       }
       if (cfg && cfg.token) {
@@ -535,7 +540,7 @@
 
       localStorage.setItem(GH_CFG_KEY, JSON.stringify({ repoPath: trimmedRepo, token: trimmedToken }));
       updateSyncButtonUI('Syncing...');
-      await pushTrackedToGitHub(true);
+      await pushTrackedToGitHub();
     }
 
     async function loadTrackedState() {
@@ -555,7 +560,7 @@
       updateSyncButtonUI();
     }
 
-    async function pushTrackedToGitHub(showAlertOnError = false) {
+    async function pushTrackedToGitHub() {
       const cfg = getGitHubConfig();
       if (!cfg || !cfg.repoPath || !cfg.token) return;
 
@@ -623,15 +628,12 @@
         updateSyncButtonUI('Synced');
       } catch (e) {
         console.error('GitHub Sync Error:', e);
-        updateSyncButtonUI('Sync Error!');
-        if (showAlertOnError) {
-          alert(`GitHub Sync failed:\n${e.message}`);
-        }
+        updateSyncButtonUI('Sync Error', `Sync Error: ${e.message}`);
       } finally {
         isSyncingToGitHub = false;
         if (pendingSyncAfterCurrent) {
           pendingSyncAfterCurrent = false;
-          pushTrackedToGitHub(showAlertOnError);
+          pushTrackedToGitHub();
         }
       }
     }
@@ -644,7 +646,7 @@
         renderPopoverContent(openPopoverSymbol);
       }
       clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => { pushTrackedToGitHub(true); }, 500);
+      syncTimer = setTimeout(() => { pushTrackedToGitHub(); }, 500);
     }
 
     function toggleStockTag(symbol, tagLabel) {
