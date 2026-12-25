@@ -359,59 +359,112 @@ def evaluate_fundamentals(symbol: str, cache: dict) -> dict:
     return res
 
 def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict) -> dict | None:
-    """Identifies bullish (upside) flag patterns: strong flagpole rally + tight shallow consolidation."""
-    if len(series) < 40:
+    """
+    Identifies Bullish Flag pattern (Strong Uptrend -> Sharp Flagpole -> Downward/Sideways
+    Tight Channel Consolidation -> Upper Trendline Breakout / Channel Support Hold).
+    """
+    if len(series) < 60:
         return None
 
-    s = series.tail(45).reset_index(drop=True)
+    s = series.tail(75).reset_index(drop=True)
+    n = len(s)
     curr_close = float(s.iloc[-1])
+    prev_close = float(s.iloc[-2])
+
+    # Confirm broader uptrend (current price above 50-DMA or 50-DMA rising)
+    sma50 = float(s.tail(50).mean())
+    if curr_close < sma50 * 0.96:
+        return None
+
     best_setup = None
 
-    for flag_len in range(5, 16):
-        flag_seg = s.iloc[-flag_len:]
-        pole_end_idx = len(s) - flag_len
-        pole_start_idx = max(0, pole_end_idx - 20)
-        pole_seg = s.iloc[pole_start_idx : pole_end_idx + 1]
+    # Flagpole peak occurred 5 to 25 trading days ago; flag consolidates from peak to today
+    for peak_idx in range(n - 25, n - 4):
+        pole_high = float(s.iloc[peak_idx])
+        # Verify peak_idx is a genuine local swing high around its neighborhood
+        local_w = s.iloc[max(0, peak_idx - 4) : min(n, peak_idx + 5)]
+        if pole_high < float(local_w.max()):
+            continue
 
+        # Flagpole impulse: sharp rally over 5 to 25 bars prior to peak_idx
+        pole_start = max(0, peak_idx - 25)
+        pole_seg = s.iloc[pole_start : peak_idx + 1]
         if len(pole_seg) < 6:
             continue
 
         pole_low = float(pole_seg.min())
-        pole_low_pos = int(pole_seg.idxmin())
-        pole_high = float(s.iloc[pole_low_pos : pole_end_idx + 1].max())
-
         if pole_low <= 0 or pole_high <= pole_low:
             continue
 
         pole_gain_pct = ((pole_high - pole_low) / pole_low) * 100.0
-        if pole_gain_pct < 15.0:
+        if pole_gain_pct < 10.0:  # Minimum +10% flagpole move
             continue
 
-        flag_high = float(flag_seg.max())
+        # Flag body: from peak_idx to current bar
+        flag_seg = s.iloc[peak_idx:]
+        flag_len = len(flag_seg)
+        if flag_len < 5:
+            continue
+
         flag_low = float(flag_seg.min())
-        if flag_high > pole_high * 1.03:
-            continue
+        flag_high = float(flag_seg.max())
 
+        # Flag cannot climb way past pole peak or retrace more than 55% of flagpole gain
+        if flag_high > pole_high * 1.04:
+            continue
         retrace_ratio = (pole_high - flag_low) / (pole_high - pole_low)
-        flag_range_pct = ((flag_high - flag_low) / flag_low) * 100.0
-        if retrace_ratio > 0.45 or flag_range_pct > 10.0:
+        if retrace_ratio > 0.55:
             continue
 
-        prior_flag_high = float(flag_seg.iloc[:-1].max()) if len(flag_seg) > 1 else flag_high
-        if curr_close < flag_low * 0.99:
+        # Fit sloped trendline to flag (excluding today's breakout bar if len > 5)
+        fit_vals = flag_seg.iloc[:-1].to_numpy(dtype=float) if flag_len > 5 else flag_seg.to_numpy(dtype=float)
+        x = np.arange(len(fit_vals), dtype=float)
+        slope, intercept = np.polyfit(x, fit_vals, 1)
+
+        # Flag channel must slope sideways or downward (not steep upward)
+        daily_slope_pct = (slope / pole_high) * 100.0
+        if daily_slope_pct > 0.15 or daily_slope_pct < -1.8:
             continue
 
-        is_breakout = curr_close >= prior_flag_high * 0.995
+        # Measure parallel channel thickness around the sloped trendline
+        fitted_line = slope * x + intercept
+        residuals = fit_vals - fitted_line
+        upper_offset = float(np.max(residuals))
+        lower_offset = float(np.min(residuals))
+        channel_width_pct = ((upper_offset - lower_offset) / curr_close) * 100.0
+        if channel_width_pct > 9.5:
+            continue
+
+        # Project upper & lower flag trendlines to today's bar (index = flag_len - 1)
+        today_x = float(flag_len - 1)
+        today_mid = slope * today_x + intercept
+        upper_trendline = round(today_mid + upper_offset, 2)
+        lower_trendline = round(today_mid + lower_offset, 2)
+
+        if lower_trendline <= 0 or curr_close < lower_trendline * 0.985:
+            continue
+
+        # Entry Trigger: breaking above upper sloped trendline OR bouncing off lower flag support
+        is_breakout = (curr_close >= upper_trendline * 0.995) and (curr_close > prev_close)
+        is_bouncing_in_flag = (curr_close > prev_close) and (curr_close >= lower_trendline)
+        if not (is_breakout or is_bouncing_in_flag):
+            continue
+
+        # Touches along lower flag channel
+        full_x = np.arange(flag_len, dtype=float)
+        lower_band = (slope * full_x + intercept) + lower_offset
+        touches = int((np.abs(flag_seg.to_numpy(dtype=float) - lower_band) / lower_band <= 0.015).sum())
+
         status = "HOLDING_SUPPORT" if is_breakout else "FALLING_TO_SUPPORT"
-        touches = int(((flag_seg - flag_low) / flag_low <= 0.015).sum())
 
-        if best_setup is None or pole_gain_pct > best_setup["pole_gain_pct"]:
+        if best_setup is None or (is_breakout and not best_setup["is_breakout"]) or pole_gain_pct > best_setup["pole_gain_pct"]:
             best_setup = {
                 "pole_gain_pct": round(pole_gain_pct, 1),
-                "flag_low": round(flag_low, 2),
-                "flag_high": round(prior_flag_high, 2),
-                "touches": max(1, touches),
+                "support": lower_trendline,
+                "resistance": upper_trendline,
+                "touches": max(2, touches),
                 "status": status,
+                "is_breakout": is_breakout,
             }
 
     if not best_setup:
@@ -426,10 +479,10 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
         "indices": info_meta["indices"],
         "symbol": sym,
         "close": round(curr_close, 2),
-        "support": best_setup["flag_low"],
+        "support": best_setup["support"],
         "touches": best_setup["touches"],
-        "dist_pct": round(((curr_close - best_setup["flag_low"]) / best_setup["flag_low"]) * 100, 2),
-        "resistance": best_setup["flag_high"],
+        "dist_pct": round(((curr_close - best_setup["support"]) / best_setup["support"]) * 100, 2),
+        "resistance": best_setup["resistance"],
         "pole_gain_pct": best_setup["pole_gain_pct"],
         "status": best_setup["status"],
         "index_url": info_meta["urls"][primary_idx],
