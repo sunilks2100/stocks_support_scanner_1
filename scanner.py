@@ -379,12 +379,12 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
                            tv_map: dict, name_to_sym: dict) -> list[dict]:
     """
     Fetches recent price-moving catalyst news (Acquisitions, Mergers, Order Wins, Buybacks, Demergers)
-    from Google News RSS, attaches IST publication dates, and sorts most-recent-first.
+    over the past 30 days from Google News RSS (Indian edition), attaches IST dates, and sorts newest first.
     """
     queries = [
-        "NSE stock acquisition OR merger OR takeover when:7d",
-        "NSE stock bags order OR wins order OR contract worth when:7d",
-        "NSE stock buyback OR demerger OR USFDA approval when:7d",
+        "NSE stock acquisition OR merger OR takeover when:30d",
+        "NSE stock bags order OR wins order OR contract worth when:30d",
+        "NSE stock buyback OR demerger OR USFDA approval when:30d",
     ]
 
     sorted_aliases = sorted(name_to_sym.items(), key=lambda x: -len(x[0]))
@@ -409,7 +409,6 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
                 if not catalyst:
                     continue
 
-                # Strip exchange ticker tags like "(BSE: RACE)" or "(NSE: XYZ)" so BSE/NSE don't false-match
                 cleaned_for_match = re.sub(r"\(\s*(?:BSE|NSE)\s*:[^)]+\)", " ", headline, flags=re.I)
                 upper_head = " " + re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9\s]", " ", cleaned_for_match.upper())).strip() + " "
                 found_sym = None
