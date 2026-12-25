@@ -1,0 +1,1065 @@
+const SCREENER_BASE = 'https://www.' + 'screener.in';
+const TV_BASE = 'https://in.' + 'tradingview.com';
+const GH_API_BASE = 'https://api.' + 'github.com';
+
+const TRACK_STATUSES = ['Watch', 'Bought', 'Alert'];
+const LOCAL_TRACK_KEY = 'nse_scanner_tracked_v1';
+const GH_CFG_KEY = 'nse_scanner_gh_sync_v1';
+
+let rawData = {
+  stocks: [],
+  short_term_stocks: [],
+  flag_stocks: [],
+  long_flag_stocks: [],
+  triangle_stocks: [],
+  news_stocks: [],
+  upcoming_ipos: [],
+  indices: []
+};
+let trackedMap = {};
+let currentTab = 'ALL';
+let currentPage = 1;
+let syncTimer = null;
+let openPopoverSymbol = null;
+let isSyncingToGitHub = false;
+let pendingSyncAfterCurrent = false;
+
+const BROAD_INDEX_HIERARCHY = [
+  'NIFTY 50',
+  'NIFTY NEXT 50',
+  'NIFTY MIDCAP 150',
+  'NIFTY SMALLCAP 250',
+  'NIFTY MICROCAP 250',
+  'NIFTY 500',
+  'NIFTY 1000'
+];
+
+function mapLegacyTag(tag) {
+  const t = String(tag || '').trim();
+  if (t === 'Track') return 'Watch';
+  return TRACK_STATUSES.includes(t) ? t : null;
+}
+
+function normalizeTrackedObject(obj) {
+  const normalized = {};
+  if (!obj || typeof obj !== 'object') return normalized;
+  Object.entries(obj).forEach(([k, v]) => {
+    const sym = String(k || '').toUpperCase().trim();
+    if (!sym) return;
+
+    let rawTags = [];
+    let alertObj = null;
+
+    if (Array.isArray(v)) {
+      rawTags = v;
+    } else if (typeof v === 'string') {
+      rawTags = [v];
+    } else if (v && typeof v === 'object') {
+      if (Array.isArray(v.tags)) rawTags = v.tags;
+      if (v.alert && typeof v.alert === 'object') {
+        const dir = v.alert.dir === 'BELOW' ? 'BELOW' : 'ABOVE';
+        const numPrice = parseFloat(v.alert.price);
+        const price = (!isNaN(numPrice) && numPrice > 0) ? numPrice : null;
+        const note = typeof v.alert.note === 'string' ? v.alert.note.trim() : '';
+        if (price !== null || note) {
+          alertObj = { dir, price, note };
+        }
+      } else if (typeof v.note === 'string' && v.note.trim()) {
+        alertObj = { dir: 'ABOVE', price: null, note: v.note.trim() };
+      }
+    }
+
+    const cleanSet = new Set(rawTags.map(mapLegacyTag).filter(Boolean));
+    if (alertObj) cleanSet.add('Alert');
+    const cleanTags = TRACK_STATUSES.filter(t => cleanSet.has(t));
+
+    if (cleanTags.length > 0 || alertObj) {
+      normalized[sym] = { tags: cleanTags, alert: alertObj };
+    }
+  });
+  return normalized;
+}
+
+function getEntryForSymbol(sym) {
+  return trackedMap[String(sym || '').toUpperCase()] || { tags: [], alert: null };
+}
+
+function getTagsForSymbol(sym) {
+  return getEntryForSymbol(sym).tags;
+}
+
+function getAlertForSymbol(sym) {
+  return getEntryForSymbol(sym).alert || null;
+}
+
+function getDefaultCloseForSymbol(sym) {
+  const target = String(sym || '').toUpperCase();
+  const all = getAllUniqueStocksAcrossHorizons();
+  const found = all.find(s => String(s.symbol || '').toUpperCase() === target);
+  if (found && found.close !== null && found.close !== undefined && !isNaN(Number(found.close))) {
+    return Number(found.close);
+  }
+  const ipoFound = (rawData.upcoming_ipos || []).find(i => String(i.symbol || i.company || '').toUpperCase() === target);
+  if (ipoFound) {
+    const p = Number(ipoFound.price_high || ipoFound.price_low || 0);
+    if (!isNaN(p) && p > 0) return p;
+  }
+  return null;
+}
+
+function isAlertTriggeredForStock(stockObj) {
+  if (!stockObj) return false;
+  const sym = String(stockObj.symbol || stockObj.company || '').toUpperCase();
+  const alert = getAlertForSymbol(sym);
+  if (!alert || alert.price === null || alert.price === undefined) return false;
+  const closeVal = Number(stockObj.close !== undefined ? stockObj.close : (stockObj.price_high || stockObj.price_low));
+  if (isNaN(closeVal)) return false;
+  if (alert.dir === 'BELOW') {
+    return closeVal <= Number(alert.price);
+  }
+  return closeVal >= Number(alert.price);
+}
+
+function getAllUniqueStocksAcrossHorizons() {
+  const bySym = new Map();
+  const buckets = [
+    rawData.stocks || [],
+    rawData.short_term_stocks || [],
+    rawData.long_flag_stocks || [],
+    rawData.flag_stocks || [],
+    rawData.triangle_stocks || [],
+    rawData.news_stocks || []
+  ];
+  buckets.forEach(list => {
+    list.forEach(item => {
+      const sym = String(item.symbol || '').toUpperCase();
+      if (sym && !bySym.has(sym)) {
+        bySym.set(sym, item);
+      }
+    });
+  });
+  return [...bySym.values()];
+}
+
+function detectGitHubRepo() {
+  try {
+    const host = window.location.hostname;
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    if (host.endsWith('.github.io') && parts.length >= 1) {
+      return { owner: host.replace('.github.io', ''), repo: parts[0] };
+    }
+  } catch (e) {}
+  return { owner: '', repo: '' };
+}
+
+function getGitHubConfig() {
+  try {
+    return JSON.parse(localStorage.getItem(GH_CFG_KEY) || 'null');
+  } catch (e) {
+    return null;
+  }
+}
+
+function updateSyncButtonUI(statusText = null, errorTitle = null) {
+  const btn = document.getElementById('syncBtn');
+  const cfg = getGitHubConfig();
+  const isErr = statusText === 'Sync Error';
+  btn.classList.toggle('error', isErr);
+  btn.title = errorTitle || 'Configure GitHub token to sync docs/tracked.json across devices';
+
+  if (statusText) {
+    btn.textContent = statusText;
+    btn.classList.toggle('connected', !isErr && Boolean(cfg && cfg.token));
+    return;
+  }
+  if (cfg && cfg.token) {
+    btn.textContent = 'Synced';
+    btn.classList.add('connected');
+  } else {
+    btn.textContent = 'GitHub Sync';
+    btn.classList.remove('connected');
+  }
+}
+
+async function configureGitHubSync() {
+  const detected = detectGitHubRepo();
+  const existing = getGitHubConfig() || {};
+  const defaultRepo = existing.repoPath || (detected.owner && detected.repo ? `${detected.owner}/${detected.repo}` : '');
+
+  const repoInput = prompt(
+    'Enter GitHub repository (owner/repo) to save docs/tracked.json:\n(Leave blank to disable GitHub sync)',
+    defaultRepo
+  );
+  if (repoInput === null) return;
+  const trimmedRepo = repoInput
+    .trim()
+    .replace(/^https?:\/\/github\.com\//i, '')
+    .replace(/\.git$/i, '')
+    .replace(/^\/+|\/+$/g, '');
+  if (!trimmedRepo) {
+    localStorage.removeItem(GH_CFG_KEY);
+    updateSyncButtonUI();
+    return;
+  }
+
+  const tokenInput = prompt(
+    'Paste your GitHub Fine-Grained Personal Access Token (with Contents: Read & Write permission on this repo):',
+    existing.token || ''
+  );
+  if (tokenInput === null) return;
+  const trimmedToken = tokenInput.trim();
+  if (!trimmedToken) {
+    localStorage.removeItem(GH_CFG_KEY);
+    updateSyncButtonUI();
+    return;
+  }
+
+  localStorage.setItem(GH_CFG_KEY, JSON.stringify({ repoPath: trimmedRepo, token: trimmedToken }));
+  updateSyncButtonUI('Syncing...');
+  await pushTrackedToGitHub();
+}
+
+async function loadTrackedState() {
+  try {
+    const localSaved = JSON.parse(localStorage.getItem(LOCAL_TRACK_KEY) || '{}');
+    trackedMap = normalizeTrackedObject(localSaved);
+  } catch (e) {}
+
+  try {
+    const res = await fetch('./tracked.json?t=' + Date.now(), { cache: 'no-store' });
+    if (res.ok) {
+      const remoteData = normalizeTrackedObject(await res.json());
+      trackedMap = { ...remoteData, ...trackedMap };
+      localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
+    }
+  } catch (e) {}
+  updateSyncButtonUI();
+}
+
+async function pushTrackedToGitHub() {
+  const cfg = getGitHubConfig();
+  if (!cfg || !cfg.repoPath || !cfg.token) return;
+
+  if (isSyncingToGitHub) {
+    pendingSyncAfterCurrent = true;
+    return;
+  }
+
+  isSyncingToGitHub = true;
+  const apiUrl = `${GH_API_BASE}/repos/${cfg.repoPath}/contents/docs/tracked.json`;
+  const headers = {
+    'Authorization': `Bearer ${cfg.token}`,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'Content-Type': 'application/json'
+  };
+
+  const attemptPut = async () => {
+    let sha = null;
+    const getResp = await fetch(`${apiUrl}?ref=main&t=${Date.now()}`, {
+      headers,
+      cache: 'no-store'
+    });
+    if (getResp.ok) {
+      const existingFile = await getResp.json();
+      sha = existingFile.sha;
+    } else if (getResp.status !== 404) {
+      const errJson = await getResp.json().catch(() => ({}));
+      throw new Error(`GET ${getResp.status}: ${errJson.message || getResp.statusText}`);
+    }
+
+    const cleanSorted = {};
+    Object.keys(trackedMap).sort().forEach(k => {
+      const item = trackedMap[k];
+      if (item && Array.isArray(item.tags) && item.tags.length > 0) {
+        cleanSorted[k] = item.alert ? { tags: item.tags, alert: item.alert } : { tags: item.tags };
+      }
+    });
+
+    const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(cleanSorted, null, 2) + '\n')));
+    const body = {
+      message: 'Update tracked stocks watchlist',
+      content: contentB64,
+      branch: 'main'
+    };
+    if (sha) body.sha = sha;
+
+    return fetch(apiUrl, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify(body)
+    });
+  };
+
+  try {
+    updateSyncButtonUI('Saving...');
+    let putResp = await attemptPut();
+    if (putResp.status === 409) {
+      putResp = await attemptPut();
+    }
+    if (!putResp.ok) {
+      const errJson = await putResp.json().catch(() => ({}));
+      throw new Error(`PUT ${putResp.status}: ${errJson.message || putResp.statusText}`);
+    }
+    updateSyncButtonUI('Synced');
+  } catch (e) {
+    console.error('GitHub Sync Error:', e);
+    updateSyncButtonUI('Sync Error', `Sync Error: ${e.message}`);
+  } finally {
+    isSyncingToGitHub = false;
+    if (pendingSyncAfterCurrent) {
+      pendingSyncAfterCurrent = false;
+      pushTrackedToGitHub();
+    }
+  }
+}
+
+function persistTrackedChanges(reRenderPopover = true) {
+  localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
+  refreshSummaryAndDropdown();
+  render();
+  if (reRenderPopover && openPopoverSymbol) {
+    renderPopoverContent(openPopoverSymbol);
+  }
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => { pushTrackedToGitHub(); }, 500);
+}
+
+function toggleStockTag(symbol, tagLabel) {
+  const sym = String(symbol || '').toUpperCase();
+  const entry = getEntryForSymbol(sym);
+  const current = new Set(entry.tags);
+  let nextAlert = entry.alert;
+
+  if (current.has(tagLabel)) {
+    current.delete(tagLabel);
+    if (tagLabel === 'Alert') nextAlert = null;
+  } else {
+    current.add(tagLabel);
+    if (tagLabel === 'Alert' && !nextAlert) {
+      const defaultClose = getDefaultCloseForSymbol(sym);
+      nextAlert = { dir: 'ABOVE', price: defaultClose, note: '' };
+    }
+  }
+
+  const nextArr = TRACK_STATUSES.filter(t => current.has(t));
+  if (nextArr.length > 0) {
+    trackedMap[sym] = { tags: nextArr, alert: nextAlert };
+  } else {
+    delete trackedMap[sym];
+  }
+  persistTrackedChanges(true);
+
+  if (tagLabel === 'Alert' && current.has('Alert')) {
+    const inp = document.getElementById('alertPriceInput');
+    if (inp) {
+      inp.focus();
+      inp.select();
+    }
+  }
+}
+
+function savePopoverChanges(symbol) {
+  const sym = String(symbol || '').toUpperCase();
+  const dirEl = document.getElementById('alertDirSelect');
+  const priceEl = document.getElementById('alertPriceInput');
+  const noteEl = document.getElementById('alertNoteInput');
+
+  if (dirEl && priceEl && noteEl) {
+    const dir = dirEl.value === 'BELOW' ? 'BELOW' : 'ABOVE';
+    const numPrice = parseFloat(priceEl.value);
+    const price = (!isNaN(numPrice) && numPrice > 0) ? numPrice : getDefaultCloseForSymbol(sym);
+    const note = String(noteEl.value || '').trim();
+
+    const entry = getEntryForSymbol(sym);
+    const current = new Set(entry.tags);
+    current.add('Alert');
+    const nextArr = TRACK_STATUSES.filter(t => current.has(t));
+    trackedMap[sym] = { tags: nextArr, alert: { dir, price, note } };
+  }
+
+  closeTagPopover();
+  persistTrackedChanges(false);
+}
+
+function clearAllStockTags(symbol) {
+  const sym = String(symbol || '').toUpperCase();
+  delete trackedMap[sym];
+  closeTagPopover();
+  persistTrackedChanges(false);
+}
+
+function escapeHtmlAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function formatAlertSummary(alert) {
+  if (!alert) return 'Alert';
+  const arrow = alert.dir === 'BELOW' ? '≤' : '≥';
+  if (alert.price !== null && alert.price !== undefined) {
+    return `${arrow} ₹${Number(alert.price).toLocaleString('en-IN')}`;
+  }
+  return alert.note ? `Alert: ${alert.note}` : 'Alert';
+}
+
+function renderPopoverContent(sym) {
+  const pop = document.getElementById('tagPopover');
+  const activeTags = getTagsForSymbol(sym);
+  const defaultClose = getDefaultCloseForSymbol(sym);
+  const savedAlert = getAlertForSymbol(sym);
+  const alertObj = savedAlert || { dir: 'ABOVE', price: defaultClose, note: '' };
+  const displayPrice = (alertObj.price !== null && alertObj.price !== undefined) ? alertObj.price : (defaultClose || '');
+  const showAlertBuilder = activeTags.includes('Alert');
+
+  const activePillsHtml = activeTags.length > 0
+    ? `<div class="pop-active-list">${activeTags.map(tag => {
+        const label = tag === 'Alert' ? formatAlertSummary(savedAlert || alertObj) : tag;
+        return `
+          <span class="mini-tag tag-${tag}">
+            ${label}<button type="button" class="mini-tag-x" title="Remove ${tag}" onclick="toggleStockTag('${sym}', '${tag}')">×</button>
+          </span>
+        `;
+      }).join('')}</div>`
+    : '';
+
+  const checksHtml = TRACK_STATUSES.map(st => `
+    <label class="tag-opt">
+      <input type="checkbox" ${activeTags.includes(st) ? 'checked' : ''} onchange="toggleStockTag('${sym}', '${st}')" />
+      <span>${st}</span>
+    </label>
+  `).join('');
+
+  const alertBuilderHtml = showAlertBuilder
+    ? `
+      <div class="alert-builder">
+        <div class="alert-row-controls">
+          <select id="alertDirSelect" class="alert-dir-select">
+            <option value="ABOVE" ${alertObj.dir === 'ABOVE' ? 'selected' : ''}>Above ≥</option>
+            <option value="BELOW" ${alertObj.dir === 'BELOW' ? 'selected' : ''}>Below ≤</option>
+          </select>
+          <input
+            type="number"
+            step="any"
+            id="alertPriceInput"
+            class="alert-price-input"
+            placeholder="Price (₹)..."
+            value="${displayPrice}"
+            onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges('${sym}'); }"
+          />
+        </div>
+        <input
+          type="text"
+          id="alertNoteInput"
+          class="alert-note-input"
+          placeholder="Note (e.g. Breakout / SL)..."
+          value="${escapeHtmlAttr(alertObj.note || '')}"
+          onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges('${sym}'); }"
+        />
+      </div>
+    `
+    : '';
+
+  const actionsHtml = activeTags.length > 0
+    ? `
+      <button type="button" class="tag-save-btn" onclick="savePopoverChanges('${sym}')">Save</button>
+      <button type="button" class="tag-clear-btn" onclick="clearAllStockTags('${sym}')">Clear all</button>
+    `
+    : `<button type="button" class="tag-cancel-btn" onclick="closeTagPopover()">Cancel</button>`;
+
+  pop.innerHTML = `
+    <div class="tag-popover-title">${sym} Flags</div>
+    ${activePillsHtml}
+    ${checksHtml}
+    ${alertBuilderHtml}
+    ${actionsHtml}
+  `;
+}
+
+function openTagPopover(event, symbol) {
+  event.stopPropagation();
+  const sym = String(symbol || '').toUpperCase();
+  const pop = document.getElementById('tagPopover');
+
+  if (openPopoverSymbol === sym && pop.classList.contains('open')) {
+    closeTagPopover();
+    return;
+  }
+
+  openPopoverSymbol = sym;
+  renderPopoverContent(sym);
+  pop.classList.add('open');
+
+  const rect = event.currentTarget.getBoundingClientRect();
+  const popHeight = pop.offsetHeight || 245;
+  const topPos = (rect.bottom + popHeight + 8 > window.innerHeight)
+    ? Math.max(8, rect.top - popHeight - 4)
+    : (rect.bottom + 4);
+  const leftPos = Math.min(window.innerWidth - 230, Math.max(8, rect.left));
+
+  pop.style.top = `${topPos}px`;
+  pop.style.left = `${leftPos}px`;
+}
+
+function closeTagPopover() {
+  openPopoverSymbol = null;
+  const pop = document.getElementById('tagPopover');
+  if (pop) pop.classList.remove('open');
+}
+
+document.addEventListener('click', closeTagPopover);
+
+function cleanIndexName(name) {
+  return String(name || '')
+    .replace(/^NIFTY\s+/i, 'N-')
+    .replace(/CAP\b/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function formatDisplayIndices(indicesList) {
+  const upperList = (indicesList || []).map(x => String(x).toUpperCase().trim());
+  const broadMatches = BROAD_INDEX_HIERARCHY.filter(idx => upperList.includes(idx));
+  const primaryBroad = broadMatches.length > 0 ? [broadMatches[0]] : [];
+  const sectorIndices = upperList.filter(idx => !BROAD_INDEX_HIERARCHY.includes(idx));
+  return [...primaryBroad, ...sectorIndices].map(cleanIndexName).join(', ');
+}
+
+function getNewsTimestampMs(item) {
+  if (item.news_ts) {
+    const t = Date.parse(item.news_ts);
+    if (!isNaN(t)) return t;
+  }
+  if (item.news_date) {
+    const t = Date.parse(item.news_date);
+    if (!isNaN(t)) return t;
+  }
+  return 0;
+}
+
+function isCompactOrMobileViewport() {
+  return window.innerWidth < 900 || window.innerHeight < 640;
+}
+
+function calculatePageSize(isTallRowMode) {
+  if (isCompactOrMobileViewport()) {
+    return isTallRowMode ? 12 : 20;
+  }
+  const wrap = document.getElementById('tableWrap');
+  const thead = document.querySelector('#stockTable thead');
+  const wrapHeight = wrap ? wrap.clientHeight : (window.innerHeight - 190);
+  const theadHeight = thead ? thead.offsetHeight : 34;
+  const usableHeight = Math.max(120, wrapHeight - theadHeight - 6);
+  const rowHeight = isTallRowMode ? 68 : 33;
+  return Math.max(3, Math.floor(usableHeight / rowHeight));
+}
+
+function getActiveDataset() {
+  if (currentTab === 'IPO') {
+    return rawData.upcoming_ipos || [];
+  }
+  const horizon = document.getElementById('horizonFilter').value;
+  if (horizon === 'LONG_BOUNCE') {
+    return (rawData.stocks || []).filter(s => (s.touches || 0) >= 2 && s.status === 'HOLDING_SUPPORT');
+  }
+  if (horizon === 'LONG_FLAG') {
+    return rawData.long_flag_stocks || [];
+  }
+  if (horizon === 'SHORT') {
+    return rawData.short_term_stocks || [];
+  }
+  if (horizon === 'SHORT_BOUNCE') {
+    return (rawData.short_term_stocks || []).filter(s => (s.touches || 0) >= 2 && s.status === 'HOLDING_SUPPORT');
+  }
+  if (horizon === 'SHORT_FLAG') {
+    return rawData.flag_stocks || [];
+  }
+  if (horizon === 'TRIANGLE') {
+    return rawData.triangle_stocks || [];
+  }
+  if (horizon === 'NEWS') {
+    return [...(rawData.news_stocks || [])].sort((a, b) => getNewsTimestampMs(b) - getNewsTimestampMs(a));
+  }
+  return rawData.stocks || [];
+}
+
+function updateControlsVisibility() {
+  const isIpoTab = currentTab === 'IPO';
+  document.getElementById('horizonWrap').style.display = isIpoTab ? 'none' : '';
+  document.getElementById('indexWrap').style.display = isIpoTab ? 'none' : '';
+  document.getElementById('statusWrap').style.display = isIpoTab ? 'none' : '';
+  document.getElementById('boardWrap').style.display = isIpoTab ? '' : 'none';
+  document.getElementById('search').placeholder = isIpoTab
+    ? 'Search IPO company or symbol...'
+    : 'Search symbol (e.g. RECLTD)...';
+}
+
+function setTab(tab) {
+  currentTab = tab;
+  currentPage = 1;
+  document.getElementById('tabAll').classList.toggle('active', tab === 'ALL');
+  document.getElementById('tabBuy').classList.toggle('active', tab === 'BUY');
+  document.getElementById('tabIpo').classList.toggle('active', tab === 'IPO');
+  updateControlsVisibility();
+  refreshSummaryAndDropdown();
+  render();
+}
+
+function changePage(delta) {
+  currentPage += delta;
+  render();
+  if (isCompactOrMobileViewport()) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function refreshSummaryAndDropdown() {
+  const ipoList = rawData.upcoming_ipos || [];
+  document.getElementById('tabIpo').textContent = `Upcoming & Open IPOs (${ipoList.length})`;
+
+  if (currentTab === 'IPO') {
+    const openCount = ipoList.filter(i => ['OPEN', 'OPEN NOW', 'CLOSING TODAY'].includes(String(i.status || '').toUpperCase())).length;
+    const mainCount = ipoList.filter(i => String(i.board || i.issue_type || '').toUpperCase() === 'MAINBOARD').length;
+    const smeCount = ipoList.filter(i => String(i.board || i.issue_type || '').toUpperCase() === 'SME').length;
+
+    document.getElementById('meta').textContent =
+      `Last updated: ${rawData.updated_at} | Total IPOs: ${ipoList.length} | Open Now: ${openCount} | Mainboard: ${mainCount} | SME: ${smeCount}`;
+
+    const trackSelect = document.getElementById('trackFilter');
+    const prevTrack = trackSelect.value;
+    const anyMarkedIpo = ipoList.filter(i => getTagsForSymbol(i.symbol || i.company).length > 0).length;
+    let trackOptionsHtml = `<option value="ALL">All Watchlist</option>`;
+    if (anyMarkedIpo > 0) {
+      trackOptionsHtml += `<option value="ANY_TRACKED">Any Marked (${anyMarkedIpo})</option>`;
+    }
+    TRACK_STATUSES.forEach(stLabel => {
+      const stCount = ipoList.filter(i => getTagsForSymbol(i.symbol || i.company).includes(stLabel)).length;
+      if (stCount === 0) return;
+      trackOptionsHtml += `<option value="${stLabel}">${stLabel} (${stCount})</option>`;
+    });
+    trackSelect.innerHTML = trackOptionsHtml;
+    trackSelect.value = [...trackSelect.options].some(o => o.value === prevTrack) ? prevTrack : 'ALL';
+
+    const boardSelect = document.getElementById('boardFilter');
+    const prevBoard = boardSelect.value;
+    let boardHtml = `<option value="ALL">All Boards (${ipoList.length})</option>`;
+    if (mainCount > 0) boardHtml += `<option value="MAINBOARD">Mainboard (${mainCount})</option>`;
+    if (smeCount > 0) boardHtml += `<option value="SME">SME (${smeCount})</option>`;
+    boardSelect.innerHTML = boardHtml;
+    boardSelect.value = [...boardSelect.options].some(o => o.value === prevBoard) ? prevBoard : 'ALL';
+    return;
+  }
+
+  const activeStocks = getActiveDataset();
+  const strongCount = activeStocks.filter(s => s.strong_fundamentals).length;
+  const scannedText = rawData.scanned_count ? ` | Total Scanned: ${rawData.scanned_count}` : '';
+
+  document.getElementById('meta').textContent =
+    `Last updated: ${rawData.updated_at} | Total at support: ${activeStocks.length} | Strong fundamentals: ${strongCount}${scannedText}`;
+  document.getElementById('tabAll').textContent = `All Support Stocks (${activeStocks.length})`;
+  document.getElementById('tabBuy').textContent = `Strong fundamentals (${strongCount})`;
+
+  const tabFilteredStocks = activeStocks.filter(s => currentTab === 'ALL' || s.strong_fundamentals);
+  const allUniqueStocks = getAllUniqueStocksAcrossHorizons().filter(s => currentTab === 'ALL' || s.strong_fundamentals);
+
+  const idxSelect = document.getElementById('indexFilter');
+  const prevIdx = idxSelect.value;
+  idxSelect.innerHTML = '<option value="ALL">All Indices</option>';
+  const indexList = rawData.indices || [...new Set(tabFilteredStocks.flatMap(s => s.indices || [s.index]))];
+
+  indexList.forEach(idx => {
+    const count = tabFilteredStocks.filter(s => (s.indices || [s.index]).includes(idx)).length;
+    if (count === 0) return;
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = `${cleanIndexName(idx)} (${count})`;
+    idxSelect.appendChild(opt);
+  });
+  idxSelect.value = [...idxSelect.options].some(o => o.value === prevIdx) ? prevIdx : 'ALL';
+
+  const trackSelect = document.getElementById('trackFilter');
+  const prevTrack = trackSelect.value;
+  const anyMarkedCount = tabFilteredStocks.filter(s => getTagsForSymbol(s.symbol).length > 0).length;
+  const triggeredAlertCount = allUniqueStocks.filter(s => isAlertTriggeredForStock(s)).length;
+
+  let trackOptionsHtml = `<option value="ALL">All Watchlist</option>`;
+  if (triggeredAlertCount > 0) {
+    trackOptionsHtml += `<option value="ALERT_TRIGGERED">Alert Triggered (${triggeredAlertCount})</option>`;
+  }
+  if (anyMarkedCount > 0) {
+    trackOptionsHtml += `<option value="ANY_TRACKED">Any Marked (${anyMarkedCount})</option>`;
+  }
+  TRACK_STATUSES.forEach(stLabel => {
+    const stCount = tabFilteredStocks.filter(s => getTagsForSymbol(s.symbol).includes(stLabel)).length;
+    if (stCount === 0) return;
+    trackOptionsHtml += `<option value="${stLabel}">${stLabel} (${stCount})</option>`;
+  });
+
+  trackSelect.innerHTML = trackOptionsHtml;
+  trackSelect.value = [...trackSelect.options].some(o => o.value === prevTrack) ? prevTrack : 'ALL';
+}
+
+async function loadData() {
+  await loadTrackedState();
+  const res = await fetch('./data.json?t=' + Date.now());
+  rawData = await res.json();
+  updateControlsVisibility();
+  refreshSummaryAndDropdown();
+  render();
+}
+
+function fmtNum(val, suffix = '') {
+  return (val !== null && val !== undefined) ? `${val}${suffix}` : '—';
+}
+
+function renderIpoTableHeader() {
+  document.getElementById('tableHead').innerHTML = `
+    <tr>
+      <th>Company / Board</th>
+      <th>Start – End Date</th>
+      <th>Price Band & Lot</th>
+      <th>Issue Size</th>
+      <th>Subscription</th>
+      <th>ROE %</th>
+      <th>Sales Gr %</th>
+      <th>Profit Gr %</th>
+      <th>D/E</th>
+      <th>Valuation (P/E)</th>
+      <th>GMP / Est.</th>
+      <th>Review Verdict</th>
+    </tr>
+  `;
+}
+
+function renderStockTableHeader(isNewsMode) {
+  document.getElementById('tableHead').innerHTML = `
+    <tr>
+      <th>Symbol</th>
+      <th id="newsDateHeader" style="display:${isNewsMode ? '' : 'none'};">News Date</th>
+      <th>Screener</th>
+      <th>Chart</th>
+      <th>Indices</th>
+      <th>Close (₹)</th>
+      <th>Support (₹)</th>
+      <th>Dist %</th>
+      <th>Touches</th>
+      <th>ROE %</th>
+      <th>Sales Gr %</th>
+      <th>Profit Gr %</th>
+      <th>D/E</th>
+      <th>P/E</th>
+      <th>Status</th>
+    </tr>
+  `;
+}
+
+function getValuationBadgeClass(valLabel) {
+  const v = String(valLabel || '').toLowerCase();
+  if (v.includes('reason') || v.includes('cheap') || v.includes('under') || v.includes('fair')) return 'holding';
+  if (v.includes('high') || v.includes('expens') || v.includes('over')) return 'falling';
+  return 'moderate';
+}
+
+function getVerdictBadgeClass(verdict) {
+  const v = String(verdict || '').toUpperCase();
+  if (v.includes('APPLY') && !v.includes('NOT') && !v.includes('AVOID')) return 'holding';
+  if (v.includes('AVOID') || v.includes('NOT')) return 'falling';
+  return 'moderate';
+}
+
+function getIpoStatusBadgeClass(status) {
+  const st = String(status || '').toUpperCase();
+  if (st.includes('OPEN') || st.includes('CLOSING')) return 'holding';
+  if (st.includes('CLOSED')) return 'falling';
+  return 'moderate';
+}
+
+function renderIpoRows(items) {
+  if (!items.length) {
+    document.getElementById('rows').innerHTML = `
+      <tr>
+        <td colspan="12" style="text-align:center; padding: 20px; color: #64748b; font-weight: 600;">
+          No upcoming or open IPOs match the current filter.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  document.getElementById('rows').innerHTML = items.map(ipo => {
+    const sym = String(ipo.symbol || ipo.company || '').toUpperCase().trim();
+    const companyName = ipo.company || sym;
+    const boardRaw = String(ipo.board || ipo.issue_type || 'Mainboard').trim();
+    const isSme = boardRaw.toUpperCase() === 'SME';
+    const activeTags = getTagsForSymbol(sym);
+    const triggerLabel = activeTags.length > 0 ? activeTags.join(', ') : '+';
+
+    const openDate = ipo.open_date || '—';
+    const closeDate = ipo.close_date || '—';
+    const statusText = ipo.status || 'UPCOMING';
+
+    const priceBand = ipo.price_band || (
+      (ipo.price_low && ipo.price_high)
+        ? `₹${Number(ipo.price_low).toLocaleString('en-IN')} – ₹${Number(ipo.price_high).toLocaleString('en-IN')}`
+        : (ipo.price_high ? `₹${Number(ipo.price_high).toLocaleString('en-IN')}` : '—')
+    );
+    const minLotText = ipo.min_investment
+      ? `Min Lot: ₹${Number(ipo.min_investment).toLocaleString('en-IN')}`
+      : (ipo.lot_size ? `Lot: ${ipo.lot_size} sh` : '');
+
+    const issueSizeText = ipo.issue_size_cr ? `₹${Number(ipo.issue_size_cr).toLocaleString('en-IN')} Cr` : (ipo.issue_size || '—');
+    const ofsText = (ipo.ofs_pct !== null && ipo.ofs_pct !== undefined) ? `OFS: ${ipo.ofs_pct}%` : '';
+
+    const totalSub = (ipo.sub_total !== null && ipo.sub_total !== undefined) ? `${ipo.sub_total}x` : (ipo.subscription || '—');
+    const subBreakdown = [
+      ipo.sub_qib !== null && ipo.sub_qib !== undefined ? `QIB ${ipo.sub_qib}x` : '',
+      ipo.sub_nii !== null && ipo.sub_nii !== undefined ? `NII ${ipo.sub_nii}x` : '',
+      ipo.sub_retail !== null && ipo.sub_retail !== undefined ? `RII ${ipo.sub_retail}x` : ''
+    ].filter(Boolean).join(' | ');
+
+    const peText = (ipo.pe !== null && ipo.pe !== undefined) ? `${ipo.pe}x` : '—';
+    const valTag = ipo.valuation_label || ipo.price_valuation || 'Moderate';
+
+    const gmpText = ipo.gmp_text || (
+      (ipo.gmp_rs !== null && ipo.gmp_rs !== undefined)
+        ? `₹${ipo.gmp_rs} (${ipo.gmp_pct || 0}%)`
+        : '—'
+    );
+
+    const verdictText = ipo.review_verdict || 'NEUTRAL';
+    const reviewLink = ipo.review_url
+      ? `<div class="sub-text"><a href="${ipo.review_url}" target="_blank" rel="noopener">${ipo.review_source || 'Read Review'} ↗</a></div>`
+      : '';
+
+    const isStrong = Boolean(ipo.strong_fundamentals) || getVerdictBadgeClass(verdictText) === 'holding';
+
+    return `
+      <tr class="${isStrong ? 'strong-row' : ''}">
+        <td>
+          <div class="sym-cell">
+            <strong>${companyName}</strong>
+            <span class="badge ${isSme ? 'board-sme' : 'board-main'}">${isSme ? 'SME' : 'Mainboard'}</span>
+            <button type="button" class="tag-trigger ${activeTags.length > 0 ? 'has-tags' : ''}" title="Watchlist flags" onclick="openTagPopover(event, '${escapeHtmlAttr(sym)}')">${triggerLabel} ▾</button>
+          </div>
+          ${ipo.symbol ? `<div class="sub-text">${sym}</div>` : ''}
+        </td>
+        <td style="white-space:nowrap;">
+          <div><strong>${openDate}</strong> → <strong>${closeDate}</strong></div>
+          <div style="margin-top:2px;"><span class="badge ${getIpoStatusBadgeClass(statusText)}">${statusText}</span></div>
+        </td>
+        <td style="white-space:nowrap;">
+          <div><strong>${priceBand}</strong></div>
+          ${minLotText ? `<div class="sub-text">${minLotText}</div>` : ''}
+        </td>
+        <td style="white-space:nowrap;">
+          <div><strong>${issueSizeText}</strong></div>
+          ${ofsText ? `<div class="sub-text">${ofsText}</div>` : ''}
+        </td>
+        <td>
+          <div><strong>${totalSub}</strong></div>
+          ${subBreakdown ? `<div class="sub-text">${subBreakdown}</div>` : ''}
+        </td>
+        <td>${fmtNum(ipo.roe_pct, '%')}</td>
+        <td>${fmtNum(ipo.rev_growth_pct, '%')}</td>
+        <td>${fmtNum(ipo.profit_growth_pct, '%')}</td>
+        <td>${fmtNum(ipo.debt_to_equity)}</td>
+        <td style="white-space:nowrap;">
+          <div><strong>${peText}</strong></div>
+          <div style="margin-top:2px;"><span class="badge ${getValuationBadgeClass(valTag)}">${valTag}</span></div>
+        </td>
+        <td style="white-space:nowrap;"><strong>${gmpText}</strong></td>
+        <td>
+          <div><span class="badge ${getVerdictBadgeClass(verdictText)}">${verdictText}</span></div>
+          ${reviewLink}
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderRows(items, isNewsMode) {
+  document.getElementById('rows').innerHTML = items.map(s => {
+    const sym = String(s.symbol || '').toUpperCase();
+    const encodedSym = encodeURIComponent(sym);
+    const screenerUrl = s.screener_url || `${SCREENER_BASE}/company/${encodedSym}/`;
+    const chartUrl = `${TV_BASE}/chart/?symbol=NSE:${encodedSym}`;
+    const activeTags = getTagsForSymbol(sym);
+    const alertObj = getAlertForSymbol(sym);
+    const alertHit = isAlertTriggeredForStock(s);
+
+    const displayParts = activeTags.map(tag => {
+      if (tag === 'Alert') {
+        return `${alertHit ? '🔔 ' : ''}${formatAlertSummary(alertObj)}`;
+      }
+      return tag;
+    });
+    const triggerLabel = displayParts.length > 0 ? displayParts.join(', ') : '+';
+
+    const tooltipParts = activeTags.map(tag => {
+      if (tag === 'Alert' && alertObj) {
+        const notePart = alertObj.note ? ` (${alertObj.note})` : '';
+        return `${alertHit ? 'TRIGGERED ' : ''}${formatAlertSummary(alertObj)}${notePart}`;
+      }
+      return tag;
+    });
+    const tooltipText = tooltipParts.length > 0 ? tooltipParts.join(' | ') : 'Add flags / price alert';
+
+    const newsLine = s.news_title
+      ? `<div class="news-line"><span class="badge news-tag">${s.catalyst_type}</span><a href="${s.news_url}" target="_blank" rel="noopener">${s.news_title} ↗</a></div>`
+      : '';
+    const newsDateCell = isNewsMode
+      ? `<td class="news-date-cell">${s.news_date || '—'}</td>`
+      : '';
+
+    return `
+      <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
+        <td>
+          <div class="sym-cell">
+            <strong>${sym}</strong>
+            <button type="button" class="tag-trigger ${activeTags.length > 0 ? 'has-tags' : ''} ${alertHit ? 'alert-hit' : ''}" title="${escapeHtmlAttr(tooltipText)}" onclick="openTagPopover(event, '${sym}')">${triggerLabel} ▾</button>
+          </div>
+          ${newsLine}
+        </td>
+        ${newsDateCell}
+        <td><a class="screener-btn" href="${screenerUrl}" target="_blank" rel="noopener">Screener ↗</a></td>
+        <td><a class="screener-btn" href="${chartUrl}" target="_blank" rel="noopener">Chart ↗</a></td>
+        <td><a href="${s.index_url}" target="_blank" rel="noopener">${formatDisplayIndices(s.indices || [s.index])}</a></td>
+        <td>₹${s.close.toLocaleString('en-IN')}</td>
+        <td>₹${s.support.toLocaleString('en-IN')}</td>
+        <td>${s.dist_pct}%</td>
+        <td>${s.touches}</td>
+        <td>${fmtNum(s.roe_pct, '%')}</td>
+        <td>${fmtNum(s.rev_growth_pct, '%')}</td>
+        <td>${fmtNum(s.profit_growth_pct, '%')}</td>
+        <td>${fmtNum(s.debt_to_equity)}</td>
+        <td>${fmtNum(s.pe)}</td>
+        <td><span class="badge ${s.status === 'HOLDING_SUPPORT' ? 'holding' : 'falling'}">${s.status}</span></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function render() {
+  const trk = document.getElementById('trackFilter').value;
+  const q = document.getElementById('search').value.trim().toUpperCase();
+
+  if (currentTab === 'IPO') {
+    renderIpoTableHeader();
+    const boardVal = document.getElementById('boardFilter').value;
+    const ipos = getActiveDataset();
+
+    const filteredIpos = ipos.filter(ipo => {
+      const sym = String(ipo.symbol || ipo.company || '').toUpperCase();
+      const comp = String(ipo.company || '').toUpperCase();
+      const board = String(ipo.board || ipo.issue_type || 'MAINBOARD').toUpperCase();
+      const itemTags = getTagsForSymbol(sym);
+
+      const matchesTrack =
+        trk === 'ALL' ||
+        (trk === 'ANY_TRACKED' && itemTags.length > 0) ||
+        itemTags.includes(trk);
+
+      const matchesBoard = boardVal === 'ALL' || board === boardVal;
+      const matchesSearch = !q || sym.includes(q) || comp.includes(q);
+
+      return matchesTrack && matchesBoard && matchesSearch;
+    });
+
+    let pageSize = calculatePageSize(true);
+    let totalPages = Math.max(1, Math.ceil(filteredIpos.length / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    let startIdx = (currentPage - 1) * pageSize;
+    let pageItems = filteredIpos.slice(startIdx, startIdx + pageSize);
+    renderIpoRows(pageItems);
+
+    if (!isCompactOrMobileViewport()) {
+      const wrap = document.getElementById('tableWrap');
+      const table = document.getElementById('stockTable');
+      while (pageItems.length > 3 && table && wrap && table.offsetHeight > wrap.clientHeight) {
+        pageSize -= 1;
+        totalPages = Math.max(1, Math.ceil(filteredIpos.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        startIdx = (currentPage - 1) * pageSize;
+        pageItems = filteredIpos.slice(startIdx, startIdx + pageSize);
+        renderIpoRows(pageItems);
+      }
+    }
+
+    document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages} (${filteredIpos.length} IPOs)`;
+    document.getElementById('prevBtn').disabled = currentPage <= 1;
+    document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+    return;
+  }
+
+  const isNewsMode = (trk !== 'ALERT_TRIGGERED') && (document.getElementById('horizonFilter').value === 'NEWS');
+  renderStockTableHeader(isNewsMode);
+
+  const sourcePool = (trk === 'ALERT_TRIGGERED') ? getAllUniqueStocksAcrossHorizons() : getActiveDataset();
+  const idx = document.getElementById('indexFilter').value;
+  const st = document.getElementById('statusFilter').value;
+
+  const filtered = sourcePool.filter(s => {
+    const sym = String(s.symbol || '').toUpperCase();
+    const itemTags = getTagsForSymbol(sym);
+    const alertObj = getAlertForSymbol(sym);
+    const itemNote = (alertObj && alertObj.note) ? alertObj.note.toUpperCase() : '';
+
+    const matchesTrack =
+      trk === 'ALL' ||
+      (trk === 'ALERT_TRIGGERED' && isAlertTriggeredForStock(s)) ||
+      (trk === 'ANY_TRACKED' && itemTags.length > 0) ||
+      itemTags.includes(trk);
+
+    return (
+      (currentTab === 'ALL' || s.strong_fundamentals) &&
+      (!q || sym.includes(q) || itemNote.includes(q) || (s.news_title && s.news_title.toUpperCase().includes(q))) &&
+      (idx === 'ALL' || (s.indices || [s.index]).includes(idx)) &&
+      (st === 'ALL' || s.status === st) &&
+      matchesTrack
+    );
+  });
+
+  let pageSize = calculatePageSize(isNewsMode);
+  let totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+
+  let startIdx = (currentPage - 1) * pageSize;
+  let pageItems = filtered.slice(startIdx, startIdx + pageSize);
+  renderRows(pageItems, isNewsMode);
+
+  if (!isCompactOrMobileViewport()) {
+    const wrap = document.getElementById('tableWrap');
+    const table = document.getElementById('stockTable');
+    while (pageItems.length > 3 && table && wrap && table.offsetHeight > wrap.clientHeight) {
+      pageSize -= 1;
+      totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      startIdx = (currentPage - 1) * pageSize;
+      pageItems = filtered.slice(startIdx, startIdx + pageSize);
+      renderRows(pageItems, isNewsMode);
+    }
+  }
+
+  document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages} (${filtered.length} stocks)`;
+  document.getElementById('prevBtn').disabled = currentPage <= 1;
+  document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+}
+
+document.getElementById('horizonFilter').addEventListener('change', () => {
+  currentPage = 1;
+  refreshSummaryAndDropdown();
+  render();
+});
+document.getElementById('search').addEventListener('input', () => { currentPage = 1; render(); });
+document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; render(); });
+document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; render(); });
+document.getElementById('trackFilter').addEventListener('change', () => { currentPage = 1; render(); });
+document.getElementById('boardFilter').addEventListener('change', () => { currentPage = 1; render(); });
+window.addEventListener('resize', () => { closeTagPopover(); render(); });
+loadData();
