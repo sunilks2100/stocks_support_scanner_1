@@ -1,5 +1,5 @@
 {
-  "updated_at": "26 Dec 2026, 12:32 AM IST",
+  "updated_at": "26 Dec 2026, 12:42 AM IST",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -25,7 +25,7 @@
   "flag_count": 59,
   "long_flag_count": 120,
   "triangle_count": 188,
-  "news_count": 69,
+  "news_count": 68,
   "ipo_count": 4,
   "stocks": [
     {
@@ -21968,36 +21968,6 @@
   ],
   "news_stocks": [
     {
-      "index": "NIFTY 50",
-      "indices": [
-        "NIFTY 50",
-        "NIFTY 500",
-        "NIFTY 1000",
-        "NIFTY METAL"
-      ],
-      "symbol": "TATASTEEL",
-      "close": 158.41,
-      "support": 158.41,
-      "touches": 1,
-      "dist_pct": -0.57,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "Tata Steel Gets Certified Order on Neelachal Merger",
-      "news_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZFNIQ1ZOa0FTalJSR0JwZTFRV2pfRWhNa3ZzR3BSaERUcmFkd3FsekQwWHdJZTRhUk5rX1lMa0dxdW9HS1NLWS00cV8zbWY0VWRBdzFkLUd4MnZSVkI0LVVwRHc3ZTJCUWdMM3VSWGFGVlZlcmRGazZqdk1hUk5rUHFLd3F1b0N2ejVsOW5GY0N6YTBZQzdkcHRUSDBtdzRWOUdfcWtrYTNxcHBVZXlUaDln?oc=5",
-      "news_date": "25 Dec 2026",
-      "news_ts": "2026-12-25T17:36:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
-      "screener_url": "https://www.screener.in/company/TATASTEEL/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:TATASTEEL",
-      "strong_fundamentals": false,
-      "roe_pct": 11.7,
-      "rev_growth_pct": 11.2,
-      "profit_growth_pct": 70.4,
-      "debt_to_equity": 0.99,
-      "pe": 17.0
-    },
-    {
       "index": "NIFTY MICROCAP 250",
       "indices": [
         "NIFTY MICROCAP 250",
@@ -22288,34 +22258,6 @@
       "profit_growth_pct": 32.6,
       "debt_to_equity": 0.0,
       "pe": 24.5
-    },
-    {
-      "index": "NIFTY MICROCAP 250",
-      "indices": [
-        "NIFTY MICROCAP 250",
-        "NIFTY 1000"
-      ],
-      "symbol": "SFL",
-      "close": 558.35,
-      "support": 524.9,
-      "touches": 1,
-      "dist_pct": -3.16,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "Sheela Foam Completes Fractional Share Sale Post-Kurlon Merger via Trust",
-      "news_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNaEc0M3MtbktkRWxOMXFKdnRob1BpazhtNmNtdzlaTURXdlI2dE1IMDFpclRadzFLLUpFb0FYbFVZcjlqOHdwdV9OVk52dEFuU2NjZ0l6S3c5WVNOTVhaYWh6ZG8zUkgyZWFTUXR2MnR1MWZmby1zYXdhbGNYWjZSUVhIZ0taQWx4M3cxRUVGWlFsY2JzNHo3UEZRb0x6MjFuUHFsTl9Nd1ZjazNMUm5IZWFTX1hobjRqOE5kbjNlWF9USDVxdW9NM1QtOXRnSXhFbGRzOHQ4Ynd0ck8teGJBS3VJN0ZncHNOS0F2ag?oc=5",
-      "news_date": "22 Dec 2026",
-      "news_ts": "2026-12-22T10:56:31+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
-      "screener_url": "https://www.screener.in/company/SFL/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:SFL",
-      "strong_fundamentals": false,
-      "roe_pct": 7.8,
-      "rev_growth_pct": 19.6,
-      "profit_growth_pct": 336.5,
-      "debt_to_equity": 0.25,
-      "pe": 24.3
     },
     {
       "index": "NIFTY 1000",
@@ -23201,6 +23143,36 @@
       "pe": 83.5
     },
     {
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY 500",
+        "NIFTY 1000",
+        "NIFTY METAL"
+      ],
+      "symbol": "TATASTEEL",
+      "close": 158.41,
+      "support": 158.41,
+      "touches": 1,
+      "dist_pct": -0.57,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "M&A / Acquisition",
+      "news_title": "Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at \u20b92,301.40 per Share to Begin on 15 January 2027",
+      "news_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPb0N1dFZXei1WV2VseEtqSlZuWDVtaUJyTE02ajFiWlIwSjV1RVFiU2lya2NaS001MUdwdGFHUGJob3dXTloySV9tbWVSX29xRl80eDRjcWhrbUVOcHg1b2h3UWhudjkyOElmMHN1VEl6UlNfWUlSTGlJZHgzRko4cWhmZU5yanFHTUpiQXlxMWZBTVc2M09UTHFvMVU4MVF2Q09FMGRacndzdmhZNHpjRjVwQjJBZ0dDcXdFUXo2RzN4cWpfMGtFMVU3aUxRaUZ3M2xFa0lYSWRnU0dCMlNtMlFn?oc=5",
+      "news_date": "09 Dec 2026",
+      "news_ts": "2026-12-09T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://www.screener.in/company/TATASTEEL/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:TATASTEEL",
+      "strong_fundamentals": false,
+      "roe_pct": 11.7,
+      "rev_growth_pct": 11.2,
+      "profit_growth_pct": 70.4,
+      "debt_to_equity": 0.99,
+      "pe": 17.0
+    },
+    {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
@@ -23953,8 +23925,8 @@
       "symbol": "OSWALCABLE",
       "company": "Oswal Cables Limited",
       "board": "Mainboard",
-      "open_date": "26 Dec 2026",
-      "close_date": "30 Dec 2026",
+      "open_date": "26 Dec 26",
+      "close_date": "30 Dec 26",
       "status": "OPEN NOW",
       "price_band": "Rs.100 to Rs.106",
       "lot_size": null,
@@ -23976,8 +23948,8 @@
       "symbol": "SFIL",
       "company": "Shriram Food Industry Limited",
       "board": "Mainboard",
-      "open_date": "26 Dec 2026",
-      "close_date": "30 Dec 2026",
+      "open_date": "26 Dec 26",
+      "close_date": "30 Dec 26",
       "status": "OPEN NOW",
       "price_band": "Rs.52 to Rs.57",
       "lot_size": null,
@@ -23999,8 +23971,8 @@
       "symbol": "TRANSLINE",
       "company": "Transline Technologies Limited",
       "board": "Mainboard",
-      "open_date": "26 Dec 2026",
-      "close_date": "30 Dec 2026",
+      "open_date": "26 Dec 26",
+      "close_date": "30 Dec 26",
       "status": "OPEN NOW",
       "price_band": "Rs.252 to Rs.265",
       "lot_size": null,
@@ -24022,8 +23994,8 @@
       "symbol": "CONCEPTIA",
       "company": "Conceptia Technologies Limited",
       "board": "SME",
-      "open_date": "26 Dec 2026",
-      "close_date": "30 Dec 2026",
+      "open_date": "26 Dec 26",
+      "close_date": "30 Dec 26",
       "status": "OPEN NOW",
       "price_band": "Rs.77 to Rs.81",
       "lot_size": null,
