@@ -279,7 +279,7 @@ def load_previous_fundamentals(json_path: str = "docs/data.json") -> dict:
     try:
         with open(json_path, "r", encoding="utf-8") as f:
             old_data = json.load(f)
-        for group in ("stocks", "short_term_stocks", "flag_stocks"):
+        for group in ("stocks", "short_term_stocks", "flag_stocks", "triangle_stocks"):
             for item in old_data.get(group, []):
                 if item.get("roe_pct") is not None or item.get("pe") is not None:
                     cache[item["symbol"]] = {
@@ -371,22 +371,18 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
     curr_close = float(s.iloc[-1])
     prev_close = float(s.iloc[-2])
 
-    # Confirm broader uptrend (current price above 50-DMA or 50-DMA rising)
     sma50 = float(s.tail(50).mean())
     if curr_close < sma50 * 0.96:
         return None
 
     best_setup = None
 
-    # Flagpole peak occurred 5 to 25 trading days ago; flag consolidates from peak to today
     for peak_idx in range(n - 25, n - 4):
         pole_high = float(s.iloc[peak_idx])
-        # Verify peak_idx is a genuine local swing high around its neighborhood
         local_w = s.iloc[max(0, peak_idx - 4) : min(n, peak_idx + 5)]
         if pole_high < float(local_w.max()):
             continue
 
-        # Flagpole impulse: sharp rally over 5 to 25 bars prior to peak_idx
         pole_start = max(0, peak_idx - 25)
         pole_seg = s.iloc[pole_start : peak_idx + 1]
         if len(pole_seg) < 6:
@@ -397,10 +393,9 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
             continue
 
         pole_gain_pct = ((pole_high - pole_low) / pole_low) * 100.0
-        if pole_gain_pct < 10.0:  # Minimum +10% flagpole move
+        if pole_gain_pct < 10.0:
             continue
 
-        # Flag body: from peak_idx to current bar
         flag_seg = s.iloc[peak_idx:]
         flag_len = len(flag_seg)
         if flag_len < 5:
@@ -409,24 +404,20 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
         flag_low = float(flag_seg.min())
         flag_high = float(flag_seg.max())
 
-        # Flag cannot climb way past pole peak or retrace more than 55% of flagpole gain
         if flag_high > pole_high * 1.04:
             continue
         retrace_ratio = (pole_high - flag_low) / (pole_high - pole_low)
         if retrace_ratio > 0.55:
             continue
 
-        # Fit sloped trendline to flag (excluding today's breakout bar if len > 5)
         fit_vals = flag_seg.iloc[:-1].to_numpy(dtype=float) if flag_len > 5 else flag_seg.to_numpy(dtype=float)
         x = np.arange(len(fit_vals), dtype=float)
         slope, intercept = np.polyfit(x, fit_vals, 1)
 
-        # Flag channel must slope sideways or downward (not steep upward)
         daily_slope_pct = (slope / pole_high) * 100.0
         if daily_slope_pct > 0.15 or daily_slope_pct < -1.8:
             continue
 
-        # Measure parallel channel thickness around the sloped trendline
         fitted_line = slope * x + intercept
         residuals = fit_vals - fitted_line
         upper_offset = float(np.max(residuals))
@@ -435,7 +426,6 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
         if channel_width_pct > 9.5:
             continue
 
-        # Project upper & lower flag trendlines to today's bar (index = flag_len - 1)
         today_x = float(flag_len - 1)
         today_mid = slope * today_x + intercept
         upper_trendline = round(today_mid + upper_offset, 2)
@@ -444,13 +434,11 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
         if lower_trendline <= 0 or curr_close < lower_trendline * 0.985:
             continue
 
-        # Entry Trigger: breaking above upper sloped trendline OR bouncing off lower flag support
         is_breakout = (curr_close >= upper_trendline * 0.995) and (curr_close > prev_close)
         is_bouncing_in_flag = (curr_close > prev_close) and (curr_close >= lower_trendline)
         if not (is_breakout or is_bouncing_in_flag):
             continue
 
-        # Touches along lower flag channel
         full_x = np.arange(flag_len, dtype=float)
         lower_band = (slope * full_x + intercept) + lower_offset
         touches = int((np.abs(flag_seg.to_numpy(dtype=float) - lower_band) / lower_band <= 0.015).sum())
@@ -484,6 +472,110 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
         "dist_pct": round(((curr_close - best_setup["support"]) / best_setup["support"]) * 100, 2),
         "resistance": best_setup["resistance"],
         "pole_gain_pct": best_setup["pole_gain_pct"],
+        "status": best_setup["status"],
+        "index_url": info_meta["urls"][primary_idx],
+        "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
+        "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
+        "strong_fundamentals": fund.get("strong_fundamentals", False),
+        **fund,
+    }
+
+def detect_symmetrical_triangle(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict) -> dict | None:
+    """
+    Identifies Symmetrical Triangle Pattern:
+    Converging lower-highs resistance trendline + higher-lows support trendline
+    narrowing toward an apex, with price coiling near the apex or breaking out upward.
+    """
+    if len(series) < 50:
+        return None
+
+    s = series.tail(65).reset_index(drop=True)
+    curr_close = float(s.iloc[-1])
+    prev_close = float(s.iloc[-2])
+    best_setup = None
+
+    for win in range(18, 46):
+        seg = s.iloc[-win:].reset_index(drop=True)
+        m = len(seg)
+
+        highs, lows = [], []
+        for i in range(2, m - 2):
+            w_h = seg.iloc[i - 2 : i + 3]
+            if float(seg.iloc[i]) == float(w_h.max()):
+                highs.append((float(i), float(seg.iloc[i])))
+            if float(seg.iloc[i]) == float(w_h.min()):
+                lows.append((float(i), float(seg.iloc[i])))
+
+        if len(highs) < 2 or len(lows) < 2:
+            continue
+
+        hx = np.array([p[0] for p in highs], dtype=float)
+        hy = np.array([p[1] for p in highs], dtype=float)
+        lx = np.array([p[0] for p in lows], dtype=float)
+        ly = np.array([p[1] for p in lows], dtype=float)
+
+        if np.ptp(hx) < 5 or np.ptp(lx) < 5:
+            continue
+
+        upper_slope, upper_int = np.polyfit(hx, hy, 1)
+        lower_slope, lower_int = np.polyfit(lx, ly, 1)
+
+        if upper_slope >= -1e-4 or lower_slope <= 1e-4:
+            continue
+
+        upper_shift = float(np.max(hy - (upper_slope * hx + upper_int)))
+        lower_shift = float(np.min(ly - (lower_slope * lx + lower_int)))
+        upper_int += upper_shift
+        lower_int += lower_shift
+
+        start_upper = upper_int
+        start_lower = lower_int
+        today_x = float(m - 1)
+        today_upper = upper_slope * today_x + upper_int
+        today_lower = lower_slope * today_x + lower_int
+
+        start_width = start_upper - start_lower
+        today_width = today_upper - today_lower
+
+        if start_width <= 0 or today_width <= 0 or today_lower <= 0:
+            continue
+
+        convergence_ratio = today_width / start_width
+        if not (0.15 <= convergence_ratio <= 0.65):
+            continue
+
+        if curr_close < today_lower * 0.985 or curr_close > today_upper * 1.04:
+            continue
+
+        is_breakout = (curr_close >= today_upper * 0.995) and (curr_close > prev_close)
+        status = "HOLDING_SUPPORT" if (is_breakout or curr_close >= prev_close) else "FALLING_TO_SUPPORT"
+        touches = len(highs) + len(lows)
+
+        if best_setup is None or (is_breakout and not best_setup["is_breakout"]) or touches > best_setup["touches"]:
+            best_setup = {
+                "support": round(today_lower, 2),
+                "resistance": round(today_upper, 2),
+                "touches": touches,
+                "status": status,
+                "is_breakout": is_breakout,
+            }
+
+    if not best_setup:
+        return None
+
+    primary_idx = info_meta["indices"][0]
+    fund = evaluate_fundamentals(sym, fund_cache)
+    encoded_sym = quote(sym.upper(), safe="")
+
+    return {
+        "index": primary_idx,
+        "indices": info_meta["indices"],
+        "symbol": sym,
+        "close": round(curr_close, 2),
+        "support": best_setup["support"],
+        "touches": best_setup["touches"],
+        "dist_pct": round(((curr_close - best_setup["support"]) / best_setup["support"]) * 100, 2),
+        "resistance": best_setup["resistance"],
         "status": best_setup["status"],
         "index_url": info_meta["urls"][primary_idx],
         "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
@@ -536,7 +628,7 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         **fund,
     }
 
-def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[dict], int]:
+def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[dict], list[dict], int]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
@@ -548,7 +640,7 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
                 meta[sym]["urls"][idx.upper()] = used_url
 
     closes_df = download_closes_in_chunks([f"{s}.NS" for s in meta], chunk_size=250)
-    long_hits, short_hits, flag_hits = [], [], []
+    long_hits, short_hits, flag_hits, triangle_hits = [], [], [], []
     fund_cache = load_previous_fundamentals("docs/data.json")
 
     for sym in closes_df.columns:
@@ -575,10 +667,15 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
         if flg:
             flag_hits.append(flg)
 
+        tri = detect_symmetrical_triangle(sym, series, meta[sym], fund_cache)
+        if tri:
+            triangle_hits.append(tri)
+
     long_sorted = sorted(long_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
     short_sorted = sorted(short_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
     flag_sorted = sorted(flag_hits, key=lambda x: (-x.get("pole_gain_pct", 0), x["dist_pct"]))
-    return long_sorted, short_sorted, flag_sorted, len(closes_df.columns)
+    tri_sorted = sorted(triangle_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
+    return long_sorted, short_sorted, flag_sorted, tri_sorted, len(closes_df.columns)
 
 if __name__ == "__main__":
     ist = timezone(timedelta(hours=5, minutes=30))
@@ -589,7 +686,7 @@ if __name__ == "__main__":
         print(f"NSE closed on {now_ist.strftime('%d %b %Y')} (weekend/holiday). Skipping data.json update.")
         sys.exit(0)
 
-    long_results, short_results, flag_results, total_scanned = scan_indices(INDICES_TO_SCAN)
+    long_results, short_results, flag_results, tri_results, total_scanned = scan_indices(INDICES_TO_SCAN)
     payload = {
         "updated_at": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
         "indices": INDICES_TO_SCAN,
@@ -597,11 +694,13 @@ if __name__ == "__main__":
         "count": len(long_results),
         "short_count": len(short_results),
         "flag_count": len(flag_results),
+        "triangle_count": len(tri_results),
         "stocks": long_results,
         "short_term_stocks": short_results,
         "flag_stocks": flag_results,
+        "triangle_stocks": tri_results,
     }
     os.makedirs("docs", exist_ok=True)
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
-    print(f"Scanned {total_scanned} stocks -> Long-term: {len(long_results)}, Short-term: {len(short_results)}, Upside Flags: {len(flag_results)}")
+    print(f"Scanned {total_scanned} stocks -> Long-term: {len(long_results)}, Short-term: {len(short_results)}, Upside Flags: {len(flag_results)}, Triangles: {len(tri_results)}")
