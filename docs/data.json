@@ -1,5 +1,5 @@
 {
-  "updated_at": "26 Dec 2026, 12:17 AM IST",
+  "updated_at": "26 Dec 2026, 12:25 AM IST",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -25,7 +25,7 @@
   "flag_count": 59,
   "long_flag_count": 120,
   "triangle_count": 188,
-  "news_count": 68,
+  "news_count": 66,
   "ipo_count": 4,
   "stocks": [
     {
@@ -21968,36 +21968,6 @@
   ],
   "news_stocks": [
     {
-      "index": "NIFTY 50",
-      "indices": [
-        "NIFTY 50",
-        "NIFTY 500",
-        "NIFTY 1000",
-        "NIFTY METAL"
-      ],
-      "symbol": "TATASTEEL",
-      "close": 158.41,
-      "support": 158.41,
-      "touches": 1,
-      "dist_pct": -0.57,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "Tata Steel Gets Certified Order on Neelachal Merger",
-      "news_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZFNIQ1ZOa0FTalJSR0JwZTFRV2pfRWhNa3ZzR3BSaERUcmFkd3FsekQwWHdJZTRhUk5rX1lMa0dxdW9HS1NLWS00cV8zbWY0VWRBdzFkLUd4MnZSVkI0LVVwRHc3ZTJCUWdMM3VSWGFGVlZlcmRGazZqdk1hUk5rUHFLd3F1b0N2ejVsOW5GY0N6YTBZQzdkcHRUSDBtdzRWOUdfcWtrYTNxcHBVZXlUaDln?oc=5",
-      "news_date": "25 Dec 2026",
-      "news_ts": "2026-12-25T17:36:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
-      "screener_url": "https://www.screener.in/company/TATASTEEL/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:TATASTEEL",
-      "strong_fundamentals": false,
-      "roe_pct": 11.7,
-      "rev_growth_pct": 11.2,
-      "profit_growth_pct": 70.4,
-      "debt_to_equity": 0.99,
-      "pe": 17.0
-    },
-    {
       "index": "NIFTY MICROCAP 250",
       "indices": [
         "NIFTY MICROCAP 250",
@@ -22922,34 +22892,6 @@
         "NIFTY MICROCAP 250",
         "NIFTY 1000"
       ],
-      "symbol": "MEDPLUS",
-      "close": 604.3,
-      "support": 602.35,
-      "touches": 1,
-      "dist_pct": -0.26,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "Buyback / Bonus / Split",
-      "news_title": "MedPlus Health Services Buyback Closure NSE:MEDPLUS Dec 2026",
-      "news_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZXZZbmlWRGl4bmw3b28tWmpnNE1mYWhpRk5VN2h4c2xhMTlFODk4bW1ZSW8tRUM0Wi1IbWNXSnRGTUpNYm1LQ242RnFlZU5GU3JGMXl4MTVRNno0WVB4Z1FiaW4yN29TQnRydC1qNjJIZE9LbVYyWG0tblh1UHB3SmlsYWZoeTF3WkNQZnBEamxNNFRyaC1ma3Y5UUI3QjJPNG9TZVdLYVJNSjRTVDVUdkFsUE5UeTB5RGtCTjBCOGk?oc=5",
-      "news_date": "14 Dec 2026",
-      "news_ts": "2026-12-14T13:15:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
-      "screener_url": "https://www.screener.in/company/MEDPLUS/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:MEDPLUS",
-      "strong_fundamentals": false,
-      "roe_pct": 10.8,
-      "rev_growth_pct": 20.6,
-      "profit_growth_pct": 8.1,
-      "debt_to_equity": 0.75,
-      "pe": 34.4
-    },
-    {
-      "index": "NIFTY MICROCAP 250",
-      "indices": [
-        "NIFTY MICROCAP 250",
-        "NIFTY 1000"
-      ],
       "symbol": "APOLLO",
       "close": 413.65,
       "support": 413.65,
@@ -23172,32 +23114,34 @@
       "pe": 44.9
     },
     {
-      "index": "NIFTY MICROCAP 250",
+      "index": "NIFTY 50",
       "indices": [
-        "NIFTY MICROCAP 250",
-        "NIFTY 1000"
+        "NIFTY 50",
+        "NIFTY 500",
+        "NIFTY 1000",
+        "NIFTY METAL"
       ],
-      "symbol": "ASTRAMICRO",
-      "close": 1892.5,
-      "support": 1666.9,
+      "symbol": "TATASTEEL",
+      "close": 158.41,
+      "support": 158.41,
       "touches": 1,
-      "dist_pct": 4.99,
+      "dist_pct": -0.57,
       "resistance": null,
-      "status": "HOLDING_SUPPORT",
+      "status": "FALLING_TO_SUPPORT",
       "catalyst_type": "M&A / Acquisition",
-      "news_title": "Astra Microwave Products Files NCLT Application for Demerger",
-      "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONjlydnNTQjIzM05HMGFEVl9aWUdseW1TTmlVdW5FSURxb1VGMklBN3ZVYjNITGNCUHhuSGV4ODgzZTc5dkR6N2hRZXRGTHg1RW1oa29kQWM2R21jV3EwdTRZTWVYaDh4Szc5Y3pQVDJWYU1tYl9KalJ3ejYtclJZZ2txNElkZVNidHFfXzVGREZrVWo4TVlFOFR6aWs5Z2RyRUZpR0tGRGxYeVpyN0NRYnUzM28?oc=5",
+      "news_title": "Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at \u20b92,301.40 per Share to Begin on 15 January 2027",
+      "news_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPb0N1dFZXei1WV2VseEtqSlZuWDVtaUJyTE02ajFiWlIwSjV1RVFiU2lya2NaS001MUdwdGFHUGJob3dXTloySV9tbWVSX29xRl80eDRjcWhrbUVOcHg1b2h3UWhudjkyOElmMHN1VEl6UlNfWUlSTGlJZHgzRko4cWhmZU5yanFHTUpiQXlxMWZBTVc2M09UTHFvMVU4MVF2Q09FMGRacndzdmhZNHpjRjVwQjJBZ0dDcXdFUXo2RzN4cWpfMGtFMVU3aUxRaUZ3M2xFa0lYSWRnU0dCMlNtMlFn?oc=5",
       "news_date": "09 Dec 2026",
-      "news_ts": "2026-12-09T11:04:15+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
-      "screener_url": "https://www.screener.in/company/ASTRAMICRO/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:ASTRAMICRO",
+      "news_ts": "2026-12-09T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://www.screener.in/company/TATASTEEL/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:TATASTEEL",
       "strong_fundamentals": false,
-      "roe_pct": 17.2,
-      "rev_growth_pct": 9.9,
-      "profit_growth_pct": 33.7,
-      "debt_to_equity": 0.36,
-      "pe": 83.5
+      "roe_pct": 11.7,
+      "rev_growth_pct": 11.2,
+      "profit_growth_pct": 70.4,
+      "debt_to_equity": 0.99,
+      "pe": 17.0
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -23941,8 +23885,8 @@
       "valuation_label": "Unrated / Moderate",
       "gmp_text": "\u2014",
       "review_verdict": "NEUTRAL",
-      "review_source": "Univest",
-      "review_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNYzd4TXZQUFhLVFh6M0tKQlZiU19RcnRFTjN2Q0x6WWVGRlF0anU3aWFpNlNNa3ZhUXhtb3hadUR6R0l1Sl9mRGdJdG1TVjQtZjNacmRfSVBVZW1QSlpPSGR4TjNOQU5lMHo3RXhQb05vY2c2WFJZQXhNVTRlcWhrNGdxeUxwWTZza2dlOGZCeW9DeXRSN0NMWnJySmNNU3lVc21sWlBsbEFheUJoNmFseWdGZWJWcG90QUtNdEFrcHlva3F4SWlORlNXcGgxcWVvanhQQXJETG04NkZOZ19iLVRFaw?oc=5"
+      "review_source": "IPO Review",
+      "review_url": ""
     },
     {
       "symbol": "SFIL",
@@ -23964,8 +23908,8 @@
       "valuation_label": "Unrated / Moderate",
       "gmp_text": "\u2014",
       "review_verdict": "NEUTRAL",
-      "review_source": "IPO Watch",
-      "review_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA1VXhuY01nTmxvZUhsT2QxVlBZelBCa25xaEdMdkJaVjJsZzBtRGJ4cUszNjEtaUdxay1XNWZ4LU1LYktWWlBPZV9LYnM1VVAzdjYwemNxVXNBZWFkZmxCYkZySlRhUQ?oc=5"
+      "review_source": "IPO Review",
+      "review_url": ""
     },
     {
       "symbol": "TRANSLINE",
@@ -23986,9 +23930,9 @@
       "pe": null,
       "valuation_label": "Unrated / Moderate",
       "gmp_text": "\u2014",
-      "review_verdict": "NEUTRAL",
-      "review_source": "IPO Watch",
-      "review_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8yRThQUlNsT0xvSTNVUHFGcjd3YTBDQ24ybmZEdC1LX0RxTXFLeGZUbVl0anViMGd6bjNvcUdSTXZUZ2xzcGFieW8tVUNpbGROMUtUMHBpQnozMFBTckZzaDNpeUJoR2k4UjZUT21n?oc=5"
+      "review_verdict": "APPLY",
+      "review_source": "IPO Review",
+      "review_url": ""
     },
     {
       "symbol": "CONCEPTIA",
@@ -24010,8 +23954,8 @@
       "valuation_label": "Unrated / Moderate",
       "gmp_text": "\u2014",
       "review_verdict": "NEUTRAL",
-      "review_source": "Alice Blue",
-      "review_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSm9oVW1fczNwZVY1b0diX25zOTVsNjE4LTlfMDRNV1UwTVlEVVdVYkNBZGRBVGJ1UmdUMHBPS2pHWWlaUmJLZFFCVmVpX2NxNHNXekZ5WF9jc01RN0NzamtKdzFDWEtDX250RlNfV3dWcFZ4Yll4SkgwenNFNE1WdzNLY3VPRk16dmZoTkJGZEtxNkRvRGJMMXd0N2p4Ukp2Y1I2endnM09oOThLWVQ0MHlIQkh1NnlJRWV4aQ?oc=5"
+      "review_source": "IPO Review",
+      "review_url": "https://www.tripadvisor.com/Attractions-g60763-Activities-New_York_City_New_York.html"
     }
   ]
 }
