@@ -32,45 +32,49 @@ def _clean_float(val) -> float | None:
         return None
 
 def _compute_status(open_str: str, close_str: str, now_ist: datetime) -> str:
-    try:
-        dt_open = datetime.strptime(open_str, "%d %b %Y").date()
-        dt_close = datetime.strptime(close_str, "%d %b %Y").date()
-        today = now_ist.date()
-        if today < dt_open:
-            return "UPCOMING"
-        if today == dt_close:
-            return "CLOSING TODAY"
-        if dt_open <= today <= dt_close:
-            return "OPEN NOW"
-        return "CLOSED"
-    except Exception:
-        return "UPCOMING"
+    for fmt in ("%d %b %y", "%d %b %Y"):
+        try:
+            dt_open = datetime.strptime(open_str, fmt).date()
+            dt_close = datetime.strptime(close_str, fmt).date()
+            today = now_ist.date()
+            if today < dt_open:
+                return "UPCOMING"
+            if today == dt_close:
+                return "CLOSING TODAY"
+            if dt_open <= today <= dt_close:
+                return "OPEN NOW"
+            return "CLOSED"
+        except Exception:
+            continue
+    return "UPCOMING"
 
 def _parse_single_date(text: str) -> str:
     if not text:
         return "—"
     clean = re.sub(r"\s+", " ", str(text)).strip()
     now_ist = datetime.now(IST)
-    year = now_ist.year
+    yr_2d = str(now_ist.year)[-2:]
 
     m_iso = re.search(r"(\d{4})-(\d{2})-(\d{2})", clean)
     if m_iso:
         try:
-            return datetime.strptime(m_iso.group(0), "%Y-%m-%d").strftime("%d %b %Y")
+            return datetime.strptime(m_iso.group(0), "%Y-%m-%d").strftime("%d %b %y")
         except Exception:
             pass
 
-    m1 = re.search(r"(\d{1,2})[\s\-/]+([A-Za-z]{3,9})[\s,\-/]*(\d{4})?", clean)
+    m1 = re.search(r"(\d{1,2})[\s\-/]+([A-Za-z]{3,9})[\s,\-/]*(\d{2,4})?", clean)
     if m1:
         d, mon, yr = m1.groups()
         if mon[:3].lower() in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"):
-            return f"{int(d):02d} {mon[:3].title()} {int(yr) if yr else year}"
+            y_out = str(yr)[-2:] if yr else yr_2d
+            return f"{int(d):02d} {mon[:3].title()} {y_out}"
 
-    m2 = re.search(r"([A-Za-z]{3,9})[\s\-]+(\d{1,2})(?:st|nd|rd|th)?[\s,\-]+(\d{4})?", clean)
+    m2 = re.search(r"([A-Za-z]{3,9})[\s\-]+(\d{1,2})(?:st|nd|rd|th)?[\s,\-]+(\d{2,4})?", clean)
     if m2:
         mon, d, yr = m2.groups()
         if mon[:3].lower() in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"):
-            return f"{int(d):02d} {mon[:3].title()} {int(yr) if yr else year}"
+            y_out = str(yr)[-2:] if yr else yr_2d
+            return f"{int(d):02d} {mon[:3].title()} {y_out}"
 
     return "—"
 
@@ -79,11 +83,11 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
         return "—", "—", "UPCOMING"
     clean = re.sub(r"\s+", " ", str(date_text)).strip()
     now_ist = datetime.now(IST)
-    year = now_ist.year
+    yr_2d = str(now_ist.year)[-2:]
 
-    # "28 - 30 Dec" or "28 Dec - 30 Dec 2026" or "28 Dec 2026 to 30 Dec 2026"
+    # "28 - 30 Dec" or "28 Dec - 30 Dec 2026"
     m = re.search(
-        r"(\d{1,2})(?:[\s\-]+([A-Za-z]{3,9})(?:,?\s*\d{4})?)?\s*(?:[-–]|to)+\s*(\d{1,2})[\s\-]+([A-Za-z]{3,9})(?:,?\s*(\d{4}))?",
+        r"(\d{1,2})(?:[\s\-]+([A-Za-z]{3,9})(?:,?\s*\d{2,4})?)?\s*(?:[-–]|to)+\s*(\d{1,2})[\s\-]+([A-Za-z]{3,9})(?:,?\s*(\d{2,4}))?",
         clean,
         re.IGNORECASE,
     )
@@ -92,14 +96,14 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
         mon1_s = (mon1 or mon2)[:3].title()
         mon2_s = mon2[:3].title()
         if mon2_s.lower() in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"):
-            yr_val = int(yr) if yr else year
-            open_str = f"{int(d1):02d} {mon1_s} {yr_val}"
-            close_str = f"{int(d2):02d} {mon2_s} {yr_val}"
+            y_out = str(yr)[-2:] if yr else yr_2d
+            open_str = f"{int(d1):02d} {mon1_s} {y_out}"
+            close_str = f"{int(d2):02d} {mon2_s} {y_out}"
             return open_str, close_str, _compute_status(open_str, close_str, now_ist)
 
-    # "Dec 28, 2026 - Dec 30, 2026" or "December 28 to 30"
+    # "Dec 28, 2026 - Dec 30, 2026"
     m2 = re.search(
-        r"([A-Za-z]{3,9})\s+(\d{1,2})(?:,?\s*(\d{4}))?\s*(?:[-–]|to)+\s*(?:([A-Za-z]{3,9})\s+)?(\d{1,2})(?:,?\s*(\d{4}))?",
+        r"([A-Za-z]{3,9})\s+(\d{1,2})(?:,?\s*(\d{2,4}))?\s*(?:[-–]|to)+\s*(?:([A-Za-z]{3,9})\s+)?(\d{1,2})(?:,?\s*(\d{2,4}))?",
         clean,
         re.IGNORECASE,
     )
@@ -108,9 +112,10 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
         mon1_s = mon1[:3].title()
         mon2_s = (mon2[:3] if mon2 else mon1[:3]).title()
         if mon1_s.lower() in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"):
-            yr_final = int(yr2 or yr1 or year)
-            open_str = f"{int(d1):02d} {mon1_s} {yr_final}"
-            close_str = f"{int(d2):02d} {mon2_s} {yr_final}"
+            y_raw = yr2 or yr1
+            y_out = str(y_raw)[-2:] if y_raw else yr_2d
+            open_str = f"{int(d1):02d} {mon1_s} {y_out}"
+            close_str = f"{int(d2):02d} {mon2_s} {y_out}"
             return open_str, close_str, _compute_status(open_str, close_str, now_ist)
 
     return "—", "—", "UPCOMING"
@@ -130,7 +135,6 @@ def _extract_metrics_from_text(text: str, out: dict):
     low = text.lower()
     now_ist = datetime.now(IST)
 
-    # 1. Open & Close Dates
     if out["open_date"] == "—":
         od, cd, st = _parse_date_range(text)
         if od != "—":
@@ -146,7 +150,6 @@ def _extract_metrics_from_text(text: str, out: dict):
                 out["open_date"], out["close_date"] = od, cd
                 out["status"] = _compute_status(od, cd, now_ist)
 
-    # 2. Lot Size
     if out["lot_size"] is None:
         m_lot = re.search(r"(?:lot\s*size|market\s*lot|minimum\s*lot|bid\s*lot)\s*(?:of|is|:|-)?\s*(\d[\d,]*)\s*(?:shares|equity)?", low)
         if m_lot:
@@ -154,7 +157,6 @@ def _extract_metrics_from_text(text: str, out: dict):
             if v and 1 <= v <= 50000:
                 out["lot_size"] = int(v)
 
-    # 3. Issue Size (₹ Cr)
     if out["issue_size_cr"] is None:
         m_sz = re.search(r"(?:issue\s*size|ipo\s*size|raise|worth|aggregating)\s*(?:of|to|up\s*to|is|:|-)?\s*(?:₹|rs\.?\s*)?(\d[\d,]*\.?\d*)\s*(?:crore|cr\b)", low)
         if m_sz:
@@ -162,13 +164,11 @@ def _extract_metrics_from_text(text: str, out: dict):
             if v and 1 <= v <= 100000:
                 out["issue_size_cr"] = round(v, 2)
 
-    # 4. Subscription
     if out["sub_total"] is None:
         m_sub = re.search(r"subscribed\s*(\d+(?:\.\d+)?)\s*(?:times|x\b)", low)
         if m_sub:
             out["sub_total"] = round(float(m_sub.group(1)), 2)
 
-    # 5. P/E Ratio (prefers post-IPO P/E when both pre & post are mentioned)
     if out["pe"] is None:
         m_post_pe = re.search(r"post[- ]?ipo\s*p/e\s*(?:ratio)?\s*(?:of|at|is|:|-)?\s*(\d+(?:\.\d+)?)x?", low)
         m_gen_pe = re.search(r"(?:p/e\s*ratio|asking\s*p/e|p/e|price[- ]to[- ]earnings)\s*(?:of|at|is|ratio\s*is|:|-)?\s*(\d+(?:\.\d+)?)x?", low)
@@ -178,7 +178,6 @@ def _extract_metrics_from_text(text: str, out: dict):
             if 1 <= v <= 300:
                 out["pe"] = round(v, 1)
 
-    # 6. ROE / RONW %
     if out["roe_pct"] is None:
         m_roe = re.search(r"(?:roe|ronw|return\s*on\s*equity|return\s*on\s*net\s*worth)\s*(?:of|at|is|stood\s*at|:|-)?\s*(\d+(?:\.\d+)?)\s*%", low)
         if m_roe:
@@ -186,19 +185,16 @@ def _extract_metrics_from_text(text: str, out: dict):
             if 0 < v <= 150:
                 out["roe_pct"] = round(v, 1)
 
-    # 7. Revenue Growth %
     if out["rev_growth_pct"] is None:
         m_rev = re.search(r"(?:revenue|sales|topline)\s*(?:cagr|grew|growth|rose|jumped|increased)\s*(?:of|by)?\s*(\d+(?:\.\d+)?)\s*%", low)
         if m_rev:
             out["rev_growth_pct"] = round(float(m_rev.group(1)), 1)
 
-    # 8. Profit / PAT Growth %
     if out["profit_growth_pct"] is None:
         m_pat = re.search(r"(?:pat|net\s*profit|profit\s*after\s*tax|profit)\s*(?:cagr|grew|growth|rose|jumped|surged|increased)\s*(?:of|by)?\s*(\d+(?:\.\d+)?)\s*%", low)
         if m_pat:
             out["profit_growth_pct"] = round(float(m_pat.group(1)), 1)
 
-    # 9. Debt / Equity
     if out["debt_to_equity"] is None:
         m_de = re.search(r"(?:debt\s*(?:to|/)\s*equity|d/e\s*ratio)\s*(?:of|at|is|stood\s*at|:|-)?\s*(\d+(?:\.\d+)?)", low)
         if m_de:
@@ -206,14 +202,12 @@ def _extract_metrics_from_text(text: str, out: dict):
             if 0 <= v <= 25:
                 out["debt_to_equity"] = round(v, 2)
 
-    # 10. GMP
     if out["gmp_text"] == "—":
         m_gmp = re.search(r"gmp[^₹\d]{0,14}(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)", low)
         if m_gmp:
             out["gmp_text"] = f"₹{m_gmp.group(1)}"
 
 def _enrich_from_web_search(company_name: str, out: dict):
-    """Queries DuckDuckGo HTML (direct destination URLs + rich RHP snippets) + Google News RSS fallback."""
     short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
     ddg_queries = [
         f"{short_name} IPO open close date lot size issue size",
@@ -231,7 +225,6 @@ def _enrich_from_web_search(company_name: str, out: dict):
                 continue
             html_txt = resp.text
 
-            # Extract result links and snippets from DuckDuckGo HTML
             links = re.findall(r'<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>(.*?)</a>', html_txt, flags=re.S | re.I)
             snippets = re.findall(r'<a[^>]+class="result__snippet"[^>]*>(.*?)</a>', html_txt, flags=re.S | re.I)
 
@@ -262,7 +255,6 @@ def _enrich_from_web_search(company_name: str, out: dict):
         except Exception as exc:
             print(f"[IPO] DDG search warning for {company_name}: {exc}")
 
-    # Scrape up to 2 direct pages for any remaining fields (dates, lot size, P/E, ROE, growth)
     for url in direct_urls[:2]:
         if all(out[k] is not None and out[k] != "—" for k in ("open_date", "lot_size", "pe", "roe_pct", "profit_growth_pct")):
             break
@@ -276,7 +268,6 @@ def _enrich_from_web_search(company_name: str, out: dict):
         except Exception:
             continue
 
-    # Google News RSS fallback if no review URL or dates found yet
     if not out["review_url"] or out["open_date"] == "—":
         try:
             q_rss = f'"{short_name}" IPO open close date review'
@@ -335,7 +326,6 @@ def _fetch_nse_ipo_data() -> list[dict]:
                 lot_num = _clean_float(item.get("lotSize") or item.get("minBidQuantity"))
                 lot_size = int(lot_num) if (lot_num and 1 <= lot_num <= 50000) else None
 
-                # NSE issueSize is share count (e.g. "2,96,85,953") -> convert to ₹ Cr using price_high
                 raw_size = _clean_float(item.get("issueSize") or item.get("totalIssueSize"))
                 issue_size_cr = None
                 if raw_size is not None and raw_size > 0:
