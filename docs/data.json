@@ -1,5 +1,5 @@
 {
-  "updated_at": "26 Dec 2026, 12:25 AM IST",
+  "updated_at": "26 Dec 2026, 12:32 AM IST",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -25,7 +25,7 @@
   "flag_count": 59,
   "long_flag_count": 120,
   "triangle_count": 188,
-  "news_count": 66,
+  "news_count": 69,
   "ipo_count": 4,
   "stocks": [
     {
@@ -21968,6 +21968,36 @@
   ],
   "news_stocks": [
     {
+      "index": "NIFTY 50",
+      "indices": [
+        "NIFTY 50",
+        "NIFTY 500",
+        "NIFTY 1000",
+        "NIFTY METAL"
+      ],
+      "symbol": "TATASTEEL",
+      "close": 158.41,
+      "support": 158.41,
+      "touches": 1,
+      "dist_pct": -0.57,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "M&A / Acquisition",
+      "news_title": "Tata Steel Gets Certified Order on Neelachal Merger",
+      "news_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZFNIQ1ZOa0FTalJSR0JwZTFRV2pfRWhNa3ZzR3BSaERUcmFkd3FsekQwWHdJZTRhUk5rX1lMa0dxdW9HS1NLWS00cV8zbWY0VWRBdzFkLUd4MnZSVkI0LVVwRHc3ZTJCUWdMM3VSWGFGVlZlcmRGazZqdk1hUk5rUHFLd3F1b0N2ejVsOW5GY0N6YTBZQzdkcHRUSDBtdzRWOUdfcWtrYTNxcHBVZXlUaDln?oc=5",
+      "news_date": "25 Dec 2026",
+      "news_ts": "2026-12-25T17:36:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://www.screener.in/company/TATASTEEL/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:TATASTEEL",
+      "strong_fundamentals": false,
+      "roe_pct": 11.7,
+      "rev_growth_pct": 11.2,
+      "profit_growth_pct": 70.4,
+      "debt_to_equity": 0.99,
+      "pe": 17.0
+    },
+    {
       "index": "NIFTY MICROCAP 250",
       "indices": [
         "NIFTY MICROCAP 250",
@@ -22083,6 +22113,36 @@
       "profit_growth_pct": null,
       "debt_to_equity": 1.42,
       "pe": null
+    },
+    {
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY 500",
+        "NIFTY 1000",
+        "NIFTY AUTO"
+      ],
+      "symbol": "TVSMOTOR",
+      "close": 4240.0,
+      "support": 4240.0,
+      "touches": 1,
+      "dist_pct": -0.99,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "M&A / Acquisition",
+      "news_title": "TVS Motor TVSMOTOR Completes STPL Acquisition December 2026",
+      "news_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOekdueWNOclhMaFM1X0c4OWhBaFNSTHhjWWlubTBtSHhGWWJtczNiLTlCUHJ5Yk1KUjJOMFY0VG54Y25iR2ozaF96ZnBTeGRRLS1wclVuQnYzZHA2UFBTUTljSHQzenFDckpYclhsd0lBRGJCcXgwZWs5QW5iNlVNMDFoY0FVU2Q0bDN0VERCTXdkTE4ybnVjbTV3UTBnVUNxUDFYay1xX3Mydw?oc=5",
+      "news_date": "24 Dec 2026",
+      "news_ts": "2026-12-24T11:03:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://www.screener.in/company/TVSMOTOR/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:TVSMOTOR",
+      "strong_fundamentals": false,
+      "roe_pct": 39.3,
+      "rev_growth_pct": 34.0,
+      "profit_growth_pct": 46.0,
+      "debt_to_equity": 3.48,
+      "pe": 52.6
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -22430,35 +22490,6 @@
       "profit_growth_pct": -9.3,
       "debt_to_equity": 0.2,
       "pe": 50.4
-    },
-    {
-      "index": "NIFTY SMALLCAP 250",
-      "indices": [
-        "NIFTY SMALLCAP 250",
-        "NIFTY 500",
-        "NIFTY 1000"
-      ],
-      "symbol": "AFFLE",
-      "close": 1519.3,
-      "support": 1444.9,
-      "touches": 1,
-      "dist_pct": -0.48,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "Affle 3i (NSE:AFFLE) Perion Merger Update Dec 2026",
-      "news_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOTzZBc0JMcFZsVUd0VTY4a2s4SlFfdG0tOTZVRjZOTlFDVE5KUmpienhDVVRmX0R4RlJRb0pHX28wNXE3Sl9KbHl0WGZieXdTMUpYX2hIdWRfT1Nkc2o2MnJQT25OcFI5QXgtcHdQaGw1WUl0ZXRhVS1EdVdPek5Rb1ZRQ05CajhpVHg1VWNySU00MWhVSkhaOV9lcklJWHBtbXhhckE1aHNwRFJObVZObC1EZDFKQ3BQOFNNa1l5ODh0UTEyc2Z3M0YtVV93UjBHWmx2ekVuenFiRndNN2tB?oc=5",
-      "news_date": "20 Dec 2026",
-      "news_ts": "2026-12-20T14:26:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
-      "screener_url": "https://www.screener.in/company/AFFLE/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:AFFLE",
-      "strong_fundamentals": true,
-      "roe_pct": 13.3,
-      "rev_growth_pct": 20.3,
-      "profit_growth_pct": 17.6,
-      "debt_to_equity": 0.0,
-      "pe": 43.3
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -22892,6 +22923,34 @@
         "NIFTY MICROCAP 250",
         "NIFTY 1000"
       ],
+      "symbol": "MEDPLUS",
+      "close": 604.3,
+      "support": 602.35,
+      "touches": 1,
+      "dist_pct": -0.26,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "Buyback / Bonus / Split",
+      "news_title": "MedPlus Health Services Buyback Closure NSE:MEDPLUS Dec 2026",
+      "news_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZXZZbmlWRGl4bmw3b28tWmpnNE1mYWhpRk5VN2h4c2xhMTlFODk4bW1ZSW8tRUM0Wi1IbWNXSnRGTUpNYm1LQ242RnFlZU5GU3JGMXl4MTVRNno0WVB4Z1FiaW4yN29TQnRydC1qNjJIZE9LbVYyWG0tblh1UHB3SmlsYWZoeTF3WkNQZnBEamxNNFRyaC1ma3Y5UUI3QjJPNG9TZVdLYVJNSjRTVDVUdkFsUE5UeTB5RGtCTjBCOGk?oc=5",
+      "news_date": "14 Dec 2026",
+      "news_ts": "2026-12-14T13:15:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
+      "screener_url": "https://www.screener.in/company/MEDPLUS/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:MEDPLUS",
+      "strong_fundamentals": false,
+      "roe_pct": 10.8,
+      "rev_growth_pct": 20.6,
+      "profit_growth_pct": 8.1,
+      "debt_to_equity": 0.75,
+      "pe": 34.4
+    },
+    {
+      "index": "NIFTY MICROCAP 250",
+      "indices": [
+        "NIFTY MICROCAP 250",
+        "NIFTY 1000"
+      ],
       "symbol": "APOLLO",
       "close": 413.65,
       "support": 413.65,
@@ -22975,35 +23034,6 @@
         "NIFTY 500",
         "NIFTY 1000"
       ],
-      "symbol": "NAVINFLUOR",
-      "close": 12005.0,
-      "support": 10390.5,
-      "touches": 1,
-      "dist_pct": 1.93,
-      "resistance": null,
-      "status": "HOLDING_SUPPORT",
-      "catalyst_type": "Buyback / Bonus / Split",
-      "news_title": "Navin Fluorine NAVINFLUOR Stock Split 2026 Details",
-      "news_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNHUyVEtlNGhEamlYbmdtdWtOY08xekNQaTBiV1o4RXpxV2RSai11SVQzM3VaZUhBTVh4Q19pNVp1RUUwMzdWSFE0WnlXVUlFTVRaM0hnN2xrQ3dzbFFXczVSMzI1R3BFNW4xU3o4dHhtbF9mbVRSQ3lDeXBKUmVGYWY5TUdSVkM2cGktU3prYWxWMFRJZlByc2JtWnYwZUtYOEdRcDJDWHJmNUlnS0FpQlQ2eFdKQQ?oc=5",
-      "news_date": "11 Dec 2026",
-      "news_ts": "2026-12-11T08:00:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
-      "screener_url": "https://www.screener.in/company/NAVINFLUOR/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:NAVINFLUOR",
-      "strong_fundamentals": false,
-      "roe_pct": 22.6,
-      "rev_growth_pct": 45.7,
-      "profit_growth_pct": 100.2,
-      "debt_to_equity": 0.28,
-      "pe": 67.7
-    },
-    {
-      "index": "NIFTY SMALLCAP 250",
-      "indices": [
-        "NIFTY SMALLCAP 250",
-        "NIFTY 500",
-        "NIFTY 1000"
-      ],
       "symbol": "GRANULES",
       "close": 844.6,
       "support": 812.4,
@@ -23033,6 +23063,35 @@
         "NIFTY 500",
         "NIFTY 1000"
       ],
+      "symbol": "NAVINFLUOR",
+      "close": 12005.0,
+      "support": 10390.5,
+      "touches": 1,
+      "dist_pct": 1.93,
+      "resistance": null,
+      "status": "HOLDING_SUPPORT",
+      "catalyst_type": "Buyback / Bonus / Split",
+      "news_title": "Navin Fluorine NAVINFLUOR Stock Split 2026 Details",
+      "news_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNHUyVEtlNGhEamlYbmdtdWtOY08xekNQaTBiV1o4RXpxV2RSai11SVQzM3VaZUhBTVh4Q19pNVp1RUUwMzdWSFE0WnlXVUlFTVRaM0hnN2xrQ3dzbFFXczVSMzI1R3BFNW4xU3o4dHhtbF9mbVRSQ3lDeXBKUmVGYWY5TUdSVkM2cGktU3prYWxWMFRJZlByc2JtWnYwZUtYOEdRcDJDWHJmNUlnS0FpQlQ2eFdKQQ?oc=5",
+      "news_date": "11 Dec 2026",
+      "news_ts": "2026-12-11T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://www.screener.in/company/NAVINFLUOR/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:NAVINFLUOR",
+      "strong_fundamentals": false,
+      "roe_pct": 22.6,
+      "rev_growth_pct": 45.7,
+      "profit_growth_pct": 100.2,
+      "debt_to_equity": 0.28,
+      "pe": 67.7
+    },
+    {
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY 500",
+        "NIFTY 1000"
+      ],
       "symbol": "CPPLUS",
       "close": 4393.8,
       "support": 4194.0,
@@ -23054,34 +23113,6 @@
       "profit_growth_pct": null,
       "debt_to_equity": 0.11,
       "pe": 87.4
-    },
-    {
-      "index": "NIFTY MICROCAP 250",
-      "indices": [
-        "NIFTY MICROCAP 250",
-        "NIFTY 1000"
-      ],
-      "symbol": "SUPRIYA",
-      "close": 659.15,
-      "support": 640.7,
-      "touches": 1,
-      "dist_pct": -1.41,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "Buyback / Bonus / Split",
-      "news_title": "Supriya Lifescience Limited (NSE:SUPRIYA) Buyback Opens 10 December 2026",
-      "news_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNZlBCQVNVTWJIUTZuTjJnNHZweUdMVlI3UXN4eGg4Si1Tc0VmNFk4cjNOOVlKaFlacHNNZU05UUozQUw1bTJJcU00OEhseGJsQk1CaXhDNmQtQ0ZPdEh0aVg1dm9UZkhjaTRzSFAyN1VmVVZDeE5hanNYYkxIbkRwQ3FNdDgtZFgyT2g1RTA0XzltMmk5emVpaUptOW9lbzVpOExXbF9ac2RTd0l2bU1Da1BVUUpxLWhnUjFEQjJoSVdoTUdyb0xTWnlzUEtkQWcxeFZIRjJ2Z0p4aEpQRnBuZTVwWGtYVThCdVNJMHhUaGd1akgtVXVsUUg1SVZhZkp6OVJJYVNHY0lfX3hSOWwtZkh0Zw?oc=5",
-      "news_date": "10 Dec 2026",
-      "news_ts": "2026-12-10T08:00:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
-      "screener_url": "https://www.screener.in/company/SUPRIYA/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:SUPRIYA",
-      "strong_fundamentals": true,
-      "roe_pct": 15.2,
-      "rev_growth_pct": 23.0,
-      "profit_growth_pct": -2.8,
-      "debt_to_equity": 0.0,
-      "pe": 29.9
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -23114,34 +23145,87 @@
       "pe": 44.9
     },
     {
-      "index": "NIFTY 50",
+      "index": "NIFTY MICROCAP 250",
       "indices": [
-        "NIFTY 50",
-        "NIFTY 500",
-        "NIFTY 1000",
-        "NIFTY METAL"
+        "NIFTY MICROCAP 250",
+        "NIFTY 1000"
       ],
-      "symbol": "TATASTEEL",
-      "close": 158.41,
-      "support": 158.41,
+      "symbol": "SUPRIYA",
+      "close": 659.15,
+      "support": 640.7,
       "touches": 1,
-      "dist_pct": -0.57,
+      "dist_pct": -1.41,
       "resistance": null,
       "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "Buyback / Bonus / Split",
+      "news_title": "Supriya Lifescience Limited (NSE:SUPRIYA) Buyback Opens 10 December 2026",
+      "news_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNZlBCQVNVTWJIUTZuTjJnNHZweUdMVlI3UXN4eGg4Si1Tc0VmNFk4cjNOOVlKaFlacHNNZU05UUozQUw1bTJJcU00OEhseGJsQk1CaXhDNmQtQ0ZPdEh0aVg1dm9UZkhjaTRzSFAyN1VmVVZDeE5hanNYYkxIbkRwQ3FNdDgtZFgyT2g1RTA0XzltMmk5emVpaUptOW9lbzVpOExXbF9ac2RTd0l2bU1Da1BVUUpxLWhnUjFEQjJoSVdoTUdyb0xTWnlzUEtkQWcxeFZIRjJ2Z0p4aEpQRnBuZTVwWGtYVThCdVNJMHhUaGd1akgtVXVsUUg1SVZhZkp6OVJJYVNHY0lfX3hSOWwtZkh0Zw?oc=5",
+      "news_date": "10 Dec 2026",
+      "news_ts": "2026-12-10T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
+      "screener_url": "https://www.screener.in/company/SUPRIYA/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:SUPRIYA",
+      "strong_fundamentals": true,
+      "roe_pct": 15.2,
+      "rev_growth_pct": 23.0,
+      "profit_growth_pct": -2.8,
+      "debt_to_equity": 0.0,
+      "pe": 29.9
+    },
+    {
+      "index": "NIFTY MICROCAP 250",
+      "indices": [
+        "NIFTY MICROCAP 250",
+        "NIFTY 1000"
+      ],
+      "symbol": "ASTRAMICRO",
+      "close": 1892.5,
+      "support": 1666.9,
+      "touches": 1,
+      "dist_pct": 4.99,
+      "resistance": null,
+      "status": "HOLDING_SUPPORT",
       "catalyst_type": "M&A / Acquisition",
-      "news_title": "Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at \u20b92,301.40 per Share to Begin on 15 January 2027",
-      "news_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPb0N1dFZXei1WV2VseEtqSlZuWDVtaUJyTE02ajFiWlIwSjV1RVFiU2lya2NaS001MUdwdGFHUGJob3dXTloySV9tbWVSX29xRl80eDRjcWhrbUVOcHg1b2h3UWhudjkyOElmMHN1VEl6UlNfWUlSTGlJZHgzRko4cWhmZU5yanFHTUpiQXlxMWZBTVc2M09UTHFvMVU4MVF2Q09FMGRacndzdmhZNHpjRjVwQjJBZ0dDcXdFUXo2RzN4cWpfMGtFMVU3aUxRaUZ3M2xFa0lYSWRnU0dCMlNtMlFn?oc=5",
+      "news_title": "Astra Microwave Products Files NCLT Application for Demerger",
+      "news_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONjlydnNTQjIzM05HMGFEVl9aWUdseW1TTmlVdW5FSURxb1VGMklBN3ZVYjNITGNCUHhuSGV4ODgzZTc5dkR6N2hRZXRGTHg1RW1oa29kQWM2R21jV3EwdTRZTWVYaDh4Szc5Y3pQVDJWYU1tYl9KalJ3ejYtclJZZ2txNElkZVNidHFfXzVGREZrVWo4TVlFOFR6aWs5Z2RyRUZpR0tGRGxYeVpyN0NRYnUzM28?oc=5",
+      "news_date": "09 Dec 2026",
+      "news_ts": "2026-12-09T11:04:15+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
+      "screener_url": "https://www.screener.in/company/ASTRAMICRO/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:ASTRAMICRO",
+      "strong_fundamentals": false,
+      "roe_pct": 17.2,
+      "rev_growth_pct": 9.9,
+      "profit_growth_pct": 33.7,
+      "debt_to_equity": 0.36,
+      "pe": 83.5
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "HUBTOWN",
+      "close": 159.47,
+      "support": 159.47,
+      "touches": 1,
+      "dist_pct": -10.0,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "Regulatory / FDA",
+      "news_title": "Hubtown QIP: NSE, BSE Grant In-Principle Nod for Rs 600 Cr Issue",
+      "news_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOOElVaVloTzlSMzQ2ZDRMczF2UENZeWlfb3hNSHlvWXFxRnJlNGNRQWRpRElpQ3o0YlllS3ZlWVRjaTQzOUlZRG4wM1VBaDRBdGl2U09uRGphWTFIYi1Xem9yNzYwaldHZ3JwVlMxSUJzMklkaE5fdDBlRl82VDN1MlhZMmstc2I4YUJCVXhnVWtwS1hBbWhmSFQwRUZ5RVkyS1Qzc0NkdGlGYm9nTkt2ekJJcDJZSzdJSlV2OWZpakNyZmE1?oc=5",
       "news_date": "09 Dec 2026",
       "news_ts": "2026-12-09T08:00:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
-      "screener_url": "https://www.screener.in/company/TATASTEEL/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:TATASTEEL",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/HUBTOWN/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:HUBTOWN",
       "strong_fundamentals": false,
-      "roe_pct": 11.7,
-      "rev_growth_pct": 11.2,
-      "profit_growth_pct": 70.4,
-      "debt_to_equity": 0.99,
-      "pe": 17.0
+      "roe_pct": 3.2,
+      "rev_growth_pct": 49.7,
+      "profit_growth_pct": -36.3,
+      "debt_to_equity": 0.44,
+      "pe": 26.9
     },
     {
       "index": "NIFTY MIDCAP 150",
@@ -23885,8 +23969,8 @@
       "valuation_label": "Unrated / Moderate",
       "gmp_text": "\u2014",
       "review_verdict": "NEUTRAL",
-      "review_source": "IPO Review",
-      "review_url": ""
+      "review_source": "IPO Watch",
+      "review_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBYMGx0d1JwQUxSWEpVSVFveE5oZVkxaU94ZDI2MUVOWXB6RDY5NFJWTXFKZy1tOUhhSEhvNHlDbmw1UHVLajlWS1JuT2lzQVlwS2ozWC1iYm0?oc=5"
     },
     {
       "symbol": "SFIL",
@@ -23908,8 +23992,8 @@
       "valuation_label": "Unrated / Moderate",
       "gmp_text": "\u2014",
       "review_verdict": "NEUTRAL",
-      "review_source": "IPO Review",
-      "review_url": ""
+      "review_source": "IPO Watch",
+      "review_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5pTEtickxqRlZhdGgxb1pCZVFva2hoLTJHY0FKelNwYkU1R3lLcGp5dFd6LUF4ZzdGRUFVck5aZ2ZDSmhiVS1rejN1Q2FpYk52dENkQks4TkZqTFFfWmFFSDlGQzE?oc=5"
     },
     {
       "symbol": "TRANSLINE",
@@ -23930,9 +24014,9 @@
       "pe": null,
       "valuation_label": "Unrated / Moderate",
       "gmp_text": "\u2014",
-      "review_verdict": "APPLY",
-      "review_source": "IPO Review",
-      "review_url": ""
+      "review_verdict": "NEUTRAL",
+      "review_source": "Multibagg AI",
+      "review_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1JeDJjSG1vaW0tQ0l4VnZHTWY4OEc0TGdjU1NtWk5vUHphWjZWZmg4bzBXMFpnRU1uaHFqOElxcUtISWFWQXBLbzcwTWswdDBhUTF3R2h4bFh5NGdzcXpreG5ObFFjYmh3WHgxb0l3?oc=5"
     },
     {
       "symbol": "CONCEPTIA",
@@ -23954,8 +24038,8 @@
       "valuation_label": "Unrated / Moderate",
       "gmp_text": "\u2014",
       "review_verdict": "NEUTRAL",
-      "review_source": "IPO Review",
-      "review_url": "https://www.tripadvisor.com/Attractions-g60763-Activities-New_York_City_New_York.html"
+      "review_source": "IPO Watch",
+      "review_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5XMWtxREt2bXF6dk82ZHFjQS1vOGxuTExTRUFEcE5LZDJ2RjBqVTBvb2dSU0NjY2RSLWxiWWFROXZ5U1hEOVQyMVZRbmplZVdwN2c0TG1CSTBTbEc4OFNQd3Z3ajFWQQ?oc=5"
     }
   ]
 }
