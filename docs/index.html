@@ -33,9 +33,10 @@
     .screener-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 8px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; font-size: 0.76rem; font-weight: 600; }
     .screener-btn:hover { background: #625df5; color: #ffffff; border-color: #625df5; text-decoration: none; }
     .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
-    .page-btn { min-width: 240px; padding: 7px 14px; border-radius: 6px; border: 1px solid #625df5; background: #625df5; color: #ffffff; font-size: 0.86rem; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.15s; }
-    .page-btn:hover:not(:disabled) { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
-    .page-btn:disabled { background: #ffffff; border-color: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
+    .page-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 240px; padding: 7px 14px; border-radius: 6px; border: 1px solid #2f3ee6; background: #2f3ee6; color: #ffffff; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.15s; box-shadow: inset 0 -2px 0 #1f2ab3; }
+    .page-btn:hover:not(:disabled) { background: #2533cc; border-color: #2533cc; }
+    .page-btn:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed; }
+    .page-btn svg { width: 22px; height: 16px; fill: currentColor; flex-shrink: 0; }
     .page-info { font-size: 0.86rem; color: #475569; font-weight: 600; }
   </style>
 </head>
@@ -94,9 +95,19 @@
     </table>
 
     <div class="pagination" id="pagination">
-      <button class="page-btn" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+      <button class="page-btn" id="prevBtn" onclick="changePage(-1)" aria-label="Previous page">
+        <svg viewBox="0 0 28 20" aria-hidden="true">
+          <path d="M12.5 2.2c.6-.5 1.5-.1 1.5.7v3.6h10.5c1.1 0 2 .9 2 2v3c0 1.1-.9 2-2 2H14v3.6c0 .8-.9 1.2-1.5.7l-9.2-7.1c-.5-.4-.5-1.1 0-1.5l9.2-7z"/>
+        </svg>
+        <span>Previous</span>
+      </button>
       <span class="page-info" id="pageInfo">Page 1 of 1</span>
-      <button class="page-btn" id="nextBtn" onclick="changePage(1)">Next →</button>
+      <button class="page-btn" id="nextBtn" onclick="changePage(1)" aria-label="Next page">
+        <span>Next</span>
+        <svg viewBox="0 0 28 20" aria-hidden="true">
+          <path d="M15.5 2.2c-.6-.5-1.5-.1-1.5.7v3.6H3.5c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2H14v3.6c0 .8.9 1.2 1.5.7l9.2-7.1c.5-.4.5-1.1 0-1.5l-9.2-7z"/>
+        </svg>
+      </button>
     </div>
   </div>
 
