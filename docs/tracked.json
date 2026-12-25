@@ -1,12 +1,1 @@
-{
-  "GALLANTT": {
-    "tags": [
-      "Alert"
-    ],
-    "alert": {
-      "dir": "ABOVE",
-      "price": 526,
-      "note": ""
-    }
-  }
-}
+{}
