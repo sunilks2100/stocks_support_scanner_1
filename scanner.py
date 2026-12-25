@@ -1,9 +1,11 @@
+import html
 import io
 import os
 import re
 import sys
 import json
 import time
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from urllib.parse import quote
 import requests
@@ -16,6 +18,7 @@ TV_BASE = "https://in." + "tradingview.com"
 TV_SCAN_URL = "https://scanner." + "tradingview.com" + "/india/scan"
 NSE_BASE = "https://www." + "nseindia.com"
 NIFTY_BASE = "https://www." + "niftyindices.com"
+GNEWS_RSS_BASE = "https://news." + "google.com" + "/rss/search"
 
 INDICES_TO_SCAN = [
     "NIFTY 50", "NIFTY NEXT 50", "NIFTY MIDCAP 150", "NIFTY SMALLCAP 250",
@@ -28,6 +31,14 @@ CUSTOM_SLUGS = {
     "NIFTY MICROCAP 250": "ind_niftymicrocap250_list.csv",
     "NIFTY 1000": "ind_nifty1000_list.csv",
 }
+
+CATALYST_RULES = [
+    ("M&A / Acquisition", ("acquir", "acquisition", "merger", "merges", "takeover", "buyout", "stake buy", "strategic investment")),
+    ("Order / Contract Win", ("order win", "bags order", "wins order", "contract worth", "loa ", "letter of award", "work order")),
+    ("Demerger / Spin-off", ("demerger", "demerge", "spin-off", "spinoff", "restructuring")),
+    ("Buyback / Bonus / Split", ("buyback", "share repurchase", "bonus issue", "stock split")),
+    ("Regulatory / FDA", ("usfda", "fda approval", "regulatory approval", "nod for", "clearance")),
+]
 
 NSE_SESSION = requests.Session()
 NSE_SESSION.headers.update({
@@ -171,14 +182,15 @@ def find_all_close_supports(closes: pd.Series, lookback: int, swing_window: int,
 
     return {"supports": cluster(valid_troughs), "resistances": cluster([p[0] for p in peaks])}
 
-def fetch_tv_india_fundamentals(symbols: list[str]) -> dict:
+def fetch_tv_india_fundamentals(symbols: list[str]) -> tuple[dict, dict]:
     """
-    Fetches ROE %, Sales Growth %, Profit Growth %, D/E, P/E, and Sector for all NSE symbols
-    in ONE single JSON POST request (~0.8s, never rate-limited on GitHub Actions).
+    Fetches ROE %, Sales Growth %, Profit Growth %, D/E, P/E, Sector, and Company Description
+    for all NSE symbols in ONE single JSON POST request (~0.8s, never rate-limited on GitHub Actions).
     """
     results = {}
+    name_to_sym = {s.upper(): s.upper() for s in symbols if len(s) >= 3}
     if not symbols:
-        return results
+        return results, name_to_sym
 
     tickers = [f"NSE:{s.upper()}" for s in symbols]
     payload = {
@@ -191,6 +203,7 @@ def fetch_tv_india_fundamentals(symbols: list[str]) -> dict:
             "debt_to_equity",
             "price_earnings_ttm",
             "sector",
+            "description",
         ],
     }
     headers = {
@@ -223,13 +236,39 @@ def fetch_tv_india_fundamentals(symbols: list[str]) -> dict:
                     "pe": pe,
                     "is_financial": is_fin,
                 }
+
+                if len(d) >= 8 and d[7]:
+                    desc = re.sub(
+                        r"\b(limited|ltd|india|industries|enterprises|corporation|corp|technologies|tech)\b",
+                        "",
+                        str(d[7]),
+                        flags=re.I,
+                    )
+                    clean_name = re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9\s]", " ", desc)).strip().upper()
+                    if len(clean_name) >= 4:
+                        name_to_sym[clean_name] = sym
             print(f"[TV FUNDAMENTALS] Loaded real ratios for {len(results)}/{len(symbols)} NSE stocks in 1 request")
         else:
             print(f"[TV FUNDAMENTALS] HTTP {resp.status_code}")
     except Exception as exc:
         print(f"[TV FUNDAMENTALS] Warning: {exc}")
 
-    return results
+    # Common brand aliases for NSE tickers whose corporate names differ from brand names
+    brand_aliases = {
+        "IXIGO": "IXIGO",
+        "LE TRAVENUES": "IXIGO",
+        "YATRA": "YATRA",
+        "ZOMATO": "ETERNAL",
+        "ETERNAL": "ETERNAL",
+        "PAYTM": "PAYTM",
+        "NYKAA": "NYKAA",
+        "POLICYBAZAAR": "POLICYBZR",
+    }
+    for alias, target in brand_aliases.items():
+        if target in results or target in name_to_sym.values():
+            name_to_sym[alias] = target
+
+    return results, name_to_sym
 
 def _compute_strong_flag(roe_pct: float | None, rev_g_pct: float | None,
                          earn_g_pct: float | None, dte: float | None,
@@ -240,8 +279,8 @@ def _compute_strong_flag(roe_pct: float | None, rev_g_pct: float | None,
     """
     Evaluates fundamental quality using real financial ratios:
     - Low leverage: Financial stock OR D/E <= 1.0
-    - Profitability & Growth: ROE >= 15%, Sales Growth >= 10%, Profit Growth >= 10%
-      (passes when ROE >= 15% AND at least one of Sales/Profit growth >= 10%, or all 3 pillars >= threshold)
+    - Profitability & Growth: ROE >= 15% with Sales/Profit growth >= 10%,
+      OR dual Sales & Profit growth >= 10% with ROE >= 12%
     """
     if not is_financial and dte is not None and dte > 1.0:
         return False
@@ -254,15 +293,12 @@ def _compute_strong_flag(roe_pct: float | None, rev_g_pct: float | None,
         rev_ok = rev_g_pct is not None and rev_g_pct >= 10.0
         pat_ok = earn_g_pct is not None and earn_g_pct >= 10.0
 
-        # Strong business: High ROE (>= 15%) with solid top-line or bottom-line growth (>= 10%),
-        # OR strong dual growth (both Sales & Profit growth >= 10%) with ROE >= 12%
         if roe_ok and (rev_ok or pat_ok):
             return True
         if rev_ok and pat_ok and (roe_pct is None or roe_pct >= 12.0):
             return True
         return False
 
-    # Fallback only if bulk API had no coverage for this ticker
     idx_set = set(indices or [])
     in_quality_index = bool(idx_set & {"NIFTY 50", "NIFTY NEXT 50", "NIFTY MIDCAP 150", "NIFTY 500"})
     if not in_quality_index or cagr_3y_pct is None or cagr_3y_pct < 12.0:
@@ -322,6 +358,92 @@ def evaluate_fundamentals(symbol: str, cache: dict, tv_map: dict,
 
     cache[symbol] = res
     return res
+
+def _classify_headline(title: str) -> str | None:
+    low = f" {title.lower()} "
+    for label, keywords in CATALYST_RULES:
+        if any(kw in low for kw in keywords):
+            return label
+    return None
+
+def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict,
+                           tv_map: dict, name_to_sym: dict) -> list[dict]:
+    """
+    Fetches recent price-moving catalyst news (Acquisitions, Mergers, Order Wins, Buybacks, Demergers)
+    from Google News RSS and maps them to scanned NSE symbols.
+    """
+    queries = [
+        "NSE stock acquisition OR merger OR takeover when:7d",
+        "NSE stock bags order OR wins order OR contract worth when:7d",
+        "NSE stock buyback OR demerger OR USFDA approval when:7d",
+    ]
+
+    sorted_aliases = sorted(name_to_sym.items(), key=lambda x: -len(x[0]))
+    matched_by_sym = {}
+    headers = {"User-Agent": "Mozilla/5.0"}
+
+    for q in queries:
+        try:
+            rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
+            r = requests.get(rss_url, headers=headers, timeout=15)
+            if r.status_code != 200:
+                continue
+            root = ET.fromstring(r.text)
+            for item in root.findall(".//item"):
+                raw_title = html.unescape(item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub_date = (item.findtext("pubDate") or "").strip()
+                headline = raw_title.rsplit(" - ", 1)[0].strip()
+
+                catalyst = _classify_headline(headline)
+                if not catalyst:
+                    continue
+
+                upper_head = " " + re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9\s]", " ", headline.upper())).strip() + " "
+                found_sym = None
+                for alias, sym in sorted_aliases:
+                    if f" {alias} " in upper_head:
+                        found_sym = sym
+                        break
+
+                if found_sym and found_sym in closes_df.columns and found_sym in meta and found_sym not in matched_by_sym:
+                    series = closes_df[found_sym].dropna()
+                    if len(series) < 2:
+                        continue
+                    curr_close = float(series.iloc[-1])
+                    prev_close = float(series.iloc[-2])
+                    day_chg_pct = round(((curr_close - prev_close) / prev_close) * 100, 2) if prev_close > 0 else 0.0
+                    support_20d = round(float(series.tail(20).min()), 2)
+                    primary_idx = meta[found_sym]["indices"][0]
+                    fund = evaluate_fundamentals(found_sym, fund_cache, tv_map, meta[found_sym]["indices"], series=series)
+                    encoded_sym = quote(found_sym.upper(), safe="")
+
+                    matched_by_sym[found_sym] = {
+                        "index": primary_idx,
+                        "indices": meta[found_sym]["indices"],
+                        "symbol": found_sym,
+                        "close": round(curr_close, 2),
+                        "support": support_20d,
+                        "touches": 1,
+                        "dist_pct": day_chg_pct,
+                        "resistance": None,
+                        "status": "HOLDING_SUPPORT" if day_chg_pct >= 0 else "FALLING_TO_SUPPORT",
+                        "catalyst_type": catalyst,
+                        "news_title": headline,
+                        "news_url": link,
+                        "news_date": pub_date[:16],
+                        "index_url": meta[found_sym]["urls"][primary_idx],
+                        "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
+                        "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
+                        "strong_fundamentals": fund.get("strong_fundamentals", False),
+                        **fund,
+                    }
+        except Exception:
+            continue
+
+    news_list = sorted(matched_by_sym.values(), key=lambda x: -abs(x["dist_pct"]))
+    print(f"[CATALYST NEWS] Matched {len(news_list)} stocks with price-moving news")
+    return news_list
 
 def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict, tv_map: dict,
                        pole_range: tuple[int, int] = (6, 12),
@@ -575,7 +697,7 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         **fund,
     }
 
-def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[dict], list[dict], list[dict], int]:
+def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[dict], list[dict], list[dict], list[dict], int]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
@@ -587,7 +709,7 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
                 meta[sym]["urls"][idx.upper()] = used_url
 
     closes_df = download_closes_in_chunks([f"{s}.NS" for s in meta], chunk_size=250)
-    tv_map = fetch_tv_india_fundamentals(list(closes_df.columns))
+    tv_map, name_to_sym = fetch_tv_india_fundamentals(list(closes_df.columns))
     long_hits, short_hits, short_flag_hits, long_flag_hits, triangle_hits = [], [], [], [], []
     fund_cache = {}
 
@@ -635,6 +757,8 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
         if tri:
             triangle_hits.append(tri)
 
+    news_results = fetch_high_impact_news(meta, closes_df, fund_cache, tv_map, name_to_sym)
+
     long_sorted = sorted(long_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
     short_sorted = sorted(short_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
     short_flag_sorted = sorted(short_flag_hits, key=lambda x: (-x.get("pole_rise_pct", 0), x["dist_pct"]))
@@ -645,7 +769,7 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
     strong_total = sum(1 for v in fund_cache.values() if v.get("strong_fundamentals"))
     print(f"Fundamentals populated: {populated}/{len(fund_cache)} stocks | Strong fundamentals: {strong_total}")
 
-    return long_sorted, short_sorted, short_flag_sorted, long_flag_sorted, tri_sorted, len(closes_df.columns)
+    return long_sorted, short_sorted, short_flag_sorted, long_flag_sorted, tri_sorted, news_results, len(closes_df.columns)
 
 if __name__ == "__main__":
     ist = timezone(timedelta(hours=5, minutes=30))
@@ -656,7 +780,7 @@ if __name__ == "__main__":
         print(f"NSE closed on {now_ist.strftime('%d %b %Y')} (weekend/holiday). Skipping data.json update.")
         sys.exit(0)
 
-    long_results, short_results, short_flag_results, long_flag_results, tri_results, total_scanned = scan_indices(INDICES_TO_SCAN)
+    long_results, short_results, short_flag_results, long_flag_results, tri_results, news_results, total_scanned = scan_indices(INDICES_TO_SCAN)
     payload = {
         "updated_at": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
         "indices": INDICES_TO_SCAN,
@@ -666,16 +790,19 @@ if __name__ == "__main__":
         "flag_count": len(short_flag_results),
         "long_flag_count": len(long_flag_results),
         "triangle_count": len(tri_results),
+        "news_count": len(news_results),
         "stocks": long_results,
         "short_term_stocks": short_results,
         "flag_stocks": short_flag_results,
         "long_flag_stocks": long_flag_results,
         "triangle_stocks": tri_results,
+        "news_stocks": news_results,
     }
     os.makedirs("docs", exist_ok=True)
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
     print(
         f"Scanned {total_scanned} stocks -> Long-term: {len(long_results)}, Short-term: {len(short_results)}, "
-        f"Short Flags: {len(short_flag_results)}, Long Flags: {len(long_flag_results)}, Triangles: {len(tri_results)}"
+        f"Short Flags: {len(short_flag_results)}, Long Flags: {len(long_flag_results)}, "
+        f"Triangles: {len(tri_results)}, News: {len(news_results)}"
     )
