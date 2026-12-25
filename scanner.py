@@ -609,7 +609,7 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
 if __name__ == "__main__":
     ist = timezone(timedelta(hours=5, minutes=30))
     now_ist = datetime.now(ist)
-    force_run = os.getenv("FORCE_RUN", "false").lower() == "true"
+    force_run = os.getenv("FORCE_RUN", "true").lower() == "true"
 
     if not force_run and not is_nse_open_today(now_ist):
         print(f"NSE closed on {now_ist.strftime('%d %b %Y')} (weekend/holiday). Skipping data.json update.")
