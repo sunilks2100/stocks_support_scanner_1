@@ -17,7 +17,20 @@
     .tab-btn.active { background: #625df5; border-color: #625df5; color: #ffffff; }
     .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; flex-shrink: 0; }
     input, select { padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.84rem; }
-    input:focus, select:focus { outline: none; border-color: #625df5; box-shadow: 0 0 0 2px rgba(98, 93, 245, 0.15); }
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 30px;
+      font-weight: 600;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232f3ee6' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      background-size: 13px 13px;
+      cursor: pointer;
+    }
+    select:hover { border-color: #2f3ee6; }
+    input:focus, select:focus { outline: none; border-color: #2f3ee6; box-shadow: 0 0 0 2px rgba(47, 62, 230, 0.16); }
     .table-wrap { flex: 1 1 auto; overflow: hidden; }
     table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
     th, td { padding: 5px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.83rem; line-height: 1.25; }
@@ -311,7 +324,6 @@
       let pageItems = filtered.slice(startIdx, startIdx + pageSize);
       renderRows(pageItems, isNewsMode);
 
-      // Exact DOM height guard: trim 1 row if wrapped headlines exceed tableWrap height
       const wrap = document.getElementById('tableWrap');
       const table = document.getElementById('stockTable');
       while (pageItems.length > 3 && table && wrap && table.offsetHeight > wrap.clientHeight) {
