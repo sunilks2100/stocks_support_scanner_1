@@ -5,40 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NSE Support & Fundamental Scanner</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f6f7f9; color: #1e293b; margin: 0; padding: 14px 24px; }
-    .container { max-width: 1320px; margin: auto; }
-    .header-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
-    h1 { margin: 0; font-size: 1.4rem; color: #0f172a; font-weight: 700; }
-    .meta { margin: 0; color: #64748b; font-size: 0.85rem; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-    .tab-btn { padding: 6px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.15s; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f6f7f9; color: #1e293b; padding: 12px 24px; box-sizing: border-box; display: flex; flex-direction: column; }
+    .container { max-width: 1320px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; height: 100%; }
+    .header-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; flex-shrink: 0; }
+    h1 { margin: 0; font-size: 1.38rem; color: #0f172a; font-weight: 700; }
+    .meta { margin: 0; color: #64748b; font-size: 0.84rem; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 7px; flex-shrink: 0; }
+    .tab-btn { padding: 5px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; font-weight: 600; font-size: 0.84rem; transition: all 0.15s; }
     .tab-btn:hover { border-color: #625df5; color: #625df5; }
     .tab-btn.active { background: #625df5; border-color: #625df5; color: #ffffff; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    input, select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.85rem; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; flex-shrink: 0; }
+    input, select { padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.84rem; }
     input:focus, select:focus { outline: none; border-color: #625df5; box-shadow: 0 0 0 2px rgba(98, 93, 245, 0.15); }
+    .table-wrap { flex: 1 1 auto; overflow: hidden; }
     table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
-    th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; line-height: 1.25; }
+    th, td { padding: 5px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.83rem; line-height: 1.25; }
     th { background: #f8fafc; color: #0f172a; font-weight: 700; border-bottom: 2px solid #cbd5e1; padding: 7px 10px; }
     tr.strong-row { background: #eef2ff; }
     tr:hover { background: #f1f5f9; }
     tr.strong-row:hover { background: #e0e7ff; }
-    .badge { padding: 3px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; display: inline-block; }
+    .badge { padding: 2px 7px; border-radius: 4px; font-size: 0.71rem; font-weight: 600; white-space: nowrap; display: inline-block; }
     .holding { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .falling { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     .news-tag { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; margin-right: 4px; }
-    .news-line { margin-top: 3px; font-size: 0.75rem; line-height: 1.25; max-width: 340px; }
-    .news-date-cell { white-space: nowrap; color: #475569; font-weight: 600; font-size: 0.8rem; }
+    .news-line { margin-top: 2px; font-size: 0.74rem; line-height: 1.25; max-width: 360px; }
+    .news-date-cell { white-space: nowrap; color: #475569; font-weight: 600; font-size: 0.79rem; }
     a { color: #625df5; text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
-    .screener-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 8px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; font-size: 0.76rem; font-weight: 600; }
+    .screener-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 8px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
     .screener-btn:hover { background: #625df5; color: #ffffff; border-color: #625df5; text-decoration: none; }
-    .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
-    .page-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 240px; padding: 7px 14px; border-radius: 6px; border: 1px solid #2f3ee6; background: #2f3ee6; color: #ffffff; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.15s; box-shadow: inset 0 -2px 0 #1f2ab3; }
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; padding-bottom: 2px; flex-wrap: wrap; flex-shrink: 0; }
+    .page-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 240px; padding: 6px 14px; border-radius: 6px; border: 1px solid #2f3ee6; background: #2f3ee6; color: #ffffff; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.15s; box-shadow: inset 0 -2px 0 #1f2ab3; }
     .page-btn:hover:not(:disabled) { background: #2533cc; border-color: #2533cc; }
     .page-btn:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed; }
-    .page-btn svg { width: 22px; height: 16px; fill: currentColor; flex-shrink: 0; }
-    .page-info { font-size: 0.86rem; color: #475569; font-weight: 600; }
+    .page-btn svg { width: 22px; height: 15px; fill: currentColor; flex-shrink: 0; }
+    .page-info { font-size: 0.85rem; color: #475569; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -73,28 +75,30 @@
       </select>
     </div>
 
-    <table id="stockTable">
-      <thead>
-        <tr>
-          <th>Symbol</th>
-          <th id="newsDateHeader" style="display:none;">News Date</th>
-          <th>Screener</th>
-          <th>Chart</th>
-          <th>Indices</th>
-          <th>Close (₹)</th>
-          <th>Support (₹)</th>
-          <th>Dist %</th>
-          <th>Touches</th>
-          <th>ROE %</th>
-          <th>Sales Gr %</th>
-          <th>Profit Gr %</th>
-          <th>D/E</th>
-          <th>P/E</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <div class="table-wrap" id="tableWrap">
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th id="newsDateHeader" style="display:none;">News Date</th>
+            <th>Screener</th>
+            <th>Chart</th>
+            <th>Indices</th>
+            <th>Close (₹)</th>
+            <th>Support (₹)</th>
+            <th>Dist %</th>
+            <th>Touches</th>
+            <th>ROE %</th>
+            <th>Sales Gr %</th>
+            <th>Profit Gr %</th>
+            <th>D/E</th>
+            <th>P/E</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
 
     <div class="pagination" id="pagination">
       <button class="page-btn" id="prevBtn" onclick="changePage(-1)" aria-label="Previous page">
@@ -147,14 +151,26 @@
       return [...primaryBroad, ...sectorIndices].map(cleanIndexName).join(', ');
     }
 
+    function getNewsTimestampMs(item) {
+      if (item.news_ts) {
+        const t = Date.parse(item.news_ts);
+        if (!isNaN(t)) return t;
+      }
+      if (item.news_date) {
+        const t = Date.parse(item.news_date);
+        if (!isNaN(t)) return t;
+      }
+      return 0;
+    }
+
     function calculatePageSize(isNewsMode) {
-      const tbodyEl = document.getElementById('rows');
-      const pagEl = document.getElementById('pagination');
-      const tbodyTop = tbodyEl ? tbodyEl.getBoundingClientRect().top : 175;
-      const pagHeight = pagEl ? pagEl.offsetHeight + 24 : 58;
-      const availableHeight = window.innerHeight - tbodyTop - pagHeight;
-      const estimatedRowHeight = isNewsMode ? 54 : 31;
-      return Math.max(4, Math.floor(availableHeight / estimatedRowHeight));
+      const wrap = document.getElementById('tableWrap');
+      const thead = document.querySelector('#stockTable thead');
+      const wrapHeight = wrap ? wrap.clientHeight : (window.innerHeight - 190);
+      const theadHeight = thead ? thead.offsetHeight : 34;
+      const usableHeight = Math.max(120, wrapHeight - theadHeight - 6);
+      const rowHeight = isNewsMode ? 76 : 33;
+      return Math.max(3, Math.floor(usableHeight / rowHeight));
     }
 
     function getActiveDataset() {
@@ -178,9 +194,7 @@
         return rawData.triangle_stocks || [];
       }
       if (horizon === 'NEWS') {
-        return [...(rawData.news_stocks || [])].sort((a, b) =>
-          String(b.news_ts || '').localeCompare(String(a.news_ts || ''))
-        );
+        return [...(rawData.news_stocks || [])].sort((a, b) => getNewsTimestampMs(b) - getNewsTimestampMs(a));
       }
       return rawData.stocks || [];
     }
@@ -236,31 +250,8 @@
       return (val !== null && val !== undefined) ? `${val}${suffix}` : '—';
     }
 
-    function render() {
-      const isNewsMode = document.getElementById('horizonFilter').value === 'NEWS';
-      document.getElementById('newsDateHeader').style.display = isNewsMode ? '' : 'none';
-
-      const activeStocks = getActiveDataset();
-      const q = document.getElementById('search').value.trim().toUpperCase();
-      const idx = document.getElementById('indexFilter').value;
-      const st = document.getElementById('statusFilter').value;
-
-      const filtered = activeStocks.filter(s =>
-        (currentTab === 'ALL' || s.strong_fundamentals) &&
-        (!q || s.symbol.includes(q) || (s.news_title && s.news_title.toUpperCase().includes(q))) &&
-        (idx === 'ALL' || (s.indices || [s.index]).includes(idx)) &&
-        (st === 'ALL' || s.status === st)
-      );
-
-      const pageSize = calculatePageSize(isNewsMode);
-      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-      if (currentPage > totalPages) currentPage = totalPages;
-      if (currentPage < 1) currentPage = 1;
-
-      const startIdx = (currentPage - 1) * pageSize;
-      const pageItems = filtered.slice(startIdx, startIdx + pageSize);
-
-      document.getElementById('rows').innerHTML = pageItems.map(s => {
+    function renderRows(items, isNewsMode) {
+      document.getElementById('rows').innerHTML = items.map(s => {
         const encodedSym = encodeURIComponent(String(s.symbol || '').toUpperCase());
         const screenerUrl = s.screener_url || `${SCREENER_BASE}/company/${encodedSym}/`;
         const chartUrl = (s.chart_url && s.chart_url.includes('/chart/?symbol='))
@@ -293,6 +284,44 @@
           </tr>
         `;
       }).join('');
+    }
+
+    function render() {
+      const isNewsMode = document.getElementById('horizonFilter').value === 'NEWS';
+      document.getElementById('newsDateHeader').style.display = isNewsMode ? '' : 'none';
+
+      const activeStocks = getActiveDataset();
+      const q = document.getElementById('search').value.trim().toUpperCase();
+      const idx = document.getElementById('indexFilter').value;
+      const st = document.getElementById('statusFilter').value;
+
+      const filtered = activeStocks.filter(s =>
+        (currentTab === 'ALL' || s.strong_fundamentals) &&
+        (!q || s.symbol.includes(q) || (s.news_title && s.news_title.toUpperCase().includes(q))) &&
+        (idx === 'ALL' || (s.indices || [s.index]).includes(idx)) &&
+        (st === 'ALL' || s.status === st)
+      );
+
+      let pageSize = calculatePageSize(isNewsMode);
+      let totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      let startIdx = (currentPage - 1) * pageSize;
+      let pageItems = filtered.slice(startIdx, startIdx + pageSize);
+      renderRows(pageItems, isNewsMode);
+
+      // Exact DOM height guard: trim 1 row if wrapped headlines exceed tableWrap height
+      const wrap = document.getElementById('tableWrap');
+      const table = document.getElementById('stockTable');
+      while (pageItems.length > 3 && table && wrap && table.offsetHeight > wrap.clientHeight) {
+        pageSize -= 1;
+        totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        startIdx = (currentPage - 1) * pageSize;
+        pageItems = filtered.slice(startIdx, startIdx + pageSize);
+        renderRows(pageItems, isNewsMode);
+      }
 
       document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages} (${filtered.length} stocks)`;
       document.getElementById('prevBtn').disabled = currentPage <= 1;
