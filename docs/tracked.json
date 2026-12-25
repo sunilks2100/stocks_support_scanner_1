@@ -5,7 +5,7 @@
     ],
     "alert": {
       "dir": "ABOVE",
-      "price": null,
+      "price": 1,
       "note": ""
     }
   }
