@@ -32,10 +32,10 @@
     a:hover { text-decoration: underline; }
     .screener-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 8px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; font-size: 0.76rem; font-weight: 600; }
     .screener-btn:hover { background: #625df5; color: #ffffff; border-color: #625df5; text-decoration: none; }
-    .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; }
-    .page-btn { padding: 6px 14px; border-radius: 6px; border: 1px solid #bfdbfe; background: #e0f2fe; color: #0369a1; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
-    .page-btn:hover:not(:disabled) { background: #bae6fd; border-color: #7dd3fc; color: #075985; }
-    .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+    .page-btn { min-width: 240px; padding: 9px 24px; border-radius: 6px; border: 1px solid #93c5fd; background: #dbeafe; color: #0f172a; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .page-btn:hover:not(:disabled) { background: #bfdbfe; border-color: #60a5fa; color: #020617; }
+    .page-btn:disabled { background: #f1f5f9; border-color: #cbd5e1; color: #64748b; opacity: 0.75; cursor: not-allowed; }
     .page-info { font-size: 0.86rem; color: #475569; font-weight: 600; }
   </style>
 </head>
@@ -111,7 +111,7 @@
 
     function cleanIndexName(name) {
       return String(name || '')
-        .replace(/^NIFTY\s+/i, '')
+        .replace(/^NIFTY\s+/i, 'N-')
         .replace(/CAP\b/gi, '')
         .replace(/\s+/g, ' ')
         .trim();
