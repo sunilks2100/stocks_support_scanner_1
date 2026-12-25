@@ -212,7 +212,6 @@
       <span class="select-wrap">
         <select id="trackFilter">
           <option value="ALL">All Watchlist</option>
-          <option value="ANY_TRACKED">Any Marked (0)</option>
         </select>
       </span>
     </div>
@@ -697,21 +696,22 @@
       });
       idxSelect.value = [...idxSelect.options].some(o => o.value === prevIdx) ? prevIdx : 'ALL';
 
-      // Update Watchlist dropdown: show All Watchlist, Any Marked, and ALL tag options
+      // Update Watchlist dropdown: hide Any Marked or any tag option with 0 stocks
       const trackSelect = document.getElementById('trackFilter');
       const prevTrack = trackSelect.value;
       const anyMarkedCount = tabFilteredStocks.filter(s => getTagsForSymbol(s.symbol).length > 0).length;
-      trackSelect.innerHTML = `
-        <option value="ALL">All Watchlist</option>
-        <option value="ANY_TRACKED">Any Marked (${anyMarkedCount})</option>
-      `;
+
+      let trackOptionsHtml = `<option value="ALL">All Watchlist</option>`;
+      if (anyMarkedCount > 0) {
+        trackOptionsHtml += `<option value="ANY_TRACKED">Any Marked (${anyMarkedCount})</option>`;
+      }
       TRACK_STATUSES.forEach(stLabel => {
         const stCount = tabFilteredStocks.filter(s => getTagsForSymbol(s.symbol).includes(stLabel)).length;
-        const opt = document.createElement('option');
-        opt.value = stLabel;
-        opt.textContent = `${stLabel} (${stCount})`;
-        trackSelect.appendChild(opt);
+        if (stCount === 0) return;
+        trackOptionsHtml += `<option value="${stLabel}">${stLabel} (${stCount})</option>`;
       });
+
+      trackSelect.innerHTML = trackOptionsHtml;
       trackSelect.value = [...trackSelect.options].some(o => o.value === prevTrack) ? prevTrack : 'ALL';
     }
 
