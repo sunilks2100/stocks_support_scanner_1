@@ -272,96 +272,73 @@ def evaluate_fundamentals(symbol: str, cache: dict, indices: list[str] | None = 
     cache[symbol] = res
     return res
 
-def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict) -> dict | None:
+def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict,
+                       pole_range: tuple[int, int] = (6, 12),
+                       flag_range: tuple[int, int] = (4, 10),
+                       pole_min_rise: float = 0.10,
+                       min_up_days: float = 0.55,
+                       max_retrace: float = 0.50,
+                       max_flag_volatility: float = 0.08) -> dict | None:
     """
-    Mathematical Bullish Flag detector:
-    1. Impulse flagpole rally >= +8% over 3–25 bars.
-    2. Consolidation of 4–25 bars retracing <= 50% of the flagpole height.
-    3. Tight downward/sideways regression channel (std residual <= 3.5%) using 85th/15th percentile bands.
+    POLE + FLAG detector parameterized for both Short-Term (Swing) and Long-Term (Positional):
+    - Pole: strong upward move (slope > 0, up_days >= min_up_days, rise >= pole_min_rise)
+    - Flag: calm flat/downward consolidation (flag_slope <= 0, std/mean <= max_flag_volatility, retrace <= max_retrace)
     """
-    if len(series) < 40:
+    s = series.dropna().astype(float)
+    vals = s.values
+    min_needed = pole_range[0] + flag_range[0] + 5
+    if len(vals) < min_needed:
         return None
 
-    s = series.tail(60).reset_index(drop=True)
-    n = len(s)
-    curr_close = float(s.iloc[-1])
-    prev_close = float(s.iloc[-2])
+    curr_close = float(vals[-1])
     best_setup = None
 
-    for peak_idx in range(n - 25, n - 3):
-        pole_high = float(s.iloc[peak_idx])
-        if pole_high < float(s.iloc[peak_idx - 1]) or pole_high < float(s.iloc[peak_idx + 1]):
-            continue
+    for pole_len in range(pole_range[0], pole_range[1] + 1):
+        for flag_len in range(flag_range[0], flag_range[1] + 1):
+            if len(vals) < pole_len + flag_len:
+                continue
 
-        pole_start = max(0, peak_idx - 25)
-        pole_seg = s.iloc[pole_start : peak_idx + 1]
-        if len(pole_seg) < 4:
-            continue
+            pole = vals[-flag_len - pole_len : -flag_len]
+            flag = vals[-flag_len:]
 
-        pole_low = float(pole_seg.min())
-        if pole_low <= 0 or pole_high <= pole_low:
-            continue
+            pole_start, pole_end = float(pole[0]), float(pole.max())
+            if pole_start <= 0 or pole_end <= pole_start:
+                continue
 
-        pole_gain_pct = ((pole_high - pole_low) / pole_low) * 100.0
-        if pole_gain_pct < 8.0:
-            continue
+            rise = (pole_end - pole_start) / pole_start
+            if rise < pole_min_rise:
+                continue
 
-        flag_seg = s.iloc[peak_idx:]
-        flag_len = len(flag_seg)
-        if flag_len < 4:
-            continue
+            slope = float(np.polyfit(np.arange(pole_len), pole, 1)[0])
+            up_days = float((np.diff(pole) > 0).mean())
+            if slope <= 0 or up_days < min_up_days:
+                continue
 
-        flag_low = float(flag_seg.min())
-        flag_high = float(flag_seg.max())
+            flag_mean = float(flag.mean())
+            flag_vol = float(flag.std()) / flag_mean if flag_mean > 0 else np.inf
+            flag_slope = float(np.polyfit(np.arange(flag_len), flag, 1)[0])
+            retrace = (pole_end - float(flag.min())) / (pole_end - pole_start)
 
-        if flag_high > pole_high * 1.05:
-            continue
-        retrace_ratio = (pole_high - flag_low) / (pole_high - pole_low)
-        if retrace_ratio > 0.50:
-            continue
+            if (flag_vol <= max_flag_volatility
+                    and flag_slope <= 0
+                    and 0 <= retrace <= max_retrace
+                    and float(flag.max()) <= pole_end * 1.02):
 
-        fit_vals = flag_seg.iloc[:-1].to_numpy(dtype=float) if flag_len > 4 else flag_seg.to_numpy(dtype=float)
-        x = np.arange(len(fit_vals), dtype=float)
-        slope, intercept = np.polyfit(x, fit_vals, 1)
+                prior_flag_high = float(flag[:-1].max()) if flag_len > 1 else float(flag.max())
+                flag_low = float(flag.min())
+                is_breakout = curr_close > prior_flag_high
+                touches = int(((flag - flag_low) / flag_low <= 0.015).sum())
 
-        daily_slope_pct = (slope / pole_high) * 100.0
-        if daily_slope_pct > 0.25 or daily_slope_pct < -2.5:
-            continue
-
-        residuals = fit_vals - (slope * x + intercept)
-        if (float(np.std(residuals)) / curr_close) > 0.035:
-            continue
-
-        upper_off = float(np.percentile(residuals, 85))
-        lower_off = float(np.percentile(residuals, 15))
-
-        today_mid = slope * float(flag_len - 1) + intercept
-        upper_line = round(today_mid + upper_off, 2)
-        lower_line = round(today_mid + lower_off, 2)
-
-        if lower_line <= 0 or curr_close < lower_line * 0.98:
-            continue
-
-        is_breakout = (curr_close >= upper_line * 0.995) and (curr_close > prev_close)
-        in_channel = (lower_line * 0.985 <= curr_close <= upper_line * 1.04)
-        if not (is_breakout or in_channel):
-            continue
-
-        full_x = np.arange(flag_len, dtype=float)
-        lower_band = (slope * full_x + intercept) + lower_off
-        touches = int((np.abs(flag_seg.to_numpy(dtype=float) - lower_band) / lower_band <= 0.015).sum())
-
-        status = "HOLDING_SUPPORT" if (is_breakout or curr_close >= prev_close) else "FALLING_TO_SUPPORT"
-
-        if best_setup is None or (is_breakout and not best_setup["is_breakout"]) or pole_gain_pct > best_setup["pole_gain_pct"]:
-            best_setup = {
-                "pole_gain_pct": round(pole_gain_pct, 1),
-                "support": lower_line,
-                "resistance": upper_line,
-                "touches": max(2, touches),
-                "status": status,
-                "is_breakout": is_breakout,
-            }
+                if best_setup is None or (is_breakout and not best_setup["is_breakout"]) or rise > best_setup["rise"]:
+                    best_setup = {
+                        "rise": rise,
+                        "pole_rise_pct": round(rise * 100, 1),
+                        "support": round(flag_low, 2),
+                        "resistance": round(prior_flag_high, 2),
+                        "touches": max(1, touches),
+                        "status": "HOLDING_SUPPORT" if is_breakout else "FALLING_TO_SUPPORT",
+                        "is_breakout": is_breakout,
+                    }
 
     if not best_setup:
         return None
@@ -379,7 +356,7 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
         "touches": best_setup["touches"],
         "dist_pct": round(((curr_close - best_setup["support"]) / best_setup["support"]) * 100, 2),
         "resistance": best_setup["resistance"],
-        "pole_gain_pct": best_setup["pole_gain_pct"],
+        "pole_rise_pct": best_setup["pole_rise_pct"],
         "status": best_setup["status"],
         "index_url": info_meta["urls"][primary_idx],
         "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
@@ -546,7 +523,7 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         **fund,
     }
 
-def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[dict], list[dict], int]:
+def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[dict], list[dict], list[dict], int]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
@@ -558,7 +535,7 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
                 meta[sym]["urls"][idx.upper()] = used_url
 
     closes_df = download_closes_in_chunks([f"{s}.NS" for s in meta], chunk_size=250)
-    long_hits, short_hits, flag_hits, triangle_hits = [], [], [], []
+    long_hits, short_hits, short_flag_hits, long_flag_hits, triangle_hits = [], [], [], [], []
     fund_cache = {}
 
     for sym in closes_df.columns:
@@ -581,9 +558,25 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
         if st:
             short_hits.append(st)
 
-        flg = detect_upside_flag(sym, series, meta[sym], fund_cache)
-        if flg:
-            flag_hits.append(flg)
+        # Short-Term (Swing) Bull Flag: 6–12d pole (+10% min), 4–10d calm flag
+        st_flg = detect_upside_flag(
+            sym, series, meta[sym], fund_cache,
+            pole_range=(6, 12), flag_range=(4, 10),
+            pole_min_rise=0.10, min_up_days=0.55,
+            max_retrace=0.50, max_flag_volatility=0.08
+        )
+        if st_flg:
+            short_flag_hits.append(st_flg)
+
+        # Long-Term (Positional) Bull Flag: 20–45d pole (+20% min), 10–25d calm flag
+        lt_flg = detect_upside_flag(
+            sym, series, meta[sym], fund_cache,
+            pole_range=(20, 45), flag_range=(10, 25),
+            pole_min_rise=0.20, min_up_days=0.52,
+            max_retrace=0.50, max_flag_volatility=0.10
+        )
+        if lt_flg:
+            long_flag_hits.append(lt_flg)
 
         tri = detect_symmetrical_triangle(sym, series, meta[sym], fund_cache)
         if tri:
@@ -591,14 +584,15 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
 
     long_sorted = sorted(long_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
     short_sorted = sorted(short_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
-    flag_sorted = sorted(flag_hits, key=lambda x: (-x.get("pole_gain_pct", 0), x["dist_pct"]))
+    short_flag_sorted = sorted(short_flag_hits, key=lambda x: (-x.get("pole_rise_pct", 0), x["dist_pct"]))
+    long_flag_sorted = sorted(long_flag_hits, key=lambda x: (-x.get("pole_rise_pct", 0), x["dist_pct"]))
     tri_sorted = sorted(triangle_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
 
     populated = sum(1 for v in fund_cache.values() if v.get("pe") is not None or v.get("rev_growth_pct") is not None)
     strong_total = sum(1 for v in fund_cache.values() if v.get("strong_fundamentals"))
     print(f"NSE Fundamentals populated: {populated}/{len(fund_cache)} stocks | Strong fundamentals: {strong_total}")
 
-    return long_sorted, short_sorted, flag_sorted, tri_sorted, len(closes_df.columns)
+    return long_sorted, short_sorted, short_flag_sorted, long_flag_sorted, tri_sorted, len(closes_df.columns)
 
 if __name__ == "__main__":
     ist = timezone(timedelta(hours=5, minutes=30))
@@ -609,21 +603,26 @@ if __name__ == "__main__":
         print(f"NSE closed on {now_ist.strftime('%d %b %Y')} (weekend/holiday). Skipping data.json update.")
         sys.exit(0)
 
-    long_results, short_results, flag_results, tri_results, total_scanned = scan_indices(INDICES_TO_SCAN)
+    long_results, short_results, short_flag_results, long_flag_results, tri_results, total_scanned = scan_indices(INDICES_TO_SCAN)
     payload = {
         "updated_at": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
         "indices": INDICES_TO_SCAN,
         "scanned_count": total_scanned,
         "count": len(long_results),
         "short_count": len(short_results),
-        "flag_count": len(flag_results),
+        "flag_count": len(short_flag_results),
+        "long_flag_count": len(long_flag_results),
         "triangle_count": len(tri_results),
         "stocks": long_results,
         "short_term_stocks": short_results,
-        "flag_stocks": flag_results,
+        "flag_stocks": short_flag_results,
+        "long_flag_stocks": long_flag_results,
         "triangle_stocks": tri_results,
     }
     os.makedirs("docs", exist_ok=True)
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
-    print(f"Scanned {total_scanned} stocks -> Long-term: {len(long_results)}, Short-term: {len(short_results)}, Upside Flags: {len(flag_results)}, Triangles: {len(tri_results)}")
+    print(
+        f"Scanned {total_scanned} stocks -> Long-term: {len(long_results)}, Short-term: {len(short_results)}, "
+        f"Short Flags: {len(short_flag_results)}, Long Flags: {len(long_flag_results)}, Triangles: {len(tri_results)}"
+    )
