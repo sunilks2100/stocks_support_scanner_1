@@ -62,7 +62,7 @@
       color: #475569;
       cursor: pointer;
       line-height: 1;
-      max-width: 115px;
+      max-width: 120px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -82,15 +82,15 @@
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
-      padding: 7px 9px;
-      min-width: 155px;
+      padding: 8px 10px;
+      width: 195px;
       display: none;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
     .tag-popover.open { display: flex; }
-    .tag-popover-title { font-size: 0.72rem; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 2px; }
-    .pop-active-list { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; margin-bottom: 2px; }
+    .tag-popover-title { font-size: 0.72rem; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 1px; }
+    .pop-active-list { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; margin-bottom: 1px; }
     .mini-tag {
       display: inline-flex;
       align-items: center;
@@ -100,9 +100,9 @@
       font-size: 0.66rem;
       font-weight: 700;
       border-radius: 3px;
-      background: #dbeafe;
-      color: #1e3a8a;
-      border: 1px solid #93c5fd;
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1px solid #d8b4fe;
       line-height: 1;
     }
     .mini-tag.tag-Bought { background: #dcfce7; color: #166534; border-color: #86efac; }
@@ -123,8 +123,20 @@
     .tag-opt { display: flex; align-items: center; gap: 6px; font-size: 0.77rem; font-weight: 600; color: #1e293b; cursor: pointer; padding: 2px 3px; border-radius: 4px; }
     .tag-opt:hover { background: #f1f5f9; }
     .tag-opt input[type="checkbox"] { margin: 0; width: 13px; height: 13px; accent-color: #2f3ee6; cursor: pointer; }
+    .alert-note-box { display: flex; gap: 4px; align-items: center; margin-top: 1px; }
+    .alert-note-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 3px 6px;
+      font-size: 0.72rem;
+      border-radius: 4px;
+      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      color: #78350f;
+    }
+    .alert-note-input:focus { border-color: #d97706; box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15); }
     .tag-clear-btn {
-      margin-top: 3px;
+      margin-top: 2px;
       padding: 3px 6px;
       font-size: 0.71rem;
       font-weight: 700;
@@ -266,13 +278,12 @@
     const TV_BASE = 'https://in.' + 'tradingview.com';
     const GH_API_BASE = 'https://api.' + 'github.com';
 
-    // Multi-flag options per stock (add more anytime)
-    const TRACK_STATUSES = ['Track', 'Watch', 'Bought', 'Alert'];
+    const TRACK_STATUSES = ['Watch', 'Bought', 'Alert'];
     const LOCAL_TRACK_KEY = 'nse_scanner_tracked_v1';
     const GH_CFG_KEY = 'nse_scanner_gh_sync_v1';
 
     let rawData = { stocks: [], short_term_stocks: [], flag_stocks: [], long_flag_stocks: [], triangle_stocks: [], news_stocks: [], indices: [] };
-    let trackedMap = {}; // { "RECLTD": ["Track", "Bought"] }
+    let trackedMap = {}; // { "RECLTD": { "tags": ["Watch", "Alert"], "note": "Buy > 410" } }
     let currentTab = 'ALL';
     let currentPage = 1;
     let syncTimer = null;
@@ -290,24 +301,52 @@
       'NIFTY 1000'
     ];
 
+    function mapLegacyTag(tag) {
+      const t = String(tag || '').trim();
+      if (t === 'Track') return 'Watch';
+      return TRACK_STATUSES.includes(t) ? t : null;
+    }
+
     function normalizeTrackedObject(obj) {
       const normalized = {};
       if (!obj || typeof obj !== 'object') return normalized;
       Object.entries(obj).forEach(([k, v]) => {
         const sym = String(k || '').toUpperCase().trim();
         if (!sym) return;
+
+        let rawTags = [];
+        let note = '';
+
         if (Array.isArray(v)) {
-          const clean = [...new Set(v.map(x => String(x).trim()).filter(x => TRACK_STATUSES.includes(x)))];
-          if (clean.length > 0) normalized[sym] = clean;
-        } else if (typeof v === 'string' && TRACK_STATUSES.includes(v.trim())) {
-          normalized[sym] = [v.trim()];
+          rawTags = v;
+        } else if (typeof v === 'string') {
+          rawTags = [v];
+        } else if (v && typeof v === 'object') {
+          if (Array.isArray(v.tags)) rawTags = v.tags;
+          if (typeof v.note === 'string') note = v.note.trim();
+        }
+
+        const cleanSet = new Set(rawTags.map(mapLegacyTag).filter(Boolean));
+        if (note) cleanSet.add('Alert');
+        const cleanTags = TRACK_STATUSES.filter(t => cleanSet.has(t));
+
+        if (cleanTags.length > 0 || note) {
+          normalized[sym] = { tags: cleanTags, note };
         }
       });
       return normalized;
     }
 
+    function getEntryForSymbol(sym) {
+      return trackedMap[String(sym || '').toUpperCase()] || { tags: [], note: '' };
+    }
+
     function getTagsForSymbol(sym) {
-      return trackedMap[String(sym || '').toUpperCase()] || [];
+      return getEntryForSymbol(sym).tags;
+    }
+
+    function getAlertNoteForSymbol(sym) {
+      return getEntryForSymbol(sym).note || '';
     }
 
     function detectGitHubRepo() {
@@ -435,8 +474,9 @@
 
         const cleanSorted = {};
         Object.keys(trackedMap).sort().forEach(k => {
-          if (Array.isArray(trackedMap[k]) && trackedMap[k].length > 0) {
-            cleanSorted[k] = trackedMap[k];
+          const item = trackedMap[k];
+          if (item && Array.isArray(item.tags) && item.tags.length > 0) {
+            cleanSorted[k] = item.note ? { tags: item.tags, note: item.note } : { tags: item.tags };
           }
         });
 
@@ -481,11 +521,11 @@
       }
     }
 
-    function persistTrackedChanges() {
+    function persistTrackedChanges(reRenderPopover = true) {
       localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
       refreshSummaryAndDropdown();
       render();
-      if (openPopoverSymbol) {
+      if (reRenderPopover && openPopoverSymbol) {
         renderPopoverContent(openPopoverSymbol);
       }
       clearTimeout(syncTimer);
@@ -494,31 +534,68 @@
 
     function toggleStockTag(symbol, tagLabel) {
       const sym = String(symbol || '').toUpperCase();
-      const current = new Set(getTagsForSymbol(sym));
+      const entry = getEntryForSymbol(sym);
+      const current = new Set(entry.tags);
+      let nextNote = entry.note || '';
+
       if (current.has(tagLabel)) {
         current.delete(tagLabel);
+        if (tagLabel === 'Alert') nextNote = '';
       } else {
         current.add(tagLabel);
       }
+
       const nextArr = TRACK_STATUSES.filter(t => current.has(t));
       if (nextArr.length > 0) {
-        trackedMap[sym] = nextArr;
+        trackedMap[sym] = { tags: nextArr, note: nextNote };
       } else {
         delete trackedMap[sym];
       }
-      persistTrackedChanges();
+      persistTrackedChanges(true);
+
+      if (tagLabel === 'Alert' && current.has('Alert')) {
+        const inp = document.getElementById('alertNoteInput');
+        if (inp) inp.focus();
+      }
+    }
+
+    function updateAlertNote(symbol, rawNote) {
+      const sym = String(symbol || '').toUpperCase();
+      const note = String(rawNote || '').trim();
+      const entry = getEntryForSymbol(sym);
+      const current = new Set(entry.tags);
+
+      if (note) {
+        current.add('Alert');
+      }
+      const nextArr = TRACK_STATUSES.filter(t => current.has(t));
+      if (nextArr.length > 0) {
+        trackedMap[sym] = { tags: nextArr, note };
+      } else {
+        delete trackedMap[sym];
+      }
+      persistTrackedChanges(false);
     }
 
     function clearAllStockTags(symbol) {
       const sym = String(symbol || '').toUpperCase();
       delete trackedMap[sym];
       closeTagPopover();
-      persistTrackedChanges();
+      persistTrackedChanges(false);
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
     function renderPopoverContent(sym) {
       const pop = document.getElementById('tagPopover');
       const activeTags = getTagsForSymbol(sym);
+      const noteVal = getAlertNoteForSymbol(sym);
 
       const activePillsHtml = activeTags.length > 0
         ? `<div class="pop-active-list">${activeTags.map(tag => `
@@ -535,6 +612,20 @@
         </label>
       `).join('');
 
+      const noteBoxHtml = `
+        <div class="alert-note-box">
+          <input
+            type="text"
+            id="alertNoteInput"
+            class="alert-note-input"
+            placeholder="Alert note (e.g. Buy > 410)..."
+            value="${escapeHtmlAttr(noteVal)}"
+            oninput="updateAlertNote('${sym}', this.value)"
+            onkeydown="if (event.key === 'Enter') { event.preventDefault(); closeTagPopover(); }"
+          />
+        </div>
+      `;
+
       const clearBtnHtml = activeTags.length > 0
         ? `<button type="button" class="tag-clear-btn" onclick="clearAllStockTags('${sym}')">Clear all</button>`
         : '';
@@ -543,6 +634,7 @@
         <div class="tag-popover-title">${sym} Flags</div>
         ${activePillsHtml}
         ${checksHtml}
+        ${noteBoxHtml}
         ${clearBtnHtml}
       `;
     }
@@ -562,11 +654,11 @@
       pop.classList.add('open');
 
       const rect = event.currentTarget.getBoundingClientRect();
-      const popHeight = pop.offsetHeight || 175;
+      const popHeight = pop.offsetHeight || 200;
       const topPos = (rect.bottom + popHeight + 8 > window.innerHeight)
         ? Math.max(8, rect.top - popHeight - 4)
         : (rect.bottom + 4);
-      const leftPos = Math.min(window.innerWidth - 175, Math.max(8, rect.left));
+      const leftPos = Math.min(window.innerWidth - 210, Math.max(8, rect.left));
 
       pop.style.top = `${topPos}px`;
       pop.style.left = `${leftPos}px`;
@@ -734,7 +826,11 @@
         const screenerUrl = s.screener_url || `${SCREENER_BASE}/company/${encodedSym}/`;
         const chartUrl = `${TV_BASE}/chart/?symbol=NSE:${encodedSym}`;
         const activeTags = getTagsForSymbol(sym);
+        const alertNote = getAlertNoteForSymbol(sym);
         const triggerLabel = activeTags.length > 0 ? activeTags.join(', ') : '+';
+        const tooltipText = activeTags.length > 0
+          ? `${activeTags.join(', ')}${alertNote ? ' — Alert: ' + alertNote : ''}`
+          : 'Add flags';
 
         const newsLine = s.news_title
           ? `<div class="news-line"><span class="badge news-tag">${s.catalyst_type}</span><a href="${s.news_url}" target="_blank" rel="noopener">${s.news_title} ↗</a></div>`
@@ -748,7 +844,7 @@
             <td>
               <div class="sym-cell">
                 <strong>${sym}</strong>
-                <button type="button" class="tag-trigger ${activeTags.length > 0 ? 'has-tags' : ''}" title="${activeTags.length > 0 ? activeTags.join(', ') : 'Add flags'}" onclick="openTagPopover(event, '${sym}')">${triggerLabel} ▾</button>
+                <button type="button" class="tag-trigger ${activeTags.length > 0 ? 'has-tags' : ''}" title="${escapeHtmlAttr(tooltipText)}" onclick="openTagPopover(event, '${sym}')">${triggerLabel} ▾</button>
               </div>
               ${newsLine}
             </td>
@@ -784,6 +880,7 @@
       const filtered = activeStocks.filter(s => {
         const sym = String(s.symbol || '').toUpperCase();
         const itemTags = getTagsForSymbol(sym);
+        const itemNote = getAlertNoteForSymbol(sym).toUpperCase();
         const matchesTrack =
           trk === 'ALL' ||
           (trk === 'ANY_TRACKED' && itemTags.length > 0) ||
@@ -791,7 +888,7 @@
 
         return (
           (currentTab === 'ALL' || s.strong_fundamentals) &&
-          (!q || sym.includes(q) || (s.news_title && s.news_title.toUpperCase().includes(q))) &&
+          (!q || sym.includes(q) || itemNote.includes(q) || (s.news_title && s.news_title.toUpperCase().includes(q))) &&
           (idx === 'ALL' || (s.indices || [s.index]).includes(idx)) &&
           (st === 'ALL' || s.status === st) &&
           matchesTrack
