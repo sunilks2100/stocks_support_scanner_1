@@ -24,9 +24,7 @@ jobs:
         run: pip install -r requirements.txt beautifulsoup4
 
       - name: Run support scanner
-        env:
-          SCREENER_COOKIE: ${{ secrets.SCREENER_COOKIE }}
-        run: python scanner.py
+            run: python scanner.py
 
       - name: Commit updated results for GitHub Pages
         run: |
