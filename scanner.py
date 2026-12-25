@@ -56,7 +56,7 @@ def build_index_slug(name: str) -> str:
 def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     key = re.sub(r"\s+", " ", index_name.strip().upper())
     slug = build_index_slug(key)
-    base_domain = "https://www.niftyindices.com"
+    base_domain = "https://niftyindices.com"
     csv_url = base_domain + "/IndexConstituent/" + slug
     headers = {"User-Agent": "Mozilla/5.0", "Referer": base_domain + "/"}
 
@@ -76,7 +76,7 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
         pass
 
     try:
-        nse_domain = "https://www.nseindia.com"
+        nse_domain = "https://nseindia.com"
         session = requests.Session()
         session.get(nse_domain, headers=headers, timeout=10)
         api_url = nse_domain + "/api/equity-stockIndices?index=" + requests.utils.quote(key)
@@ -226,7 +226,8 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         "resistance": res["level"] if res else None,
         "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
         "index_url": info_meta["urls"][primary_idx],
-        "screener_url": "https://www.screener.in" + "/company/" + sym + "/",
+        "screener_url": "https://screener.in" + sym + "/",
+        "chart_url": "https://tradingview.com" + sym,
         "strong_fundamentals": fund.get("strong_fundamentals", False),
         **fund,
     }
