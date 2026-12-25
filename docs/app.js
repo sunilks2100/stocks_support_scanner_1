@@ -709,14 +709,11 @@ function renderIpoTableHeader() {
       <th>Start – End Date</th>
       <th>Price Band & Lot</th>
       <th>Issue Size</th>
-      <th>Subscription</th>
-      <th>ROE %</th>
-      <th>Sales Gr %</th>
-      <th>Profit Gr %</th>
-      <th>D/E</th>
+      <th>Sub.</th>
+      <th>Fundamentals</th>
       <th>Valuation (P/E)</th>
-      <th>GMP / Est.</th>
-      <th>Review Verdict</th>
+      <th>GMP</th>
+      <th>Verdict</th>
     </tr>
   `;
 }
@@ -768,7 +765,7 @@ function renderIpoRows(items) {
   if (!items.length) {
     document.getElementById('rows').innerHTML = `
       <tr>
-        <td colspan="12" style="text-align:center; padding: 20px; color: #64748b; font-weight: 600;">
+        <td colspan="9" style="text-align:center; padding: 20px; color: #64748b; font-weight: 600;">
           No upcoming or open IPOs match the current filter.
         </td>
       </tr>
@@ -795,16 +792,24 @@ function renderIpoRows(items) {
       ? `Min Lot: ₹${Number(ipo.min_investment || ipo.min_invest).toLocaleString('en-IN')}`
       : (ipo.lot_size ? `Lot: ${ipo.lot_size} sh` : '');
 
-    const issueSizeText = ipo.issue_size_cr ? `₹${Number(ipo.issue_size_cr).toLocaleString('en-IN')} Cr` : (ipo.issue_size || '—');
-    const ofsText = (ipo.ofs_pct !== null && ipo.ofs_pct !== undefined) ? `OFS: ${ipo.ofs_pct}%` : '';
+    const issueSizeText = ipo.issue_size_cr ? `₹${Number(ipo.issue_size_cr).toLocaleString('en-IN')} Cr` : '—';
 
     const subVal = ipo.sub_total !== undefined ? ipo.sub_total : ipo.subscription_x;
-    const totalSub = (subVal !== null && subVal !== undefined) ? `${subVal}x` : (ipo.subscription || '—');
-    const subBreakdown = [
-      ipo.sub_qib !== null && ipo.sub_qib !== undefined ? `QIB ${ipo.sub_qib}x` : '',
-      ipo.sub_nii !== null && ipo.sub_nii !== undefined ? `NII ${ipo.sub_nii}x` : '',
-      ipo.sub_retail !== null && ipo.sub_retail !== undefined ? `RII ${ipo.sub_retail}x` : ''
-    ].filter(Boolean).join(' | ');
+    const totalSub = (subVal !== null && subVal !== undefined) ? `${subVal}x` : '—';
+
+    const line1Parts = [
+      ipo.roe_pct !== null && ipo.roe_pct !== undefined ? `ROE: ${ipo.roe_pct}%` : '',
+      ipo.debt_to_equity !== null && ipo.debt_to_equity !== undefined ? `D/E: ${ipo.debt_to_equity}` : ''
+    ].filter(Boolean);
+
+    const line2Parts = [
+      ipo.rev_growth_pct !== null && ipo.rev_growth_pct !== undefined ? `Sales: ${ipo.rev_growth_pct}%` : '',
+      ipo.profit_growth_pct !== null && ipo.profit_growth_pct !== undefined ? `PAT: ${ipo.profit_growth_pct}%` : ''
+    ].filter(Boolean);
+
+    const fundHtml = (line1Parts.length || line2Parts.length)
+      ? `<div><strong>${line1Parts.join(' • ') || '—'}</strong></div><div class="sub-text">${line2Parts.join(' • ')}</div>`
+      : '—';
 
     const peText = (ipo.pe !== null && ipo.pe !== undefined) ? `${ipo.pe}x` : '—';
     const valTag = ipo.valuation_label || ipo.price_valuation || 'Moderate';
@@ -817,7 +822,7 @@ function renderIpoRows(items) {
 
     const verdictText = ipo.review_verdict || ipo.verdict || 'NEUTRAL';
     const reviewLink = ipo.review_url
-      ? `<div class="sub-text"><a href="${ipo.review_url}" target="_blank" rel="noopener">${ipo.review_source || 'Read Review'} ↗</a></div>`
+      ? `<div class="sub-text"><a href="${ipo.review_url}" target="_blank" rel="noopener">${ipo.review_source || 'Review'} ↗</a></div>`
       : '';
 
     const isStrong = Boolean(ipo.strong_fundamentals) || getVerdictBadgeClass(verdictText) === 'holding';
@@ -839,18 +844,9 @@ function renderIpoRows(items) {
           <div><strong>${priceBand}</strong></div>
           ${minLotText ? `<div class="sub-text">${minLotText}</div>` : ''}
         </td>
-        <td style="white-space:nowrap;">
-          <div><strong>${issueSizeText}</strong></div>
-          ${ofsText ? `<div class="sub-text">${ofsText}</div>` : ''}
-        </td>
-        <td>
-          <div><strong>${totalSub}</strong></div>
-          ${subBreakdown ? `<div class="sub-text">${subBreakdown}</div>` : ''}
-        </td>
-        <td>${fmtNum(ipo.roe_pct, '%')}</td>
-        <td>${fmtNum(ipo.rev_growth_pct, '%')}</td>
-        <td>${fmtNum(ipo.profit_growth_pct, '%')}</td>
-        <td>${fmtNum(ipo.debt_to_equity)}</td>
+        <td style="white-space:nowrap;"><strong>${issueSizeText}</strong></td>
+        <td style="white-space:nowrap;"><strong>${totalSub}</strong></td>
+        <td style="white-space:nowrap;">${fundHtml}</td>
         <td style="white-space:nowrap;">
           <div><strong>${peText}</strong></div>
           <div style="margin-top:2px;"><span class="badge ${getValuationBadgeClass(valTag)}">${valTag}</span></div>
