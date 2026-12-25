@@ -39,7 +39,6 @@ SCREENER_SESSION.headers.update({
     "Accept-Language": "en-US,en;q=0.9",
 })
 
-
 def is_nse_open_today(ist_today) -> bool:
     """Checks weekends and NSE's official trading holiday calendar (works 24/7, even pre-open)."""
     if ist_today.weekday() >= 5:  # Saturday or Sunday
@@ -66,11 +65,9 @@ def is_nse_open_today(ist_today) -> bool:
             return pd.to_datetime(nifty.index[-1]).date() == ist_today.date()
     return True
 
-
 def build_index_slug(name: str) -> str:
     key = re.sub(r"\s+", " ", name.strip().upper())
     return CUSTOM_SLUGS.get(key, f"ind_{key.lower().replace(' ', '')}list.csv")
-
 
 def get_index_symbols(index_name: str) -> tuple[list[str], str]:
     key = re.sub(r"\s+", " ", index_name.strip().upper())
@@ -110,7 +107,6 @@ def get_index_symbols(index_name: str) -> tuple[list[str], str]:
 
     return [], csv_url
 
-
 def download_closes_in_chunks(yf_symbols: list[str], chunk_size: int = 250) -> pd.DataFrame:
     frames = []
     for i in range(0, len(yf_symbols), chunk_size):
@@ -125,7 +121,6 @@ def download_closes_in_chunks(yf_symbols: list[str], chunk_size: int = 250) -> p
     if not frames:
         return pd.DataFrame()
     return pd.concat(frames, axis=1).loc[:, lambda df: ~df.columns.duplicated()]
-
 
 def find_all_close_supports(closes: pd.Series, lookback: int, swing_window: int,
                             tolerance_pct: float, floor_window: int) -> dict:
@@ -171,14 +166,12 @@ def find_all_close_supports(closes: pd.Series, lookback: int, swing_window: int,
 
     return {"supports": cluster(valid_troughs), "resistances": cluster([p[0] for p in peaks])}
 
-
 def _parse_float(text: str) -> float | None:
     if not text:
         return None
     cleaned = re.sub(r"[,%₹\s]", "", str(text))
     match = re.search(r"-?\d+(?:\.\d+)?", cleaned)
     return float(match.group(0)) if match else None
-
 
 def _extract_table_row_numbers(soup, section_id: str, row_keywords: tuple[str, ...]) -> list[float]:
     sec = soup.find("section", {"id": section_id})
@@ -193,7 +186,6 @@ def _extract_table_row_numbers(soup, section_id: str, row_keywords: tuple[str, .
             nums = [_parse_float(c) for c in cells[1:]]
             return [n for n in nums if n is not None]
     return []
-
 
 def fetch_screener_fundamentals(symbol: str) -> dict:
     """Fetches ROE, Sales Growth, Profit Growth, D/E, and P/E from Screener.in as a backup."""
@@ -279,7 +271,6 @@ def fetch_screener_fundamentals(symbol: str) -> dict:
 
     return out
 
-
 def load_previous_fundamentals(json_path: str = "docs/data.json") -> dict:
     """Preserves previously fetched non-null fundamentals across runs."""
     cache = {}
@@ -288,7 +279,7 @@ def load_previous_fundamentals(json_path: str = "docs/data.json") -> dict:
     try:
         with open(json_path, "r", encoding="utf-8") as f:
             old_data = json.load(f)
-        for group in ("stocks", "short_term_stocks"):
+        for group in ("stocks", "short_term_stocks", "flag_stocks"):
             for item in old_data.get(group, []):
                 if item.get("roe_pct") is not None or item.get("pe") is not None:
                     cache[item["symbol"]] = {
@@ -302,7 +293,6 @@ def load_previous_fundamentals(json_path: str = "docs/data.json") -> dict:
     except Exception:
         pass
     return cache
-
 
 def evaluate_fundamentals(symbol: str, cache: dict) -> dict:
     if symbol in cache:
@@ -368,6 +358,86 @@ def evaluate_fundamentals(symbol: str, cache: dict) -> dict:
     cache[symbol] = res
     return res
 
+def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict) -> dict | None:
+    """Identifies bullish (upside) flag patterns: strong flagpole rally + tight shallow consolidation."""
+    if len(series) < 40:
+        return None
+
+    s = series.tail(45).reset_index(drop=True)
+    curr_close = float(s.iloc[-1])
+    best_setup = None
+
+    for flag_len in range(5, 16):
+        flag_seg = s.iloc[-flag_len:]
+        pole_end_idx = len(s) - flag_len
+        pole_start_idx = max(0, pole_end_idx - 20)
+        pole_seg = s.iloc[pole_start_idx : pole_end_idx + 1]
+
+        if len(pole_seg) < 6:
+            continue
+
+        pole_low = float(pole_seg.min())
+        pole_low_pos = int(pole_seg.idxmin())
+        pole_high = float(s.iloc[pole_low_pos : pole_end_idx + 1].max())
+
+        if pole_low <= 0 or pole_high <= pole_low:
+            continue
+
+        pole_gain_pct = ((pole_high - pole_low) / pole_low) * 100.0
+        if pole_gain_pct < 15.0:
+            continue
+
+        flag_high = float(flag_seg.max())
+        flag_low = float(flag_seg.min())
+        if flag_high > pole_high * 1.03:
+            continue
+
+        retrace_ratio = (pole_high - flag_low) / (pole_high - pole_low)
+        flag_range_pct = ((flag_high - flag_low) / flag_low) * 100.0
+        if retrace_ratio > 0.45 or flag_range_pct > 10.0:
+            continue
+
+        prior_flag_high = float(flag_seg.iloc[:-1].max()) if len(flag_seg) > 1 else flag_high
+        if curr_close < flag_low * 0.99:
+            continue
+
+        is_breakout = curr_close >= prior_flag_high * 0.995
+        status = "HOLDING_SUPPORT" if is_breakout else "FALLING_TO_SUPPORT"
+        touches = int(((flag_seg - flag_low) / flag_low <= 0.015).sum())
+
+        if best_setup is None or pole_gain_pct > best_setup["pole_gain_pct"]:
+            best_setup = {
+                "pole_gain_pct": round(pole_gain_pct, 1),
+                "flag_low": round(flag_low, 2),
+                "flag_high": round(prior_flag_high, 2),
+                "touches": max(1, touches),
+                "status": status,
+            }
+
+    if not best_setup:
+        return None
+
+    primary_idx = info_meta["indices"][0]
+    fund = evaluate_fundamentals(sym, fund_cache)
+    encoded_sym = quote(sym.upper(), safe="")
+
+    return {
+        "index": primary_idx,
+        "indices": info_meta["indices"],
+        "symbol": sym,
+        "close": round(curr_close, 2),
+        "support": best_setup["flag_low"],
+        "touches": best_setup["touches"],
+        "dist_pct": round(((curr_close - best_setup["flag_low"]) / best_setup["flag_low"]) * 100, 2),
+        "resistance": best_setup["flag_high"],
+        "pole_gain_pct": best_setup["pole_gain_pct"],
+        "status": best_setup["status"],
+        "index_url": info_meta["urls"][primary_idx],
+        "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
+        "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
+        "strong_fundamentals": fund.get("strong_fundamentals", False),
+        **fund,
+    }
 
 def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict,
                      lookback: int, swing_window: int, tolerance_pct: float,
@@ -413,8 +483,7 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         **fund,
     }
 
-
-def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], int]:
+def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[dict], int]:
     meta = {}
     for idx in index_names:
         syms, used_url = get_index_symbols(idx)
@@ -426,7 +495,7 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], int]:
                 meta[sym]["urls"][idx.upper()] = used_url
 
     closes_df = download_closes_in_chunks([f"{s}.NS" for s in meta], chunk_size=250)
-    long_hits, short_hits = [], []
+    long_hits, short_hits, flag_hits = [], [], []
     fund_cache = load_previous_fundamentals("docs/data.json")
 
     for sym in closes_df.columns:
@@ -449,10 +518,14 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], int]:
         if st:
             short_hits.append(st)
 
+        flg = detect_upside_flag(sym, series, meta[sym], fund_cache)
+        if flg:
+            flag_hits.append(flg)
+
     long_sorted = sorted(long_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
     short_sorted = sorted(short_hits, key=lambda x: (-x["touches"], x["dist_pct"]))
-    return long_sorted, short_sorted, len(closes_df.columns)
-
+    flag_sorted = sorted(flag_hits, key=lambda x: (-x.get("pole_gain_pct", 0), x["dist_pct"]))
+    return long_sorted, short_sorted, flag_sorted, len(closes_df.columns)
 
 if __name__ == "__main__":
     ist = timezone(timedelta(hours=5, minutes=30))
@@ -463,17 +536,19 @@ if __name__ == "__main__":
         print(f"NSE closed on {now_ist.strftime('%d %b %Y')} (weekend/holiday). Skipping data.json update.")
         sys.exit(0)
 
-    long_results, short_results, total_scanned = scan_indices(INDICES_TO_SCAN)
+    long_results, short_results, flag_results, total_scanned = scan_indices(INDICES_TO_SCAN)
     payload = {
         "updated_at": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
         "indices": INDICES_TO_SCAN,
         "scanned_count": total_scanned,
         "count": len(long_results),
         "short_count": len(short_results),
+        "flag_count": len(flag_results),
         "stocks": long_results,
         "short_term_stocks": short_results,
+        "flag_stocks": flag_results,
     }
     os.makedirs("docs", exist_ok=True)
     with open("docs/data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
-    print(f"Scanned {total_scanned} stocks -> Long-term: {len(long_results)}, Short-term: {len(short_results)}")
+    print(f"Scanned {total_scanned} stocks -> Long-term: {len(long_results)}, Short-term: {len(short_results)}, Upside Flags: {len(flag_results)}")
