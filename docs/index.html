@@ -46,29 +46,85 @@
     .select-wrap select:hover { border-color: #1e3a8a; }
     input:focus, select:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.16); }
 
-    /* Extra-small row status dropdown right next to symbol */
-    .sym-cell { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-    .row-track-select {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      padding: 0px 11px 0px 4px;
+    /* Compact Multi-Tag Pills & Popover Menu beside Symbol */
+    .sym-cell { position: relative; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .tag-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 17px;
+      padding: 0 5px;
       font-size: 0.65rem;
-      font-weight: 600;
+      font-weight: 700;
       border-radius: 3px;
       border: 1px solid #cbd5e1;
-      background-color: #f8fafc;
-      color: #64748b;
+      background: #f8fafc;
+      color: #1e3a8a;
       cursor: pointer;
-      line-height: 1.35;
-      height: 17px;
-      background-image: linear-gradient(45deg, transparent 50%, #1e3a8a 50%), linear-gradient(135deg, #1e3a8a 50%, transparent 50%);
-      background-position: calc(100% - 6px) 52%, calc(100% - 3.5px) 52%;
-      background-size: 2.8px 2.8px, 2.8px 2.8px;
-      background-repeat: no-repeat;
+      line-height: 1;
     }
-    .row-track-select:hover { border-color: #1e3a8a; }
-    .row-track-select.has-status { background-color: #dbeafe; border-color: #60a5fa; color: #1e3a8a; }
+    .tag-trigger:hover { border-color: #1e3a8a; background: #eff6ff; }
+    .mini-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+      padding: 0 4px;
+      font-size: 0.63rem;
+      font-weight: 700;
+      border-radius: 3px;
+      background: #dbeafe;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      line-height: 1;
+    }
+    .mini-tag.tag-Bought { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .mini-tag.tag-Alert { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .mini-tag.tag-Watch { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    .mini-tag-x {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0 1px;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.75;
+    }
+    .mini-tag-x:hover { opacity: 1; }
+
+    .tag-popover {
+      position: fixed;
+      z-index: 9999;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+      padding: 6px 8px;
+      min-width: 135px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tag-popover.open { display: flex; }
+    .tag-popover-title { font-size: 0.7rem; font-weight: 700; color: #64748b; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; margin-bottom: 1px; }
+    .tag-opt { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 600; color: #1e293b; cursor: pointer; padding: 2px 3px; border-radius: 4px; }
+    .tag-opt:hover { background: #f1f5f9; }
+    .tag-opt input[type="checkbox"] { margin: 0; width: 13px; height: 13px; accent-color: #2f3ee6; cursor: pointer; }
+    .tag-clear-btn {
+      margin-top: 3px;
+      padding: 3px 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tag-clear-btn:hover { background: #fee2e2; }
 
     .table-wrap { flex: 1 1 auto; overflow-y: hidden; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
@@ -145,7 +201,7 @@
       <span class="select-wrap">
         <select id="trackFilter">
           <option value="ALL">All Watchlist</option>
-          <option value="ANY_TRACKED">Tracked (0)</option>
+          <option value="ANY_TRACKED">Any Marked (0)</option>
         </select>
       </span>
     </div>
@@ -192,21 +248,25 @@
     </div>
   </div>
 
+  <!-- Floating Multi-Select Tag Popover -->
+  <div class="tag-popover" id="tagPopover" onclick="event.stopPropagation()"></div>
+
   <script>
     const SCREENER_BASE = 'https://www.' + 'screener.in';
     const TV_BASE = 'https://in.' + 'tradingview.com';
     const GH_API_BASE = 'https://api.' + 'github.com';
 
-    // Add more statuses here anytime in the future
+    // Multi-flag options per stock (add more anytime)
     const TRACK_STATUSES = ['Track', 'Watch', 'Bought', 'Alert'];
     const LOCAL_TRACK_KEY = 'nse_scanner_tracked_v1';
     const GH_CFG_KEY = 'nse_scanner_gh_sync_v1';
 
     let rawData = { stocks: [], short_term_stocks: [], flag_stocks: [], long_flag_stocks: [], triangle_stocks: [], news_stocks: [], indices: [] };
-    let trackedMap = {};
+    let trackedMap = {}; // { "RECLTD": ["Track", "Bought"] }
     let currentTab = 'ALL';
     let currentPage = 1;
     let syncTimer = null;
+    let openPopoverSymbol = null;
 
     const BROAD_INDEX_HIERARCHY = [
       'NIFTY 50',
@@ -217,6 +277,26 @@
       'NIFTY 500',
       'NIFTY 1000'
     ];
+
+    function normalizeTrackedObject(obj) {
+      const normalized = {};
+      if (!obj || typeof obj !== 'object') return normalized;
+      Object.entries(obj).forEach(([k, v]) => {
+        const sym = String(k || '').toUpperCase().trim();
+        if (!sym) return;
+        if (Array.isArray(v)) {
+          const clean = [...new Set(v.map(x => String(x).trim()).filter(x => TRACK_STATUSES.includes(x)))];
+          if (clean.length > 0) normalized[sym] = clean;
+        } else if (typeof v === 'string' && TRACK_STATUSES.includes(v.trim())) {
+          normalized[sym] = [v.trim()];
+        }
+      });
+      return normalized;
+    }
+
+    function getTagsForSymbol(sym) {
+      return trackedMap[String(sym || '').toUpperCase()] || [];
+    }
 
     function detectGitHubRepo() {
       try {
@@ -295,19 +375,15 @@
     async function loadTrackedState() {
       try {
         const localSaved = JSON.parse(localStorage.getItem(LOCAL_TRACK_KEY) || '{}');
-        if (localSaved && typeof localSaved === 'object') {
-          trackedMap = localSaved;
-        }
+        trackedMap = normalizeTrackedObject(localSaved);
       } catch (e) {}
 
       try {
         const res = await fetch('./tracked.json?t=' + Date.now());
         if (res.ok) {
-          const remoteData = await res.json();
-          if (remoteData && typeof remoteData === 'object') {
-            trackedMap = { ...remoteData, ...trackedMap };
-            localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
-          }
+          const remoteData = normalizeTrackedObject(await res.json());
+          trackedMap = { ...remoteData, ...trackedMap };
+          localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
         }
       } catch (e) {}
       updateSyncButtonUI();
@@ -339,7 +415,9 @@
 
         const cleanSorted = {};
         Object.keys(trackedMap).sort().forEach(k => {
-          if (trackedMap[k]) cleanSorted[k] = trackedMap[k];
+          if (Array.isArray(trackedMap[k]) && trackedMap[k].length > 0) {
+            cleanSorted[k] = trackedMap[k];
+          }
         });
 
         const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(cleanSorted, null, 2) + '\n')));
@@ -369,20 +447,94 @@
       }
     }
 
-    function onStockTrackChange(symbol, newValue) {
-      const sym = String(symbol || '').toUpperCase();
-      if (newValue) {
-        trackedMap[sym] = newValue;
-      } else {
-        delete trackedMap[sym];
-      }
+    function persistTrackedChanges() {
       localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
       refreshSummaryAndDropdown();
       render();
-
+      if (openPopoverSymbol) {
+        renderPopoverContent(openPopoverSymbol);
+      }
       clearTimeout(syncTimer);
       syncTimer = setTimeout(() => { pushTrackedToGitHub(true); }, 600);
     }
+
+    function toggleStockTag(symbol, tagLabel) {
+      const sym = String(symbol || '').toUpperCase();
+      const current = new Set(getTagsForSymbol(sym));
+      if (current.has(tagLabel)) {
+        current.delete(tagLabel);
+      } else {
+        current.add(tagLabel);
+      }
+      const nextArr = TRACK_STATUSES.filter(t => current.has(t));
+      if (nextArr.length > 0) {
+        trackedMap[sym] = nextArr;
+      } else {
+        delete trackedMap[sym];
+      }
+      persistTrackedChanges();
+    }
+
+    function clearAllStockTags(symbol) {
+      const sym = String(symbol || '').toUpperCase();
+      delete trackedMap[sym];
+      closeTagPopover();
+      persistTrackedChanges();
+    }
+
+    function renderPopoverContent(sym) {
+      const pop = document.getElementById('tagPopover');
+      const activeTags = getTagsForSymbol(sym);
+      const checksHtml = TRACK_STATUSES.map(st => `
+        <label class="tag-opt">
+          <input type="checkbox" ${activeTags.includes(st) ? 'checked' : ''} onchange="toggleStockTag('${sym}', '${st}')" />
+          <span>${st}</span>
+        </label>
+      `).join('');
+
+      const clearBtnHtml = activeTags.length > 0
+        ? `<button type="button" class="tag-clear-btn" onclick="clearAllStockTags('${sym}')">Clear all</button>`
+        : '';
+
+      pop.innerHTML = `
+        <div class="tag-popover-title">${sym} Flags</div>
+        ${checksHtml}
+        ${clearBtnHtml}
+      `;
+    }
+
+    function openTagPopover(event, symbol) {
+      event.stopPropagation();
+      const sym = String(symbol || '').toUpperCase();
+      const pop = document.getElementById('tagPopover');
+
+      if (openPopoverSymbol === sym && pop.classList.contains('open')) {
+        closeTagPopover();
+        return;
+      }
+
+      openPopoverSymbol = sym;
+      renderPopoverContent(sym);
+      pop.classList.add('open');
+
+      const rect = event.currentTarget.getBoundingClientRect();
+      const popHeight = pop.offsetHeight || 150;
+      const topPos = (rect.bottom + popHeight + 8 > window.innerHeight)
+        ? Math.max(8, rect.top - popHeight - 4)
+        : (rect.bottom + 4);
+      const leftPos = Math.min(window.innerWidth - 155, Math.max(8, rect.left));
+
+      pop.style.top = `${topPos}px`;
+      pop.style.left = `${leftPos}px`;
+    }
+
+    function closeTagPopover() {
+      openPopoverSymbol = null;
+      const pop = document.getElementById('tagPopover');
+      if (pop) pop.classList.remove('open');
+    }
+
+    document.addEventListener('click', closeTagPopover);
 
     function cleanIndexName(name) {
       return String(name || '')
@@ -500,17 +652,16 @@
       });
       idxSelect.value = [...idxSelect.options].some(o => o.value === prevIdx) ? prevIdx : 'ALL';
 
-      // Update Watchlist / Tracked dropdown
+      // Update Watchlist dropdown: show All Watchlist, Any Marked, and ALL tag options
       const trackSelect = document.getElementById('trackFilter');
       const prevTrack = trackSelect.value;
-      const anyTrackedCount = tabFilteredStocks.filter(s => Boolean(trackedMap[s.symbol])).length;
+      const anyMarkedCount = tabFilteredStocks.filter(s => getTagsForSymbol(s.symbol).length > 0).length;
       trackSelect.innerHTML = `
         <option value="ALL">All Watchlist</option>
-        <option value="ANY_TRACKED">Tracked (${anyTrackedCount})</option>
+        <option value="ANY_TRACKED">Any Marked (${anyMarkedCount})</option>
       `;
       TRACK_STATUSES.forEach(stLabel => {
-        const stCount = tabFilteredStocks.filter(s => trackedMap[s.symbol] === stLabel).length;
-        if (stCount === 0) return;
+        const stCount = tabFilteredStocks.filter(s => getTagsForSymbol(s.symbol).includes(stLabel)).length;
         const opt = document.createElement('option');
         opt.value = stLabel;
         opt.textContent = `${stLabel} (${stCount})`;
@@ -537,10 +688,13 @@
         const encodedSym = encodeURIComponent(sym);
         const screenerUrl = s.screener_url || `${SCREENER_BASE}/company/${encodedSym}/`;
         const chartUrl = `${TV_BASE}/chart/?symbol=NSE:${encodedSym}`;
-        const curTrack = trackedMap[sym] || '';
-        const trackOptions = ['<option value="">—</option>']
-          .concat(TRACK_STATUSES.map(opt => `<option value="${opt}" ${curTrack === opt ? 'selected' : ''}>${opt}</option>`))
-          .join('');
+        const activeTags = getTagsForSymbol(sym);
+
+        const pillsHtml = activeTags.map(tag => `
+          <span class="mini-tag tag-${tag}">
+            ${tag}<button type="button" class="mini-tag-x" title="Remove ${tag}" onclick="toggleStockTag('${sym}', '${tag}')">×</button>
+          </span>
+        `).join('');
 
         const newsLine = s.news_title
           ? `<div class="news-line"><span class="badge news-tag">${s.catalyst_type}</span><a href="${s.news_url}" target="_blank" rel="noopener">${s.news_title} ↗</a></div>`
@@ -554,9 +708,8 @@
             <td>
               <div class="sym-cell">
                 <strong>${sym}</strong>
-                <select class="row-track-select ${curTrack ? 'has-status' : ''}" aria-label="Track status for ${sym}" onchange="onStockTrackChange('${sym}', this.value)">
-                  ${trackOptions}
-                </select>
+                ${pillsHtml}
+                <button type="button" class="tag-trigger" title="Add/remove flags for ${sym}" onclick="openTagPopover(event, '${sym}')">+ ▾</button>
               </div>
               ${newsLine}
             </td>
@@ -591,11 +744,11 @@
 
       const filtered = activeStocks.filter(s => {
         const sym = String(s.symbol || '').toUpperCase();
-        const itemTrack = trackedMap[sym] || '';
+        const itemTags = getTagsForSymbol(sym);
         const matchesTrack =
           trk === 'ALL' ||
-          (trk === 'ANY_TRACKED' && Boolean(itemTrack)) ||
-          itemTrack === trk;
+          (trk === 'ANY_TRACKED' && itemTags.length > 0) ||
+          itemTags.includes(trk);
 
         return (
           (currentTab === 'ALL' || s.strong_fundamentals) &&
@@ -642,7 +795,7 @@
     document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; render(); });
     document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; render(); });
     document.getElementById('trackFilter').addEventListener('change', () => { currentPage = 1; render(); });
-    window.addEventListener('resize', () => { render(); });
+    window.addEventListener('resize', () => { closeTagPopover(); render(); });
     loadData();
   </script>
 </body>
