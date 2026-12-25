@@ -1,5 +1,5 @@
 {
-  "updated_at": "25 Dec 2026, 05:57 PM IST",
+  "updated_at": "25 Dec 2026, 06:34 PM IST",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -20,7 +20,7 @@
     "NIFTY PSE"
   ],
   "scanned_count": 992,
-  "count": 223,
+  "count": 222,
   "short_count": 337,
   "flag_count": 59,
   "long_flag_count": 120,
@@ -4552,31 +4552,6 @@
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
       "screener_url": "https://www.screener.in/company/BANDHANBNK/",
       "chart_url": "https://in.tradingview.com/chart/?symbol=BANDHANBNK",
-      "strong_fundamentals": false,
-      "roe_pct": null,
-      "rev_growth_pct": null,
-      "profit_growth_pct": null,
-      "debt_to_equity": null,
-      "pe": null
-    },
-    {
-      "index": "NIFTY 50",
-      "indices": [
-        "NIFTY 50",
-        "NIFTY 500",
-        "NIFTY 1000",
-        "NIFTY ENERGY"
-      ],
-      "symbol": "RELIANCE",
-      "close": 1228.8,
-      "support": 1205.3,
-      "touches": 1,
-      "dist_pct": 1.95,
-      "resistance": 1250.41,
-      "status": "FALLING_TO_SUPPORT",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
-      "screener_url": "https://www.screener.in/company/RELIANCE/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=RELIANCE",
       "strong_fundamentals": false,
       "roe_pct": null,
       "rev_growth_pct": null,
