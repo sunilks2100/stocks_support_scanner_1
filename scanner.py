@@ -156,6 +156,21 @@ def find_all_close_supports(closes: pd.Series, lookback: int, swing_window: int,
     return {"supports": cluster(valid_troughs), "resistances": cluster([p[0] for p in peaks])}
 
 
+def classify_bottom_bounce(series: pd.Series, touches: int, status: str) -> str:
+    """Classifies double/triple bottom bounce setups without altering core support logic."""
+    c0, c1 = float(series.iloc[-1]), float(series.iloc[-2])
+    c2 = float(series.iloc[-3]) if len(series) >= 3 else c1
+    is_bouncing = (status == "HOLDING_SUPPORT") and (c0 > c1)
+
+    if touches >= 3 and is_bouncing:
+        return "TRIPLE_BOTTOM_BOUNCE"
+    if touches == 2 and is_bouncing:
+        return "DOUBLE_BOTTOM_BOUNCE"
+    if touches >= 2 and c0 >= c2:
+        return "DOUBLE_TRIPLE_BASE"
+    return "NONE"
+
+
 def evaluate_fundamentals(symbol: str, cache: dict) -> dict:
     if symbol in cache:
         return cache[symbol]
@@ -219,6 +234,7 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
     res = min(above_res, key=lambda x: x["level"]) if above_res else None
     primary_idx = info_meta["indices"][0]
     fund = evaluate_fundamentals(sym, fund_cache)
+    status = "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT"
 
     return {
         "index": primary_idx,
@@ -229,10 +245,11 @@ def evaluate_horizon(sym: str, series: pd.Series, info_meta: dict, fund_cache: d
         "touches": sup["touches"],
         "dist_pct": round(((curr_close - sup["level"]) / sup["level"]) * 100, 2),
         "resistance": res["level"] if res else None,
-        "status": "FALLING_TO_SUPPORT" if curr_close < prev_close else "HOLDING_SUPPORT",
+        "status": status,
+        "bottom_pattern": classify_bottom_bounce(series, sup["touches"], status),
         "index_url": info_meta["urls"][primary_idx],
         "screener_url": f"https://screener.in{requests.utils.quote(sym)}/",
-        "chart_url": f"https://in.tradingview.com/chart/?symbol={requests.utils.quote(sym.lower())}",
+        "chart_url": f"https://tradingview.com{requests.utils.quote(sym.lower())}",
         "strong_fundamentals": fund.get("strong_fundamentals", False),
         **fund,
     }
