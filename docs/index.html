@@ -338,7 +338,7 @@
         return;
       }
       if (cfg && cfg.token) {
-        btn.textContent = 'GitHub Synced ✓';
+        btn.textContent = 'Synced';
         btn.classList.add('connected');
       } else {
         btn.textContent = 'GitHub Sync';
@@ -465,7 +465,7 @@
           const errJson = await putResp.json().catch(() => ({}));
           throw new Error(`PUT ${putResp.status}: ${errJson.message || putResp.statusText}`);
         }
-        updateSyncButtonUI('GitHub Synced ✓');
+        updateSyncButtonUI('Synced');
       } catch (e) {
         console.error('GitHub Sync Error:', e);
         updateSyncButtonUI('Sync Error!');
