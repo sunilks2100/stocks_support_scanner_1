@@ -1,1 +1,12 @@
-{}
+{
+  "SBFC": {
+    "tags": [
+      "Alert"
+    ],
+    "alert": {
+      "dir": "ABOVE",
+      "price": null,
+      "note": ""
+    }
+  }
+}
