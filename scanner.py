@@ -7,6 +7,7 @@ import json
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
 from urllib.parse import quote
 import requests
 import numpy as np
@@ -253,7 +254,6 @@ def fetch_tv_india_fundamentals(symbols: list[str]) -> tuple[dict, dict]:
     except Exception as exc:
         print(f"[TV FUNDAMENTALS] Warning: {exc}")
 
-    # Common brand aliases for NSE tickers whose corporate names differ from brand names
     brand_aliases = {
         "IXIGO": "IXIGO",
         "LE TRAVENUES": "IXIGO",
@@ -276,12 +276,7 @@ def _compute_strong_flag(roe_pct: float | None, rev_g_pct: float | None,
                          cagr_3y_pct: float | None = None,
                          ann_vol_pct: float | None = None,
                          indices: list[str] | None = None) -> bool:
-    """
-    Evaluates fundamental quality using real financial ratios:
-    - Low leverage: Financial stock OR D/E <= 1.0
-    - Profitability & Growth: ROE >= 15% with Sales/Profit growth >= 10%,
-      OR dual Sales & Profit growth >= 10% with ROE >= 12%
-    """
+    """Evaluates fundamental quality using real financial ratios (with 3Y CAGR fallback)."""
     if not is_financial and dte is not None and dte > 1.0:
         return False
 
@@ -366,11 +361,25 @@ def _classify_headline(title: str) -> str | None:
             return label
     return None
 
+def _parse_rss_pubdate(pub_date_str: str) -> tuple[str, str]:
+    """Parses RSS pubDate into (display_date_ist, sortable_iso_utc)."""
+    ist = timezone(timedelta(hours=5, minutes=30))
+    if not pub_date_str:
+        return "", ""
+    try:
+        dt = parsedate_to_datetime(pub_date_str)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        dt_ist = dt.astimezone(ist)
+        return dt_ist.strftime("%d %b %Y"), dt.astimezone(timezone.utc).isoformat()
+    except Exception:
+        return pub_date_str[:16], ""
+
 def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict,
                            tv_map: dict, name_to_sym: dict) -> list[dict]:
     """
     Fetches recent price-moving catalyst news (Acquisitions, Mergers, Order Wins, Buybacks, Demergers)
-    from Google News RSS and maps them to scanned NSE symbols.
+    from Google News RSS, attaches IST publication dates, and sorts most-recent-first.
     """
     queries = [
         "NSE stock acquisition OR merger OR takeover when:7d",
@@ -392,7 +401,8 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
             for item in root.findall(".//item"):
                 raw_title = html.unescape(item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
-                pub_date = (item.findtext("pubDate") or "").strip()
+                pub_date_raw = (item.findtext("pubDate") or "").strip()
+                news_date_disp, news_ts = _parse_rss_pubdate(pub_date_raw)
                 headline = raw_title.rsplit(" - ", 1)[0].strip()
 
                 catalyst = _classify_headline(headline)
@@ -406,7 +416,11 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
                         found_sym = sym
                         break
 
-                if found_sym and found_sym in closes_df.columns and found_sym in meta and found_sym not in matched_by_sym:
+                if found_sym and found_sym in closes_df.columns and found_sym in meta:
+                    existing = matched_by_sym.get(found_sym)
+                    if existing and existing.get("news_ts", "") >= news_ts:
+                        continue
+
                     series = closes_df[found_sym].dropna()
                     if len(series) < 2:
                         continue
@@ -431,7 +445,8 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
                         "catalyst_type": catalyst,
                         "news_title": headline,
                         "news_url": link,
-                        "news_date": pub_date[:16],
+                        "news_date": news_date_disp,
+                        "news_ts": news_ts,
                         "index_url": meta[found_sym]["urls"][primary_idx],
                         "screener_url": f"{SCREENER_BASE}/company/{encoded_sym}/",
                         "chart_url": f"{TV_BASE}/chart/?symbol={encoded_sym}",
@@ -441,8 +456,8 @@ def fetch_high_impact_news(meta: dict, closes_df: pd.DataFrame, fund_cache: dict
         except Exception:
             continue
 
-    news_list = sorted(matched_by_sym.values(), key=lambda x: -abs(x["dist_pct"]))
-    print(f"[CATALYST NEWS] Matched {len(news_list)} stocks with price-moving news")
+    news_list = sorted(matched_by_sym.values(), key=lambda x: x.get("news_ts", ""), reverse=True)
+    print(f"[CATALYST NEWS] Matched {len(news_list)} stocks with price-moving news (sorted newest first)")
     return news_list
 
 def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache: dict, tv_map: dict,
@@ -452,11 +467,7 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
                        min_up_days: float = 0.55,
                        max_retrace: float = 0.50,
                        max_flag_volatility: float = 0.08) -> dict | None:
-    """
-    POLE + FLAG detector parameterized for both Short-Term (Swing) and Long-Term (Positional):
-    - Pole: strong upward move (slope > 0, up_days >= min_up_days, rise >= pole_min_rise)
-    - Flag: calm flat/downward consolidation (flag_slope <= 0, std/mean <= max_flag_volatility, retrace <= max_retrace)
-    """
+    """POLE + FLAG detector parameterized for both Short-Term (Swing) and Long-Term (Positional)."""
     s = series.dropna().astype(float)
     vals = s.values
     min_needed = pole_range[0] + flag_range[0] + 5
@@ -540,13 +551,7 @@ def detect_upside_flag(sym: str, series: pd.Series, info_meta: dict, fund_cache:
 
 def detect_symmetrical_triangle(sym: str, series: pd.Series, info_meta: dict,
                                 fund_cache: dict, tv_map: dict) -> dict | None:
-    """
-    Mathematical Symmetrical Triangle detector:
-    1. Extracts 3-bar swing highs and swing lows over 15–55 bar windows.
-    2. Upper ray slopes downward (m_H < 0) and lower ray slopes upward (m_L > 0).
-    3. Computes exact geometric apex intersection x_apex and requires price to be
-       coiling 40%–115% toward the apex with current width narrowed to 10%–75% of base width.
-    """
+    """Mathematical Symmetrical Triangle detector."""
     if len(series) < 45:
         return None
 
@@ -733,7 +738,6 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
         if st:
             short_hits.append(st)
 
-        # Short-Term (Swing) Bull Flag: 6–12d pole (+10% min), 4–10d calm flag
         st_flg = detect_upside_flag(
             sym, series, meta[sym], fund_cache, tv_map,
             pole_range=(6, 12), flag_range=(4, 10),
@@ -743,7 +747,6 @@ def scan_indices(index_names: list[str]) -> tuple[list[dict], list[dict], list[d
         if st_flg:
             short_flag_hits.append(st_flg)
 
-        # Long-Term (Positional) Bull Flag: 20–45d pole (+20% min), 10–25d calm flag
         lt_flg = detect_upside_flag(
             sym, series, meta[sym], fund_cache, tv_map,
             pole_range=(20, 45), flag_range=(10, 25),
