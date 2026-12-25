@@ -1,12 +1,7 @@
 {
   "DABUR": {
     "tags": [
-      "Alert"
-    ],
-    "alert": {
-      "dir": "ABOVE",
-      "price": 380.3,
-      "note": ""
-    }
+      "Bought"
+    ]
   }
 }
