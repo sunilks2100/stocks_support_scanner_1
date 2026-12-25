@@ -65,123 +65,95 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
         close_str = f"{int(d2):02d} {mon2} {yr}"
         return open_str, close_str, _compute_status(open_str, close_str, now_ist)
 
-    # Pattern 2: "Dec 28, 2026 - Dec 30, 2026"
+    # Pattern 2: "Dec 28, 2026 - Dec 30, 2026" or "December 28 to 30"
     m2 = re.search(
-        r"([A-Za-z]{3})\s+(\d{1,2}),?\s*(\d{4})?\s*[-–to]+\s*([A-Za-z]{3})\s+(\d{1,2}),?\s*(\d{4})?",
+        r"([A-Za-z]{3,9})\s+(\d{1,2})(?:,?\s*(\d{4}))?\s*[-–to]+\s*(?:([A-Za-z]{3,9})\s+)?(\d{1,2})(?:,?\s*(\d{4}))?",
         clean,
         re.IGNORECASE,
     )
     if m2:
         mon1, d1, yr1, mon2, d2, yr2 = m2.groups()
+        mon1_s = mon1[:3].title()
+        mon2_s = (mon2[:3] if mon2 else mon1[:3]).title()
         yr_final = int(yr2 or yr1 or year)
-        open_str = f"{int(d1):02d} {mon1.title()} {yr_final}"
-        close_str = f"{int(d2):02d} {mon2.title()} {yr_final}"
+        open_str = f"{int(d1):02d} {mon1_s} {yr_final}"
+        close_str = f"{int(d2):02d} {mon2_s} {yr_final}"
         return open_str, close_str, _compute_status(open_str, close_str, now_ist)
 
-    return clean, "—", "UPCOMING"
+    return "—", "—", "UPCOMING"
 
 
-def _extract_table_rows(html_text: str) -> tuple[list[str], list[tuple[list[str], str]]]:
-    if BeautifulSoup is not None:
-        soup = BeautifulSoup(html_text, "html.parser")
-        table = soup.find("table")
-        if not table:
-            return [], []
-        headers = [th.get_text(" ", strip=True).lower() for th in table.find_all("th")]
-        rows_out = []
-        for tr in table.find_all("tr")[1:]:
-            cols = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
-            link_tag = tr.find("a", href=True)
-            href = link_tag["href"] if link_tag else ""
-            rows_out.append((cols, href))
-        return headers, rows_out
+def _fetch_dates_and_reviews_from_news(company_name: str) -> dict:
+    """Fetches IPO open/close dates, price band, GMP, and brokerage verdict from Google News RSS."""
+    short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
+    q = f'"{short_name}" IPO open close date price band OR GMP OR review'
+    open_d, close_d, status = "—", "—", "UPCOMING"
+    price_band = "—"
+    verdict = "NEUTRAL"
+    review_source = "IPO Review"
+    review_url = f"{GNEWS_RSS_BASE}?q={quote(q)}"
+    gmp_text = "—"
 
-    # Regex fallback if bs4 is not installed
-    table_m = re.search(r"<table[^>]*>(.*?)</table>", html_text, flags=re.S | re.I)
-    if not table_m:
-        return [], []
-    tbl = table_m.group(1)
-    headers = [re.sub(r"<[^>]+>", " ", h).strip().lower() for h in re.findall(r"<th[^>]*>(.*?)</th>", tbl, flags=re.S | re.I)]
-    rows_out = []
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", tbl, flags=re.S | re.I)[1:]:
-        raw_tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S | re.I)
-        cols = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", td))).strip() for td in raw_tds]
-        href_m = re.search(r'href=["\']([^"\']+)["\']', tr, flags=re.I)
-        rows_out.append((cols, href_m.group(1) if href_m else ""))
-    return headers, rows_out
-
-
-def _fetch_chittorgarh_ipos() -> list[dict]:
-    results = []
     try:
-        resp = requests.get(CHITTORGARH_URL, headers=HEADERS, timeout=20)
-        if resp.status_code != 200:
-            return results
-        headers, rows = _extract_table_rows(resp.text)
-        for cols, href in rows:
-            if len(cols) < 4:
-                continue
-            row_map = dict(zip(headers, cols))
-            company = cols[0]
-            detail_url = (
-                "https://www." + "chittorgarh.com" + href
-                if href.startswith("/")
-                else href
-            )
+        rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
+        r = requests.get(rss_url, headers=HEADERS, timeout=14)
+        if r.status_code == 200:
+            root = ET.fromstring(r.text)
+            apply_hits, avoid_hits = 0, 0
+            found_link = False
 
-            open_raw = next((v for k, v in row_map.items() if "open" in k), "")
-            close_raw = next((v for k, v in row_map.items() if "close" in k), "")
-            price_raw = next((v for k, v in row_map.items() if "price" in k), "")
-            lot_raw = next((v for k, v in row_map.items() if "lot" in k), "")
-            size_raw = next((v for k, v in row_map.items() if "issue size" in k or "size" in k), "")
-            exch_raw = next((v for k, v in row_map.items() if "exchange" in k or "board" in k), "")
+            for item in root.findall(".//item")[:10]:
+                raw_t = html.unescape(item.findtext("title") or "").strip()
+                desc_t = html.unescape(re.sub(r"<[^>]+>", " ", item.findtext("description") or "")).strip()
+                link = (item.findtext("link") or "").strip()
+                parts = raw_t.rsplit(" - ", 1)
+                clean_t = parts[0].strip()
+                src_name = parts[1].strip() if len(parts) > 1 else "IPO News"
+                combined = f"{clean_t} {desc_t}"
+                low_t = combined.lower()
 
-            if open_raw and close_raw:
-                open_date, close_date, status = _parse_date_range(f"{open_raw} - {close_raw}")
-            else:
-                open_date, close_date, status = _parse_date_range(open_raw or close_raw)
+                if open_d == "—":
+                    od, cd, st = _parse_date_range(combined)
+                    if od != "—":
+                        open_d, close_d, status = od, cd, st
 
-            if status == "CLOSED":
-                continue
+                if price_band == "—":
+                    m_pb = re.search(r"(?:₹|rs\.?\s*)(\d[\d,]*)\s*(?:[-–to]+)\s*(?:₹|rs\.?\s*)?(\d[\d,]*)", low_t)
+                    if m_pb:
+                        price_band = f"₹{m_pb.group(1)} – ₹{m_pb.group(2)}"
 
-            is_sme = "sme" in exch_raw.lower() or "sme" in company.lower()
-            nums = [float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*\.?\d*", price_raw)]
-            price_low = nums[0] if len(nums) >= 1 else None
-            price_high = nums[-1] if len(nums) >= 1 else None
+                if not found_link and ("review" in low_t or "subscribe" in low_t or "avoid" in low_t or "gmp" in low_t):
+                    review_url = link
+                    review_source = src_name
+                    found_link = True
 
-            lot_nums = [int(x.replace(",", "")) for x in re.findall(r"\d[\d,]*", lot_raw)]
-            lot_size = lot_nums[0] if lot_nums else None
-            min_inv = int(price_high * lot_size) if (price_high and lot_size) else None
+                if "avoid" in low_t or "skip" in low_t or "expensive" in low_t:
+                    avoid_hits += 1
+                elif "subscribe" in low_t or "apply" in low_t:
+                    apply_hits += 1
 
-            size_nums = [float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*\.?\d*", size_raw)]
-            issue_size_cr = size_nums[0] if size_nums else None
+                if gmp_text == "—":
+                    m_gmp = re.search(r"gmp[^₹\d]{0,14}(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)", low_t)
+                    if m_gmp:
+                        gmp_text = f"₹{m_gmp.group(1)}"
 
-            clean_company = re.sub(r"\s+IPO$", "", company, flags=re.I).strip()
-            clean_sym = re.sub(r"[^A-Z0-9]", "", clean_company.upper())[:16]
+            if apply_hits > avoid_hits and apply_hits >= 1:
+                verdict = "APPLY"
+            elif avoid_hits > apply_hits and avoid_hits >= 1:
+                verdict = "AVOID"
+    except Exception:
+        pass
 
-            results.append({
-                "symbol": clean_sym,
-                "company": clean_company,
-                "board": "SME" if is_sme else "Mainboard",
-                "open_date": open_date,
-                "close_date": close_date,
-                "status": status,
-                "price_low": price_low,
-                "price_high": price_high,
-                "price_band": price_raw or "—",
-                "lot_size": lot_size,
-                "min_investment": min_inv,
-                "issue_size_cr": issue_size_cr,
-                "sub_total": None,
-                "sub_qib": None,
-                "sub_nii": None,
-                "sub_retail": None,
-                "review_url": detail_url,
-                "review_source": "Chittorgarh RHP",
-            })
-    except Exception as exc:
-        print(f"[IPO] Chittorgarh warning: {exc}")
-    return results
+    return {
+        "open_date": open_d,
+        "close_date": close_d,
+        "status": status,
+        "price_band": price_band,
+        "review_verdict": verdict,
+        "review_source": review_source,
+        "review_url": review_url,
+        "gmp_text": gmp_text,
+    }
 
 
 def _fetch_nse_ipo_data() -> list[dict]:
@@ -286,104 +258,53 @@ def _score_ipo_valuation(pe: float | None, roe_pct: float | None, profit_growth_
     return "High Price"
 
 
-def _fetch_ipo_review_and_gmp(company_name: str) -> dict:
-    short_name = re.sub(r"\b(limited|ltd|india|industries|technologies)\b", "", company_name, flags=re.I).strip()
-    q = f'"{short_name}" IPO review subscribe OR avoid OR GMP'
-    verdict = "NEUTRAL"
-    review_source = "Brokerage Review"
-    review_url = f"{GNEWS_RSS_BASE}?q={quote(q)}"
-    gmp_text = "—"
-
-    try:
-        rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
-        r = requests.get(rss_url, headers=HEADERS, timeout=12)
-        if r.status_code == 200:
-            root = ET.fromstring(r.text)
-            apply_hits, avoid_hits = 0, 0
-            found_link = False
-            for item in root.findall(".//item")[:8]:
-                raw_t = html.unescape(item.findtext("title") or "").strip()
-                link = (item.findtext("link") or "").strip()
-                parts = raw_t.rsplit(" - ", 1)
-                clean_t = parts[0].strip()
-                src_name = parts[1].strip() if len(parts) > 1 else "Brokerage Review"
-                low_t = clean_t.lower()
-
-                if not found_link and ("review" in low_t or "subscribe" in low_t or "avoid" in low_t):
-                    review_url = link
-                    review_source = src_name
-                    found_link = True
-
-                if "avoid" in low_t or "skip" in low_t or "expensive" in low_t:
-                    avoid_hits += 1
-                elif "subscribe" in low_t or "apply" in low_t:
-                    apply_hits += 1
-
-                if gmp_text == "—":
-                    m_gmp = re.search(r"gmp[^₹\d]{0,14}(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)", low_t)
-                    if m_gmp:
-                        gmp_text = f"₹{m_gmp.group(1)}"
-
-            if apply_hits > avoid_hits and apply_hits >= 1:
-                verdict = "APPLY"
-            elif avoid_hits > apply_hits and avoid_hits >= 1:
-                verdict = "AVOID"
-    except Exception:
-        pass
-
-    return {
-        "review_verdict": verdict,
-        "review_source": review_source,
-        "review_url": review_url,
-        "gmp_text": gmp_text,
-    }
-
-
 def fetch_upcoming_ipos() -> list[dict]:
     """Main entry point imported by scanner.py."""
-    ipos = _fetch_chittorgarh_ipos()
     nse_items = _fetch_nse_ipo_data()
+    seen = set()
+    ipos = []
 
-    for nse in nse_items:
-        n_comp = nse["company"].upper()
-        matched = next(
-            (i for i in ipos if i["symbol"] == nse["symbol"] or n_comp[:12] in i["company"].upper()),
-            None,
-        )
-        if matched:
-            if nse.get("sub_total") is not None:
-                matched["sub_total"] = nse["sub_total"]
-            if matched.get("open_date") == "—" and nse.get("open_date") != "—":
-                matched["open_date"] = nse["open_date"]
-                matched["close_date"] = nse["close_date"]
-                matched["status"] = nse["status"]
-        else:
-            ipos.append({
-                "symbol": nse["symbol"],
-                "company": nse["company"],
-                "board": nse["board"],
-                "open_date": nse["open_date"],
-                "close_date": nse["close_date"],
-                "status": nse["status"],
-                "price_band": nse["price_band"],
-                "lot_size": None,
-                "min_investment": None,
-                "issue_size_cr": None,
-                "sub_total": nse.get("sub_total"),
-            })
+    for item in nse_items:
+        key = item["symbol"] or item["company"].upper()
+        if key in seen:
+            continue
+        seen.add(key)
 
-    for ipo in ipos:
-        metrics = _fetch_screener_ipo_metrics(ipo["company"], ipo["symbol"])
-        ipo.update(metrics)
-        ipo["valuation_label"] = _score_ipo_valuation(
-            ipo.get("pe"), ipo.get("roe_pct"), ipo.get("profit_growth_pct")
+        news_info = _fetch_dates_and_reviews_from_news(item["company"])
+        open_d = item["open_date"] if item["open_date"] != "—" else news_info["open_date"]
+        close_d = item["close_date"] if item["close_date"] != "—" else news_info["close_date"]
+        status = news_info["status"] if item["open_date"] == "—" else item["status"]
+        if status == "CLOSED":
+            continue
+
+        metrics = _fetch_screener_ipo_metrics(item["company"], item["symbol"])
+        val_label = _score_ipo_valuation(
+            metrics.get("pe"), metrics.get("roe_pct"), metrics.get("profit_growth_pct")
         )
-        rev = _fetch_ipo_review_and_gmp(ipo["company"])
-        if rev.get("review_url"):
-            ipo["review_url"] = rev["review_url"]
-            ipo["review_source"] = rev["review_source"]
-        ipo["review_verdict"] = rev["review_verdict"]
-        ipo["gmp_text"] = rev["gmp_text"]
+
+        ipos.append({
+            "symbol": item["symbol"],
+            "company": item["company"],
+            "board": item["board"],
+            "open_date": open_d,
+            "close_date": close_d,
+            "status": status,
+            "price_band": item["price_band"] if item["price_band"] != "—" else news_info["price_band"],
+            "lot_size": None,
+            "min_investment": None,
+            "issue_size_cr": None,
+            "sub_total": item.get("sub_total"),
+            "roe_pct": metrics.get("roe_pct"),
+            "rev_growth_pct": metrics.get("rev_growth_pct"),
+            "profit_growth_pct": metrics.get("profit_growth_pct"),
+            "debt_to_equity": metrics.get("debt_to_equity"),
+            "pe": metrics.get("pe"),
+            "valuation_label": val_label,
+            "gmp_text": news_info["gmp_text"],
+            "review_verdict": news_info["review_verdict"],
+            "review_source": news_info["review_source"],
+            "review_url": news_info["review_url"],
+        })
 
     status_rank = {"CLOSING TODAY": 0, "OPEN NOW": 1, "UPCOMING": 2}
     ipos.sort(key=lambda x: (status_rank.get(x.get("status", "UPCOMING"), 3), x.get("open_date", "9999")))
