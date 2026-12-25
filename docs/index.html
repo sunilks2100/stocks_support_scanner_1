@@ -8,9 +8,13 @@
     html, body { height: 100%; margin: 0; overflow: hidden; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f6f7f9; color: #1e293b; padding: 12px 24px; box-sizing: border-box; display: flex; flex-direction: column; }
     .container { max-width: 1320px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; height: 100%; }
-    .header-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; flex-shrink: 0; }
+    .header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; flex-shrink: 0; }
     h1 { margin: 0; font-size: 1.38rem; color: #0f172a; font-weight: 700; }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .meta { margin: 0; color: #64748b; font-size: 0.84rem; }
+    .sync-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .sync-btn:hover { border-color: #2f3ee6; color: #2f3ee6; }
+    .sync-btn.connected { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
     .tabs { display: flex; gap: 10px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 7px; flex-shrink: 0; }
     .tab-btn { padding: 5px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; font-weight: 600; font-size: 0.84rem; transition: all 0.15s; }
     .tab-btn:hover { border-color: #625df5; color: #625df5; }
@@ -41,6 +45,30 @@
     }
     .select-wrap select:hover { border-color: #1e3a8a; }
     input:focus, select:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.16); }
+
+    /* Compact row status dropdown in front of symbol */
+    .sym-cell { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .row-track-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding: 1px 14px 1px 5px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      line-height: 1.35;
+      background-image: linear-gradient(45deg, transparent 50%, #1e3a8a 50%), linear-gradient(135deg, #1e3a8a 50%, transparent 50%);
+      background-position: calc(100% - 7px) 52%, calc(100% - 4px) 52%;
+      background-size: 3.5px 3.5px, 3.5px 3.5px;
+      background-repeat: no-repeat;
+    }
+    .row-track-select:hover { border-color: #1e3a8a; }
+    .row-track-select.has-status { background-color: #dbeafe; border-color: #60a5fa; color: #1e3a8a; }
+
     .table-wrap { flex: 1 1 auto; overflow-y: hidden; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
     th, td { padding: 5px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.83rem; line-height: 1.25; }
@@ -52,7 +80,7 @@
     .holding { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .falling { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     .news-tag { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; margin-right: 4px; }
-    .news-line { margin-top: 2px; font-size: 0.74rem; line-height: 1.25; max-width: 360px; }
+    .news-line { margin-top: 2px; font-size: 0.74rem; line-height: 1.25; max-width: 360px; width: 100%; }
     .news-date-cell { white-space: nowrap; color: #475569; font-weight: 600; font-size: 0.79rem; }
     a { color: #625df5; text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
@@ -78,7 +106,10 @@
   <div class="container">
     <div class="header-row">
       <h1>NSE Support & Fundamental Scanner</h1>
-      <div class="meta" id="meta">Loading latest scan...</div>
+      <div class="header-right">
+        <div class="meta" id="meta">Loading latest scan...</div>
+        <button class="sync-btn" id="syncBtn" onclick="configureGitHubSync()" title="Configure GitHub token to sync docs/tracked.json across devices">GitHub Sync</button>
+      </div>
     </div>
 
     <div class="tabs">
@@ -108,6 +139,12 @@
           <option value="ALL">All Statuses</option>
           <option value="HOLDING_SUPPORT">Holding Support</option>
           <option value="FALLING_TO_SUPPORT">Falling to Support</option>
+        </select>
+      </span>
+      <span class="select-wrap">
+        <select id="trackFilter">
+          <option value="ALL">All Watchlist</option>
+          <option value="ANY_TRACKED">Any Tracked (0)</option>
         </select>
       </span>
     </div>
@@ -157,10 +194,18 @@
   <script>
     const SCREENER_BASE = 'https://www.' + 'screener.in';
     const TV_BASE = 'https://in.' + 'tradingview.com';
+    const GH_API_BASE = 'https://api.' + 'github.com';
+
+    // Add more statuses here anytime in the future
+    const TRACK_STATUSES = ['Track', 'Watch', 'Bought', 'Alert'];
+    const LOCAL_TRACK_KEY = 'nse_scanner_tracked_v1';
+    const GH_CFG_KEY = 'nse_scanner_gh_sync_v1';
 
     let rawData = { stocks: [], short_term_stocks: [], flag_stocks: [], long_flag_stocks: [], triangle_stocks: [], news_stocks: [], indices: [] };
+    let trackedMap = {};
     let currentTab = 'ALL';
     let currentPage = 1;
+    let syncTimer = null;
 
     const BROAD_INDEX_HIERARCHY = [
       'NIFTY 50',
@@ -171,6 +216,155 @@
       'NIFTY 500',
       'NIFTY 1000'
     ];
+
+    function detectGitHubRepo() {
+      try {
+        const host = window.location.hostname;
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        if (host.endsWith('.github.io') && parts.length >= 1) {
+          return { owner: host.replace('.github.io', ''), repo: parts[0] };
+        }
+      } catch (e) {}
+      return { owner: '', repo: '' };
+    }
+
+    function getGitHubConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(GH_CFG_KEY) || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateSyncButtonUI(statusText = null) {
+      const btn = document.getElementById('syncBtn');
+      const cfg = getGitHubConfig();
+      if (statusText) {
+        btn.textContent = statusText;
+        btn.classList.toggle('connected', Boolean(cfg && cfg.token));
+        return;
+      }
+      if (cfg && cfg.token) {
+        btn.textContent = 'GitHub Synced ✓';
+        btn.classList.add('connected');
+      } else {
+        btn.textContent = 'GitHub Sync';
+        btn.classList.remove('connected');
+      }
+    }
+
+    async function configureGitHubSync() {
+      const detected = detectGitHubRepo();
+      const existing = getGitHubConfig() || {};
+      const defaultRepo = existing.repoPath || (detected.owner && detected.repo ? `${detected.owner}/${detected.repo}` : '');
+
+      const repoInput = prompt(
+        'Enter GitHub repository (owner/repo) to save docs/tracked.json:\n(Leave blank to disable GitHub sync)',
+        defaultRepo
+      );
+      if (repoInput === null) return;
+      const trimmedRepo = repoInput.trim();
+      if (!trimmedRepo) {
+        localStorage.removeItem(GH_CFG_KEY);
+        updateSyncButtonUI();
+        return;
+      }
+
+      const tokenInput = prompt(
+        'Paste your GitHub Fine-Grained Personal Access Token (with Contents: Read & Write permission on this repo):',
+        existing.token || ''
+      );
+      if (tokenInput === null) return;
+      const trimmedToken = tokenInput.trim();
+      if (!trimmedToken) {
+        localStorage.removeItem(GH_CFG_KEY);
+        updateSyncButtonUI();
+        return;
+      }
+
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify({ repoPath: trimmedRepo, token: trimmedToken }));
+      updateSyncButtonUI('Syncing...');
+      await pushTrackedToGitHub();
+    }
+
+    async function loadTrackedState() {
+      try {
+        const localSaved = JSON.parse(localStorage.getItem(LOCAL_TRACK_KEY) || '{}');
+        if (localSaved && typeof localSaved === 'object') {
+          trackedMap = localSaved;
+        }
+      } catch (e) {}
+
+      try {
+        const res = await fetch('./tracked.json?t=' + Date.now());
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (remoteData && typeof remoteData === 'object') {
+            trackedMap = { ...remoteData, ...trackedMap };
+            localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
+          }
+        }
+      } catch (e) {}
+      updateSyncButtonUI();
+    }
+
+    async function pushTrackedToGitHub() {
+      const cfg = getGitHubConfig();
+      if (!cfg || !cfg.repoPath || !cfg.token) return;
+
+      const apiUrl = `${GH_API_BASE}/repos/${cfg.repoPath}/contents/docs/tracked.json`;
+      const headers = {
+        'Authorization': `Bearer ${cfg.token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        updateSyncButtonUI('Saving...');
+        let sha = null;
+        const getResp = await fetch(apiUrl, { headers });
+        if (getResp.ok) {
+          const existingFile = await getResp.json();
+          sha = existingFile.sha;
+        }
+
+        const cleanSorted = {};
+        Object.keys(trackedMap).sort().forEach(k => {
+          if (trackedMap[k]) cleanSorted[k] = trackedMap[k];
+        });
+
+        const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(cleanSorted, null, 2) + '\n')));
+        const body = {
+          message: 'Update tracked stocks watchlist',
+          content: contentB64
+        };
+        if (sha) body.sha = sha;
+
+        const putResp = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body)
+        });
+        updateSyncButtonUI(putResp.ok ? 'GitHub Synced ✓' : 'Sync Error!');
+      } catch (e) {
+        updateSyncButtonUI('Sync Error!');
+      }
+    }
+
+    function onStockTrackChange(symbol, newValue) {
+      const sym = String(symbol || '').toUpperCase();
+      if (newValue) {
+        trackedMap[sym] = newValue;
+      } else {
+        delete trackedMap[sym];
+      }
+      localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
+      refreshSummaryAndDropdown();
+      render();
+
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => { pushTrackedToGitHub(); }, 600);
+    }
 
     function cleanIndexName(name) {
       return String(name || '')
@@ -271,8 +465,10 @@
       document.getElementById('tabBuy').textContent = `Strong fundamentals (${strongCount})`;
 
       const tabFilteredStocks = activeStocks.filter(s => currentTab === 'ALL' || s.strong_fundamentals);
+
+      // Update Indices dropdown (hide 0-count indices)
       const idxSelect = document.getElementById('indexFilter');
-      const prevSelected = idxSelect.value;
+      const prevIdx = idxSelect.value;
       idxSelect.innerHTML = '<option value="ALL">All Indices</option>';
       const indexList = rawData.indices || [...new Set(tabFilteredStocks.flatMap(s => s.indices || [s.index]))];
 
@@ -284,15 +480,29 @@
         opt.textContent = `${cleanIndexName(idx)} (${count})`;
         idxSelect.appendChild(opt);
       });
+      idxSelect.value = [...idxSelect.options].some(o => o.value === prevIdx) ? prevIdx : 'ALL';
 
-      if ([...idxSelect.options].some(o => o.value === prevSelected)) {
-        idxSelect.value = prevSelected;
-      } else {
-        idxSelect.value = 'ALL';
-      }
+      // Update Watchlist / Tracked dropdown
+      const trackSelect = document.getElementById('trackFilter');
+      const prevTrack = trackSelect.value;
+      const anyTrackedCount = tabFilteredStocks.filter(s => Boolean(trackedMap[s.symbol])).length;
+      trackSelect.innerHTML = `
+        <option value="ALL">All Watchlist</option>
+        <option value="ANY_TRACKED">Tracked (${anyTrackedCount})</option>
+      `;
+      TRACK_STATUSES.forEach(stLabel => {
+        const stCount = tabFilteredStocks.filter(s => trackedMap[s.symbol] === stLabel).length;
+        if (stCount === 0) return;
+        const opt = document.createElement('option');
+        opt.value = stLabel;
+        opt.textContent = `${stLabel} (${stCount})`;
+        trackSelect.appendChild(opt);
+      });
+      trackSelect.value = [...trackSelect.options].some(o => o.value === prevTrack) ? prevTrack : 'ALL';
     }
 
     async function loadData() {
+      await loadTrackedState();
       const res = await fetch('./data.json?t=' + Date.now());
       rawData = await res.json();
       refreshSummaryAndDropdown();
@@ -305,9 +515,15 @@
 
     function renderRows(items, isNewsMode) {
       document.getElementById('rows').innerHTML = items.map(s => {
-        const encodedSym = encodeURIComponent(String(s.symbol || '').toUpperCase());
+        const sym = String(s.symbol || '').toUpperCase();
+        const encodedSym = encodeURIComponent(sym);
         const screenerUrl = s.screener_url || `${SCREENER_BASE}/company/${encodedSym}/`;
         const chartUrl = `${TV_BASE}/chart/?symbol=NSE:${encodedSym}`;
+        const curTrack = trackedMap[sym] || '';
+        const trackOptions = ['<option value="">—</option>']
+          .concat(TRACK_STATUSES.map(opt => `<option value="${opt}" ${curTrack === opt ? 'selected' : ''}>${opt}</option>`))
+          .join('');
+
         const newsLine = s.news_title
           ? `<div class="news-line"><span class="badge news-tag">${s.catalyst_type}</span><a href="${s.news_url}" target="_blank" rel="noopener">${s.news_title} ↗</a></div>`
           : '';
@@ -317,7 +533,15 @@
 
         return `
           <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
-            <td><strong>${s.symbol}</strong>${newsLine}</td>
+            <td>
+              <div class="sym-cell">
+                <select class="row-track-select ${curTrack ? 'has-status' : ''}" aria-label="Track status for ${sym}" onchange="onStockTrackChange('${sym}', this.value)">
+                  ${trackOptions}
+                </select>
+                <strong>${sym}</strong>
+              </div>
+              ${newsLine}
+            </td>
             ${newsDateCell}
             <td><a class="screener-btn" href="${screenerUrl}" target="_blank" rel="noopener">Screener ↗</a></td>
             <td><a class="screener-btn" href="${chartUrl}" target="_blank" rel="noopener">Chart ↗</a></td>
@@ -345,13 +569,24 @@
       const q = document.getElementById('search').value.trim().toUpperCase();
       const idx = document.getElementById('indexFilter').value;
       const st = document.getElementById('statusFilter').value;
+      const trk = document.getElementById('trackFilter').value;
 
-      const filtered = activeStocks.filter(s =>
-        (currentTab === 'ALL' || s.strong_fundamentals) &&
-        (!q || s.symbol.includes(q) || (s.news_title && s.news_title.toUpperCase().includes(q))) &&
-        (idx === 'ALL' || (s.indices || [s.index]).includes(idx)) &&
-        (st === 'ALL' || s.status === st)
-      );
+      const filtered = activeStocks.filter(s => {
+        const sym = String(s.symbol || '').toUpperCase();
+        const itemTrack = trackedMap[sym] || '';
+        const matchesTrack =
+          trk === 'ALL' ||
+          (trk === 'ANY_TRACKED' && Boolean(itemTrack)) ||
+          itemTrack === trk;
+
+        return (
+          (currentTab === 'ALL' || s.strong_fundamentals) &&
+          (!q || sym.includes(q) || (s.news_title && s.news_title.toUpperCase().includes(q))) &&
+          (idx === 'ALL' || (s.indices || [s.index]).includes(idx)) &&
+          (st === 'ALL' || s.status === st) &&
+          matchesTrack
+        );
+      });
 
       let pageSize = calculatePageSize(isNewsMode);
       let totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -388,6 +623,7 @@
     document.getElementById('search').addEventListener('input', () => { currentPage = 1; render(); });
     document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; render(); });
     document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; render(); });
+    document.getElementById('trackFilter').addEventListener('change', () => { currentPage = 1; render(); });
     window.addEventListener('resize', () => { render(); });
     loadData();
   </script>
