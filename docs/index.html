@@ -46,24 +46,25 @@
     .select-wrap select:hover { border-color: #1e3a8a; }
     input:focus, select:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.16); }
 
-    /* Compact row status dropdown in front of symbol */
-    .sym-cell { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    /* Extra-small row status dropdown right next to symbol */
+    .sym-cell { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .row-track-select {
       appearance: none;
       -webkit-appearance: none;
       -moz-appearance: none;
-      padding: 1px 14px 1px 5px;
-      font-size: 0.71rem;
+      padding: 0px 11px 0px 4px;
+      font-size: 0.65rem;
       font-weight: 600;
-      border-radius: 4px;
+      border-radius: 3px;
       border: 1px solid #cbd5e1;
       background-color: #f8fafc;
-      color: #475569;
+      color: #64748b;
       cursor: pointer;
       line-height: 1.35;
+      height: 17px;
       background-image: linear-gradient(45deg, transparent 50%, #1e3a8a 50%), linear-gradient(135deg, #1e3a8a 50%, transparent 50%);
-      background-position: calc(100% - 7px) 52%, calc(100% - 4px) 52%;
-      background-size: 3.5px 3.5px, 3.5px 3.5px;
+      background-position: calc(100% - 6px) 52%, calc(100% - 3.5px) 52%;
+      background-size: 2.8px 2.8px, 2.8px 2.8px;
       background-repeat: no-repeat;
     }
     .row-track-select:hover { border-color: #1e3a8a; }
@@ -552,10 +553,10 @@
           <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
             <td>
               <div class="sym-cell">
+                <strong>${sym}</strong>
                 <select class="row-track-select ${curTrack ? 'has-status' : ''}" aria-label="Track status for ${sym}" onchange="onStockTrackChange('${sym}', this.value)">
                   ${trackOptions}
                 </select>
-                <strong>${sym}</strong>
               </div>
               ${newsLine}
             </td>
