@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NSE Support & Fundamental Scanner</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f6f7f9; color: #1e293b; margin: 0; padding: 18px 24px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f6f7f9; color: #1e293b; margin: 0; padding: 14px 24px; }
     .container { max-width: 1320px; margin: auto; }
-    .header-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-    h1 { margin: 0; font-size: 1.45rem; color: #0f172a; font-weight: 700; }
-    .meta { margin: 0; color: #64748b; font-size: 0.86rem; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
-    .tab-btn { padding: 7px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; font-weight: 600; font-size: 0.86rem; transition: all 0.15s; }
+    .header-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+    h1 { margin: 0; font-size: 1.4rem; color: #0f172a; font-weight: 700; }
+    .meta { margin: 0; color: #64748b; font-size: 0.85rem; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .tab-btn { padding: 6px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.15s; }
     .tab-btn:hover { border-color: #625df5; color: #625df5; }
     .tab-btn.active { background: #625df5; border-color: #625df5; color: #ffffff; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    input, select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.86rem; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    input, select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.85rem; }
     input:focus, select:focus { outline: none; border-color: #625df5; box-shadow: 0 0 0 2px rgba(98, 93, 245, 0.15); }
     table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
     th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; line-height: 1.25; }
-    th { background: #f8fafc; color: #0f172a; font-weight: 700; border-bottom: 2px solid #cbd5e1; padding: 8px 10px; }
+    th { background: #f8fafc; color: #0f172a; font-weight: 700; border-bottom: 2px solid #cbd5e1; padding: 7px 10px; }
     tr.strong-row { background: #eef2ff; }
     tr:hover { background: #f1f5f9; }
     tr.strong-row:hover { background: #e0e7ff; }
@@ -27,12 +27,13 @@
     .holding { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
     .falling { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     .news-tag { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; margin-right: 4px; }
-    .news-line { margin-top: 3px; font-size: 0.75rem; line-height: 1.3; max-width: 340px; }
+    .news-line { margin-top: 3px; font-size: 0.75rem; line-height: 1.25; max-width: 340px; }
+    .news-date-cell { white-space: nowrap; color: #475569; font-weight: 600; font-size: 0.8rem; }
     a { color: #625df5; text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
     .screener-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 8px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; font-size: 0.76rem; font-weight: 600; }
     .screener-btn:hover { background: #625df5; color: #ffffff; border-color: #625df5; text-decoration: none; }
-    .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
     .page-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 240px; padding: 7px 14px; border-radius: 6px; border: 1px solid #2f3ee6; background: #2f3ee6; color: #ffffff; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: all 0.15s; box-shadow: inset 0 -2px 0 #1f2ab3; }
     .page-btn:hover:not(:disabled) { background: #2533cc; border-color: #2533cc; }
     .page-btn:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed; }
@@ -72,10 +73,11 @@
       </select>
     </div>
 
-    <table>
+    <table id="stockTable">
       <thead>
         <tr>
           <th>Symbol</th>
+          <th id="newsDateHeader" style="display:none;">News Date</th>
           <th>Screener</th>
           <th>Chart</th>
           <th>Indices</th>
@@ -118,7 +120,6 @@
     let rawData = { stocks: [], short_term_stocks: [], flag_stocks: [], long_flag_stocks: [], triangle_stocks: [], news_stocks: [], indices: [] };
     let currentTab = 'ALL';
     let currentPage = 1;
-    const PAGE_SIZE = 15;
 
     const BROAD_INDEX_HIERARCHY = [
       'NIFTY 50',
@@ -146,6 +147,16 @@
       return [...primaryBroad, ...sectorIndices].map(cleanIndexName).join(', ');
     }
 
+    function calculatePageSize(isNewsMode) {
+      const tbodyEl = document.getElementById('rows');
+      const pagEl = document.getElementById('pagination');
+      const tbodyTop = tbodyEl ? tbodyEl.getBoundingClientRect().top : 175;
+      const pagHeight = pagEl ? pagEl.offsetHeight + 24 : 58;
+      const availableHeight = window.innerHeight - tbodyTop - pagHeight;
+      const estimatedRowHeight = isNewsMode ? 54 : 31;
+      return Math.max(4, Math.floor(availableHeight / estimatedRowHeight));
+    }
+
     function getActiveDataset() {
       const horizon = document.getElementById('horizonFilter').value;
       if (horizon === 'LONG_BOUNCE') {
@@ -167,7 +178,9 @@
         return rawData.triangle_stocks || [];
       }
       if (horizon === 'NEWS') {
-        return rawData.news_stocks || [];
+        return [...(rawData.news_stocks || [])].sort((a, b) =>
+          String(b.news_ts || '').localeCompare(String(a.news_ts || ''))
+        );
       }
       return rawData.stocks || [];
     }
@@ -224,6 +237,9 @@
     }
 
     function render() {
+      const isNewsMode = document.getElementById('horizonFilter').value === 'NEWS';
+      document.getElementById('newsDateHeader').style.display = isNewsMode ? '' : 'none';
+
       const activeStocks = getActiveDataset();
       const q = document.getElementById('search').value.trim().toUpperCase();
       const idx = document.getElementById('indexFilter').value;
@@ -236,12 +252,13 @@
         (st === 'ALL' || s.status === st)
       );
 
-      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      const pageSize = calculatePageSize(isNewsMode);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
       if (currentPage > totalPages) currentPage = totalPages;
       if (currentPage < 1) currentPage = 1;
 
-      const startIdx = (currentPage - 1) * PAGE_SIZE;
-      const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+      const startIdx = (currentPage - 1) * pageSize;
+      const pageItems = filtered.slice(startIdx, startIdx + pageSize);
 
       document.getElementById('rows').innerHTML = pageItems.map(s => {
         const encodedSym = encodeURIComponent(String(s.symbol || '').toUpperCase());
@@ -252,10 +269,14 @@
         const newsLine = s.news_title
           ? `<div class="news-line"><span class="badge news-tag">${s.catalyst_type}</span><a href="${s.news_url}" target="_blank" rel="noopener">${s.news_title} ↗</a></div>`
           : '';
+        const newsDateCell = isNewsMode
+          ? `<td class="news-date-cell">${s.news_date || '—'}</td>`
+          : '';
 
         return `
           <tr class="${s.strong_fundamentals ? 'strong-row' : ''}">
             <td><strong>${s.symbol}</strong>${newsLine}</td>
+            ${newsDateCell}
             <td><a class="screener-btn" href="${screenerUrl}" target="_blank" rel="noopener">Screener ↗</a></td>
             <td><a class="screener-btn" href="${chartUrl}" target="_blank" rel="noopener">Chart ↗</a></td>
             <td><a href="${s.index_url}" target="_blank" rel="noopener">${formatDisplayIndices(s.indices || [s.index])}</a></td>
@@ -286,6 +307,7 @@
     document.getElementById('search').addEventListener('input', () => { currentPage = 1; render(); });
     document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; render(); });
     document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; render(); });
+    window.addEventListener('resize', () => { render(); });
     loadData();
   </script>
 </body>
