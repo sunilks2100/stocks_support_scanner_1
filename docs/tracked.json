@@ -4,7 +4,7 @@
       "Alert"
     ],
     "alert": {
-      "dir": "BELOW",
+      "dir": "ABOVE",
       "price": null,
       "note": ""
     }
