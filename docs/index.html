@@ -248,6 +248,7 @@
       currentPage = 1;
       document.getElementById('tabAll').classList.toggle('active', tab === 'ALL');
       document.getElementById('tabBuy').classList.toggle('active', tab === 'BUY');
+      refreshSummaryAndDropdown();
       render();
     }
 
@@ -269,20 +270,25 @@
       document.getElementById('tabAll').textContent = `All Support Stocks (${activeStocks.length})`;
       document.getElementById('tabBuy').textContent = `Strong fundamentals (${strongCount})`;
 
+      const tabFilteredStocks = activeStocks.filter(s => currentTab === 'ALL' || s.strong_fundamentals);
       const idxSelect = document.getElementById('indexFilter');
       const prevSelected = idxSelect.value;
       idxSelect.innerHTML = '<option value="ALL">All Indices</option>';
-      const indexList = rawData.indices || [...new Set(activeStocks.flatMap(s => s.indices || [s.index]))];
+      const indexList = rawData.indices || [...new Set(tabFilteredStocks.flatMap(s => s.indices || [s.index]))];
 
       indexList.forEach(idx => {
-        const count = activeStocks.filter(s => (s.indices || [s.index]).includes(idx)).length;
+        const count = tabFilteredStocks.filter(s => (s.indices || [s.index]).includes(idx)).length;
+        if (count === 0) return;
         const opt = document.createElement('option');
         opt.value = idx;
         opt.textContent = `${cleanIndexName(idx)} (${count})`;
         idxSelect.appendChild(opt);
       });
+
       if ([...idxSelect.options].some(o => o.value === prevSelected)) {
         idxSelect.value = prevSelected;
+      } else {
+        idxSelect.value = 'ALL';
       }
     }
 
