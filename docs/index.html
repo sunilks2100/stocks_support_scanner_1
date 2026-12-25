@@ -33,9 +33,9 @@
     .screener-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 8px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; font-size: 0.76rem; font-weight: 600; }
     .screener-btn:hover { background: #625df5; color: #ffffff; border-color: #625df5; text-decoration: none; }
     .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
-    .page-btn { min-width: 240px; padding: 6px 14px; border-radius: 6px; border: 1px solid #93c5fd; background: #dbeafe; color: #0f172a; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.15s; }
-    .page-btn:hover:not(:disabled) { background: #bfdbfe; border-color: #60a5fa; color: #020617; }
-    .page-btn:disabled { background: #f1f5f9; border-color: #cbd5e1; color: #64748b; opacity: 0.75; cursor: not-allowed; }
+    .page-btn { min-width: 240px; padding: 7px 14px; border-radius: 6px; border: 1px solid #625df5; background: #625df5; color: #ffffff; font-size: 0.86rem; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .page-btn:hover:not(:disabled) { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .page-btn:disabled { background: #ffffff; border-color: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
     .page-info { font-size: 0.86rem; color: #475569; font-weight: 600; }
   </style>
 </head>
@@ -109,12 +109,30 @@
     let currentPage = 1;
     const PAGE_SIZE = 15;
 
+    const BROAD_INDEX_HIERARCHY = [
+      'NIFTY 50',
+      'NIFTY NEXT 50',
+      'NIFTY MIDCAP 150',
+      'NIFTY SMALLCAP 250',
+      'NIFTY MICROCAP 250',
+      'NIFTY 500',
+      'NIFTY 1000'
+    ];
+
     function cleanIndexName(name) {
       return String(name || '')
         .replace(/^NIFTY\s+/i, 'N-')
         .replace(/CAP\b/gi, '')
         .replace(/\s+/g, ' ')
         .trim();
+    }
+
+    function formatDisplayIndices(indicesList) {
+      const upperList = (indicesList || []).map(x => String(x).toUpperCase().trim());
+      const broadMatches = BROAD_INDEX_HIERARCHY.filter(idx => upperList.includes(idx));
+      const primaryBroad = broadMatches.length > 0 ? [broadMatches[0]] : [];
+      const sectorIndices = upperList.filter(idx => !BROAD_INDEX_HIERARCHY.includes(idx));
+      return [...primaryBroad, ...sectorIndices].map(cleanIndexName).join(', ');
     }
 
     function getActiveDataset() {
@@ -229,7 +247,7 @@
             <td><strong>${s.symbol}</strong>${newsLine}</td>
             <td><a class="screener-btn" href="${screenerUrl}" target="_blank" rel="noopener">Screener ↗</a></td>
             <td><a class="screener-btn" href="${chartUrl}" target="_blank" rel="noopener">Chart ↗</a></td>
-            <td><a href="${s.index_url}" target="_blank" rel="noopener">${(s.indices || [s.index]).map(cleanIndexName).join(', ')}</a></td>
+            <td><a href="${s.index_url}" target="_blank" rel="noopener">${formatDisplayIndices(s.indices || [s.index])}</a></td>
             <td>₹${s.close.toLocaleString('en-IN')}</td>
             <td>₹${s.support.toLocaleString('en-IN')}</td>
             <td>${s.dist_pct}%</td>
