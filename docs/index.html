@@ -17,19 +17,29 @@
     .tab-btn.active { background: #625df5; border-color: #625df5; color: #ffffff; }
     .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; flex-shrink: 0; }
     input, select { padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.84rem; }
-    select {
+    .select-wrap { position: relative; display: inline-flex; align-items: center; }
+    .select-wrap select {
       appearance: none;
       -webkit-appearance: none;
       -moz-appearance: none;
       padding-right: 30px;
       font-weight: 600;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpolygon points='0,0 12,0 6,8' fill='%231e3a8a'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      background-size: 11px 8px;
       cursor: pointer;
     }
-    select:hover { border-color: #1e3a8a; }
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-35%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #1e3a8a;
+      pointer-events: none;
+    }
+    .select-wrap select:hover { border-color: #1e3a8a; }
     input:focus, select:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.16); }
     .table-wrap { flex: 1 1 auto; overflow-y: hidden; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
@@ -78,23 +88,29 @@
     </div>
 
     <div class="controls">
-      <select id="horizonFilter">
-        <option value="LONG">Long Term (10Y Support)</option>
-        <option value="LONG_BOUNCE">Long Term — Double/Triple Bottom Bounce</option>
-        <option value="LONG_FLAG">Long Term — Upside Flag Pattern</option>
-        <option value="SHORT">Short Term (Swing / 90D)</option>
-        <option value="SHORT_BOUNCE">Short Term — Double/Triple Bottom Bounce</option>
-        <option value="SHORT_FLAG">Short Term — Upside Flag Pattern</option>
-        <option value="TRIANGLE">Symmetrical Triangle Pattern</option>
-        <option value="NEWS">High-Impact News (Acquisitions / Orders / Catalysts)</option>
-      </select>
+      <span class="select-wrap">
+        <select id="horizonFilter">
+          <option value="LONG">Long Term (10Y Support)</option>
+          <option value="LONG_BOUNCE">Long Term — Double/Triple Bottom Bounce</option>
+          <option value="LONG_FLAG">Long Term — Upside Flag Pattern</option>
+          <option value="SHORT">Short Term (Swing / 90D)</option>
+          <option value="SHORT_BOUNCE">Short Term — Double/Triple Bottom Bounce</option>
+          <option value="SHORT_FLAG">Short Term — Upside Flag Pattern</option>
+          <option value="TRIANGLE">Symmetrical Triangle Pattern</option>
+          <option value="NEWS">High-Impact News (Acquisitions / Orders / Catalysts)</option>
+        </select>
+      </span>
       <input type="text" id="search" placeholder="Search symbol (e.g. RECLTD)..." />
-      <select id="indexFilter"><option value="ALL">All Indices</option></select>
-      <select id="statusFilter">
-        <option value="ALL">All Statuses</option>
-        <option value="HOLDING_SUPPORT">Holding Support</option>
-        <option value="FALLING_TO_SUPPORT">Falling to Support</option>
-      </select>
+      <span class="select-wrap">
+        <select id="indexFilter"><option value="ALL">All Indices</option></select>
+      </span>
+      <span class="select-wrap">
+        <select id="statusFilter">
+          <option value="ALL">All Statuses</option>
+          <option value="HOLDING_SUPPORT">Holding Support</option>
+          <option value="FALLING_TO_SUPPORT">Falling to Support</option>
+        </select>
+      </span>
     </div>
 
     <div class="table-wrap" id="tableWrap">
