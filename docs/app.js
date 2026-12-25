@@ -702,18 +702,24 @@ function fmtNum(val, suffix = '') {
   return (val !== null && val !== undefined) ? `${val}${suffix}` : '—';
 }
 
+function formatShortIpoDate(rawDate) {
+  const s = String(rawDate || '').trim();
+  if (!s || s === '—' || s === 'TBA') return s || '—';
+  return s.replace(/\b20(\d{2})\b/, '$1');
+}
+
 function renderIpoTableHeader() {
   document.getElementById('tableHead').innerHTML = `
     <tr>
-      <th>Company / Board</th>
-      <th>Start – End Date</th>
-      <th>Price Band & Lot</th>
-      <th>Issue Size</th>
-      <th>Sub.</th>
-      <th>Fundamentals</th>
-      <th>Valuation (P/E)</th>
-      <th>GMP</th>
-      <th>Verdict</th>
+      <th style="padding:6px 6px; font-size:0.78rem;">Company / Board</th>
+      <th style="padding:6px 6px; font-size:0.78rem;">Open – Close</th>
+      <th style="padding:6px 6px; font-size:0.78rem;">Price & Lot</th>
+      <th style="padding:6px 6px; font-size:0.78rem;">Size</th>
+      <th style="padding:6px 6px; font-size:0.78rem;">Sub.</th>
+      <th style="padding:6px 6px; font-size:0.78rem;">Fundamentals</th>
+      <th style="padding:6px 6px; font-size:0.78rem;">Valuation</th>
+      <th style="padding:6px 6px; font-size:0.78rem;">GMP</th>
+      <th style="padding:6px 6px; font-size:0.78rem;">Verdict</th>
     </tr>
   `;
 }
@@ -773,23 +779,25 @@ function renderIpoRows(items) {
     return;
   }
 
+  const cellStyle = 'padding:4px 6px; font-size:0.78rem; white-space:nowrap;';
+
   document.getElementById('rows').innerHTML = items.map(ipo => {
     const sym = String(ipo.symbol || ipo.company || ipo.company_name || '').toUpperCase().trim();
     const companyName = ipo.company || ipo.company_name || sym;
     const boardRaw = String(ipo.board || ipo.issue_type || 'Mainboard').trim();
     const isSme = boardRaw.toUpperCase() === 'SME';
 
-    const openDate = ipo.open_date || ipo.start_date || '—';
-    const closeDate = ipo.close_date || ipo.end_date || '—';
+    const openDate = formatShortIpoDate(ipo.open_date || ipo.start_date);
+    const closeDate = formatShortIpoDate(ipo.close_date || ipo.end_date);
     const statusText = ipo.status || ipo.ipo_status || 'UPCOMING';
 
     const priceBand = ipo.price_band || (
       (ipo.price_low && ipo.price_high)
-        ? `₹${Number(ipo.price_low).toLocaleString('en-IN')} – ₹${Number(ipo.price_high).toLocaleString('en-IN')}`
+        ? `₹${Number(ipo.price_low).toLocaleString('en-IN')}–₹${Number(ipo.price_high).toLocaleString('en-IN')}`
         : (ipo.price_high ? `₹${Number(ipo.price_high).toLocaleString('en-IN')}` : '—')
     );
     const minLotText = (ipo.min_investment || ipo.min_invest)
-      ? `Min Lot: ₹${Number(ipo.min_investment || ipo.min_invest).toLocaleString('en-IN')}`
+      ? `Lot: ₹${Number(ipo.min_investment || ipo.min_invest).toLocaleString('en-IN')}`
       : (ipo.lot_size ? `Lot: ${ipo.lot_size} sh` : '');
 
     const issueSizeText = ipo.issue_size_cr ? `₹${Number(ipo.issue_size_cr).toLocaleString('en-IN')} Cr` : '—';
@@ -798,13 +806,13 @@ function renderIpoRows(items) {
     const totalSub = (subVal !== null && subVal !== undefined) ? `${subVal}x` : '—';
 
     const line1Parts = [
-      ipo.roe_pct !== null && ipo.roe_pct !== undefined ? `ROE: ${ipo.roe_pct}%` : '',
-      ipo.debt_to_equity !== null && ipo.debt_to_equity !== undefined ? `D/E: ${ipo.debt_to_equity}` : ''
+      ipo.roe_pct !== null && ipo.roe_pct !== undefined ? `ROE ${ipo.roe_pct}%` : '',
+      ipo.debt_to_equity !== null && ipo.debt_to_equity !== undefined ? `D/E ${ipo.debt_to_equity}` : ''
     ].filter(Boolean);
 
     const line2Parts = [
-      ipo.rev_growth_pct !== null && ipo.rev_growth_pct !== undefined ? `Sales: ${ipo.rev_growth_pct}%` : '',
-      ipo.profit_growth_pct !== null && ipo.profit_growth_pct !== undefined ? `PAT: ${ipo.profit_growth_pct}%` : ''
+      ipo.rev_growth_pct !== null && ipo.rev_growth_pct !== undefined ? `Sales ${ipo.rev_growth_pct}%` : '',
+      ipo.profit_growth_pct !== null && ipo.profit_growth_pct !== undefined ? `PAT ${ipo.profit_growth_pct}%` : ''
     ].filter(Boolean);
 
     const fundHtml = (line1Parts.length || line2Parts.length)
@@ -829,30 +837,30 @@ function renderIpoRows(items) {
 
     return `
       <tr class="${isStrong ? 'strong-row' : ''}">
-        <td>
-          <div class="sym-cell">
+        <td style="padding:4px 6px; font-size:0.78rem; max-width:210px;">
+          <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
             <strong>${companyName}</strong>
-            <span class="badge ${isSme ? 'board-sme' : 'board-main'}">${isSme ? 'SME' : 'Mainboard'}</span>
+            <span class="badge ${isSme ? 'board-sme' : 'board-main'}">${isSme ? 'SME' : 'Main'}</span>
           </div>
           ${ipo.symbol ? `<div class="sub-text">${sym}</div>` : ''}
         </td>
-        <td style="white-space:nowrap;">
-          <div><strong>${openDate}</strong> → <strong>${closeDate}</strong></div>
+        <td style="${cellStyle}">
+          <div><strong>${openDate} → ${closeDate}</strong></div>
           <div style="margin-top:2px;"><span class="badge ${getIpoStatusBadgeClass(statusText)}">${statusText}</span></div>
         </td>
-        <td style="white-space:nowrap;">
+        <td style="${cellStyle}">
           <div><strong>${priceBand}</strong></div>
           ${minLotText ? `<div class="sub-text">${minLotText}</div>` : ''}
         </td>
-        <td style="white-space:nowrap;"><strong>${issueSizeText}</strong></td>
-        <td style="white-space:nowrap;"><strong>${totalSub}</strong></td>
-        <td style="white-space:nowrap;">${fundHtml}</td>
-        <td style="white-space:nowrap;">
+        <td style="${cellStyle}"><strong>${issueSizeText}</strong></td>
+        <td style="${cellStyle}"><strong>${totalSub}</strong></td>
+        <td style="${cellStyle}">${fundHtml}</td>
+        <td style="${cellStyle}">
           <div><strong>${peText}</strong></div>
           <div style="margin-top:2px;"><span class="badge ${getValuationBadgeClass(valTag)}">${valTag}</span></div>
         </td>
-        <td style="white-space:nowrap;"><strong>${gmpText}</strong></td>
-        <td>
+        <td style="${cellStyle}"><strong>${gmpText}</strong></td>
+        <td style="${cellStyle}">
           <div><span class="badge ${getVerdictBadgeClass(verdictText)}">${verdictText}</span></div>
           ${reviewLink}
         </td>
