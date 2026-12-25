@@ -1,12 +1,1 @@
-{
-  "CRISIL": {
-    "tags": [
-      "Alert"
-    ],
-    "alert": {
-      "dir": "ABOVE",
-      "price": 3858.7,
-      "note": ""
-    }
-  }
-}
+{}
