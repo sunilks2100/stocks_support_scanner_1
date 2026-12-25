@@ -1129,7 +1129,7 @@ if __name__ == "__main__":
         sys.exit(0)
 
     long_results, short_results, short_flag_results, long_flag_results, tri_results, news_results, ipo_results, total_scanned = scan_indices(INDICES_TO_SCAN)
-        payload = {
+    payload = {
         "updated_at": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
         "indices": INDICES_TO_SCAN,
         "scanned_count": total_scanned,
