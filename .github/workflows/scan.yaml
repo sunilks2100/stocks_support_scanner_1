@@ -21,15 +21,18 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt beautifulsoup4
 
       - name: Run support scanner
+        env:
+          SCREENER_COOKIE: ${{ secrets.SCREENER_COOKIE }}
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
         run: python scanner.py
 
       - name: Commit updated results for GitHub Pages
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@github.com"
           git add docs/data.json
           git diff --quiet && git diff --staged --quiet || git commit -m "Update support scan data"
           git push
