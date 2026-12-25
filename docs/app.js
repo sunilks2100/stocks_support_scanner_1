@@ -99,20 +99,15 @@ function getDefaultCloseForSymbol(sym) {
   if (found && found.close !== null && found.close !== undefined && !isNaN(Number(found.close))) {
     return Number(found.close);
   }
-  const ipoFound = (rawData.upcoming_ipos || []).find(i => String(i.symbol || i.company || '').toUpperCase() === target);
-  if (ipoFound) {
-    const p = Number(ipoFound.price_high || ipoFound.price_low || 0);
-    if (!isNaN(p) && p > 0) return p;
-  }
   return null;
 }
 
 function isAlertTriggeredForStock(stockObj) {
   if (!stockObj) return false;
-  const sym = String(stockObj.symbol || stockObj.company || '').toUpperCase();
+  const sym = String(stockObj.symbol || '').toUpperCase();
   const alert = getAlertForSymbol(sym);
   if (!alert || alert.price === null || alert.price === undefined) return false;
-  const closeVal = Number(stockObj.close !== undefined ? stockObj.close : (stockObj.price_high || stockObj.price_low));
+  const closeVal = Number(stockObj.close);
   if (isNaN(closeVal)) return false;
   if (alert.dir === 'BELOW') {
     return closeVal <= Number(alert.price);
@@ -591,6 +586,7 @@ function updateControlsVisibility() {
   document.getElementById('horizonWrap').style.display = isIpoTab ? 'none' : '';
   document.getElementById('indexWrap').style.display = isIpoTab ? 'none' : '';
   document.getElementById('statusWrap').style.display = isIpoTab ? 'none' : '';
+  document.getElementById('trackWrap').style.display = isIpoTab ? 'none' : '';
   document.getElementById('boardWrap').style.display = isIpoTab ? '' : 'none';
   document.getElementById('search').placeholder = isIpoTab
     ? 'Search IPO company or symbol...'
@@ -621,35 +617,26 @@ function refreshSummaryAndDropdown() {
   document.getElementById('tabIpo').textContent = `Upcoming & Open IPOs (${ipoList.length})`;
 
   if (currentTab === 'IPO') {
-    const openCount = ipoList.filter(i => ['OPEN', 'OPEN NOW', 'CLOSING TODAY'].includes(String(i.status || '').toUpperCase())).length;
+    const openCount = ipoList.filter(i => ['OPEN', 'OPEN NOW', 'CLOSING TODAY'].includes(String(i.status || i.ipo_status || '').toUpperCase())).length;
     const mainCount = ipoList.filter(i => String(i.board || i.issue_type || '').toUpperCase() === 'MAINBOARD').length;
     const smeCount = ipoList.filter(i => String(i.board || i.issue_type || '').toUpperCase() === 'SME').length;
 
     document.getElementById('meta').textContent =
       `Last updated: ${rawData.updated_at} | Total IPOs: ${ipoList.length} | Open Now: ${openCount} | Mainboard: ${mainCount} | SME: ${smeCount}`;
 
-    const trackSelect = document.getElementById('trackFilter');
-    const prevTrack = trackSelect.value;
-    const anyMarkedIpo = ipoList.filter(i => getTagsForSymbol(i.symbol || i.company).length > 0).length;
-    let trackOptionsHtml = `<option value="ALL">All Watchlist</option>`;
-    if (anyMarkedIpo > 0) {
-      trackOptionsHtml += `<option value="ANY_TRACKED">Any Marked (${anyMarkedIpo})</option>`;
-    }
-    TRACK_STATUSES.forEach(stLabel => {
-      const stCount = ipoList.filter(i => getTagsForSymbol(i.symbol || i.company).includes(stLabel)).length;
-      if (stCount === 0) return;
-      trackOptionsHtml += `<option value="${stLabel}">${stLabel} (${stCount})</option>`;
-    });
-    trackSelect.innerHTML = trackOptionsHtml;
-    trackSelect.value = [...trackSelect.options].some(o => o.value === prevTrack) ? prevTrack : 'ALL';
-
     const boardSelect = document.getElementById('boardFilter');
     const prevBoard = boardSelect.value;
-    let boardHtml = `<option value="ALL">All Boards (${ipoList.length})</option>`;
+    let boardHtml = '';
     if (mainCount > 0) boardHtml += `<option value="MAINBOARD">Mainboard (${mainCount})</option>`;
     if (smeCount > 0) boardHtml += `<option value="SME">SME (${smeCount})</option>`;
+    boardHtml += `<option value="ALL">All Boards (${ipoList.length})</option>`;
     boardSelect.innerHTML = boardHtml;
-    boardSelect.value = [...boardSelect.options].some(o => o.value === prevBoard) ? prevBoard : 'ALL';
+
+    if ([...boardSelect.options].some(o => o.value === prevBoard)) {
+      boardSelect.value = prevBoard;
+    } else {
+      boardSelect.value = mainCount > 0 ? 'MAINBOARD' : 'ALL';
+    }
     return;
   }
 
@@ -790,30 +777,29 @@ function renderIpoRows(items) {
   }
 
   document.getElementById('rows').innerHTML = items.map(ipo => {
-    const sym = String(ipo.symbol || ipo.company || '').toUpperCase().trim();
-    const companyName = ipo.company || sym;
+    const sym = String(ipo.symbol || ipo.company || ipo.company_name || '').toUpperCase().trim();
+    const companyName = ipo.company || ipo.company_name || sym;
     const boardRaw = String(ipo.board || ipo.issue_type || 'Mainboard').trim();
     const isSme = boardRaw.toUpperCase() === 'SME';
-    const activeTags = getTagsForSymbol(sym);
-    const triggerLabel = activeTags.length > 0 ? activeTags.join(', ') : '+';
 
-    const openDate = ipo.open_date || '—';
-    const closeDate = ipo.close_date || '—';
-    const statusText = ipo.status || 'UPCOMING';
+    const openDate = ipo.open_date || ipo.start_date || '—';
+    const closeDate = ipo.close_date || ipo.end_date || '—';
+    const statusText = ipo.status || ipo.ipo_status || 'UPCOMING';
 
     const priceBand = ipo.price_band || (
       (ipo.price_low && ipo.price_high)
         ? `₹${Number(ipo.price_low).toLocaleString('en-IN')} – ₹${Number(ipo.price_high).toLocaleString('en-IN')}`
         : (ipo.price_high ? `₹${Number(ipo.price_high).toLocaleString('en-IN')}` : '—')
     );
-    const minLotText = ipo.min_investment
-      ? `Min Lot: ₹${Number(ipo.min_investment).toLocaleString('en-IN')}`
+    const minLotText = (ipo.min_investment || ipo.min_invest)
+      ? `Min Lot: ₹${Number(ipo.min_investment || ipo.min_invest).toLocaleString('en-IN')}`
       : (ipo.lot_size ? `Lot: ${ipo.lot_size} sh` : '');
 
     const issueSizeText = ipo.issue_size_cr ? `₹${Number(ipo.issue_size_cr).toLocaleString('en-IN')} Cr` : (ipo.issue_size || '—');
     const ofsText = (ipo.ofs_pct !== null && ipo.ofs_pct !== undefined) ? `OFS: ${ipo.ofs_pct}%` : '';
 
-    const totalSub = (ipo.sub_total !== null && ipo.sub_total !== undefined) ? `${ipo.sub_total}x` : (ipo.subscription || '—');
+    const subVal = ipo.sub_total !== undefined ? ipo.sub_total : ipo.subscription_x;
+    const totalSub = (subVal !== null && subVal !== undefined) ? `${subVal}x` : (ipo.subscription || '—');
     const subBreakdown = [
       ipo.sub_qib !== null && ipo.sub_qib !== undefined ? `QIB ${ipo.sub_qib}x` : '',
       ipo.sub_nii !== null && ipo.sub_nii !== undefined ? `NII ${ipo.sub_nii}x` : '',
@@ -826,10 +812,10 @@ function renderIpoRows(items) {
     const gmpText = ipo.gmp_text || (
       (ipo.gmp_rs !== null && ipo.gmp_rs !== undefined)
         ? `₹${ipo.gmp_rs} (${ipo.gmp_pct || 0}%)`
-        : '—'
+        : (ipo.gmp_pct !== null && ipo.gmp_pct !== undefined ? `${ipo.gmp_pct}%` : '—')
     );
 
-    const verdictText = ipo.review_verdict || 'NEUTRAL';
+    const verdictText = ipo.review_verdict || ipo.verdict || 'NEUTRAL';
     const reviewLink = ipo.review_url
       ? `<div class="sub-text"><a href="${ipo.review_url}" target="_blank" rel="noopener">${ipo.review_source || 'Read Review'} ↗</a></div>`
       : '';
@@ -842,7 +828,6 @@ function renderIpoRows(items) {
           <div class="sym-cell">
             <strong>${companyName}</strong>
             <span class="badge ${isSme ? 'board-sme' : 'board-main'}">${isSme ? 'SME' : 'Mainboard'}</span>
-            <button type="button" class="tag-trigger ${activeTags.length > 0 ? 'has-tags' : ''}" title="Watchlist flags" onclick="openTagPopover(event, '${escapeHtmlAttr(sym)}')">${triggerLabel} ▾</button>
           </div>
           ${ipo.symbol ? `<div class="sub-text">${sym}</div>` : ''}
         </td>
@@ -952,20 +937,14 @@ function render() {
     const ipos = getActiveDataset();
 
     const filteredIpos = ipos.filter(ipo => {
-      const sym = String(ipo.symbol || ipo.company || '').toUpperCase();
-      const comp = String(ipo.company || '').toUpperCase();
+      const sym = String(ipo.symbol || ipo.company || ipo.company_name || '').toUpperCase();
+      const comp = String(ipo.company || ipo.company_name || '').toUpperCase();
       const board = String(ipo.board || ipo.issue_type || 'MAINBOARD').toUpperCase();
-      const itemTags = getTagsForSymbol(sym);
-
-      const matchesTrack =
-        trk === 'ALL' ||
-        (trk === 'ANY_TRACKED' && itemTags.length > 0) ||
-        itemTags.includes(trk);
 
       const matchesBoard = boardVal === 'ALL' || board === boardVal;
       const matchesSearch = !q || sym.includes(q) || comp.includes(q);
 
-      return matchesTrack && matchesBoard && matchesSearch;
+      return matchesBoard && matchesSearch;
     });
 
     let pageSize = calculatePageSize(true);
