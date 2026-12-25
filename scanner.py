@@ -1129,7 +1129,7 @@ if __name__ == "__main__":
         sys.exit(0)
 
     long_results, short_results, short_flag_results, long_flag_results, tri_results, news_results, ipo_results, total_scanned = scan_indices(INDICES_TO_SCAN)
-    payload = {
+        payload = {
         "updated_at": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
         "indices": INDICES_TO_SCAN,
         "scanned_count": total_scanned,
@@ -1153,4 +1153,12 @@ if __name__ == "__main__":
         json.dump(payload, f, indent=2)
     print(
         f"Scanned {total_scanned} stocks -> Long-term: {len(long_results)}, Short-term: {len(short_results)}, "
+        f"Short Flags: {len(short_flag_results)}, Long Flags: {len(long_flag_results)}, "
+        f"Triangles: {len(tri_results)}, News: {len(news_results)}, IPOs: {len(ipo_results)}"
+    )
+
+
+if __name__ == "__main__":
+    main()
+ong_results)}, Short-term: {len(short_results)}, "
         f"Short Flags: {len(short_flag_results)}, Long Flags: {len(long_flag_results
