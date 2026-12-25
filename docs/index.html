@@ -55,6 +55,7 @@
         <option value="LONG_BOUNCE">Long Term — Double/Triple Bottom Bounce</option>
         <option value="SHORT">Short Term (Swing / 90D)</option>
         <option value="SHORT_BOUNCE">Short Term — Double/Triple Bottom Bounce</option>
+        <option value="UPSIDE_FLAG">Upside Flag Pattern (Bull Flag)</option>
       </select>
       <input type="text" id="search" placeholder="Search symbol (e.g. RECLTD)..." />
       <select id="indexFilter"><option value="ALL">All Indices</option></select>
@@ -98,7 +99,7 @@
     const SCREENER_BASE = 'https://www.' + 'screener.in';
     const TV_BASE = 'https://in.' + 'tradingview.com';
 
-    let rawData = { stocks: [], short_term_stocks: [], indices: [] };
+    let rawData = { stocks: [], short_term_stocks: [], flag_stocks: [], indices: [] };
     let currentTab = 'ALL';
     let currentPage = 1;
     const PAGE_SIZE = 15;
@@ -117,6 +118,9 @@
       }
       if (horizon === 'SHORT_BOUNCE') {
         return (rawData.short_term_stocks || []).filter(s => (s.touches || 0) >= 2 && s.status === 'HOLDING_SUPPORT');
+      }
+      if (horizon === 'UPSIDE_FLAG') {
+        return rawData.flag_stocks || [];
       }
       return rawData.stocks || [];
     }
