@@ -13,7 +13,8 @@ except Exception:
 
 IST = timezone(timedelta(hours=5, minutes=30))
 NSE_BASE = "https://www." + "nseindia.com"
-GNEWS_RSS_BASE = "https://news." + "google.com" + "/rss/search"
+GNEWS_HOST = "https://news." + "google.com"
+GNEWS_RSS_BASE = f"{GNEWS_HOST}/rss/search"
 IPOWATCH_BASE = "https://ipowatch.in"
 GROWW_IPO_BASE = "https://groww.in"
 
@@ -141,19 +142,21 @@ def _decode_google_news_url(gnews_url: str) -> str:
 
     if new_decoderv1 is not None:
         try:
-            res = new_decoderv1(gnews_url, interval=0.2)
+            res = new_decoderv1(gnews_url, interval=0.1)
             if isinstance(res, dict) and res.get("status") and res.get("decoded_url"):
                 return res["decoded_url"]
         except Exception:
             pass
 
     try:
-        page_resp = requests.get(gnews_url, headers=HEADERS, timeout=10)
+        sess = requests.Session()
+        sess.headers.update(HEADERS)
+        article_id = urlparse(gnews_url).path.split("/")[-1]
+        page_resp = sess.get(f"{GNEWS_HOST}/articles/{article_id}", timeout=10)
         if page_resp.status_code == 200:
             m_sig = re.search(r'data-n-a-sg="([^"]+)"', page_resp.text)
             m_ts = re.search(r'data-n-a-ts="([^"]+)"', page_resp.text)
-            article_id = urlparse(gnews_url).path.split("/")[-1]
-            if m_sig and m_ts and article_id:
+            if m_sig and m_ts:
                 sg, ts = m_sig.group(1), m_ts.group(1)
                 payload = [
                     "garturlreq",
@@ -166,9 +169,9 @@ def _decode_google_news_url(gnews_url: str) -> str:
                     sg,
                 ]
                 freq = json.dumps([[["Fbv4je", json.dumps(payload), None, "generic"]]])
-                batch_resp = requests.post(
-                    "https://news." + "google.com" + "/_/DotsSplashUi/data/batchexecute",
-                    headers={**HEADERS, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+                batch_resp = sess.post(
+                    f"{GNEWS_HOST}/_/DotsSplashUi/data/batchexecute",
+                    headers={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
                     data={"f.req": freq},
                     timeout=10,
                 )
@@ -181,8 +184,8 @@ def _decode_google_news_url(gnews_url: str) -> str:
 
     return gnews_url
 
-def _walk_next_data_json(node, out: dict):
-    """Recursively extracts IPO dates, lot size, ROE, P/E, D/E, growth, and GMP from Next.js JSON props."""
+def _walk_json_props(node, out: dict):
+    """Extracts IPO dates, lot size, ROE, P/E, D/E, growth, and GMP from any embedded JSON script."""
     if isinstance(node, dict):
         for k, v in node.items():
             kl = str(k).lower()
@@ -224,10 +227,10 @@ def _walk_next_data_json(node, out: dict):
                     if num is not None and num != 0:
                         out["gmp_text"] = f"₹{int(num) if num.is_integer() else num}"
             else:
-                _walk_next_data_json(v, out)
+                _walk_json_props(v, out)
     elif isinstance(node, list):
         for item in node:
-            _walk_next_data_json(item, out)
+            _walk_json_props(item, out)
 
 def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
     tables = []
@@ -248,14 +251,14 @@ def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
 def _parse_ipo_html_page(html_text: str, out: dict):
     now_ist = datetime.now(IST)
 
-    # 1. Extract structured Next.js / React JSON payloads (Univest, Moneycontrol, Groww)
-    for script_json in re.findall(r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>', html_text, flags=re.S | re.I):
+    # 1. Extract embedded JSON (__NEXT_DATA__ or application/json scripts)
+    for script_json in re.findall(r'<script[^>]+type=["\']application/json["\'][^>]*>(.*?)</script>', html_text, flags=re.S | re.I):
         try:
-            _walk_next_data_json(json.loads(script_json), out)
+            _walk_json_props(json.loads(script_json), out)
         except Exception:
             pass
 
-    # 2. Extract static HTML tables (IPOWatch, Chittorgarh, Livemint)
+    # 2. Extract static HTML tables
     tables = _parse_html_tables(html_text)
     rev_series, pat_series, nw_series, debt_series = [], [], [], []
 
@@ -452,7 +455,6 @@ def _enrich_ipo_details(company_name: str, out: dict):
     slug = _company_slug(company_name)
     short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
 
-    # 1. Direct static RHP pages on IPOWatch & Groww
     direct_candidates = [
         (f"{IPOWATCH_BASE}/{slug}-ipo-date-review-price-allotment-details/", "IPO Watch"),
         (f"{IPOWATCH_BASE}/{slug}-ipo-gmp-date-price-band-details/", "IPO Watch"),
@@ -469,7 +471,6 @@ def _enrich_ipo_details(company_name: str, out: dict):
         except Exception:
             continue
 
-    # 2. Targeted RSS queries (including site:ipowatch.in so static HTML tables are always fetched)
     rss_queries = [
         f'site:ipowatch.in "{short_name}" IPO',
         f'"{short_name}" IPO financials revenue profit ROE PE review',
