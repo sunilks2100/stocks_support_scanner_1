@@ -203,7 +203,6 @@ def _fetch_chittorgarh_index() -> dict[str, dict]:
     ):
         try:
             r = requests.get(url, headers={**HEADERS, "Accept": "application/json"}, timeout=15)
-            print(f"[CHITTO API] {url} -> status={r.status_code}")
             if r.status_code != 200:
                 continue
             data = r.json()
@@ -233,8 +232,8 @@ def _fetch_chittorgarh_index() -> dict[str, dict]:
                 }
             if mapping:
                 break
-        except Exception as exc:
-            print(f"[CHITTO API ERR] {exc}")
+        except Exception:
+            pass
     return mapping
 
 def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
@@ -265,6 +264,22 @@ def _classify_verdict_label(text: str) -> str | None:
         return "APPLY"
     return None
 
+def _add_anchor_investor(out: dict, name: str, amount_cr: float | None = None):
+    clean_name = re.sub(r"\s+", " ", str(name or "")).strip(" -–:•,")
+    if len(clean_name) < 4 or len(clean_name) > 95:
+        return
+    low = clean_name.lower()
+    if any(skip in low for skip in ("total", "investor name", "anchor investor", "category", "sr. no", "s.no", "particulars", "scheme")):
+        return
+    existing = out.setdefault("anchor_investors", [])
+    norm_new = re.sub(r"[^a-z0-9]", "", low)
+    if any(re.sub(r"[^a-z0-9]", "", item["name"].lower()) == norm_new for item in existing):
+        return
+    existing.append({
+        "name": clean_name,
+        "amount_cr": round(amount_cr, 2) if (amount_cr is not None and amount_cr > 0) else None,
+    })
+
 def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
     now_ist = datetime.now(IST)
     tables = _parse_html_tables(raw_content)
@@ -276,7 +291,39 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
         header_row = tbl[0]
         header_joined = " ".join(header_row).lower()
 
-        # Detect Broker / Analyst Review table (e.g. "Brokerage / Reviewer | Recommendation")
+        # 1. Anchor Investor Allocation Table
+        if "anchor" in header_joined and any(k in header_joined for k in ("investor", "fund", "name", "amount", "shares", "allot")):
+            name_col = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("investor", "fund", "name", "entity"))), 0)
+            amt_col = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("amount", "rs", "cr", "value"))), None)
+            for row in tbl[1:]:
+                if len(row) <= name_col:
+                    continue
+                inv_name = row[name_col]
+                if inv_name.isdigit() and len(row) > name_col + 1:
+                    inv_name = row[name_col + 1]
+                amt_val = _clean_float(row[amt_col]) if (amt_col is not None and len(row) > amt_col) else None
+                _add_anchor_investor(out, inv_name, amt_val)
+
+        # 2. Live Category Subscription Table (QIB / NII / Retail / Total)
+        if any(k in header_joined for k in ("subscription", "times", "bidding", "qib", "retail")):
+            sub_col = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("subscription", "times", "total", "sub"))), len(header_row) - 1)
+            for row in tbl[1:]:
+                if len(row) <= sub_col:
+                    continue
+                cat = row[0].lower()
+                val = _clean_float(row[sub_col])
+                if val is None or val < 0 or val > 5000:
+                    continue
+                if any(k in cat for k in ("qualified", "qib")):
+                    out["sub_qib"] = round(val, 2)
+                elif any(k in cat for k in ("non-institutional", "non institutional", "nii", "hni")):
+                    out["sub_nii"] = round(val, 2)
+                elif any(k in cat for k in ("retail", "rii", "individual")):
+                    out["sub_retail"] = round(val, 2)
+                elif "total" in cat and out["sub_total"] is None:
+                    out["sub_total"] = round(val, 2)
+
+        # 3. Broker / Analyst Review Table
         if any(k in header_joined for k in ("recommend", "review", "broker", "rating", "verdict")):
             rec_col = next(
                 (i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("recommend", "rating", "verdict", "status"))),
@@ -292,7 +339,7 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
                 if vote:
                     votes_by_source[reviewer] = vote
 
-        # Multi-year financial summary table
+        # 4. Multi-year Financial Summary Table
         fy_cols = [i for i, h in enumerate(header_row) if re.search(r"(?:202\d|fy\d{2}|mar|sep|dec|jun)", h, re.I)]
         if len(fy_cols) >= 2:
             years_found = []
@@ -371,6 +418,29 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
     plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cleaned))).strip()
     low = plain.lower()
 
+    # Extract Mutual Fund / Institutional names mentioned in anchor investor news sentences
+    for mf_match in re.finditer(
+        r"\b([A-Z][A-Za-z&\.\s]{2,42}?(?:Mutual Fund|Asset Management|AMC|Life Insurance|General Insurance|Capital|Securities|Goldman Sachs|Morgan Stanley|Nomura|JPMorgan|Fidelity|BlackRock|Societe Generale|Copthall|Citigroup|BNP Paribas))\b",
+        plain,
+    ):
+        if "anchor" in low[max(0, mf_match.start() - 250):min(len(low), mf_match.end() + 250)]:
+            _add_anchor_investor(out, mf_match.group(1))
+
+    if out["sub_qib"] is None:
+        m_qib = re.search(r"\bqib\b[^0-9]{0,20}(\d+(?:\.\d+)?)\s*x\b", low)
+        if m_qib:
+            out["sub_qib"] = round(float(m_qib.group(1)), 2)
+
+    if out["sub_nii"] is None:
+        m_nii = re.search(r"\b(?:nii|hni)\b[^0-9]{0,20}(\d+(?:\.\d+)?)\s*x\b", low)
+        if m_nii:
+            out["sub_nii"] = round(float(m_nii.group(1)), 2)
+
+    if out["sub_retail"] is None:
+        m_rii = re.search(r"\b(?:retail|rii)\b[^0-9]{0,20}(\d+(?:\.\d+)?)\s*x\b", low)
+        if m_rii:
+            out["sub_retail"] = round(float(m_rii.group(1)), 2)
+
     if out["open_date"] == "—":
         m_o = re.search(r"(?:ipo\s*open\s*date|open\s*date|opens\s*on)\s*[:\-]\s*([A-Za-z0-9,\s\-]{6,22})", plain, re.I)
         if m_o:
@@ -442,10 +512,52 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
     if out["pe"] is None and out.get("price_high") and out.get("_eps") and out["_eps"] > 0:
         out["pe"] = round(out["price_high"] / out["_eps"], 1)
 
-def _enrich_ipo_details(company_name: str, symbol: str, chitto_map: dict, out: dict):
+def _fetch_nse_ipo_category_details(sess: requests.Session, symbol: str, out: dict):
+    """Fetches category-wise QIB / NII / Retail subscription and Anchor details from NSE."""
+    if not symbol:
+        return
+    try:
+        r = sess.get(f"{NSE_BASE}/api/ipo-detail?symbol={quote(symbol)}", timeout=12)
+        if r.status_code != 200:
+            return
+        data = r.json()
+        bid_rows = (
+            data.get("bidDetails")
+            or (data.get("activeIpo") or {}).get("bidDetails")
+            or data.get("categoryDetails")
+            or []
+        )
+        if isinstance(bid_rows, list):
+            for row in bid_rows:
+                cat = str(row.get("category") or row.get("srNo") or "").lower()
+                sub_v = _clean_float(row.get("noOfTimes") or row.get("subscription") or row.get("noofTimes"))
+                if sub_v is None:
+                    continue
+                if "qualified" in cat or "qib" in cat:
+                    out["sub_qib"] = round(sub_v, 2)
+                elif "non institutional" in cat or "non-institutional" in cat or "nii" in cat:
+                    out["sub_nii"] = round(sub_v, 2)
+                elif "retail" in cat or "rii" in cat:
+                    out["sub_retail"] = round(sub_v, 2)
+                elif "total" in cat and out["sub_total"] is None:
+                    out["sub_total"] = round(sub_v, 2)
+
+        anchor_rows = data.get("anchorDetails") or data.get("anchorInvestors") or []
+        if isinstance(anchor_rows, list):
+            for a in anchor_rows:
+                inv_name = a.get("investorName") or a.get("name") or a.get("mutualFundName")
+                amt_v = _clean_float(a.get("amountCr") or a.get("amount"))
+                if inv_name:
+                    _add_anchor_investor(out, inv_name, amt_v)
+    except Exception:
+        pass
+
+def _enrich_ipo_details(sess: requests.Session, company_name: str, symbol: str, chitto_map: dict, out: dict):
     comp_key = _norm_company_key(company_name)
     short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
     votes_by_source: dict[str, str] = {}
+
+    _fetch_nse_ipo_category_details(sess, symbol, out)
 
     c_info = chitto_map.get(comp_key)
     if not c_info:
@@ -474,7 +586,7 @@ def _enrich_ipo_details(company_name: str, symbol: str, chitto_map: dict, out: d
 
     rss_queries = [
         f'"{short_name}" IPO subscribe OR avoid OR review',
-        f'"{short_name}" IPO brokerage recommendation rating',
+        f'"{short_name}" IPO anchor investors mutual fund OR subscription',
     ]
     decoded_urls = []
 
@@ -541,17 +653,9 @@ def _enrich_ipo_details(company_name: str, symbol: str, chitto_map: dict, out: d
     else:
         out["review_verdict"] = f"NEUTRAL ({apply_votes}/{total_votes})"
 
-    print(
-        f"[IPO SUMMARY] {symbol}: dates={out['open_date']}..{out['close_date']}, lot={out['lot_size']}, "
-        f"roe={out['roe_pct']}, rev_gr={out['rev_growth_pct']}, pat_gr={out['profit_growth_pct']}, "
-        f"de={out['debt_to_equity']}, pe={out['pe']}, verdict={out['review_verdict']}"
-    )
-
-def _fetch_nse_ipo_data() -> list[dict]:
+def _fetch_nse_ipo_data(sess: requests.Session) -> list[dict]:
     items_out = []
     try:
-        sess = requests.Session()
-        sess.headers.update(HEADERS)
         sess.get(NSE_BASE, timeout=15)
         for path in ("/api/ipo-current-issue", "/api/all-upcoming-issues?category=ipo"):
             resp = sess.get(f"{NSE_BASE}{path}", timeout=15)
@@ -620,7 +724,9 @@ def _score_ipo_valuation(pe: float | None, roe_pct: float | None, profit_growth_
 
 def fetch_upcoming_ipos() -> list[dict]:
     """Main entry point imported by scanner.py."""
-    nse_items = _fetch_nse_ipo_data()
+    sess = requests.Session()
+    sess.headers.update(HEADERS)
+    nse_items = _fetch_nse_ipo_data(sess)
     chitto_map = _fetch_chittorgarh_index()
 
     seen = set()
@@ -644,6 +750,10 @@ def fetch_upcoming_ipos() -> list[dict]:
             "lot_size": item["lot_size"],
             "issue_size_cr": item["issue_size_cr"],
             "sub_total": item["sub_total"],
+            "sub_qib": None,
+            "sub_nii": None,
+            "sub_retail": None,
+            "anchor_investors": [],
             "roe_pct": None,
             "rev_growth_pct": None,
             "profit_growth_pct": None,
@@ -656,7 +766,7 @@ def fetch_upcoming_ipos() -> list[dict]:
             "review_url": "",
         }
 
-        _enrich_ipo_details(item["company"], item["symbol"], chitto_map, out)
+        _enrich_ipo_details(sess, item["company"], item["symbol"], chitto_map, out)
 
         if out["status"] == "CLOSED":
             continue
@@ -676,6 +786,10 @@ def fetch_upcoming_ipos() -> list[dict]:
             "min_investment": min_inv,
             "issue_size_cr": out["issue_size_cr"],
             "sub_total": out["sub_total"],
+            "sub_qib": out["sub_qib"],
+            "sub_nii": out["sub_nii"],
+            "sub_retail": out["sub_retail"],
+            "anchor_investors": out["anchor_investors"],
             "roe_pct": out["roe_pct"],
             "rev_growth_pct": out["rev_growth_pct"],
             "profit_growth_pct": out["profit_growth_pct"],

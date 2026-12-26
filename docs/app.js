@@ -21,6 +21,8 @@ let currentTab = 'ALL';
 let currentPage = 1;
 let syncTimer = null;
 let openPopoverSymbol = null;
+let openSubNoteSymbol = null;
+let subNoteCloseTimer = null;
 let draftAlertDir = 'ABOVE';
 let userSelectedBoard = null;
 let isSyncingToGitHub = false;
@@ -512,6 +514,7 @@ function positionPopover(pop, triggerEl) {
 
 function openTagPopover(event, symbol) {
   event.stopPropagation();
+  closeSubNotePopover();
   const sym = String(symbol || '').toUpperCase();
   const pop = document.getElementById('tagPopover');
 
@@ -534,12 +537,117 @@ function closeTagPopover() {
   if (pop) pop.classList.remove('open');
 }
 
-document.addEventListener('click', (e) => {
-  const pop = document.getElementById('tagPopover');
-  if (!pop || !pop.classList.contains('open')) return;
-  if (pop.contains(e.target)) return;
-  if (e.target && e.target.closest && e.target.closest('.tag-trigger')) return;
+function cancelSubNoteClose() {
+  clearTimeout(subNoteCloseTimer);
+}
+
+function scheduleSubNoteClose() {
+  clearTimeout(subNoteCloseTimer);
+  subNoteCloseTimer = setTimeout(() => {
+    closeSubNotePopover();
+  }, 160);
+}
+
+function closeSubNotePopover() {
+  clearTimeout(subNoteCloseTimer);
+  openSubNoteSymbol = null;
+  const pop = document.getElementById('subNotePopover');
+  if (pop) pop.classList.remove('open');
+}
+
+function openSubNotePopover(event, symbol, isHover = false) {
+  if (event) event.stopPropagation();
+  cancelSubNoteClose();
   closeTagPopover();
+
+  const sym = String(symbol || '').toUpperCase();
+  const pop = document.getElementById('subNotePopover');
+  if (!pop) return;
+
+  if (!isHover && openSubNoteSymbol === sym && pop.classList.contains('open')) {
+    closeSubNotePopover();
+    return;
+  }
+
+  const ipo = (rawData.upcoming_ipos || []).find(
+    item => String(item.symbol || item.company || '').toUpperCase().trim() === sym
+  );
+  if (!ipo) return;
+
+  const fmtSub = (v) => (v !== null && v !== undefined) ? `${v}x` : '—';
+  const anchors = Array.isArray(ipo.anchor_investors) ? ipo.anchor_investors : [];
+
+  const anchorSectionHtml = anchors.length > 0
+    ? `
+      <div class="anchor-box">
+        <div class="anchor-hdr">Anchor Mutual Funds & Institutions (${anchors.length})</div>
+        <ul class="anchor-list">
+          ${anchors.map(a => `
+            <li>
+              <strong>${escapeHtmlAttr(a.name)}</strong>${a.amount_cr ? ` <span class="anchor-amt">(₹${Number(a.amount_cr).toLocaleString('en-IN')} Cr)</span>` : ''}
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    `
+    : `<div class="sub-text" style="color:#64748b;">Anchor mutual fund / institutional list will appear here 1 day before IPO opens.</div>`;
+
+  pop.innerHTML = `
+    <div class="sub-note-title">
+      <span>${escapeHtmlAttr(sym)} Subscription</span>
+      <span style="font-size:0.68rem; color:#64748b; font-weight:600;">${escapeHtmlAttr(ipo.status || '')}</span>
+    </div>
+    <div class="sub-grid">
+      <div class="sub-stat">
+        <div class="sub-stat-lbl">QIB (MFs / FPIs)</div>
+        <div class="sub-stat-val">${fmtSub(ipo.sub_qib)}</div>
+      </div>
+      <div class="sub-stat">
+        <div class="sub-stat-lbl">NII (HNI)</div>
+        <div class="sub-stat-val">${fmtSub(ipo.sub_nii)}</div>
+      </div>
+      <div class="sub-stat">
+        <div class="sub-stat-lbl">Retail (RII)</div>
+        <div class="sub-stat-val">${fmtSub(ipo.sub_retail)}</div>
+      </div>
+      <div class="sub-stat">
+        <div class="sub-stat-lbl">Total Sub.</div>
+        <div class="sub-stat-val">${fmtSub(ipo.sub_total)}</div>
+      </div>
+    </div>
+    ${anchorSectionHtml}
+  `;
+
+  openSubNoteSymbol = sym;
+  pop.classList.add('open');
+
+  const triggerEl = event && event.currentTarget;
+  if (triggerEl) {
+    const rect = triggerEl.getBoundingClientRect();
+    const popHeight = pop.offsetHeight || 220;
+    const popWidth = Math.min(270, window.innerWidth - 24);
+    const topPos = (rect.bottom + popHeight + 8 > window.innerHeight)
+      ? Math.max(8, rect.top - popHeight - 6)
+      : (rect.bottom + 6);
+    const leftPos = Math.min(window.innerWidth - popWidth - 12, Math.max(12, rect.left - 40));
+    pop.style.top = `${topPos}px`;
+    pop.style.left = `${leftPos}px`;
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const tagPop = document.getElementById('tagPopover');
+  if (tagPop && tagPop.classList.contains('open')) {
+    if (!tagPop.contains(e.target) && !(e.target && e.target.closest && e.target.closest('.tag-trigger'))) {
+      closeTagPopover();
+    }
+  }
+  const subPop = document.getElementById('subNotePopover');
+  if (subPop && subPop.classList.contains('open')) {
+    if (!subPop.contains(e.target) && !(e.target && e.target.closest && e.target.closest('.sub-trigger'))) {
+      closeSubNotePopover();
+    }
+  }
 });
 
 function cleanIndexName(name) {
@@ -632,6 +740,7 @@ function setTab(tab) {
   currentTab = tab;
   currentPage = 1;
   closeTagPopover();
+  closeSubNotePopover();
   document.getElementById('tabAll').classList.toggle('active', tab === 'ALL');
   document.getElementById('tabBuy').classList.toggle('active', tab === 'BUY');
   document.getElementById('tabIpo').classList.toggle('active', tab === 'IPO');
@@ -643,6 +752,7 @@ function setTab(tab) {
 function changePage(delta) {
   currentPage += delta;
   closeTagPopover();
+  closeSubNotePopover();
   render();
   if (isCompactOrMobileViewport()) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -867,7 +977,17 @@ function renderIpoRows(items) {
     const issueSizeText = ipo.issue_size_cr ? `₹${Number(ipo.issue_size_cr).toLocaleString('en-IN')} Cr` : '—';
 
     const subVal = ipo.sub_total !== undefined ? ipo.sub_total : ipo.subscription_x;
-    const totalSub = (subVal !== null && subVal !== undefined) ? `${subVal}x` : '—';
+    const hasSubNum = (subVal !== null && subVal !== undefined);
+    const hasCategorySub = [ipo.sub_qib, ipo.sub_nii, ipo.sub_retail].some(v => v !== null && v !== undefined);
+    const anchors = Array.isArray(ipo.anchor_investors) ? ipo.anchor_investors : [];
+    const hasSubDetails = hasSubNum || hasCategorySub || anchors.length > 0;
+
+    let subCellHtml = '<strong>—</strong>';
+    if (hasSubDetails) {
+      const btnText = hasSubNum ? `${subVal}x ▼` : `Anchor (${anchors.length}) ▼`;
+      const extraCls = (!hasSubNum && anchors.length > 0) ? 'has-anchor' : '';
+      subCellHtml = `<button type="button" class="sub-trigger ${extraCls}" onclick="openSubNotePopover(event, '${sym}', false)" onmouseenter="openSubNotePopover(event, '${sym}', true)" onmouseleave="scheduleSubNoteClose()">${btnText}</button>`;
+    }
 
     const line1Parts = [
       ipo.roe_pct !== null && ipo.roe_pct !== undefined ? `ROE ${ipo.roe_pct}%` : '',
@@ -911,7 +1031,7 @@ function renderIpoRows(items) {
           ${minLotText ? `<div class="sub-text">${minLotText}</div>` : ''}
         </td>
         <td style="${cellStyle}"><strong>${issueSizeText}</strong></td>
-        <td style="${cellStyle}"><strong>${totalSub}</strong></td>
+        <td style="${cellStyle}">${subCellHtml}</td>
         <td style="${cellStyle}">${fundHtml}</td>
         <td style="${cellStyle}">
           <div><strong>${peText}</strong></div>
@@ -1101,9 +1221,10 @@ document.getElementById('trackFilter').addEventListener('change', () => { curren
 document.getElementById('boardFilter').addEventListener('change', (e) => {
   userSelectedBoard = e.target.value;
   currentPage = 1;
+  closeSubNotePopover();
   render();
 });
 window.addEventListener('resize', () => {
-  if (!openPopoverSymbol) render();
+  if (!openPopoverSymbol && !openSubNoteSymbol) render();
 });
 loadData();

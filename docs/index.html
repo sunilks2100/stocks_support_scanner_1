@@ -62,6 +62,20 @@
     .tag-clear-btn:hover { background: #fee2e2; }
     .tag-cancel-btn { margin-top: 2px; padding: 3px 6px; font-size: 0.71rem; font-weight: 700; border-radius: 4px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer; text-align: center; }
     .tag-cancel-btn:hover { background: #f1f5f9; color: #0f172a; }
+    .sub-trigger { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.77rem; font-weight: 700; cursor: pointer; line-height: 1.2; transition: all 0.12s; }
+    .sub-trigger:hover { border-color: #2f3ee6; background: #eff6ff; color: #1e3a8a; }
+    .sub-trigger.has-anchor { background: #fefce8; border-color: #fde047; color: #854d0e; }
+    .sub-note-popover { position: fixed; z-index: 9999; background: #fffef7; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16); padding: 10px 12px; width: 270px; max-width: calc(100vw - 24px); display: none; flex-direction: column; gap: 7px; font-size: 0.77rem; color: #1e293b; }
+    .sub-note-popover.open { display: flex; }
+    .sub-note-title { font-size: 0.76rem; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .sub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .sub-stat { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 4px 7px; }
+    .sub-stat-lbl { font-size: 0.67rem; color: #64748b; font-weight: 600; text-transform: uppercase; }
+    .sub-stat-val { font-size: 0.8rem; color: #0f172a; font-weight: 700; margin-top: 1px; }
+    .anchor-box { background: #ffffff; border: 1px solid #fde68a; border-radius: 5px; padding: 6px 8px; max-height: 150px; overflow-y: auto; }
+    .anchor-hdr { font-size: 0.7rem; font-weight: 700; color: #92400e; margin-bottom: 4px; }
+    .anchor-list { margin: 0; padding-left: 15px; display: flex; flex-direction: column; gap: 3px; font-size: 0.73rem; color: #334155; }
+    .anchor-amt { color: #64748b; font-weight: 600; }
     .table-wrap { flex: 1 1 auto; overflow-y: hidden; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
     th, td { padding: 5px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.83rem; line-height: 1.25; }
@@ -167,6 +181,7 @@
   </div>
 
   <div class="tag-popover" id="tagPopover" onclick="event.stopPropagation()"></div>
-  <script src="./app.js?v=8"></script>
+  <div class="sub-note-popover" id="subNotePopover" onmouseenter="cancelSubNoteClose()" onmouseleave="scheduleSubNoteClose()" onclick="event.stopPropagation()"></div>
+  <script src="./app.js?v=9"></script>
 </body>
 </html>
