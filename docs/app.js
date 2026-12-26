@@ -341,8 +341,7 @@ function stepAlertPrice(event, deltaSign) {
   if (!inp) return;
   const curr = parseFloat(inp.value);
   const base = !isNaN(curr) ? curr : (getDefaultCloseForSymbol(openPopoverSymbol) || 0);
-  const step = base < 100 ? 0.5 : (base < 1000 ? 1 : 5);
-  const next = Math.max(0.05, Math.round((base + deltaSign * step) * 100) / 100);
+  const next = Math.max(0.05, Math.round((base + deltaSign * 1) * 100) / 100);
   inp.value = next;
 }
 

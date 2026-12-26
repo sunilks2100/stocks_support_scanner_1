@@ -1,172 +1,524 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NSE Support & Fundamental Scanner</title>
-  <style>
-    html, body { height: 100%; margin: 0; overflow: hidden; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f6f7f9; color: #1e293b; padding: 12px 24px; box-sizing: border-box; display: flex; flex-direction: column; }
-    .container { max-width: 1320px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; height: 100%; }
-    .header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; flex-shrink: 0; }
-    h1 { margin: 0; font-size: 1.38rem; color: #0f172a; font-weight: 700; }
-    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .meta { margin: 0; color: #64748b; font-size: 0.84rem; }
-    .sync-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
-    .sync-btn:hover { border-color: #2f3ee6; color: #2f3ee6; }
-    .sync-btn.connected { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
-    .sync-btn.error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 7px; flex-shrink: 0; flex-wrap: wrap; }
-    .tab-btn { padding: 5px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; font-weight: 600; font-size: 0.84rem; transition: all 0.15s; }
-    .tab-btn:hover { border-color: #625df5; color: #625df5; }
-    .tab-btn.active { background: #625df5; border-color: #625df5; color: #ffffff; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; flex-shrink: 0; }
-    input, select { padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.84rem; }
-    .select-wrap { position: relative; display: inline-flex; align-items: center; }
-    .select-wrap select { appearance: none; -webkit-appearance: none; -moz-appearance: none; padding-right: 30px; font-weight: 600; cursor: pointer; }
-    .select-wrap::after { content: ""; position: absolute; right: 10px; top: 50%; transform: translateY(-35%); width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid #1e3a8a; pointer-events: none; }
-    .select-wrap select:hover { border-color: #1e3a8a; }
-    input:focus, select:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.16); }
-    .sym-cell { position: relative; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-    .tag-trigger { display: inline-flex; align-items: center; gap: 3px; height: 17px; padding: 0 5px; font-size: 0.65rem; font-weight: 700; border-radius: 3px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer; line-height: 1; max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .tag-trigger:hover { border-color: #1e3a8a; background: #eff6ff; color: #1e3a8a; }
-    .tag-trigger.has-tags { background: #dbeafe; border-color: #60a5fa; color: #1e3a8a; }
-    .tag-trigger.alert-hit { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
-    .tag-popover { position: fixed; z-index: 9999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); padding: 8px 10px; width: 225px; display: none; flex-direction: column; gap: 6px; }
-    .tag-popover.open { display: flex; }
-    .tag-popover-title { font-size: 0.72rem; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 1px; }
-    .pop-active-list { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; margin-bottom: 1px; }
-    .mini-tag { display: inline-flex; align-items: center; gap: 3px; height: 18px; padding: 0 5px; font-size: 0.66rem; font-weight: 700; border-radius: 3px; background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; line-height: 1; }
-    .mini-tag.tag-Bought { background: #dcfce7; color: #166534; border-color: #86efac; }
-    .mini-tag.tag-Alert { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-    .mini-tag.tag-Watch { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
-    .mini-tag-x { border: none; background: transparent; color: inherit; font-size: 0.78rem; font-weight: 700; padding: 0 1px; cursor: pointer; line-height: 1; opacity: 0.8; }
-    .mini-tag-x:hover { opacity: 1; }
-    .tag-opt { display: flex; align-items: center; gap: 6px; font-size: 0.77rem; font-weight: 600; color: #1e293b; cursor: pointer; padding: 2px 3px; border-radius: 4px; }
-    .tag-opt:hover { background: #f1f5f9; }
-    .tag-opt input[type="checkbox"] { margin: 0; width: 13px; height: 13px; accent-color: #2f3ee6; cursor: pointer; }
-    .alert-builder { display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 5px; background: #fffbeb; border: 1px solid #fde68a; }
-    .alert-dir-group { display: flex; gap: 6px; width: 100%; }
-    .alert-dir-btn { flex: 1 1 0; padding: 4px 6px; font-size: 0.72rem; font-weight: 700; border-radius: 4px; border: 1px solid #fcd34d; background: #ffffff; color: #78350f; cursor: pointer; text-align: center; transition: all 0.12s; }
-    .alert-dir-btn.active { background: #f59e0b; border-color: #d97706; color: #ffffff; }
-    .alert-price-row { display: flex; align-items: stretch; gap: 6px; width: 100%; }
-    .alert-price-input { flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 5px 8px; font-size: 0.82rem; font-weight: 700; border-radius: 4px; border: 1px solid #fcd34d; background: #ffffff; color: #0f172a; -moz-appearance: textfield; }
-    .alert-price-input::-webkit-outer-spin-button,
-    .alert-price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .price-step-btn { flex: 0 0 36px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 900; line-height: 1; border-radius: 4px; border: 1.5px solid #d97706; background: #fef3c7; color: #78350f; cursor: pointer; user-select: none; padding: 0; transition: all 0.1s; }
-    .price-step-btn:hover { background: #fde68a; border-color: #b45309; }
-    .price-step-btn:active { background: #f59e0b; color: #ffffff; }
-    .tag-save-btn { margin-top: 2px; padding: 4px 6px; font-size: 0.72rem; font-weight: 700; border-radius: 4px; border: 1px solid #2f3ee6; background: #2f3ee6; color: #ffffff; cursor: pointer; text-align: center; }
-    .tag-save-btn:hover { background: #2533cc; border-color: #2533cc; }
-    .tag-clear-btn { margin-top: 1px; padding: 3px 6px; font-size: 0.71rem; font-weight: 700; border-radius: 4px; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; cursor: pointer; text-align: center; }
-    .tag-clear-btn:hover { background: #fee2e2; }
-    .tag-cancel-btn { margin-top: 2px; padding: 3px 6px; font-size: 0.71rem; font-weight: 700; border-radius: 4px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer; text-align: center; }
-    .tag-cancel-btn:hover { background: #f1f5f9; color: #0f172a; }
-    .table-wrap { flex: 1 1 auto; overflow-y: hidden; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
-    th, td { padding: 5px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.83rem; line-height: 1.25; }
-    th { background: #f8fafc; color: #0f172a; font-weight: 700; border-bottom: 2px solid #cbd5e1; padding: 7px 10px; white-space: nowrap; }
-    tr.strong-row { background: #eef2ff; }
-    tr:hover { background: #f1f5f9; }
-    tr.strong-row:hover { background: #e0e7ff; }
-    .badge { padding: 2px 7px; border-radius: 4px; font-size: 0.71rem; font-weight: 600; white-space: nowrap; display: inline-block; }
-    .holding { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-    .falling { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .moderate { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .board-main { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
-    .board-sme { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
-    .sub-text { font-size: 0.73rem; color: #64748b; margin-top: 2px; }
-    .news-tag { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; margin-right: 4px; }
-    .news-line { margin-top: 2px; font-size: 0.74rem; line-height: 1.25; max-width: 360px; width: 100%; }
-    .news-date-cell { white-space: nowrap; color: #475569; font-weight: 600; font-size: 0.79rem; }
-    a { color: #625df5; text-decoration: none; font-weight: 500; }
-    a:hover { text-decoration: underline; }
-    .screener-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 8px; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
-    .screener-btn:hover { background: #625df5; color: #ffffff; border-color: #625df5; text-decoration: none; }
-    .pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; padding-bottom: 4px; flex-wrap: wrap; flex-shrink: 0; }
-    .page-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 240px; padding: 6px 14px; border-radius: 6px; border: 1px solid #2f3ee6; background: #2f3ee6; color: #ffffff; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.15s; box-shadow: inset 0 -2px 0 #1f2ab3; }
-    .page-btn:hover:not(:disabled) { background: #2533cc; border-color: #2533cc; }
-    .page-btn:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed; }
-    .page-btn svg { width: 22px; height: 15px; fill: currentColor; flex-shrink: 0; }
-    .page-info { font-size: 0.85rem; color: #475569; font-weight: 600; }
-    @media (max-width: 899px), (max-height: 639px) {
-      html, body { height: auto; min-height: 100%; overflow-y: auto; overflow-x: hidden; }
-      body { padding: 12px; display: block; }
-      .container { height: auto; display: block; }
-      .table-wrap { overflow-x: auto; overflow-y: visible; }
-      .page-btn { min-width: 130px; flex: 1 1 auto; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header-row">
-      <h1>NSE Support & Fundamental Scanner</h1>
-      <div class="header-right">
-        <div class="meta" id="meta">Loading latest scan...</div>
-        <button class="sync-btn" id="syncBtn" onclick="configureGitHubSync()" title="Configure GitHub token to sync docs/tracked.json across devices">GitHub Sync</button>
-      </div>
-    </div>
+import base64
+import html
+import re
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone, timedelta
+from urllib.parse import quote, urlparse
+import requests
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tabAll" onclick="setTab('ALL')">All Support Stocks</button>
-      <button class="tab-btn" id="tabBuy" onclick="setTab('BUY')">Strong fundamentals</button>
-      <button class="tab-btn" id="tabIpo" onclick="setTab('IPO')">Upcoming & Open IPOs</button>
-    </div>
+IST = timezone(timedelta(hours=5, minutes=30))
+NSE_BASE = "https://www." + "nseindia.com"
+GNEWS_RSS_BASE = "https://news." + "google.com" + "/rss/search"
+IPOWATCH_BASE = "https://ipowatch.in"
+GROWW_IPO_BASE = "https://groww.in"
 
-    <div class="controls">
-      <span class="select-wrap" id="horizonWrap">
-        <select id="horizonFilter">
-          <option value="LONG">Long Term (10Y Support)</option>
-          <option value="LONG_BOUNCE">Long Term — Double/Triple Bottom Bounce</option>
-          <option value="LONG_FLAG">Long Term — Upside Flag Pattern</option>
-          <option value="SHORT">Short Term (Swing / 90D)</option>
-          <option value="SHORT_BOUNCE">Short Term — Double/Triple Bottom Bounce</option>
-          <option value="SHORT_FLAG">Short Term — Upside Flag Pattern</option>
-          <option value="TRIANGLE">Symmetrical Triangle Pattern</option>
-          <option value="NEWS">High-Impact News (Acquisitions / Orders / Catalysts)</option>
-        </select>
-      </span>
-      <input type="text" id="search" placeholder="Search symbol (e.g. RECLTD)..." />
-      <span class="select-wrap" id="indexWrap">
-        <select id="indexFilter"><option value="ALL">All Indices</option></select>
-      </span>
-      <span class="select-wrap" id="statusWrap">
-        <select id="statusFilter">
-          <option value="ALL">All Statuses</option>
-          <option value="HOLDING_SUPPORT">Holding Support</option>
-          <option value="FALLING_TO_SUPPORT">Falling to Support</option>
-        </select>
-      </span>
-      <span class="select-wrap" id="trackWrap">
-        <select id="trackFilter"><option value="ALL">All Watchlist</option></select>
-      </span>
-      <span class="select-wrap" id="boardWrap" style="display:none;">
-        <select id="boardFilter"><option value="MAINBOARD">Mainboard</option></select>
-      </span>
-    </div>
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
 
-    <div class="table-wrap" id="tableWrap">
-      <table id="stockTable">
-        <thead id="tableHead"></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
+MONTHS = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
 
-    <div class="pagination" id="pagination">
-      <button class="page-btn" id="prevBtn" onclick="changePage(-1)" aria-label="Previous page">
-        <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M12.5 2.2c.6-.5 1.5-.1 1.5.7v3.6h10.5c1.1 0 2 .9 2 2v3c0 1.1-.9 2-2 2H14v3.6c0 .8-.9 1.2-1.5.7l-9.2-7.1c-.5-.4-.5-1.1 0-1.5l9.2-7z"/></svg>
-        <span>Previous</span>
-      </button>
-      <span class="page-info" id="pageInfo">Page 1 of 1</span>
-      <button class="page-btn" id="nextBtn" onclick="changePage(1)" aria-label="Next page">
-        <span>Next</span>
-        <svg viewBox="0 0 28 20" aria-hidden="true"><polygon points="2,6.5 14,6.5 14,2 26,10 14,18 14,13.5 2,13.5"/></svg>
-      </button>
-    </div>
-  </div>
+def _clean_float(val) -> float | None:
+    if val is None:
+        return None
+    s = re.sub(r"[^0-9.\-]", "", str(val))
+    if not s or s in ("-", ".", "-."):
+        return None
+    try:
+        return float(s)
+    except Exception:
+        return None
 
-  <div class="tag-popover" id="tagPopover" onclick="event.stopPropagation()"></div>
-  <script src="./app.js?v=4"></script>
-</body>
-</html>
+def _compute_status(open_str: str, close_str: str, now_ist: datetime) -> str:
+    for fmt in ("%d %b %y", "%d %b %Y"):
+        try:
+            dt_open = datetime.strptime(open_str, fmt).date()
+            dt_close = datetime.strptime(close_str, fmt).date()
+            today = now_ist.date()
+            if today < dt_open:
+                return "UPCOMING"
+            if today == dt_close:
+                return "CLOSING TODAY"
+            if dt_open <= today <= dt_close:
+                return "OPEN NOW"
+            return "CLOSED"
+        except Exception:
+            continue
+    return "UPCOMING"
+
+def _parse_single_date(text: str) -> str:
+    if not text:
+        return "—"
+    clean = re.sub(r"\s+", " ", str(text)).strip()
+    if any(w in clean.lower() for w in ("tba", "to be", "soon", "yet to", "not announced")):
+        return "—"
+
+    now_ist = datetime.now(IST)
+    yr_2d = str(now_ist.year)[-2:]
+
+    m_iso = re.search(r"(\d{4})-(\d{2})-(\d{2})", clean)
+    if m_iso:
+        try:
+            return datetime.strptime(m_iso.group(0), "%Y-%m-%d").strftime("%d %b %y")
+        except Exception:
+            pass
+
+    m1 = re.search(r"\b(\d{1,2})[\s\-/]+([A-Za-z]{3,9})[\s,\-/]*(\d{2,4})?\b", clean)
+    if m1:
+        d, mon, yr = m1.groups()
+        if mon[:3].lower() in MONTHS and 1 <= int(d) <= 31:
+            y_out = str(yr)[-2:] if yr else yr_2d
+            return f"{int(d):02d} {mon[:3].title()} {y_out}"
+
+    m2 = re.search(r"\b([A-Za-z]{3,9})[\s\-]+(\d{1,2})(?:st|nd|rd|th)?[\s,\-]+(\d{2,4})?\b", clean)
+    if m2:
+        mon, d, yr = m2.groups()
+        if mon[:3].lower() in MONTHS and 1 <= int(d) <= 31:
+            y_out = str(yr)[-2:] if yr else yr_2d
+            return f"{int(d):02d} {mon[:3].title()} {y_out}"
+
+    return "—"
+
+def _parse_date_range(date_text: str) -> tuple[str, str, str]:
+    if not date_text:
+        return "—", "—", "UPCOMING"
+    clean = re.sub(r"\s+", " ", str(date_text)).strip()
+    now_ist = datetime.now(IST)
+    yr_2d = str(now_ist.year)[-2:]
+
+    m = re.search(
+        r"\b(\d{1,2})(?:[\s\-]+([A-Za-z]{3,9})(?:,?\s*\d{2,4})?)?\s*(?:[-–]|to)+\s*(\d{1,2})[\s\-]+([A-Za-z]{3,9})(?:,?\s*(\d{2,4}))?\b",
+        clean,
+        re.IGNORECASE,
+    )
+    if m:
+        d1, mon1, d2, mon2, yr = m.groups()
+        mon1_s = (mon1 or mon2)[:3].title()
+        mon2_s = mon2[:3].title()
+        if mon2_s.lower() in MONTHS and 1 <= int(d1) <= 31 and 1 <= int(d2) <= 31:
+            y_out = str(yr)[-2:] if yr else yr_2d
+            open_str = f"{int(d1):02d} {mon1_s} {y_out}"
+            close_str = f"{int(d2):02d} {mon2_s} {y_out}"
+            return open_str, close_str, _compute_status(open_str, close_str, now_ist)
+
+    m2 = re.search(
+        r"\b([A-Za-z]{3,9})\s+(\d{1,2})(?:,?\s*(\d{2,4}))?\s*(?:[-–]|to)+\s*(?:([A-Za-z]{3,9})\s+)?(\d{1,2})(?:,?\s*(\d{2,4}))?\b",
+        clean,
+        re.IGNORECASE,
+    )
+    if m2:
+        mon1, d1, yr1, mon2, d2, yr2 = m2.groups()
+        mon1_s = mon1[:3].title()
+        mon2_s = (mon2[:3] if mon2 else mon1[:3]).title()
+        if mon1_s.lower() in MONTHS and 1 <= int(d1) <= 31 and 1 <= int(d2) <= 31:
+            y_raw = yr2 or yr1
+            y_out = str(y_raw)[-2:] if y_raw else yr_2d
+            open_str = f"{int(d1):02d} {mon1_s} {y_out}"
+            close_str = f"{int(d2):02d} {mon2_s} {y_out}"
+            return open_str, close_str, _compute_status(open_str, close_str, now_ist)
+
+    return "—", "—", "UPCOMING"
+
+def _decode_google_news_url(gnews_url: str) -> str:
+    if "google.com" not in gnews_url:
+        return gnews_url
+    try:
+        path_part = urlparse(gnews_url).path.split("/")[-1]
+        padded = path_part + "=" * (-len(path_part) % 4)
+        raw_bytes = base64.urlsafe_b64decode(padded)
+        m = re.search(rb"https?://[^\x00-\x1f\x7f-\xff\"'<> ]+", raw_bytes)
+        if m:
+            decoded = m.group(0).decode("utf-8", errors="ignore")
+            if "google.com" not in decoded:
+                return decoded
+    except Exception:
+        pass
+    return gnews_url
+
+def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
+    tables = []
+    for tbl_html in re.findall(r"<table[^>]*>(.*?)</table>", html_text, flags=re.S | re.I):
+        rows = []
+        for tr_html in re.findall(r"<tr[^>]*>(.*?)</tr>", tbl_html, flags=re.S | re.I):
+            raw_cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr_html, flags=re.S | re.I)
+            clean_cells = [
+                re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip()
+                for c in raw_cells
+            ]
+            if clean_cells:
+                rows.append(clean_cells)
+        if rows:
+            tables.append(rows)
+    return tables
+
+def _parse_ipo_html_page(html_text: str, out: dict):
+    now_ist = datetime.now(IST)
+    tables = _parse_html_tables(html_text)
+    rev_series, pat_series, nw_series, debt_series = [], [], [], []
+
+    for tbl in tables:
+        header_row = tbl[0] if tbl else []
+        fy_cols = [i for i, h in enumerate(header_row) if re.search(r"(?:202\d|fy\d{2}|mar|sep|dec|jun)", h, re.I)]
+        if len(fy_cols) >= 2:
+            years_found = []
+            for idx in fy_cols:
+                ym = re.search(r"(202\d)", header_row[idx])
+                years_found.append((idx, int(ym.group(1)) if ym else idx))
+            years_sorted = sorted(years_found, key=lambda x: x[1])
+            ordered_col_indices = [x[0] for x in years_sorted]
+
+            for row in tbl[1:]:
+                if len(row) <= max(ordered_col_indices):
+                    continue
+                label = row[0].lower()
+                vals = [_clean_float(row[c_idx]) for c_idx in ordered_col_indices]
+                valid_vals = [v for v in vals if v is not None]
+                if len(valid_vals) < 2:
+                    continue
+
+                if any(k in label for k in ("revenue", "total income", "turnover", "sales")):
+                    rev_series = valid_vals
+                elif any(k in label for k in ("profit after tax", "pat", "net profit")):
+                    pat_series = valid_vals
+                elif any(k in label for k in ("net worth", "networth", "shareholders", "equity")):
+                    nw_series = valid_vals
+                elif any(k in label for k in ("borrowing", "total debt", "debt")):
+                    debt_series = valid_vals
+
+        for row in tbl:
+            if len(row) < 2:
+                continue
+            k = row[0].lower()
+            v = row[1]
+
+            if out["open_date"] == "—" and any(w in k for w in ("open date", "ipo open", "issue open", "bidding open")):
+                d = _parse_single_date(v)
+                if d != "—":
+                    out["open_date"] = d
+
+            if out["close_date"] == "—" and any(w in k for w in ("close date", "ipo close", "issue close", "bidding close")):
+                d = _parse_single_date(v)
+                if d != "—":
+                    out["close_date"] = d
+
+            if out["open_date"] == "—" and any(w in k for w in ("ipo date", "issue period", "bidding date")):
+                od, cd, st = _parse_date_range(v)
+                if od != "—":
+                    out["open_date"], out["close_date"], out["status"] = od, cd, st
+
+            if out["lot_size"] is None and any(w in k for w in ("lot size", "market lot", "minimum lot", "min lot")):
+                num = _clean_float(v)
+                if num and 1 <= num <= 50000:
+                    out["lot_size"] = int(num)
+
+            if out["issue_size_cr"] is None and any(w in k for w in ("issue size", "total issue", "ipo size")):
+                num = _clean_float(v)
+                if num and 1 <= num < 100000:
+                    out["issue_size_cr"] = round(num, 2)
+
+            if out["roe_pct"] is None and any(w in k for w in ("roe", "ronw", "return on net worth", "return on equity")):
+                num = _clean_float(v)
+                if num is not None and -100 <= num <= 200:
+                    out["roe_pct"] = round(num, 1)
+
+            if out["pe"] is None and any(w in k for w in ("p/e", "pe ratio", "price to earnings")):
+                num = _clean_float(v)
+                if num and 1 <= num <= 300:
+                    out["pe"] = round(num, 1)
+
+            if out["debt_to_equity"] is None and any(w in k for w in ("debt/equity", "debt to equity", "d/e")):
+                num = _clean_float(v)
+                if num is not None and 0 <= num <= 25:
+                    out["debt_to_equity"] = round(num, 2)
+
+            if out.get("_eps") is None and "eps" in k:
+                num = _clean_float(v)
+                if num and num > 0:
+                    out["_eps"] = num
+
+    cleaned = re.sub(r"<script[^>]*>.*?</script>", " ", html_text, flags=re.S | re.I)
+    cleaned = re.sub(r"<style[^>]*>.*?</style>", " ", cleaned, flags=re.S | re.I)
+    plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cleaned))).strip()
+    low = plain.lower()
+
+    if out["open_date"] == "—":
+        m_o = re.search(r"(?:ipo\s*open\s*date|open\s*date|opens\s*on)\s*[:\-]\s*([A-Za-z0-9,\s\-]{6,22})", plain, re.I)
+        if m_o:
+            d = _parse_single_date(m_o.group(1))
+            if d != "—":
+                out["open_date"] = d
+
+    if out["close_date"] == "—":
+        m_c = re.search(r"(?:ipo\s*close\s*date|close\s*date|closes\s*on)\s*[:\-]\s*([A-Za-z0-9,\s\-]{6,22})", plain, re.I)
+        if m_c:
+            d = _parse_single_date(m_c.group(1))
+            if d != "—":
+                out["close_date"] = d
+
+    if out["open_date"] != "—" and out["close_date"] != "—":
+        out["status"] = _compute_status(out["open_date"], out["close_date"], now_ist)
+
+    if out["lot_size"] is None:
+        m_lot = re.search(r"(?:lot\s*size|market\s*lot)\s*[:\-]?\s*(\d[\d,]*)\s*shares?", low)
+        if m_lot:
+            v = _clean_float(m_lot.group(1))
+            if v and 1 <= v <= 50000:
+                out["lot_size"] = int(v)
+
+    if out["pe"] is None:
+        m_pe = re.search(r"(?:post[- ]?ipo\s*p/e|p/e\s*ratio|asking\s*p/e|p/e)\s*(?:of|at|is|:|-)?\s*(\d+(?:\.\d+)?)x?", low)
+        if m_pe:
+            v = float(m_pe.group(1))
+            if 1 <= v <= 300:
+                out["pe"] = round(v, 1)
+
+    if out["roe_pct"] is None:
+        m_roe = re.search(r"(?:roe|ronw|return\s*on\s*net\s*worth|return\s*on\s*equity)\s*(?:of|at|is|:|-)?\s*(\d+(?:\.\d+)?)\s*%", low)
+        if m_roe:
+            v = float(m_roe.group(1))
+            if 0 < v <= 150:
+                out["roe_pct"] = round(v, 1)
+
+    if out["rev_growth_pct"] is None and len(rev_series) >= 2 and abs(rev_series[-2]) > 0:
+        out["rev_growth_pct"] = round(((rev_series[-1] - rev_series[-2]) / abs(rev_series[-2])) * 100, 1)
+
+    if out["profit_growth_pct"] is None and len(pat_series) >= 2 and abs(pat_series[-2]) > 0:
+        out["profit_growth_pct"] = round(((pat_series[-1] - pat_series[-2]) / abs(pat_series[-2])) * 100, 1)
+
+    if out["roe_pct"] is None and pat_series and nw_series and nw_series[-1] > 0:
+        out["roe_pct"] = round((pat_series[-1] / nw_series[-1]) * 100, 1)
+
+    if out["debt_to_equity"] is None and debt_series and nw_series and nw_series[-1] > 0:
+        out["debt_to_equity"] = round(debt_series[-1] / nw_series[-1], 2)
+
+    if out["pe"] is None and out.get("price_high") and out.get("_eps") and out["_eps"] > 0:
+        out["pe"] = round(out["price_high"] / out["_eps"], 1)
+
+    if out["gmp_text"] == "—":
+        m_gmp = re.search(r"gmp[^₹\d]{0,14}(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)", low)
+        if m_gmp:
+            out["gmp_text"] = f"₹{m_gmp.group(1)}"
+
+def _company_slug(company_name: str) -> str:
+    base = re.sub(r"\b(limited|ltd)\b", "", company_name, flags=re.I).strip()
+    return re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-")
+
+def _enrich_ipo_details(company_name: str, out: dict):
+    slug = _company_slug(company_name)
+    short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
+
+    direct_candidates = [
+        (f"{IPOWATCH_BASE}/{slug}-ipo-date-review-price-allotment-details/", "IPO Watch"),
+        (f"{GROWW_IPO_BASE}/{slug}-ipo", "Groww"),
+    ]
+    for url, src_name in direct_candidates:
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=12)
+            if resp.status_code == 200 and len(resp.text) > 2000:
+                _parse_ipo_html_page(resp.text, out)
+                if not out["review_url"]:
+                    out["review_url"] = url
+                    out["review_source"] = src_name
+        except Exception:
+            continue
+
+    q = f'"{short_name}" IPO open close date lot size review'
+    try:
+        rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
+        r = requests.get(rss_url, headers=HEADERS, timeout=12)
+        if r.status_code == 200:
+            root = ET.fromstring(r.text)
+            apply_hits, avoid_hits = 0, 0
+            decoded_urls = []
+
+            for item in root.findall(".//item")[:8]:
+                raw_t = html.unescape(item.findtext("title") or "").strip()
+                raw_link = (item.findtext("link") or "").strip()
+                parts = raw_t.rsplit(" - ", 1)
+                clean_t = parts[0].strip()
+                src_name = parts[1].strip() if len(parts) > 1 else "IPO Review"
+                low_t = clean_t.lower()
+
+                real_url = _decode_google_news_url(raw_link)
+                if real_url and "google.com" not in real_url:
+                    decoded_urls.append((real_url, src_name))
+                elif not out["review_url"]:
+                    out["review_url"] = raw_link
+                    out["review_source"] = src_name
+
+                if "avoid" in low_t or "skip" in low_t:
+                    avoid_hits += 1
+                elif "subscribe" in low_t or "apply" in low_t:
+                    apply_hits += 1
+
+            for real_url, src_name in decoded_urls[:3]:
+                if not out["review_url"] or "google.com" in out["review_url"]:
+                    out["review_url"] = real_url
+                    out["review_source"] = src_name
+                if all(out[k] is not None and out[k] != "—" for k in ("open_date", "lot_size", "pe", "roe_pct", "profit_growth_pct")):
+                    break
+                try:
+                    art_resp = requests.get(real_url, headers=HEADERS, timeout=12)
+                    if art_resp.status_code == 200 and len(art_resp.text) > 2000:
+                        _parse_ipo_html_page(art_resp.text, out)
+                except Exception:
+                    continue
+
+            if apply_hits > avoid_hits and apply_hits >= 1:
+                out["review_verdict"] = "APPLY"
+            elif avoid_hits > apply_hits and avoid_hits >= 2:
+                out["review_verdict"] = "AVOID"
+    except Exception:
+        pass
+
+def _fetch_nse_ipo_data() -> list[dict]:
+    items_out = []
+    try:
+        sess = requests.Session()
+        sess.headers.update(HEADERS)
+        sess.get(NSE_BASE, timeout=15)
+        for path in ("/api/ipo-current-issue", "/api/all-upcoming-issues?category=ipo"):
+            resp = sess.get(f"{NSE_BASE}{path}", timeout=15)
+            if resp.status_code != 200:
+                continue
+            data = resp.json()
+            rows = data if isinstance(data, list) else data.get("data", [])
+            for item in rows:
+                sym = str(item.get("symbol") or "").upper().strip()
+                comp = str(item.get("companyName") or sym).strip()
+                if not comp:
+                    continue
+
+                start_dt = str(item.get("issueStartDate") or item.get("bidStartDate") or "").strip()
+                end_dt = str(item.get("issueEndDate") or item.get("bidEndDate") or "").strip()
+                open_d, close_d, st = _parse_date_range(f"{start_dt} - {end_dt}" if (start_dt or end_dt) else "")
+                if st == "CLOSED":
+                    continue
+
+                series = str(item.get("series") or item.get("issueType") or "").upper()
+                is_sme = "SME" in series or "EMERGE" in series
+
+                price_band = str(item.get("priceRange") or item.get("issuePrice") or "—").strip()
+                clean_pb = price_band.replace(",", "")
+                nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", clean_pb)]
+                price_high = max(nums) if nums else None
+
+                lot_num = _clean_float(item.get("lotSize") or item.get("minBidQuantity"))
+                lot_size = int(lot_num) if (lot_num and 1 <= lot_num <= 50000) else None
+
+                raw_size = _clean_float(item.get("issueSize") or item.get("totalIssueSize"))
+                issue_size_cr = None
+                if raw_size is not None and raw_size > 0:
+                    if raw_size > 100000 and price_high:
+                        issue_size_cr = round((raw_size * price_high) / 10_000_000, 2)
+                    elif raw_size <= 100000:
+                        issue_size_cr = round(raw_size, 2)
+
+                sub_num = _clean_float(item.get("noOfTime") or item.get("subscription") or item.get("totalSubscription"))
+
+                items_out.append({
+                    "symbol": sym or re.sub(r"[^A-Z0-9]", "", comp.upper())[:16],
+                    "company": comp,
+                    "board": "SME" if is_sme else "Mainboard",
+                    "open_date": open_d,
+                    "close_date": close_d,
+                    "status": st,
+                    "price_band": price_band,
+                    "price_high": price_high,
+                    "lot_size": lot_size,
+                    "issue_size_cr": issue_size_cr,
+                    "sub_total": round(sub_num, 2) if sub_num is not None else None,
+                })
+    except Exception as exc:
+        print(f"[IPO] NSE API warning: {exc}")
+    return items_out
+
+def _score_ipo_valuation(pe: float | None, roe_pct: float | None, profit_growth_pct: float | None) -> str:
+    if pe is None or pe <= 0:
+        return "Unrated / Moderate"
+    if pe <= 28.0 or (pe <= 35.0 and (roe_pct or 0) >= 16.0 and (profit_growth_pct or 0) >= 15.0):
+        return "Reasonable"
+    if pe <= 45.0:
+        return "Moderate"
+    return "High Price"
+
+def fetch_upcoming_ipos() -> list[dict]:
+    """Main entry point imported by scanner.py."""
+    nse_items = _fetch_nse_ipo_data()
+    seen = set()
+    ipos = []
+
+    for item in nse_items:
+        key = item["symbol"] or item["company"].upper()
+        if key in seen:
+            continue
+        seen.add(key)
+
+        out = {
+            "symbol": item["symbol"],
+            "company": item["company"],
+            "board": item["board"],
+            "open_date": item["open_date"],
+            "close_date": item["close_date"],
+            "status": item["status"],
+            "price_band": item["price_band"],
+            "price_high": item["price_high"],
+            "lot_size": item["lot_size"],
+            "issue_size_cr": item["issue_size_cr"],
+            "sub_total": item["sub_total"],
+            "roe_pct": None,
+            "rev_growth_pct": None,
+            "profit_growth_pct": None,
+            "debt_to_equity": None,
+            "pe": None,
+            "gmp_text": "—",
+            "review_verdict": "NEUTRAL",
+            "review_source": "IPO Review",
+            "review_url": "",
+        }
+
+        _enrich_ipo_details(item["company"], out)
+
+        if out["status"] == "CLOSED":
+            continue
+
+        min_inv = int(out["price_high"] * out["lot_size"]) if (out["price_high"] and out["lot_size"]) else None
+        val_label = _score_ipo_valuation(out["pe"], out["roe_pct"], out["profit_growth_pct"])
+
+        ipos.append({
+            "symbol": out["symbol"],
+            "company": out["company"],
+            "board": out["board"],
+            "open_date": out["open_date"],
+            "close_date": out["close_date"],
+            "status": out["status"],
+            "price_band": out["price_band"],
+            "lot_size": out["lot_size"],
+            "min_investment": min_inv,
+            "issue_size_cr": out["issue_size_cr"],
+            "sub_total": out["sub_total"],
+            "roe_pct": out["roe_pct"],
+            "rev_growth_pct": out["rev_growth_pct"],
+            "profit_growth_pct": out["profit_growth_pct"],
+            "debt_to_equity": out["debt_to_equity"],
+            "pe": out["pe"],
+            "valuation_label": val_label,
+            "gmp_text": out["gmp_text"],
+            "review_verdict": out["review_verdict"],
+            "review_source": out["review_source"],
+            "review_url": out["review_url"],
+        })
+
+    status_rank = {"CLOSING TODAY": 0, "OPEN NOW": 1, "UPCOMING": 2}
+    ipos.sort(key=lambda x: (status_rank.get(x.get("status", "UPCOMING"), 3), x.get("open_date", "9999")))
+    print(f"[UPCOMING IPOS] Loaded {len(ipos)} Open & Upcoming IPOs (Mainboard + SME)")
+    return ipos
