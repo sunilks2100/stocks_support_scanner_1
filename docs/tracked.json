@@ -2,7 +2,12 @@
   "DABUR": {
     "tags": [
       "Watch",
-      "Bought"
-    ]
+      "Bought",
+      "Alert"
+    ],
+    "alert": {
+      "dir": "ABOVE",
+      "price": 380.3
+    }
   }
 }
