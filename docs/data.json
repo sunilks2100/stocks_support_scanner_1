@@ -1,5 +1,5 @@
 {
-  "updated_at": "26 Dec 2026, 04:45 PM IST",
+  "updated_at": "26 Dec 2026, 04:55 PM IST",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -25,7 +25,7 @@
   "flag_count": 59,
   "long_flag_count": 120,
   "triangle_count": 188,
-  "news_count": 68,
+  "news_count": 69,
   "ipo_count": 4,
   "stocks": [
     {
@@ -22276,7 +22276,7 @@
       "status": "FALLING_TO_SUPPORT",
       "catalyst_type": "Order / Contract Win",
       "news_title": "NBCC Signs Mizoram MoU and Secures Five Work Orders Worth \u20b9206.70 Crore Across India and Overseas Projects",
-      "news_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOOVpYZGM5dE5LcEMzcEtkQWVYZkttN3pkcjFXQ3NfSzM1MlZjNnQ1aTJJU0pEREVsck9fMVh0OG1lMkxjZEtVSnItQUkweFpoYUlvWER4STBTOC1Sc3NYVDJSSlllY0c4b2ZwSENLdTh5SjE1ZzB5T001MGg3b1ZzT0Z1azYwc1BsVnF4Mnh5VHdZYmwtZ2xVN1YyT1NGbUloS3lHY3dZWDBMTFJjcF83b0NIVjBZV0ZHQ2duaGpmSEp0TUtYTXo2LWQxd0ViLU1zN20yVjE5V3NrTVdkSHc?oc=5",
+      "news_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPMzkwd1JheDhEWXJSSzFTMC1LdDV0SFRNRW9ZMUhSREloUmszR24yZjM4R09EU25xVHczTUxyMmhEYm1qT3Z2VkszZTJSVU5xS0xaOEhIcWVSczBaS0xfQXBwS3J1WXluZUloMnQ3bzYwdGZ1RnJyM1hXbmJKMVlzaUJNODhCUDZTZ1FQaDJvaXNsQzRtTXFmRWtrbDhTc0RrWmlCMVoyTjR0ZEhQUUp1allxWkN0dVlUSFlQbFo0T3lrNGdTZ2xXeU16cklFd1E5OHQzTFhYc2FGcHJPYzNz?oc=5",
       "news_date": "22 Dec 2026",
       "news_ts": "2026-12-22T14:48:58+00:00",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
@@ -23004,36 +23004,6 @@
       "indices": [
         "NIFTY SMALLCAP 250",
         "NIFTY 500",
-        "NIFTY 1000",
-        "NIFTY PHARMA"
-      ],
-      "symbol": "GLAND",
-      "close": 3362.1,
-      "support": 3289.0,
-      "touches": 1,
-      "dist_pct": 0.2,
-      "resistance": null,
-      "status": "HOLDING_SUPPORT",
-      "catalyst_type": "Regulatory / FDA",
-      "news_title": "Gland Pharma receives PAS Approval from USFDA for Additional Formulation Drug Manufacturing Site",
-      "news_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTThPdG1ZSWU5UHlrNFFHTHFKWDJUcEZQaVFrWTd4RllNV3BCU3FyVkdhS2ExYUw1N0g5Nnl3Si1OMDF0OTgtWWhOWmFLQkltOW5FUmdjbnBVYjRZRmxCMDc5dkh0RTRFZEdaalZPdXQ5WXI0T2xmWGNJdjVOUjBWWC1UZ3JjUnVwc040NXd6amlscW9qeFE?oc=5",
-      "news_date": "11 Dec 2026",
-      "news_ts": "2026-12-11T08:00:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
-      "screener_url": "https://www.screener.in/company/GLAND/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:GLAND",
-      "strong_fundamentals": true,
-      "roe_pct": 12.2,
-      "rev_growth_pct": 21.9,
-      "profit_growth_pct": 56.2,
-      "debt_to_equity": 0.02,
-      "pe": 44.9
-    },
-    {
-      "index": "NIFTY SMALLCAP 250",
-      "indices": [
-        "NIFTY SMALLCAP 250",
-        "NIFTY 500",
         "NIFTY 1000"
       ],
       "symbol": "NAVINFLUOR",
@@ -23114,6 +23084,36 @@
       "profit_growth_pct": -2.8,
       "debt_to_equity": 0.0,
       "pe": 29.9
+    },
+    {
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY 500",
+        "NIFTY 1000",
+        "NIFTY PHARMA"
+      ],
+      "symbol": "GLAND",
+      "close": 3362.1,
+      "support": 3289.0,
+      "touches": 1,
+      "dist_pct": 0.2,
+      "resistance": null,
+      "status": "HOLDING_SUPPORT",
+      "catalyst_type": "Regulatory / FDA",
+      "news_title": "Gland Pharma USFDA PAS Approval Pashamylaram Site",
+      "news_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNRUo2ampyUEM0RnJoZnFoR1pXRHlEcWxnR01GR0xCTlllOW1PUkIwaXhmLU11VDk1SHlYeUtzUU5pa1c5NXhyV0pJVzhvbE5MMElyNjBxdEZXYm1yU2lLbXlXeERfVkFYZVlhRzNPTkFpZ0FTOVNBZWswX2hQWHJPSXI2R0E2bm5ZbExnV1g2czA1a09jekFHTjZBRDRLU2RVLXVqaU8yQmNCeFlvOC1YTi10WGVEZng3NnRJUnlFdVl0NmtoM09fVDhhX0tCZ3NRRmtn?oc=5",
+      "news_date": "10 Dec 2026",
+      "news_ts": "2026-12-10T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://www.screener.in/company/GLAND/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:GLAND",
+      "strong_fundamentals": true,
+      "roe_pct": 12.2,
+      "rev_growth_pct": 21.9,
+      "profit_growth_pct": 56.2,
+      "debt_to_equity": 0.02,
+      "pe": 44.9
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -23254,6 +23254,36 @@
       "profit_growth_pct": 29.3,
       "debt_to_equity": 0.07,
       "pe": 28.0
+    },
+    {
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY 500",
+        "NIFTY 1000",
+        "NIFTY PSE"
+      ],
+      "symbol": "PFC",
+      "close": 304.8,
+      "support": 302.5,
+      "touches": 1,
+      "dist_pct": -0.05,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "M&A / Acquisition",
+      "news_title": "REC\u2013PFC Merger: 1,000 REC Shares Will Become 880 PFC Shares; Record Date Awaited",
+      "news_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaXRXUmNIUmE3azd1QWxQYnRITkw2SmRnczJuNWZMdzlObDNURzB0S1ZTNVF4MlRCb2o0b3A2U3NTeVRpSGNxOW5Zd3A1M2pJSFIyajhkZ05CZU5jUFRCWjg0WVRaaG1Ccml4MUktSzFWd1NGMGhJdnNoSnVOb3NEZldmeHdzWGpBaW41djNwWThORnI0QmdZOUhUX0R3dFhfYVFwN2Etb1pqQ1FCanBibWpLbW53Zw?oc=5",
+      "news_date": "07 Dec 2026",
+      "news_ts": "2026-12-07T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://www.screener.in/company/PFC/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:PFC",
+      "strong_fundamentals": false,
+      "roe_pct": 19.2,
+      "rev_growth_pct": 1.6,
+      "profit_growth_pct": 6.4,
+      "debt_to_equity": 6.94,
+      "pe": 3.8
     },
     {
       "index": "NIFTY MICROCAP 250",
