@@ -4,8 +4,8 @@
       "Alert"
     ],
     "alert": {
-      "dir": "ABOVE",
-      "price": 526
+      "dir": "BELOW",
+      "price": 525
     }
   }
 }
