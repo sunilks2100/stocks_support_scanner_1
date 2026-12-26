@@ -156,22 +156,17 @@ function getGitHubConfig() {
 
 function updateSyncButtonUI(statusText = null, errorTitle = null) {
   const btn = document.getElementById('syncBtn');
-  const cfg = getGitHubConfig();
+  if (!btn) return;
   const isErr = statusText === 'Sync Error';
   btn.classList.toggle('error', isErr);
+  btn.classList.remove('connected');
   btn.title = errorTitle || 'Configure GitHub token to sync docs/tracked.json across devices';
 
-  if (statusText) {
-    btn.textContent = statusText;
-    btn.classList.toggle('connected', !isErr && Boolean(cfg && cfg.token));
-    return;
-  }
-  if (cfg && cfg.token) {
-    btn.textContent = 'Synced';
-    btn.classList.add('connected');
+  if (isErr) {
+    btn.textContent = 'Sync Error';
+    btn.style.display = '';
   } else {
-    btn.textContent = 'GitHub Sync';
-    btn.classList.remove('connected');
+    btn.style.display = 'none';
   }
 }
 
