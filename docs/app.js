@@ -293,7 +293,7 @@ async function pushTrackedToGitHub() {
     }
     if (!putResp.ok) {
       const errJson = await putResp.json().catch(() => ({}));
-      throw new Error(`PUT ${putResp.status}: ${errJson.message || putResp.statusText}`);
+      throw new Error(`PUT ${putResp.status}: ${errJson.message || errJson.statusText}`);
     }
     updateSyncButtonUI('Synced');
   } catch (e) {
@@ -759,7 +759,6 @@ function renderIpoTableHeader() {
       <th style="padding:6px 6px; font-size:0.78rem;">Sub.</th>
       <th style="padding:6px 6px; font-size:0.78rem;">Fundamentals</th>
       <th style="padding:6px 6px; font-size:0.78rem;">Valuation</th>
-      <th style="padding:6px 6px; font-size:0.78rem;">GMP</th>
       <th style="padding:6px 6px; font-size:0.78rem;">Verdict</th>
     </tr>
   `;
@@ -812,7 +811,7 @@ function renderIpoRows(items) {
   if (!items.length) {
     document.getElementById('rows').innerHTML = `
       <tr>
-        <td colspan="9" style="text-align:center; padding: 20px; color: #64748b; font-weight: 600;">
+        <td colspan="8" style="text-align:center; padding: 20px; color: #64748b; font-weight: 600;">
           No upcoming or open IPOs match the current filter.
         </td>
       </tr>
@@ -863,13 +862,7 @@ function renderIpoRows(items) {
     const peText = (ipo.pe !== null && ipo.pe !== undefined) ? `${ipo.pe}x` : '—';
     const valTag = ipo.valuation_label || ipo.price_valuation || 'Moderate';
 
-    const gmpText = ipo.gmp_text || (
-      (ipo.gmp_rs !== null && ipo.gmp_rs !== undefined)
-        ? `₹${ipo.gmp_rs} (${ipo.gmp_pct || 0}%)`
-        : (ipo.gmp_pct !== null && ipo.gmp_pct !== undefined ? `${ipo.gmp_pct}%` : '—')
-    );
-
-    const verdictText = ipo.review_verdict || ipo.verdict || 'NEUTRAL';
+    const verdictText = ipo.review_verdict || ipo.verdict || 'NEUTRAL (0/0)';
     const reviewLink = ipo.review_url
       ? `<div class="sub-text"><a href="${ipo.review_url}" target="_blank" rel="noopener">${ipo.review_source || 'Review'} ↗</a></div>`
       : '';
@@ -900,7 +893,6 @@ function renderIpoRows(items) {
           <div><strong>${peText}</strong></div>
           <div style="margin-top:2px;"><span class="badge ${getValuationBadgeClass(valTag)}">${valTag}</span></div>
         </td>
-        <td style="${cellStyle}"><strong>${gmpText}</strong></td>
         <td style="${cellStyle}">
           <div><span class="badge ${getVerdictBadgeClass(verdictText)}">${verdictText}</span></div>
           ${reviewLink}

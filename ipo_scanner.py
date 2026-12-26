@@ -17,7 +17,6 @@ GNEWS_HOST = "https://news." + "google.com"
 GNEWS_RSS_BASE = f"{GNEWS_HOST}/rss/search"
 CHITTO_API_BASE = "https://webnodejs." + "chittorgarh.com" + "/cloud/report/data-read/82/1"
 CHITTO_WEB_BASE = "https://www." + "chittorgarh.com"
-IGAIN_API_URL = "https://webnodejs." + "investorgain.com" + "/cloud/report/data-read/331/1"
 
 HEADERS = {
     "User-Agent": (
@@ -193,7 +192,6 @@ def _decode_google_news_url(gnews_url: str) -> str:
     return gnews_url
 
 def _fetch_chittorgarh_index() -> dict[str, dict]:
-    """Fetches Chittorgarh's public IPO cloud report JSON (works reliably from GitHub Actions)."""
     now_ist = datetime.now(IST)
     yr = now_ist.year
     fy_str = f"{yr}-{str(yr + 1)[-2:]}" if now_ist.month >= 4 else f"{yr - 1}-{str(yr)[-2:]}"
@@ -239,50 +237,6 @@ def _fetch_chittorgarh_index() -> dict[str, dict]:
             print(f"[CHITTO API ERR] {exc}")
     return mapping
 
-def _fetch_investorgain_index() -> dict[str, dict]:
-    """Fetches InvestorGain's public GMP & IPO list JSON (works reliably from GitHub Actions)."""
-    now_ist = datetime.now(IST)
-    yr = now_ist.year
-    fy_str = f"{yr}-{str(yr + 1)[-2:]}" if now_ist.month >= 4 else f"{yr - 1}-{str(yr)[-2:]}"
-    mapping = {}
-
-    for url in (
-        f"{IGAIN_API_URL}/{now_ist.month}/{yr}/{fy_str}/0/all?search=&v=15-03",
-        "https://web-api." + "investorgain.com" + "/cloud/ipogmp/list",
-    ):
-        try:
-            r = requests.get(url, headers={**HEADERS, "Accept": "application/json"}, timeout=15)
-            print(f"[IGAIN API] {url} -> status={r.status_code}")
-            if r.status_code != 200:
-                continue
-            data = r.json()
-            rows = data.get("reportTableData", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
-            for row in rows:
-                raw_name = str(row.get("Name") or row.get("IPO") or row.get("company_name") or "")
-                key = _norm_company_key(raw_name)
-                if not key:
-                    continue
-
-                open_d = _parse_single_date(row.get("Open") or row.get("open_date") or "")
-                close_d = _parse_single_date(row.get("Close") or row.get("close_date") or "")
-                lot_v = _clean_float(row.get("Lot") or row.get("lot_size"))
-                gmp_raw = re.sub(r"<[^>]+>", " ", str(row.get("GMP") or row.get("gmp") or "")).strip()
-                gmp_num = _clean_float(gmp_raw)
-                sub_v = _clean_float(row.get("Sub") or row.get("subscription"))
-
-                mapping[key] = {
-                    "open_date": open_d,
-                    "close_date": close_d,
-                    "lot_size": int(lot_v) if (lot_v and 1 <= lot_v <= 50000) else None,
-                    "gmp_text": f"₹{int(gmp_num) if gmp_num.is_integer() else gmp_num}" if (gmp_num is not None and gmp_num != 0) else "—",
-                    "sub_total": round(sub_v, 2) if (sub_v is not None and sub_v > 0) else None,
-                }
-            if mapping:
-                break
-        except Exception as exc:
-            print(f"[IGAIN API ERR] {exc}")
-    return mapping
-
 def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
     tables = []
     for tbl_html in re.findall(r"<table[^>]*>(.*?)</table>", html_text, flags=re.S | re.I):
@@ -299,7 +253,19 @@ def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
             tables.append(rows)
     return tables
 
-def _parse_ipo_html_or_text(raw_content: str, out: dict):
+def _classify_verdict_label(text: str) -> str | None:
+    t = str(text or "").strip().lower()
+    if not t:
+        return None
+    if any(k in t for k in ("do not apply", "not apply", "avoid", "skip", "not recommended")):
+        return "AVOID"
+    if any(k in t for k in ("may apply", "neutral", "hold", "long term only", "risky")):
+        return "NEUTRAL"
+    if any(k in t for k in ("subscribe", "apply", "buy", "recommend")):
+        return "APPLY"
+    return None
+
+def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
     now_ist = datetime.now(IST)
     tables = _parse_html_tables(raw_content)
     rev_series, pat_series, nw_series, debt_series = [], [], [], []
@@ -308,8 +274,25 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict):
         if len(tbl) < 2:
             continue
         header_row = tbl[0]
+        header_joined = " ".join(header_row).lower()
 
-        # Multi-year financial summary table (Chittorgarh / IPOWatch)
+        # Detect Broker / Analyst Review table (e.g. "Brokerage / Reviewer | Recommendation")
+        if any(k in header_joined for k in ("recommend", "review", "broker", "rating", "verdict")):
+            rec_col = next(
+                (i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("recommend", "rating", "verdict", "status"))),
+                1 if len(header_row) > 1 else 0,
+            )
+            for row in tbl[1:]:
+                if len(row) <= rec_col:
+                    continue
+                reviewer = re.sub(r"[^a-z0-9]", "", row[0].lower())
+                if not reviewer or reviewer in ("total", "summary", "broker", "reviewer"):
+                    continue
+                vote = _classify_verdict_label(row[rec_col])
+                if vote:
+                    votes_by_source[reviewer] = vote
+
+        # Multi-year financial summary table
         fy_cols = [i for i, h in enumerate(header_row) if re.search(r"(?:202\d|fy\d{2}|mar|sep|dec|jun)", h, re.I)]
         if len(fy_cols) >= 2:
             years_found = []
@@ -337,7 +320,6 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict):
                 elif any(k in label for k in ("borrowing", "total debt", "debt")):
                     debt_series = valid_vals
 
-        # Key-value rows (IPO Details & KPI tables)
         for row in tbl:
             if len(row) < 2:
                 continue
@@ -370,7 +352,6 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict):
                     out["roe_pct"] = round(num, 1)
 
             if out["pe"] is None and any(w in k for w in ("p/e", "pe ratio", "price to earnings")):
-                # Handle "69.28x (Pre-IPO) / 26.04x (Post-IPO)" -> pick post-IPO or last number
                 nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", v) if 1 <= float(x) <= 300]
                 if nums:
                     out["pe"] = round(nums[-1], 1)
@@ -385,7 +366,6 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict):
                 if nums:
                     out["_eps"] = nums[-1]
 
-    # Prose / RSS snippet extraction
     cleaned = re.sub(r"<script[^>]*>.*?</script>", " ", raw_content, flags=re.S | re.I)
     cleaned = re.sub(r"<style[^>]*>.*?</style>", " ", cleaned, flags=re.S | re.I)
     plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cleaned))).strip()
@@ -462,16 +442,11 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict):
     if out["pe"] is None and out.get("price_high") and out.get("_eps") and out["_eps"] > 0:
         out["pe"] = round(out["price_high"] / out["_eps"], 1)
 
-    if out["gmp_text"] == "—":
-        m_gmp = re.search(r"gmp[^₹\d]{0,14}(?:₹|rs\.?\s*)?(\d+(?:\.\d+)?)", low)
-        if m_gmp:
-            out["gmp_text"] = f"₹{m_gmp.group(1)}"
-
-def _enrich_ipo_details(company_name: str, symbol: str, chitto_map: dict, igain_map: dict, out: dict):
+def _enrich_ipo_details(company_name: str, symbol: str, chitto_map: dict, out: dict):
     comp_key = _norm_company_key(company_name)
     short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
+    votes_by_source: dict[str, str] = {}
 
-    # 1. Merge Chittorgarh JSON & scrape Chittorgarh detail page (unblocked static RHP tables!)
     c_info = chitto_map.get(comp_key)
     if not c_info:
         for k, v in chitto_map.items():
@@ -492,37 +467,15 @@ def _enrich_ipo_details(company_name: str, symbol: str, chitto_map: dict, igain_
             out["review_source"] = "Chittorgarh"
             try:
                 resp = requests.get(c_info["detail_url"], headers=HEADERS, timeout=14)
-                print(f"[CHITTO PAGE] {symbol} -> status={resp.status_code}, len={len(resp.text)}")
                 if resp.status_code == 200 and len(resp.text) > 2000:
-                    _parse_ipo_html_or_text(resp.text, out)
-            except Exception as exc:
-                print(f"[CHITTO PAGE ERR] {symbol}: {exc}")
+                    _parse_ipo_html_or_text(resp.text, out, votes_by_source)
+            except Exception:
+                pass
 
-    # 2. Merge InvestorGain JSON (Dates, Lot Size, GMP, Subscription)
-    g_info = igain_map.get(comp_key)
-    if not g_info:
-        for k, v in igain_map.items():
-            if comp_key and (comp_key in k or k in comp_key):
-                g_info = v
-                break
-    if g_info:
-        if out["open_date"] == "—" and g_info.get("open_date") != "—":
-            out["open_date"] = g_info["open_date"]
-        if out["close_date"] == "—" and g_info.get("close_date") != "—":
-            out["close_date"] = g_info["close_date"]
-        if out["lot_size"] is None and g_info.get("lot_size"):
-            out["lot_size"] = g_info["lot_size"]
-        if out["gmp_text"] == "—" and g_info.get("gmp_text") != "—":
-            out["gmp_text"] = g_info["gmp_text"]
-        if out["sub_total"] is None and g_info.get("sub_total") is not None:
-            out["sub_total"] = g_info["sub_total"]
-
-    # 3. Parse Google News RSS titles + descriptions & unblocked decoded URLs
     rss_queries = [
-        f'site:chittorgarh.com "{short_name}" IPO',
-        f'"{short_name}" IPO financials revenue profit ROE PE review',
+        f'"{short_name}" IPO subscribe OR avoid OR review',
+        f'"{short_name}" IPO brokerage recommendation rating',
     ]
-    apply_hits, avoid_hits = 0, 0
     decoded_urls = []
 
     for q in rss_queries:
@@ -533,16 +486,20 @@ def _enrich_ipo_details(company_name: str, symbol: str, chitto_map: dict, igain_
                 continue
             root = ET.fromstring(r.text)
 
-            for item in root.findall(".//item")[:6]:
+            for item in root.findall(".//item")[:8]:
                 raw_t = html.unescape(item.findtext("title") or "").strip()
                 raw_desc = html.unescape(item.findtext("description") or "").strip()
                 raw_link = (item.findtext("link") or "").strip()
                 parts = raw_t.rsplit(" - ", 1)
                 clean_t = parts[0].strip()
                 src_name = parts[1].strip() if len(parts) > 1 else "IPO Review"
-                low_t = clean_t.lower()
+                src_key = re.sub(r"[^a-z0-9]", "", src_name.lower())
 
-                _parse_ipo_html_or_text(f"{clean_t}. {raw_desc}", out)
+                _parse_ipo_html_or_text(f"{clean_t}. {raw_desc}", out, votes_by_source)
+
+                vote = _classify_verdict_label(f"{clean_t} {raw_desc}")
+                if vote and src_key and src_key not in votes_by_source:
+                    votes_by_source[src_key] = vote
 
                 real_url = _decode_google_news_url(raw_link)
                 if real_url and "google.com" not in real_url:
@@ -551,40 +508,43 @@ def _enrich_ipo_details(company_name: str, symbol: str, chitto_map: dict, igain_
                 elif not out["review_url"]:
                     out["review_url"] = raw_link
                     out["review_source"] = src_name
-
-                if "avoid" in low_t or "skip" in low_t:
-                    avoid_hits += 1
-                elif "subscribe" in low_t or "apply" in low_t:
-                    apply_hits += 1
         except Exception:
             continue
 
-    for real_url, src_name in decoded_urls[:5]:
+    for real_url, src_name in decoded_urls[:4]:
         if not out["review_url"] or "google.com" in out["review_url"]:
             out["review_url"] = real_url
             out["review_source"] = src_name
-        if all(out[k] is not None and out[k] != "—" for k in ("open_date", "lot_size", "pe", "roe_pct", "profit_growth_pct")):
-            break
         try:
             art_resp = requests.get(real_url, headers=HEADERS, timeout=12)
-            print(f"[IPO FETCH] {symbol} -> {real_url} (status={art_resp.status_code}, len={len(art_resp.text)})")
             if art_resp.status_code == 200 and len(art_resp.text) > 2000:
-                _parse_ipo_html_or_text(art_resp.text, out)
-        except Exception as exc:
-            print(f"[IPO FETCH ERR] {symbol} -> {real_url}: {exc}")
+                _parse_ipo_html_or_text(art_resp.text, out, votes_by_source)
+        except Exception:
+            continue
 
     if out["open_date"] != "—" and out["close_date"] != "—":
         out["status"] = _compute_status(out["open_date"], out["close_date"], datetime.now(IST))
 
-    if apply_hits > avoid_hits and apply_hits >= 1:
-        out["review_verdict"] = "APPLY"
-    elif avoid_hits > apply_hits and avoid_hits >= 2:
-        out["review_verdict"] = "AVOID"
+    total_votes = len(votes_by_source)
+    apply_votes = sum(1 for v in votes_by_source.values() if v == "APPLY")
+    avoid_votes = sum(1 for v in votes_by_source.values() if v == "AVOID")
+
+    out["apply_votes"] = apply_votes
+    out["total_votes"] = total_votes
+
+    if total_votes == 0:
+        out["review_verdict"] = "NEUTRAL (0/0)"
+    elif apply_votes > (total_votes / 2):
+        out["review_verdict"] = f"APPLY ({apply_votes}/{total_votes})"
+    elif avoid_votes > (total_votes / 2):
+        out["review_verdict"] = f"AVOID ({apply_votes}/{total_votes})"
+    else:
+        out["review_verdict"] = f"NEUTRAL ({apply_votes}/{total_votes})"
 
     print(
         f"[IPO SUMMARY] {symbol}: dates={out['open_date']}..{out['close_date']}, lot={out['lot_size']}, "
         f"roe={out['roe_pct']}, rev_gr={out['rev_growth_pct']}, pat_gr={out['profit_growth_pct']}, "
-        f"de={out['debt_to_equity']}, pe={out['pe']}, gmp={out['gmp_text']}"
+        f"de={out['debt_to_equity']}, pe={out['pe']}, verdict={out['review_verdict']}"
     )
 
 def _fetch_nse_ipo_data() -> list[dict]:
@@ -662,7 +622,6 @@ def fetch_upcoming_ipos() -> list[dict]:
     """Main entry point imported by scanner.py."""
     nse_items = _fetch_nse_ipo_data()
     chitto_map = _fetch_chittorgarh_index()
-    igain_map = _fetch_investorgain_index()
 
     seen = set()
     ipos = []
@@ -690,13 +649,14 @@ def fetch_upcoming_ipos() -> list[dict]:
             "profit_growth_pct": None,
             "debt_to_equity": None,
             "pe": None,
-            "gmp_text": "—",
-            "review_verdict": "NEUTRAL",
+            "apply_votes": 0,
+            "total_votes": 0,
+            "review_verdict": "NEUTRAL (0/0)",
             "review_source": "IPO Review",
             "review_url": "",
         }
 
-        _enrich_ipo_details(item["company"], item["symbol"], chitto_map, igain_map, out)
+        _enrich_ipo_details(item["company"], item["symbol"], chitto_map, out)
 
         if out["status"] == "CLOSED":
             continue
@@ -722,7 +682,8 @@ def fetch_upcoming_ipos() -> list[dict]:
             "debt_to_equity": out["debt_to_equity"],
             "pe": out["pe"],
             "valuation_label": val_label,
-            "gmp_text": out["gmp_text"],
+            "apply_votes": out["apply_votes"],
+            "total_votes": out["total_votes"],
             "review_verdict": out["review_verdict"],
             "review_source": out["review_source"],
             "review_url": out["review_url"],
