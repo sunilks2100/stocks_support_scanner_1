@@ -25,13 +25,9 @@ HEADERS = {
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/125.0.0.0 Safari/537.36"
     ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
     "Referer": "https://google.com",
-    "Upgrade-Insecure-Requests": "1",
-    "Sec-Fetch-Dest": "document",
-    "Sec-Fetch-Mode": "navigate",
-    "Sec-Fetch-Site": "cross-site",
 }
 
 MONTHS = {
@@ -270,7 +266,6 @@ def _parse_ipo_html_page(html_text: str, out: dict):
             continue
         header_row = tbl[0]
 
-        # Multi-year P&L / Balance sheet across columns (IPOWatch & Chittorgarh)
         fy_cols = [i for i, h in enumerate(header_row) if re.search(r"(?:202\d|fy\d{2}|mar|sep|dec|jun)", h, re.I)]
         if len(fy_cols) >= 2:
             years_found = []
@@ -298,7 +293,6 @@ def _parse_ipo_html_page(html_text: str, out: dict):
                 elif any(k in label for k in ("borrowing", "total debt", "debt")):
                     debt_series = valid_vals
         else:
-            # Transposed P&L where years are rows
             rev_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("revenue", "total income", "sales"))), None)
             pat_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("profit after tax", "pat", "net profit"))), None)
             nw_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("net worth", "networth", "equity"))), None)
@@ -320,7 +314,6 @@ def _parse_ipo_html_page(html_text: str, out: dict):
                     if debt_c is not None:
                         debt_series = [v for _, r in dated_rows if len(r) > debt_c and (v := _clean_float(r[debt_c])) is not None]
 
-        # Key-value rows (IPO Details & KPI tables)
         for row in tbl:
             if len(row) < 2:
                 continue
@@ -453,8 +446,29 @@ def _parse_ipo_html_page(html_text: str, out: dict):
         if m_gmp:
             out["gmp_text"] = f"₹{m_gmp.group(1)}"
 
+def _fetch_wp_rest_ipo(short_name: str, out: dict):
+    """Queries IPOWatch WordPress REST API directly (bypasses Cloudflare HTML 403 blocks)."""
+    try:
+        wp_api = f"{IPOWATCH_BASE}/wp-json/wp/v2/posts?search={quote(short_name)}&per_page=3"
+        resp = requests.get(wp_api, headers={**HEADERS, "Accept": "application/json"}, timeout=12)
+        print(f"[IPO WP-API] {short_name} -> status={resp.status_code}")
+        if resp.status_code != 200:
+            return
+        posts = resp.json()
+        if not isinstance(posts, list):
+            return
+        for post in posts:
+            link = post.get("link", "")
+            content_html = (post.get("content") or {}).get("rendered", "")
+            if content_html:
+                _parse_ipo_html_page(content_html, out)
+                if link and (not out["review_url"] or "google.com" in out["review_url"]):
+                    out["review_url"] = link
+                    out["review_source"] = "IPO Watch"
+    except Exception as exc:
+        print(f"[IPO WP-API ERR] {short_name}: {exc}")
+
 def _fetch_screener_ipo_metrics(company_name: str, symbol: str, out: dict):
-    """Fallback to Screener.in search & company page for DRHP/RHP ratios when available."""
     slugs = [symbol.upper()] if symbol else []
     try:
         sr = requests.get(f"{SCREENER_BASE}/api/company/search/?q={quote(company_name)}", headers=HEADERS, timeout=10)
@@ -492,22 +506,22 @@ def _enrich_ipo_details(company_name: str, symbol: str, out: dict):
     slug = _company_slug(company_name)
     short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
 
-    direct_candidates = [
-        (f"{IPOWATCH_BASE}/{slug}-ipo-date-review-price-allotment-details/", "IPO Watch"),
-        (f"{IPOWATCH_BASE}/{slug}-ipo-gmp-date-price-band-details/", "IPO Watch"),
-        (f"{GROWW_IPO_BASE}/{slug}-ipo", "Groww"),
-    ]
-    for url, src_name in direct_candidates:
-        try:
-            resp = requests.get(url, headers=HEADERS, timeout=12)
-            if resp.status_code == 200 and len(resp.text) > 2000:
-                _parse_ipo_html_page(resp.text, out)
-                if not out["review_url"]:
-                    out["review_url"] = url
-                    out["review_source"] = src_name
-        except Exception:
-            continue
+    # 1. WordPress REST API on IPOWatch (unblocked JSON with full rendered RHP tables)
+    _fetch_wp_rest_ipo(short_name, out)
 
+    # 2. Direct Groww IPO page fallback
+    try:
+        g_url = f"{GROWW_IPO_BASE}/{slug}-ipo"
+        resp = requests.get(g_url, headers=HEADERS, timeout=12)
+        if resp.status_code == 200 and len(resp.text) > 2000:
+            _parse_ipo_html_page(resp.text, out)
+            if not out["review_url"]:
+                out["review_url"] = g_url
+                out["review_source"] = "Groww"
+    except Exception:
+        pass
+
+    # 3. Google News RSS decoded articles (Univest, Moneycontrol, Livemint, etc.)
     rss_queries = [
         f'site:ipowatch.in "{short_name}" IPO',
         f'"{short_name}" IPO financials revenue profit ROE PE review',
