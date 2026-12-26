@@ -1,1 +1,11 @@
-{}
+{
+  "JUBLFOOD": {
+    "tags": [
+      "Alert"
+    ],
+    "alert": {
+      "dir": "ABOVE",
+      "price": 412.45
+    }
+  }
+}
