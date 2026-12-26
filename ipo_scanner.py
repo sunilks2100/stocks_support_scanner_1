@@ -1,4 +1,3 @@
-import base64
 import html
 import json
 import re
@@ -34,8 +33,10 @@ MONTHS = {
 }
 
 def _clean_float(val) -> float | None:
-    if val is None:
+    if val is None or isinstance(val, bool):
         return None
+    if isinstance(val, (int, float)):
+        return float(val)
     s = re.sub(r"[^0-9.\-]", "", str(val))
     if not s or s in ("-", ".", "-."):
         return None
@@ -65,7 +66,7 @@ def _parse_single_date(text: str) -> str:
     if not text:
         return "—"
     clean = re.sub(r"\s+", " ", str(text)).strip()
-    if any(w in clean.lower() for w in ("tba", "to be", "soon", "yet to", "not announced")):
+    if any(w in clean.lower() for w in ("tba", "to be", "soon", "yet to", "not announced", "null", "none")):
         return "—"
 
     now_ist = datetime.now(IST)
@@ -135,20 +136,17 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
     return "—", "—", "UPCOMING"
 
 def _decode_google_news_url(gnews_url: str) -> str:
-    """Unwraps Google News RSS redirect URLs to the real publisher article URL."""
     if "google.com" not in gnews_url:
         return gnews_url
 
-    # 1. Use googlenewsdecoder if installed
     if new_decoderv1 is not None:
         try:
             res = new_decoderv1(gnews_url, interval=0.2)
-            if res and res.get("status") and res.get("decoded_url"):
+            if isinstance(res, dict) and res.get("status") and res.get("decoded_url"):
                 return res["decoded_url"]
         except Exception:
             pass
 
-    # 2. Built-in Google News batchexecute fallback
     try:
         page_resp = requests.get(gnews_url, headers=HEADERS, timeout=10)
         if page_resp.status_code == 200:
@@ -169,7 +167,7 @@ def _decode_google_news_url(gnews_url: str) -> str:
                 ]
                 freq = json.dumps([[["Fbv4je", json.dumps(payload), None, "generic"]]])
                 batch_resp = requests.post(
-                    "https://google.com",
+                    "https://news." + "google.com" + "/_/DotsSplashUi/data/batchexecute",
                     headers={**HEADERS, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
                     data={"f.req": freq},
                     timeout=10,
@@ -182,6 +180,54 @@ def _decode_google_news_url(gnews_url: str) -> str:
         pass
 
     return gnews_url
+
+def _walk_next_data_json(node, out: dict):
+    """Recursively extracts IPO dates, lot size, ROE, P/E, D/E, growth, and GMP from Next.js JSON props."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            kl = str(k).lower()
+            if isinstance(v, (str, int, float)):
+                if out["open_date"] == "—" and kl in ("opendate", "open_date", "biddingstartdate", "issuestartdate", "start_date"):
+                    d = _parse_single_date(str(v))
+                    if d != "—":
+                        out["open_date"] = d
+                elif out["close_date"] == "—" and kl in ("closedate", "close_date", "biddingenddate", "issueenddate", "end_date"):
+                    d = _parse_single_date(str(v))
+                    if d != "—":
+                        out["close_date"] = d
+                elif out["lot_size"] is None and kl in ("lotsize", "lot_size", "minbidquantity", "marketlot"):
+                    num = _clean_float(v)
+                    if num and 1 <= num <= 50000:
+                        out["lot_size"] = int(num)
+                elif out["roe_pct"] is None and kl in ("roe", "ronw", "returnonequity", "returnonnetworth"):
+                    num = _clean_float(v)
+                    if num is not None and -100 <= num <= 200 and num != 0:
+                        out["roe_pct"] = round(num, 1)
+                elif out["pe"] is None and kl in ("pe", "peratio", "pe_ratio", "postpe", "post_ipo_pe"):
+                    num = _clean_float(v)
+                    if num and 1 <= num <= 300:
+                        out["pe"] = round(num, 1)
+                elif out["debt_to_equity"] is None and kl in ("debttoequity", "debt_to_equity", "de_ratio", "debtequity"):
+                    num = _clean_float(v)
+                    if num is not None and 0 <= num <= 25:
+                        out["debt_to_equity"] = round(num, 2)
+                elif out["rev_growth_pct"] is None and kl in ("revenuegrowth", "revenue_growth", "salesgrowth", "sales_growth"):
+                    num = _clean_float(v)
+                    if num is not None and -100 <= num <= 1000 and num != 0:
+                        out["rev_growth_pct"] = round(num, 1)
+                elif out["profit_growth_pct"] is None and kl in ("patgrowth", "pat_growth", "profitgrowth", "profit_growth"):
+                    num = _clean_float(v)
+                    if num is not None and -100 <= num <= 1000 and num != 0:
+                        out["profit_growth_pct"] = round(num, 1)
+                elif out["gmp_text"] == "—" and kl in ("gmp", "latestgmp", "latest_gmp"):
+                    num = _clean_float(v)
+                    if num is not None and num != 0:
+                        out["gmp_text"] = f"₹{int(num) if num.is_integer() else num}"
+            else:
+                _walk_next_data_json(v, out)
+    elif isinstance(node, list):
+        for item in node:
+            _walk_next_data_json(item, out)
 
 def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
     tables = []
@@ -201,6 +247,15 @@ def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
 
 def _parse_ipo_html_page(html_text: str, out: dict):
     now_ist = datetime.now(IST)
+
+    # 1. Extract structured Next.js / React JSON payloads (Univest, Moneycontrol, Groww)
+    for script_json in re.findall(r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>', html_text, flags=re.S | re.I):
+        try:
+            _walk_next_data_json(json.loads(script_json), out)
+        except Exception:
+            pass
+
+    # 2. Extract static HTML tables (IPOWatch, Chittorgarh, Livemint)
     tables = _parse_html_tables(html_text)
     rev_series, pat_series, nw_series, debt_series = [], [], [], []
 
@@ -209,7 +264,6 @@ def _parse_ipo_html_page(html_text: str, out: dict):
             continue
         header_row = tbl[0]
 
-        # Orientation A: Fiscal years across columns (e.g., Period Ended | 31 Mar 2026 | 31 Mar 2025 | 31 Mar 2024)
         fy_cols = [i for i, h in enumerate(header_row) if re.search(r"(?:202\d|fy\d{2}|mar|sep|dec|jun)", h, re.I)]
         if len(fy_cols) >= 2:
             years_found = []
@@ -236,8 +290,6 @@ def _parse_ipo_html_page(html_text: str, out: dict):
                     nw_series = valid_vals
                 elif any(k in label for k in ("borrowing", "total debt", "debt")):
                     debt_series = valid_vals
-
-        # Orientation B: Fiscal years down rows (e.g., Year | Revenue | PAT | Net Worth | Debt)
         else:
             rev_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("revenue", "total income", "sales"))), None)
             pat_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("profit after tax", "pat", "net profit"))), None)
@@ -260,7 +312,6 @@ def _parse_ipo_html_page(html_text: str, out: dict):
                     if debt_c is not None:
                         debt_series = [v for _, r in dated_rows if len(r) > debt_c and (v := _clean_float(r[debt_c])) is not None]
 
-        # Key-value rows from IPO Details & KPI tables
         for row in tbl:
             if len(row) < 2:
                 continue
@@ -401,6 +452,7 @@ def _enrich_ipo_details(company_name: str, out: dict):
     slug = _company_slug(company_name)
     short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
 
+    # 1. Direct static RHP pages on IPOWatch & Groww
     direct_candidates = [
         (f"{IPOWATCH_BASE}/{slug}-ipo-date-review-price-allotment-details/", "IPO Watch"),
         (f"{IPOWATCH_BASE}/{slug}-ipo-gmp-date-price-band-details/", "IPO Watch"),
@@ -417,16 +469,23 @@ def _enrich_ipo_details(company_name: str, out: dict):
         except Exception:
             continue
 
-    q = f'"{short_name}" IPO financials revenue profit ROE PE review'
-    try:
-        rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
-        r = requests.get(rss_url, headers=HEADERS, timeout=12)
-        if r.status_code == 200:
-            root = ET.fromstring(r.text)
-            apply_hits, avoid_hits = 0, 0
-            decoded_urls = []
+    # 2. Targeted RSS queries (including site:ipowatch.in so static HTML tables are always fetched)
+    rss_queries = [
+        f'site:ipowatch.in "{short_name}" IPO',
+        f'"{short_name}" IPO financials revenue profit ROE PE review',
+    ]
+    apply_hits, avoid_hits = 0, 0
+    decoded_urls = []
 
-            for item in root.findall(".//item")[:8]:
+    for q in rss_queries:
+        try:
+            rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
+            r = requests.get(rss_url, headers=HEADERS, timeout=12)
+            if r.status_code != 200:
+                continue
+            root = ET.fromstring(r.text)
+
+            for item in root.findall(".//item")[:6]:
                 raw_t = html.unescape(item.findtext("title") or "").strip()
                 raw_link = (item.findtext("link") or "").strip()
                 parts = raw_t.rsplit(" - ", 1)
@@ -436,7 +495,8 @@ def _enrich_ipo_details(company_name: str, out: dict):
 
                 real_url = _decode_google_news_url(raw_link)
                 if real_url and "google.com" not in real_url:
-                    decoded_urls.append((real_url, src_name))
+                    if not any(u == real_url for u, _ in decoded_urls):
+                        decoded_urls.append((real_url, src_name))
                 elif not out["review_url"]:
                     out["review_url"] = raw_link
                     out["review_source"] = src_name
@@ -445,26 +505,26 @@ def _enrich_ipo_details(company_name: str, out: dict):
                     avoid_hits += 1
                 elif "subscribe" in low_t or "apply" in low_t:
                     apply_hits += 1
+        except Exception:
+            continue
 
-            for real_url, src_name in decoded_urls[:4]:
-                if not out["review_url"] or "google.com" in out["review_url"]:
-                    out["review_url"] = real_url
-                    out["review_source"] = src_name
-                if all(out[k] is not None and out[k] != "—" for k in ("open_date", "lot_size", "pe", "roe_pct", "profit_growth_pct")):
-                    break
-                try:
-                    art_resp = requests.get(real_url, headers=HEADERS, timeout=12)
-                    if art_resp.status_code == 200 and len(art_resp.text) > 2000:
-                        _parse_ipo_html_page(art_resp.text, out)
-                except Exception:
-                    continue
+    for real_url, src_name in decoded_urls[:5]:
+        if not out["review_url"] or "google.com" in out["review_url"]:
+            out["review_url"] = real_url
+            out["review_source"] = src_name
+        if all(out[k] is not None and out[k] != "—" for k in ("open_date", "lot_size", "pe", "roe_pct", "profit_growth_pct")):
+            break
+        try:
+            art_resp = requests.get(real_url, headers=HEADERS, timeout=12)
+            if art_resp.status_code == 200 and len(art_resp.text) > 2000:
+                _parse_ipo_html_page(art_resp.text, out)
+        except Exception:
+            continue
 
-            if apply_hits > avoid_hits and apply_hits >= 1:
-                out["review_verdict"] = "APPLY"
-            elif avoid_hits > apply_hits and avoid_hits >= 2:
-                out["review_verdict"] = "AVOID"
-    except Exception:
-        pass
+    if apply_hits > avoid_hits and apply_hits >= 1:
+        out["review_verdict"] = "APPLY"
+    elif avoid_hits > apply_hits and avoid_hits >= 2:
+        out["review_verdict"] = "AVOID"
 
 def _fetch_nse_ipo_data() -> list[dict]:
     items_out = []
