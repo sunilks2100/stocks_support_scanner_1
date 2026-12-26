@@ -971,7 +971,7 @@ function renderRows(items, isNewsMode) {
         ${newsDateCell}
         <td><a class="screener-btn" href="${screenerUrl}" target="_blank" rel="noopener">Screener ↗</a></td>
         <td><a class="screener-btn" href="${chartUrl}" target="_blank" rel="noopener">Chart ↗</a></td>
-        <td><a href="${s.index_url}" target="_blank" rel="noopener">${formatDisplayIndices(s.indices || [s.index])}</a></td>
+        <td>${formatDisplayIndices(s.indices || [s.index])}</td>
         <td>₹${s.close.toLocaleString('en-IN')}</td>
         <td>₹${s.support.toLocaleString('en-IN')}</td>
         <td>${s.dist_pct}%</td>
