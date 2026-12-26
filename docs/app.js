@@ -21,6 +21,7 @@ let currentTab = 'ALL';
 let currentPage = 1;
 let syncTimer = null;
 let openPopoverSymbol = null;
+let draftAlertDir = 'ABOVE';
 let isSyncingToGitHub = false;
 let pendingSyncAfterCurrent = false;
 
@@ -60,12 +61,9 @@ function normalizeTrackedObject(obj) {
         const dir = v.alert.dir === 'BELOW' ? 'BELOW' : 'ABOVE';
         const numPrice = parseFloat(v.alert.price);
         const price = (!isNaN(numPrice) && numPrice > 0) ? numPrice : null;
-        const note = typeof v.alert.note === 'string' ? v.alert.note.trim() : '';
-        if (price !== null || note) {
-          alertObj = { dir, price, note };
+        if (price !== null) {
+          alertObj = { dir, price };
         }
-      } else if (typeof v.note === 'string' && v.note.trim()) {
-        alertObj = { dir: 'ABOVE', price: null, note: v.note.trim() };
       }
     }
 
@@ -309,18 +307,33 @@ async function pushTrackedToGitHub() {
   }
 }
 
-function persistTrackedChanges(reRenderPopover = true) {
+function persistTrackedChanges(keepPopoverOpen = false) {
   localStorage.setItem(LOCAL_TRACK_KEY, JSON.stringify(trackedMap));
   refreshSummaryAndDropdown();
   render();
-  if (reRenderPopover && openPopoverSymbol) {
+  if (keepPopoverOpen && openPopoverSymbol) {
     renderPopoverContent(openPopoverSymbol);
+    const pop = document.getElementById('tagPopover');
+    if (pop) pop.classList.add('open');
   }
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => { pushTrackedToGitHub(); }, 500);
 }
 
-function toggleStockTag(symbol, tagLabel) {
+function setDraftAlertDir(event, dir) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+  draftAlertDir = dir === 'BELOW' ? 'BELOW' : 'ABOVE';
+  const aboveBtn = document.getElementById('dirAboveBtn');
+  const belowBtn = document.getElementById('dirBelowBtn');
+  if (aboveBtn) aboveBtn.classList.toggle('active', draftAlertDir === 'ABOVE');
+  if (belowBtn) belowBtn.classList.toggle('active', draftAlertDir === 'BELOW');
+}
+
+function toggleStockTag(event, symbol, tagLabel) {
+  if (event) event.stopPropagation();
   const sym = String(symbol || '').toUpperCase();
   const entry = getEntryForSymbol(sym);
   const current = new Set(entry.tags);
@@ -331,9 +344,10 @@ function toggleStockTag(symbol, tagLabel) {
     if (tagLabel === 'Alert') nextAlert = null;
   } else {
     current.add(tagLabel);
-    if (tagLabel === 'Alert' && !nextAlert) {
+    if (tagLabel === 'Alert') {
       const defaultClose = getDefaultCloseForSymbol(sym);
-      nextAlert = { dir: 'ABOVE', price: defaultClose, note: '' };
+      nextAlert = nextAlert || { dir: 'ABOVE', price: defaultClose };
+      draftAlertDir = nextAlert.dir || 'ABOVE';
     }
   }
 
@@ -344,40 +358,31 @@ function toggleStockTag(symbol, tagLabel) {
     delete trackedMap[sym];
   }
   persistTrackedChanges(true);
-
-  if (tagLabel === 'Alert' && current.has('Alert')) {
-    const inp = document.getElementById('alertPriceInput');
-    if (inp) {
-      inp.focus();
-      inp.select();
-    }
-  }
 }
 
-function savePopoverChanges(symbol) {
+function savePopoverChanges(event, symbol) {
+  if (event) event.stopPropagation();
   const sym = String(symbol || '').toUpperCase();
-  const dirEl = document.getElementById('alertDirSelect');
   const priceEl = document.getElementById('alertPriceInput');
-  const noteEl = document.getElementById('alertNoteInput');
 
-  if (dirEl && priceEl && noteEl) {
-    const dir = dirEl.value === 'BELOW' ? 'BELOW' : 'ABOVE';
+  if (priceEl) {
+    const dir = draftAlertDir === 'BELOW' ? 'BELOW' : 'ABOVE';
     const numPrice = parseFloat(priceEl.value);
     const price = (!isNaN(numPrice) && numPrice > 0) ? numPrice : getDefaultCloseForSymbol(sym);
-    const note = String(noteEl.value || '').trim();
 
     const entry = getEntryForSymbol(sym);
     const current = new Set(entry.tags);
     current.add('Alert');
     const nextArr = TRACK_STATUSES.filter(t => current.has(t));
-    trackedMap[sym] = { tags: nextArr, alert: { dir, price, note } };
+    trackedMap[sym] = { tags: nextArr, alert: { dir, price } };
   }
 
   closeTagPopover();
   persistTrackedChanges(false);
 }
 
-function clearAllStockTags(symbol) {
+function clearAllStockTags(event, symbol) {
+  if (event) event.stopPropagation();
   const sym = String(symbol || '').toUpperCase();
   delete trackedMap[sym];
   closeTagPopover();
@@ -398,7 +403,7 @@ function formatAlertSummary(alert) {
   if (alert.price !== null && alert.price !== undefined) {
     return `${arrow} ₹${Number(alert.price).toLocaleString('en-IN')}`;
   }
-  return alert.note ? `Alert: ${alert.note}` : 'Alert';
+  return 'Alert';
 }
 
 function renderPopoverContent(sym) {
@@ -406,7 +411,8 @@ function renderPopoverContent(sym) {
   const activeTags = getTagsForSymbol(sym);
   const defaultClose = getDefaultCloseForSymbol(sym);
   const savedAlert = getAlertForSymbol(sym);
-  const alertObj = savedAlert || { dir: 'ABOVE', price: defaultClose, note: '' };
+  const alertObj = savedAlert || { dir: draftAlertDir || 'ABOVE', price: defaultClose };
+  draftAlertDir = alertObj.dir || 'ABOVE';
   const displayPrice = (alertObj.price !== null && alertObj.price !== undefined) ? alertObj.price : (defaultClose || '');
   const showAlertBuilder = activeTags.includes('Alert');
 
@@ -415,44 +421,36 @@ function renderPopoverContent(sym) {
         const label = tag === 'Alert' ? formatAlertSummary(savedAlert || alertObj) : tag;
         return `
           <span class="mini-tag tag-${tag}">
-            ${label}<button type="button" class="mini-tag-x" title="Remove ${tag}" onclick="toggleStockTag('${sym}', '${tag}')">×</button>
+            ${label}<button type="button" class="mini-tag-x" title="Remove ${tag}" onclick="toggleStockTag(event, '${sym}', '${tag}')">×</button>
           </span>
         `;
       }).join('')}</div>`
     : '';
 
   const checksHtml = TRACK_STATUSES.map(st => `
-    <label class="tag-opt">
-      <input type="checkbox" ${activeTags.includes(st) ? 'checked' : ''} onchange="toggleStockTag('${sym}', '${st}')" />
+    <label class="tag-opt" onclick="event.stopPropagation()">
+      <input type="checkbox" ${activeTags.includes(st) ? 'checked' : ''} onchange="toggleStockTag(event, '${sym}', '${st}')" />
       <span>${st}</span>
     </label>
   `).join('');
 
   const alertBuilderHtml = showAlertBuilder
     ? `
-      <div class="alert-builder">
-        <div class="alert-row-controls">
-          <select id="alertDirSelect" class="alert-dir-select">
-            <option value="ABOVE" ${alertObj.dir === 'ABOVE' ? 'selected' : ''}>Above ≥</option>
-            <option value="BELOW" ${alertObj.dir === 'BELOW' ? 'selected' : ''}>Below ≤</option>
-          </select>
-          <input
-            type="number"
-            step="any"
-            id="alertPriceInput"
-            class="alert-price-input"
-            placeholder="Price (₹)..."
-            value="${displayPrice}"
-            onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges('${sym}'); }"
-          />
+      <div class="alert-builder" onclick="event.stopPropagation()">
+        <div class="alert-dir-group">
+          <button type="button" id="dirAboveBtn" class="alert-dir-btn ${draftAlertDir === 'ABOVE' ? 'active' : ''}" onclick="setDraftAlertDir(event, 'ABOVE')">Above ≥</button>
+          <button type="button" id="dirBelowBtn" class="alert-dir-btn ${draftAlertDir === 'BELOW' ? 'active' : ''}" onclick="setDraftAlertDir(event, 'BELOW')">Below ≤</button>
         </div>
         <input
-          type="text"
-          id="alertNoteInput"
-          class="alert-note-input"
-          placeholder="Note (e.g. Breakout / SL)..."
-          value="${escapeHtmlAttr(alertObj.note || '')}"
-          onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges('${sym}'); }"
+          type="number"
+          step="any"
+          inputmode="decimal"
+          id="alertPriceInput"
+          class="alert-price-input"
+          placeholder="Target Price (₹)..."
+          value="${displayPrice}"
+          onclick="event.stopPropagation()"
+          onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges(event, '${sym}'); }"
         />
       </div>
     `
@@ -460,8 +458,8 @@ function renderPopoverContent(sym) {
 
   const actionsHtml = activeTags.length > 0
     ? `
-      <button type="button" class="tag-save-btn" onclick="savePopoverChanges('${sym}')">Save</button>
-      <button type="button" class="tag-clear-btn" onclick="clearAllStockTags('${sym}')">Clear all</button>
+      <button type="button" class="tag-save-btn" onclick="savePopoverChanges(event, '${sym}')">Save</button>
+      <button type="button" class="tag-clear-btn" onclick="clearAllStockTags(event, '${sym}')">Clear all</button>
     `
     : `<button type="button" class="tag-cancel-btn" onclick="closeTagPopover()">Cancel</button>`;
 
@@ -474,6 +472,31 @@ function renderPopoverContent(sym) {
   `;
 }
 
+function positionPopover(pop, triggerEl) {
+  if (!pop || !triggerEl) return;
+  const rect = triggerEl.getBoundingClientRect();
+  const popHeight = pop.offsetHeight || 220;
+  const popWidth = 220;
+
+  if (isCompactOrMobileViewport()) {
+    const topMobile = Math.min(
+      Math.max(12, rect.bottom + 6),
+      Math.max(12, window.innerHeight - popHeight - 12)
+    );
+    const leftMobile = Math.max(12, Math.round((window.innerWidth - popWidth) / 2));
+    pop.style.top = `${topMobile}px`;
+    pop.style.left = `${leftMobile}px`;
+    return;
+  }
+
+  const topPos = (rect.bottom + popHeight + 8 > window.innerHeight)
+    ? Math.max(8, rect.top - popHeight - 4)
+    : (rect.bottom + 4);
+  const leftPos = Math.min(window.innerWidth - 235, Math.max(8, rect.left));
+  pop.style.top = `${topPos}px`;
+  pop.style.left = `${leftPos}px`;
+}
+
 function openTagPopover(event, symbol) {
   event.stopPropagation();
   const sym = String(symbol || '').toUpperCase();
@@ -484,19 +507,12 @@ function openTagPopover(event, symbol) {
     return;
   }
 
+  const savedAlert = getAlertForSymbol(sym);
+  draftAlertDir = (savedAlert && savedAlert.dir) ? savedAlert.dir : 'ABOVE';
   openPopoverSymbol = sym;
   renderPopoverContent(sym);
   pop.classList.add('open');
-
-  const rect = event.currentTarget.getBoundingClientRect();
-  const popHeight = pop.offsetHeight || 245;
-  const topPos = (rect.bottom + popHeight + 8 > window.innerHeight)
-    ? Math.max(8, rect.top - popHeight - 4)
-    : (rect.bottom + 4);
-  const leftPos = Math.min(window.innerWidth - 230, Math.max(8, rect.left));
-
-  pop.style.top = `${topPos}px`;
-  pop.style.left = `${leftPos}px`;
+  positionPopover(pop, event.currentTarget);
 }
 
 function closeTagPopover() {
@@ -505,7 +521,13 @@ function closeTagPopover() {
   if (pop) pop.classList.remove('open');
 }
 
-document.addEventListener('click', closeTagPopover);
+document.addEventListener('click', (e) => {
+  const pop = document.getElementById('tagPopover');
+  if (!pop || !pop.classList.contains('open')) return;
+  if (pop.contains(e.target)) return;
+  if (e.target && e.target.closest && e.target.closest('.tag-trigger')) return;
+  closeTagPopover();
+});
 
 function cleanIndexName(name) {
   return String(name || '')
@@ -596,6 +618,7 @@ function updateControlsVisibility() {
 function setTab(tab) {
   currentTab = tab;
   currentPage = 1;
+  closeTagPopover();
   document.getElementById('tabAll').classList.toggle('active', tab === 'ALL');
   document.getElementById('tabBuy').classList.toggle('active', tab === 'BUY');
   document.getElementById('tabIpo').classList.toggle('active', tab === 'IPO');
@@ -606,6 +629,7 @@ function setTab(tab) {
 
 function changePage(delta) {
   currentPage += delta;
+  closeTagPopover();
   render();
   if (isCompactOrMobileViewport()) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -889,8 +913,7 @@ function renderRows(items, isNewsMode) {
 
     const tooltipParts = activeTags.map(tag => {
       if (tag === 'Alert' && alertObj) {
-        const notePart = alertObj.note ? ` (${alertObj.note})` : '';
-        return `${alertHit ? 'TRIGGERED ' : ''}${formatAlertSummary(alertObj)}${notePart}`;
+        return `${alertHit ? 'TRIGGERED ' : ''}${formatAlertSummary(alertObj)}`;
       }
       return tag;
     });
@@ -989,8 +1012,6 @@ function render() {
   const filtered = sourcePool.filter(s => {
     const sym = String(s.symbol || '').toUpperCase();
     const itemTags = getTagsForSymbol(sym);
-    const alertObj = getAlertForSymbol(sym);
-    const itemNote = (alertObj && alertObj.note) ? alertObj.note.toUpperCase() : '';
 
     const matchesTrack =
       trk === 'ALL' ||
@@ -1000,7 +1021,7 @@ function render() {
 
     return (
       (currentTab === 'ALL' || s.strong_fundamentals) &&
-      (!q || sym.includes(q) || itemNote.includes(q) || (s.news_title && s.news_title.toUpperCase().includes(q))) &&
+      (!q || sym.includes(q) || (s.news_title && s.news_title.toUpperCase().includes(q))) &&
       (idx === 'ALL' || (s.indices || [s.index]).includes(idx)) &&
       (st === 'ALL' || s.status === st) &&
       matchesTrack
@@ -1036,13 +1057,16 @@ function render() {
 
 document.getElementById('horizonFilter').addEventListener('change', () => {
   currentPage = 1;
+  closeTagPopover();
   refreshSummaryAndDropdown();
   render();
 });
-document.getElementById('search').addEventListener('input', () => { currentPage = 1; render(); });
-document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; render(); });
-document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; render(); });
-document.getElementById('trackFilter').addEventListener('change', () => { currentPage = 1; render(); });
-document.getElementById('boardFilter').addEventListener('change', () => { currentPage = 1; render(); });
-window.addEventListener('resize', () => { closeTagPopover(); render(); });
+document.getElementById('search').addEventListener('input', () => { currentPage = 1; closeTagPopover(); render(); });
+document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
+document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
+document.getElementById('trackFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
+document.getElementById('boardFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
+window.addEventListener('resize', () => {
+  if (!openPopoverSymbol) render();
+});
 loadData();
