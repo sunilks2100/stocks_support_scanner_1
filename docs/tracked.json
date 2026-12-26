@@ -1,7 +1,12 @@
 {
   "WIPRO": {
     "tags": [
-      "Watch"
-    ]
+      "Watch",
+      "Alert"
+    ],
+    "alert": {
+      "dir": "ABOVE",
+      "price": 182.13
+    }
   }
 }
