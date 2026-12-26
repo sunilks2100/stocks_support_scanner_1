@@ -17,15 +17,21 @@ GNEWS_HOST = "https://news." + "google.com"
 GNEWS_RSS_BASE = f"{GNEWS_HOST}/rss/search"
 IPOWATCH_BASE = "https://ipowatch.in"
 GROWW_IPO_BASE = "https://groww.in"
+SCREENER_BASE = "https://www." + "screener.in"
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
+        "Chrome/125.0.0.0 Safari/537.36"
     ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,*/*;q=0.8",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://google.com",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "cross-site",
 }
 
 MONTHS = {
@@ -185,20 +191,19 @@ def _decode_google_news_url(gnews_url: str) -> str:
     return gnews_url
 
 def _walk_json_props(node, out: dict):
-    """Extracts IPO dates, lot size, ROE, P/E, D/E, growth, and GMP from any embedded JSON script."""
     if isinstance(node, dict):
         for k, v in node.items():
-            kl = str(k).lower()
+            kl = str(k).lower().replace("_", "")
             if isinstance(v, (str, int, float)):
-                if out["open_date"] == "—" and kl in ("opendate", "open_date", "biddingstartdate", "issuestartdate", "start_date"):
+                if out["open_date"] == "—" and kl in ("opendate", "biddingstartdate", "issuestartdate", "startdate"):
                     d = _parse_single_date(str(v))
                     if d != "—":
                         out["open_date"] = d
-                elif out["close_date"] == "—" and kl in ("closedate", "close_date", "biddingenddate", "issueenddate", "end_date"):
+                elif out["close_date"] == "—" and kl in ("closedate", "biddingenddate", "issueenddate", "enddate"):
                     d = _parse_single_date(str(v))
                     if d != "—":
                         out["close_date"] = d
-                elif out["lot_size"] is None and kl in ("lotsize", "lot_size", "minbidquantity", "marketlot"):
+                elif out["lot_size"] is None and kl in ("lotsize", "minbidquantity", "marketlot"):
                     num = _clean_float(v)
                     if num and 1 <= num <= 50000:
                         out["lot_size"] = int(num)
@@ -206,23 +211,23 @@ def _walk_json_props(node, out: dict):
                     num = _clean_float(v)
                     if num is not None and -100 <= num <= 200 and num != 0:
                         out["roe_pct"] = round(num, 1)
-                elif out["pe"] is None and kl in ("pe", "peratio", "pe_ratio", "postpe", "post_ipo_pe"):
+                elif out["pe"] is None and kl in ("pe", "peratio", "postpe", "postipope"):
                     num = _clean_float(v)
                     if num and 1 <= num <= 300:
                         out["pe"] = round(num, 1)
-                elif out["debt_to_equity"] is None and kl in ("debttoequity", "debt_to_equity", "de_ratio", "debtequity"):
+                elif out["debt_to_equity"] is None and kl in ("debttoequity", "deratio", "debtequity"):
                     num = _clean_float(v)
                     if num is not None and 0 <= num <= 25:
                         out["debt_to_equity"] = round(num, 2)
-                elif out["rev_growth_pct"] is None and kl in ("revenuegrowth", "revenue_growth", "salesgrowth", "sales_growth"):
+                elif out["rev_growth_pct"] is None and kl in ("revenuegrowth", "salesgrowth"):
                     num = _clean_float(v)
                     if num is not None and -100 <= num <= 1000 and num != 0:
                         out["rev_growth_pct"] = round(num, 1)
-                elif out["profit_growth_pct"] is None and kl in ("patgrowth", "pat_growth", "profitgrowth", "profit_growth"):
+                elif out["profit_growth_pct"] is None and kl in ("patgrowth", "profitgrowth"):
                     num = _clean_float(v)
                     if num is not None and -100 <= num <= 1000 and num != 0:
                         out["profit_growth_pct"] = round(num, 1)
-                elif out["gmp_text"] == "—" and kl in ("gmp", "latestgmp", "latest_gmp"):
+                elif out["gmp_text"] == "—" and kl in ("gmp", "latestgmp"):
                     num = _clean_float(v)
                     if num is not None and num != 0:
                         out["gmp_text"] = f"₹{int(num) if num.is_integer() else num}"
@@ -251,14 +256,12 @@ def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
 def _parse_ipo_html_page(html_text: str, out: dict):
     now_ist = datetime.now(IST)
 
-    # 1. Extract embedded JSON (__NEXT_DATA__ or application/json scripts)
     for script_json in re.findall(r'<script[^>]+type=["\']application/json["\'][^>]*>(.*?)</script>', html_text, flags=re.S | re.I):
         try:
             _walk_json_props(json.loads(script_json), out)
         except Exception:
             pass
 
-    # 2. Extract static HTML tables
     tables = _parse_html_tables(html_text)
     rev_series, pat_series, nw_series, debt_series = [], [], [], []
 
@@ -267,6 +270,7 @@ def _parse_ipo_html_page(html_text: str, out: dict):
             continue
         header_row = tbl[0]
 
+        # Multi-year P&L / Balance sheet across columns (IPOWatch & Chittorgarh)
         fy_cols = [i for i, h in enumerate(header_row) if re.search(r"(?:202\d|fy\d{2}|mar|sep|dec|jun)", h, re.I)]
         if len(fy_cols) >= 2:
             years_found = []
@@ -294,6 +298,7 @@ def _parse_ipo_html_page(html_text: str, out: dict):
                 elif any(k in label for k in ("borrowing", "total debt", "debt")):
                     debt_series = valid_vals
         else:
+            # Transposed P&L where years are rows
             rev_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("revenue", "total income", "sales"))), None)
             pat_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("profit after tax", "pat", "net profit"))), None)
             nw_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("net worth", "networth", "equity"))), None)
@@ -315,11 +320,12 @@ def _parse_ipo_html_page(html_text: str, out: dict):
                     if debt_c is not None:
                         debt_series = [v for _, r in dated_rows if len(r) > debt_c and (v := _clean_float(r[debt_c])) is not None]
 
+        # Key-value rows (IPO Details & KPI tables)
         for row in tbl:
             if len(row) < 2:
                 continue
-            k = row[0].lower()
-            v = row[1]
+            k = row[0].lower().rstrip(":").strip()
+            v = row[1].strip()
 
             if out["open_date"] == "—" and any(w in k for w in ("open date", "ipo open", "issue open", "bidding open")):
                 d = _parse_single_date(v)
@@ -348,7 +354,7 @@ def _parse_ipo_html_page(html_text: str, out: dict):
 
             if out["roe_pct"] is None and any(w in k for w in ("roe", "ronw", "return on net worth", "return on equity")):
                 num = _clean_float(v)
-                if num is not None and -100 <= num <= 200:
+                if num is not None and -100 <= num <= 200 and num != 0:
                     out["roe_pct"] = round(num, 1)
 
             if out["pe"] is None and any(w in k for w in ("p/e", "pe ratio", "price to earnings")):
@@ -447,11 +453,42 @@ def _parse_ipo_html_page(html_text: str, out: dict):
         if m_gmp:
             out["gmp_text"] = f"₹{m_gmp.group(1)}"
 
+def _fetch_screener_ipo_metrics(company_name: str, symbol: str, out: dict):
+    """Fallback to Screener.in search & company page for DRHP/RHP ratios when available."""
+    slugs = [symbol.upper()] if symbol else []
+    try:
+        sr = requests.get(f"{SCREENER_BASE}/api/company/search/?q={quote(company_name)}", headers=HEADERS, timeout=10)
+        if sr.status_code == 200:
+            items = sr.json()
+            if items and isinstance(items, list):
+                m_s = re.search(r"/company/([^/]+)/", items[0].get("url", ""))
+                if m_s and m_s.group(1) not in slugs:
+                    slugs.insert(0, m_s.group(1))
+    except Exception:
+        pass
+
+    for slug in slugs[:2]:
+        try:
+            r = requests.get(f"{SCREENER_BASE}/company/{quote(slug)}/", headers=HEADERS, timeout=12)
+            if r.status_code != 200 or "top-ratios" not in r.text:
+                continue
+            txt = r.text
+            for label_rx, field in ((r"Stock P/E", "pe"), (r"ROE", "roe_pct"), (r"Debt to equity", "debt_to_equity")):
+                if out[field] is None:
+                    m = re.search(label_rx + r'.*?<span class="number">\s*([\-0-9.,]+)\s*</span>', txt, flags=re.S | re.I)
+                    if m:
+                        val = _clean_float(m.group(1))
+                        if val is not None:
+                            out[field] = round(val, 2 if field == "debt_to_equity" else 1)
+            break
+        except Exception:
+            continue
+
 def _company_slug(company_name: str) -> str:
     base = re.sub(r"\b(limited|ltd)\b", "", company_name, flags=re.I).strip()
     return re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-")
 
-def _enrich_ipo_details(company_name: str, out: dict):
+def _enrich_ipo_details(company_name: str, symbol: str, out: dict):
     slug = _company_slug(company_name)
     short_name = re.sub(r"\b(limited|ltd|india|industries|industry|technologies)\b", "", company_name, flags=re.I).strip()
 
@@ -517,15 +554,24 @@ def _enrich_ipo_details(company_name: str, out: dict):
             break
         try:
             art_resp = requests.get(real_url, headers=HEADERS, timeout=12)
+            print(f"[IPO FETCH] {symbol} -> {real_url} (status={art_resp.status_code}, len={len(art_resp.text)})")
             if art_resp.status_code == 200 and len(art_resp.text) > 2000:
                 _parse_ipo_html_page(art_resp.text, out)
-        except Exception:
-            continue
+        except Exception as exc:
+            print(f"[IPO FETCH ERR] {symbol} -> {real_url}: {exc}")
+
+    _fetch_screener_ipo_metrics(company_name, symbol, out)
 
     if apply_hits > avoid_hits and apply_hits >= 1:
         out["review_verdict"] = "APPLY"
     elif avoid_hits > apply_hits and avoid_hits >= 2:
         out["review_verdict"] = "AVOID"
+
+    print(
+        f"[IPO SUMMARY] {symbol}: dates={out['open_date']}..{out['close_date']}, lot={out['lot_size']}, "
+        f"roe={out['roe_pct']}, rev_gr={out['rev_growth_pct']}, pat_gr={out['profit_growth_pct']}, "
+        f"de={out['debt_to_equity']}, pe={out['pe']}"
+    )
 
 def _fetch_nse_ipo_data() -> list[dict]:
     items_out = []
@@ -633,7 +679,7 @@ def fetch_upcoming_ipos() -> list[dict]:
             "review_url": "",
         }
 
-        _enrich_ipo_details(item["company"], out)
+        _enrich_ipo_details(item["company"], item["symbol"], out)
 
         if out["status"] == "CLOSED":
             continue

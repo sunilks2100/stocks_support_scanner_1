@@ -22,6 +22,7 @@ let currentPage = 1;
 let syncTimer = null;
 let openPopoverSymbol = null;
 let draftAlertDir = 'ABOVE';
+let userSelectedBoard = null;
 let isSyncingToGitHub = false;
 let pendingSyncAfterCurrent = false;
 
@@ -666,15 +667,14 @@ function refreshSummaryAndDropdown() {
       `Last updated: ${rawData.updated_at} | Total IPOs: ${ipoList.length} | Open Now: ${openCount} | Mainboard: ${mainCount} | SME: ${smeCount}`;
 
     const boardSelect = document.getElementById('boardFilter');
-    const prevBoard = boardSelect.value;
     let boardHtml = '';
     if (mainCount > 0) boardHtml += `<option value="MAINBOARD">Mainboard (${mainCount})</option>`;
     if (smeCount > 0) boardHtml += `<option value="SME">SME (${smeCount})</option>`;
     boardHtml += `<option value="ALL">All Boards (${ipoList.length})</option>`;
     boardSelect.innerHTML = boardHtml;
 
-    if ([...boardSelect.options].some(o => o.value === prevBoard)) {
-      boardSelect.value = prevBoard;
+    if (userSelectedBoard && [...boardSelect.options].some(o => o.value === userSelectedBoard)) {
+      boardSelect.value = userSelectedBoard;
     } else {
       boardSelect.value = mainCount > 0 ? 'MAINBOARD' : 'ALL';
     }
@@ -1082,7 +1082,11 @@ document.getElementById('search').addEventListener('input', () => { currentPage 
 document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
 document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
 document.getElementById('trackFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
-document.getElementById('boardFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
+document.getElementById('boardFilter').addEventListener('change', (e) => {
+  userSelectedBoard = e.target.value;
+  currentPage = 1;
+  render();
+});
 window.addEventListener('resize', () => {
   if (!openPopoverSymbol) render();
 });
