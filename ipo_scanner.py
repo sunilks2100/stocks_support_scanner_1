@@ -3,7 +3,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
-from urllib.parse import quote, urlparse
+from urllib.parse import quote
 import requests
 
 try:
@@ -13,9 +13,8 @@ except Exception:
 
 IST = timezone(timedelta(hours=5, minutes=30))
 NSE_BASE = "https://www." + "nseindia.com"
-GNEWS_HOST = "https://news." + "google.com"
-GNEWS_RSS_BASE = f"{GNEWS_HOST}/rss/search"
-CHITTO_API_BASE = "https://webnodejs." + "chittorgarh.com" + "/cloud/report/data-read/82/1"
+GNEWS_RSS_BASE = "https://news." + "google.com"
+CHITTO_API_BASE = "https://webnodejs." + "chittorgarh.com"
 CHITTO_WEB_BASE = "https://www." + "chittorgarh.com"
 
 HEADERS = {
@@ -146,7 +145,6 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
 def _decode_google_news_url(gnews_url: str) -> str:
     if "google.com" not in gnews_url:
         return gnews_url
-
     if new_decoderv1 is not None:
         try:
             res = new_decoderv1(gnews_url, interval=0.1)
@@ -154,41 +152,6 @@ def _decode_google_news_url(gnews_url: str) -> str:
                 return res["decoded_url"]
         except Exception:
             pass
-
-    try:
-        sess = requests.Session()
-        sess.headers.update(HEADERS)
-        article_id = urlparse(gnews_url).path.split("/")[-1]
-        page_resp = sess.get(f"{GNEWS_HOST}/articles/{article_id}", timeout=10)
-        if page_resp.status_code == 200:
-            m_sig = re.search(r'data-n-a-sg="([^"]+)"', page_resp.text)
-            m_ts = re.search(r'data-n-a-ts="([^"]+)"', page_resp.text)
-            if m_sig and m_ts:
-                sg, ts = m_sig.group(1), m_ts.group(1)
-                payload = [
-                    "garturlreq",
-                    [
-                        ["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
-                        "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0,
-                    ],
-                    article_id,
-                    int(ts),
-                    sg,
-                ]
-                freq = json.dumps([[["Fbv4je", json.dumps(payload), None, "generic"]]])
-                batch_resp = sess.post(
-                    f"{GNEWS_HOST}/_/DotsSplashUi/data/batchexecute",
-                    headers={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
-                    data={"f.req": freq},
-                    timeout=10,
-                )
-                if batch_resp.status_code == 200:
-                    m_url = re.search(r'\["garturlres","(https?://[^"]+)"', batch_resp.text)
-                    if m_url:
-                        return m_url.group(1).encode("utf-8").decode("unicode_escape")
-    except Exception:
-        pass
-
     return gnews_url
 
 def _fetch_chittorgarh_index() -> dict[str, dict]:
@@ -266,10 +229,24 @@ def _classify_verdict_label(text: str) -> str | None:
 
 def _add_anchor_investor(out: dict, name: str, amount_cr: float | None = None):
     clean_name = re.sub(r"\s+", " ", str(name or "")).strip(" -–:•,")
-    if len(clean_name) < 4 or len(clean_name) > 95:
+    if len(clean_name) < 5 or len(clean_name) > 95:
         return
     low = clean_name.lower()
-    if any(skip in low for skip in ("total", "investor name", "anchor investor", "category", "sr. no", "s.no", "particulars", "scheme")):
+    blocked_terms = (
+        "total", "investor name", "anchor investor", "anchor portion", "category",
+        "sr. no", "s.no", "particulars", "scheme", "reservation", "shares offered",
+        "sebi", "exchange", "book running", "lead manager", "registrar", "syndicate",
+        "ipo", "issue", "bid", "cut-off", "allotment", "basis"
+    )
+    if any(skip in low for skip in blocked_terms):
+        return
+    valid_inst_tags = (
+        "mutual fund", "amc", "asset management", "insurance", "fund", "goldman",
+        "morgan stanley", "nomura", "jpmorgan", "fidelity", "blackrock",
+        "societe generale", "copthall", "citigroup", "bnp paribas",
+        "abu dhabi", "government of singapore"
+    )
+    if not any(tag in low for tag in valid_inst_tags):
         return
     existing = out.setdefault("anchor_investors", [])
     norm_new = re.sub(r"[^a-z0-9]", "", low)
@@ -279,7 +256,6 @@ def _add_anchor_investor(out: dict, name: str, amount_cr: float | None = None):
         "name": clean_name,
         "amount_cr": round(amount_cr, 2) if (amount_cr is not None and amount_cr > 0) else None,
     })
-
 def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
     now_ist = datetime.now(IST)
     tables = _parse_html_tables(raw_content)
@@ -291,8 +267,7 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
         header_row = tbl[0]
         header_joined = " ".join(header_row).lower()
 
-        # 1. Anchor Investor Allocation Table
-        if "anchor" in header_joined and any(k in header_joined for k in ("investor", "fund", "name", "amount", "shares", "allot")):
+        if "anchor" in header_joined and any(k in header_joined for k in ("investor", "fund", "name", "amount", "allot")):
             name_col = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("investor", "fund", "name", "entity"))), 0)
             amt_col = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("amount", "rs", "cr", "value"))), None)
             for row in tbl[1:]:
@@ -304,7 +279,6 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
                 amt_val = _clean_float(row[amt_col]) if (amt_col is not None and len(row) > amt_col) else None
                 _add_anchor_investor(out, inv_name, amt_val)
 
-        # 2. Live Category Subscription Table (QIB / NII / Retail / Total)
         if any(k in header_joined for k in ("subscription", "times", "bidding", "qib", "retail")):
             sub_col = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("subscription", "times", "total", "sub"))), len(header_row) - 1)
             for row in tbl[1:]:
@@ -323,7 +297,6 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
                 elif "total" in cat and out["sub_total"] is None:
                     out["sub_total"] = round(val, 2)
 
-        # 3. Broker / Analyst Review Table
         if any(k in header_joined for k in ("recommend", "review", "broker", "rating", "verdict")):
             rec_col = next(
                 (i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("recommend", "rating", "verdict", "status"))),
@@ -339,7 +312,6 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
                 if vote:
                     votes_by_source[reviewer] = vote
 
-        # 4. Multi-year Financial Summary Table
         fy_cols = [i for i, h in enumerate(header_row) if re.search(r"(?:202\d|fy\d{2}|mar|sep|dec|jun)", h, re.I)]
         if len(fy_cols) >= 2:
             years_found = []
@@ -418,9 +390,8 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
     plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", cleaned))).strip()
     low = plain.lower()
 
-    # Extract Mutual Fund / Institutional names mentioned in anchor investor news sentences
     for mf_match in re.finditer(
-        r"\b([A-Z][A-Za-z&\.\s]{2,42}?(?:Mutual Fund|Asset Management|AMC|Life Insurance|General Insurance|Capital|Securities|Goldman Sachs|Morgan Stanley|Nomura|JPMorgan|Fidelity|BlackRock|Societe Generale|Copthall|Citigroup|BNP Paribas))\b",
+        r"\b([A-Z][A-Za-z&\.\s]{2,42}?(?:Mutual Fund|Asset Management|AMC|Life Insurance|General Insurance|Goldman Sachs|Morgan Stanley|Nomura|JPMorgan|Fidelity|BlackRock|Societe Generale|Copthall|Citigroup|BNP Paribas))\b",
         plain,
     ):
         if "anchor" in low[max(0, mf_match.start() - 250):min(len(low), mf_match.end() + 250)]:
@@ -513,7 +484,6 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
         out["pe"] = round(out["price_high"] / out["_eps"], 1)
 
 def _fetch_nse_ipo_category_details(sess: requests.Session, symbol: str, out: dict):
-    """Fetches category-wise QIB / NII / Retail subscription and Anchor details from NSE."""
     if not symbol:
         return
     try:
@@ -592,7 +562,7 @@ def _enrich_ipo_details(sess: requests.Session, company_name: str, symbol: str, 
 
     for q in rss_queries:
         try:
-            rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
+            rss_url = f"{GNEWS_RSS_BASE}/rss/search?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
             r = requests.get(rss_url, headers=HEADERS, timeout=12)
             if r.status_code != 200:
                 continue
