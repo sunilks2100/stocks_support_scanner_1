@@ -32,7 +32,7 @@
     .tag-trigger:hover { border-color: #1e3a8a; background: #eff6ff; color: #1e3a8a; }
     .tag-trigger.has-tags { background: #dbeafe; border-color: #60a5fa; color: #1e3a8a; }
     .tag-trigger.alert-hit { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
-    .tag-popover { position: fixed; z-index: 9999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); padding: 8px 10px; width: 220px; display: none; flex-direction: column; gap: 6px; }
+    .tag-popover { position: fixed; z-index: 9999; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); padding: 8px 10px; width: 225px; display: none; flex-direction: column; gap: 6px; }
     .tag-popover.open { display: flex; }
     .tag-popover-title { font-size: 0.72rem; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 1px; }
     .pop-active-list { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; margin-bottom: 1px; }
@@ -49,7 +49,13 @@
     .alert-dir-group { display: flex; gap: 6px; width: 100%; }
     .alert-dir-btn { flex: 1 1 0; padding: 4px 6px; font-size: 0.72rem; font-weight: 700; border-radius: 4px; border: 1px solid #fcd34d; background: #ffffff; color: #78350f; cursor: pointer; text-align: center; transition: all 0.12s; }
     .alert-dir-btn.active { background: #f59e0b; border-color: #d97706; color: #ffffff; }
-    .alert-price-input { width: 100%; min-width: 0; box-sizing: border-box; padding: 4px 6px; font-size: 0.75rem; font-weight: 600; border-radius: 4px; border: 1px solid #fcd34d; background: #ffffff; color: #0f172a; }
+    .alert-price-row { display: flex; align-items: stretch; gap: 6px; width: 100%; }
+    .alert-price-input { flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 5px 8px; font-size: 0.82rem; font-weight: 700; border-radius: 4px; border: 1px solid #fcd34d; background: #ffffff; color: #0f172a; -moz-appearance: textfield; }
+    .alert-price-input::-webkit-outer-spin-button,
+    .alert-price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .price-step-btn { flex: 0 0 36px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 900; line-height: 1; border-radius: 4px; border: 1.5px solid #d97706; background: #fef3c7; color: #78350f; cursor: pointer; user-select: none; padding: 0; transition: all 0.1s; }
+    .price-step-btn:hover { background: #fde68a; border-color: #b45309; }
+    .price-step-btn:active { background: #f59e0b; color: #ffffff; }
     .tag-save-btn { margin-top: 2px; padding: 4px 6px; font-size: 0.72rem; font-weight: 700; border-radius: 4px; border: 1px solid #2f3ee6; background: #2f3ee6; color: #ffffff; cursor: pointer; text-align: center; }
     .tag-save-btn:hover { background: #2533cc; border-color: #2533cc; }
     .tag-clear-btn { margin-top: 1px; padding: 3px 6px; font-size: 0.71rem; font-weight: 700; border-radius: 4px; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; cursor: pointer; text-align: center; }
@@ -155,12 +161,12 @@
       <span class="page-info" id="pageInfo">Page 1 of 1</span>
       <button class="page-btn" id="nextBtn" onclick="changePage(1)" aria-label="Next page">
         <span>Next</span>
-        <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M15.5 2.2c-.6-.5-1.5-.1-1.5.7v3.6H3.5c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2H14v3.6c0 .8.9 1.2 1.5.7l9.2-7.1c.5-.4.5-1.1 0-1.5l-9.2-7z"/></svg>
+        <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M15.5 2.2c-.6-.5-1.5-.1-1.5.7v3.6H3.5c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2H14v3.6c0 .8.9 1.2 1.5.7l9.2-7.1c.5-.4.5-1.1 0-1.5l9.2-7z"/></svg>
       </button>
     </div>
   </div>
 
   <div class="tag-popover" id="tagPopover" onclick="event.stopPropagation()"></div>
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

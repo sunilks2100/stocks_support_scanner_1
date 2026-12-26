@@ -332,6 +332,20 @@ function setDraftAlertDir(event, dir) {
   if (belowBtn) belowBtn.classList.toggle('active', draftAlertDir === 'BELOW');
 }
 
+function stepAlertPrice(event, deltaSign) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+  const inp = document.getElementById('alertPriceInput');
+  if (!inp) return;
+  const curr = parseFloat(inp.value);
+  const base = !isNaN(curr) ? curr : (getDefaultCloseForSymbol(openPopoverSymbol) || 0);
+  const step = base < 100 ? 0.5 : (base < 1000 ? 1 : 5);
+  const next = Math.max(0.05, Math.round((base + deltaSign * step) * 100) / 100);
+  inp.value = next;
+}
+
 function toggleStockTag(event, symbol, tagLabel) {
   if (event) event.stopPropagation();
   const sym = String(symbol || '').toUpperCase();
@@ -441,17 +455,21 @@ function renderPopoverContent(sym) {
           <button type="button" id="dirAboveBtn" class="alert-dir-btn ${draftAlertDir === 'ABOVE' ? 'active' : ''}" onclick="setDraftAlertDir(event, 'ABOVE')">Above ≥</button>
           <button type="button" id="dirBelowBtn" class="alert-dir-btn ${draftAlertDir === 'BELOW' ? 'active' : ''}" onclick="setDraftAlertDir(event, 'BELOW')">Below ≤</button>
         </div>
-        <input
-          type="number"
-          step="any"
-          inputmode="decimal"
-          id="alertPriceInput"
-          class="alert-price-input"
-          placeholder="Target Price (₹)..."
-          value="${displayPrice}"
-          onclick="event.stopPropagation()"
-          onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges(event, '${sym}'); }"
-        />
+        <div class="alert-price-row">
+          <input
+            type="number"
+            step="any"
+            inputmode="decimal"
+            id="alertPriceInput"
+            class="alert-price-input"
+            placeholder="Target Price (₹)..."
+            value="${displayPrice}"
+            onclick="event.stopPropagation()"
+            onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePopoverChanges(event, '${sym}'); }"
+          />
+          <button type="button" class="price-step-btn" title="Decrease price" onclick="stepAlertPrice(event, -1)">−</button>
+          <button type="button" class="price-step-btn" title="Increase price" onclick="stepAlertPrice(event, 1)">+</button>
+        </div>
       </div>
     `
     : '';
@@ -475,8 +493,8 @@ function renderPopoverContent(sym) {
 function positionPopover(pop, triggerEl) {
   if (!pop || !triggerEl) return;
   const rect = triggerEl.getBoundingClientRect();
-  const popHeight = pop.offsetHeight || 220;
-  const popWidth = 220;
+  const popHeight = pop.offsetHeight || 225;
+  const popWidth = 225;
 
   if (isCompactOrMobileViewport()) {
     const topMobile = Math.min(
@@ -492,7 +510,7 @@ function positionPopover(pop, triggerEl) {
   const topPos = (rect.bottom + popHeight + 8 > window.innerHeight)
     ? Math.max(8, rect.top - popHeight - 4)
     : (rect.bottom + 4);
-  const leftPos = Math.min(window.innerWidth - 235, Math.max(8, rect.left));
+  const leftPos = Math.min(window.innerWidth - 240, Math.max(8, rect.left));
   pop.style.top = `${topPos}px`;
   pop.style.left = `${leftPos}px`;
 }
