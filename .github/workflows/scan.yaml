@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: nse-support-scanner
+  cancel-in-progress: false
+
 jobs:
   scan-and-publish:
     runs-on: ubuntu-latest
@@ -32,4 +36,5 @@ jobs:
           git config user.email "github-actions[bot]@github.com"
           git add docs/data.json
           git diff --quiet && git diff --staged --quiet || git commit -m "Update support scan data"
-          git push
+          git pull --rebase origin main
+          git push origin main
