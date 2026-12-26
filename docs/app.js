@@ -685,17 +685,40 @@ function refreshSummaryAndDropdown() {
   document.getElementById('tabAll').textContent = `All Support Stocks (${activeStocks.length})`;
   document.getElementById('tabBuy').textContent = `Strong fundamentals (${strongCount})`;
 
-  const tabFilteredStocks = activeStocks.filter(s => currentTab === 'ALL' || s.strong_fundamentals);
-  const allUniqueStocks = getAllUniqueStocksAcrossHorizons().filter(s => currentTab === 'ALL' || s.strong_fundamentals);
+  const q = document.getElementById('search').value.trim().toUpperCase();
+  const st = document.getElementById('statusFilter').value;
+  const trk = document.getElementById('trackFilter').value;
+
+  const baseMatches = (s) => {
+    const sym = String(s.symbol || '').toUpperCase();
+    return (
+      (currentTab === 'ALL' || s.strong_fundamentals) &&
+      (!q || sym.includes(q) || (s.news_title && s.news_title.toUpperCase().includes(q))) &&
+      (st === 'ALL' || s.status === st)
+    );
+  };
+
+  const matchesWatchlist = (s) => {
+    const sym = String(s.symbol || '').toUpperCase();
+    const itemTags = getTagsForSymbol(sym);
+    return (
+      trk === 'ALL' ||
+      (trk === 'ALERT_TRIGGERED' && isAlertTriggeredForStock(s)) ||
+      (trk === 'ANY_TRACKED' && itemTags.length > 0) ||
+      itemTags.includes(trk)
+    );
+  };
+
+  const stocksForIndexCounts = activeStocks.filter(s => baseMatches(s) && matchesWatchlist(s));
 
   const idxSelect = document.getElementById('indexFilter');
   const prevIdx = idxSelect.value;
   idxSelect.innerHTML = '<option value="ALL">All Indices</option>';
-  const indexList = rawData.indices || [...new Set(tabFilteredStocks.flatMap(s => s.indices || [s.index]))];
+  const indexList = rawData.indices || [...new Set(activeStocks.flatMap(s => s.indices || [s.index]))];
 
   indexList.forEach(idx => {
-    const count = tabFilteredStocks.filter(s => (s.indices || [s.index]).includes(idx)).length;
-    if (count === 0) return;
+    const count = stocksForIndexCounts.filter(s => (s.indices || [s.index]).includes(idx)).length;
+    if (count === 0 && idx !== prevIdx) return;
     const opt = document.createElement('option');
     opt.value = idx;
     opt.textContent = `${cleanIndexName(idx)} (${count})`;
@@ -703,21 +726,27 @@ function refreshSummaryAndDropdown() {
   });
   idxSelect.value = [...idxSelect.options].some(o => o.value === prevIdx) ? prevIdx : 'ALL';
 
+  const currentIdx = idxSelect.value;
+  const stocksForTrackCounts = activeStocks.filter(
+    s => baseMatches(s) && (currentIdx === 'ALL' || (s.indices || [s.index]).includes(currentIdx))
+  );
+  const allUniqueStocks = getAllUniqueStocksAcrossHorizons().filter(s => currentTab === 'ALL' || s.strong_fundamentals);
+
   const trackSelect = document.getElementById('trackFilter');
   const prevTrack = trackSelect.value;
-  const anyMarkedCount = tabFilteredStocks.filter(s => getTagsForSymbol(s.symbol).length > 0).length;
+  const anyMarkedCount = stocksForTrackCounts.filter(s => getTagsForSymbol(s.symbol).length > 0).length;
   const triggeredAlertCount = allUniqueStocks.filter(s => isAlertTriggeredForStock(s)).length;
 
   let trackOptionsHtml = `<option value="ALL">All Watchlist</option>`;
-  if (triggeredAlertCount > 0) {
+  if (triggeredAlertCount > 0 || prevTrack === 'ALERT_TRIGGERED') {
     trackOptionsHtml += `<option value="ALERT_TRIGGERED">Alert Triggered (${triggeredAlertCount})</option>`;
   }
-  if (anyMarkedCount > 0) {
+  if (anyMarkedCount > 0 || prevTrack === 'ANY_TRACKED') {
     trackOptionsHtml += `<option value="ANY_TRACKED">Any Marked (${anyMarkedCount})</option>`;
   }
   TRACK_STATUSES.forEach(stLabel => {
-    const stCount = tabFilteredStocks.filter(s => getTagsForSymbol(s.symbol).includes(stLabel)).length;
-    if (stCount === 0) return;
+    const stCount = stocksForTrackCounts.filter(s => getTagsForSymbol(s.symbol).includes(stLabel)).length;
+    if (stCount === 0 && stLabel !== prevTrack) return;
     trackOptionsHtml += `<option value="${stLabel}">${stLabel} (${stCount})</option>`;
   });
 
@@ -1065,10 +1094,10 @@ document.getElementById('horizonFilter').addEventListener('change', () => {
   refreshSummaryAndDropdown();
   render();
 });
-document.getElementById('search').addEventListener('input', () => { currentPage = 1; closeTagPopover(); render(); });
-document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
-document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
-document.getElementById('trackFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); render(); });
+document.getElementById('search').addEventListener('input', () => { currentPage = 1; closeTagPopover(); refreshSummaryAndDropdown(); render(); });
+document.getElementById('indexFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); refreshSummaryAndDropdown(); render(); });
+document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); refreshSummaryAndDropdown(); render(); });
+document.getElementById('trackFilter').addEventListener('change', () => { currentPage = 1; closeTagPopover(); refreshSummaryAndDropdown(); render(); });
 document.getElementById('boardFilter').addEventListener('change', (e) => {
   userSelectedBoard = e.target.value;
   currentPage = 1;
