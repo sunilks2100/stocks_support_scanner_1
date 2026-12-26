@@ -1,10 +1,16 @@
 import base64
 import html
+import json
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from urllib.parse import quote, urlparse
 import requests
+
+try:
+    from googlenewsdecoder import new_decoderv1
+except Exception:
+    new_decoderv1 = None
 
 IST = timezone(timedelta(hours=5, minutes=30))
 NSE_BASE = "https://www." + "nseindia.com"
@@ -129,19 +135,52 @@ def _parse_date_range(date_text: str) -> tuple[str, str, str]:
     return "—", "—", "UPCOMING"
 
 def _decode_google_news_url(gnews_url: str) -> str:
+    """Unwraps Google News RSS redirect URLs to the real publisher article URL."""
     if "google.com" not in gnews_url:
         return gnews_url
+
+    # 1. Use googlenewsdecoder if installed
+    if new_decoderv1 is not None:
+        try:
+            res = new_decoderv1(gnews_url, interval=0.2)
+            if res and res.get("status") and res.get("decoded_url"):
+                return res["decoded_url"]
+        except Exception:
+            pass
+
+    # 2. Built-in Google News batchexecute fallback
     try:
-        path_part = urlparse(gnews_url).path.split("/")[-1]
-        padded = path_part + "=" * (-len(path_part) % 4)
-        raw_bytes = base64.urlsafe_b64decode(padded)
-        m = re.search(rb"https?://[^\x00-\x1f\x7f-\xff\"'<> ]+", raw_bytes)
-        if m:
-            decoded = m.group(0).decode("utf-8", errors="ignore")
-            if "google.com" not in decoded:
-                return decoded
+        page_resp = requests.get(gnews_url, headers=HEADERS, timeout=10)
+        if page_resp.status_code == 200:
+            m_sig = re.search(r'data-n-a-sg="([^"]+)"', page_resp.text)
+            m_ts = re.search(r'data-n-a-ts="([^"]+)"', page_resp.text)
+            article_id = urlparse(gnews_url).path.split("/")[-1]
+            if m_sig and m_ts and article_id:
+                sg, ts = m_sig.group(1), m_ts.group(1)
+                payload = [
+                    "garturlreq",
+                    [
+                        ["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
+                        "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0,
+                    ],
+                    article_id,
+                    int(ts),
+                    sg,
+                ]
+                freq = json.dumps([[["Fbv4je", json.dumps(payload), None, "generic"]]])
+                batch_resp = requests.post(
+                    "https://google.com",
+                    headers={**HEADERS, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+                    data={"f.req": freq},
+                    timeout=10,
+                )
+                if batch_resp.status_code == 200:
+                    m_url = re.search(r'\["garturlres","(https?://[^"]+)"', batch_resp.text)
+                    if m_url:
+                        return m_url.group(1).encode("utf-8").decode("unicode_escape")
     except Exception:
         pass
+
     return gnews_url
 
 def _parse_html_tables(html_text: str) -> list[list[list[str]]]:
@@ -166,15 +205,19 @@ def _parse_ipo_html_page(html_text: str, out: dict):
     rev_series, pat_series, nw_series, debt_series = [], [], [], []
 
     for tbl in tables:
-        header_row = tbl[0] if tbl else []
+        if len(tbl) < 2:
+            continue
+        header_row = tbl[0]
+
+        # Orientation A: Fiscal years across columns (e.g., Period Ended | 31 Mar 2026 | 31 Mar 2025 | 31 Mar 2024)
         fy_cols = [i for i, h in enumerate(header_row) if re.search(r"(?:202\d|fy\d{2}|mar|sep|dec|jun)", h, re.I)]
         if len(fy_cols) >= 2:
             years_found = []
             for idx in fy_cols:
-                ym = re.search(r"(202\d)", header_row[idx])
-                years_found.append((idx, int(ym.group(1)) if ym else idx))
-            years_sorted = sorted(years_found, key=lambda x: x[1])
-            ordered_col_indices = [x[0] for x in years_sorted]
+                ym = re.search(r"(202\d|fy\s*\d{2})", header_row[idx], re.I)
+                yr_key = int(re.sub(r"\D", "", ym.group(1))) if ym else idx
+                years_found.append((idx, yr_key))
+            ordered_col_indices = [x[0] for x in sorted(years_found, key=lambda x: x[1])]
 
             for row in tbl[1:]:
                 if len(row) <= max(ordered_col_indices):
@@ -194,6 +237,30 @@ def _parse_ipo_html_page(html_text: str, out: dict):
                 elif any(k in label for k in ("borrowing", "total debt", "debt")):
                     debt_series = valid_vals
 
+        # Orientation B: Fiscal years down rows (e.g., Year | Revenue | PAT | Net Worth | Debt)
+        else:
+            rev_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("revenue", "total income", "sales"))), None)
+            pat_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("profit after tax", "pat", "net profit"))), None)
+            nw_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("net worth", "networth", "equity"))), None)
+            debt_c = next((i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("borrowing", "total debt", "debt"))), None)
+            if rev_c is not None or pat_c is not None:
+                dated_rows = []
+                for row in tbl[1:]:
+                    ym = re.search(r"(202\d|fy\s*\d{2})", row[0], re.I)
+                    if ym:
+                        dated_rows.append((int(re.sub(r"\D", "", ym.group(1))), row))
+                dated_rows.sort(key=lambda x: x[0])
+                if len(dated_rows) >= 2:
+                    if rev_c is not None:
+                        rev_series = [v for _, r in dated_rows if len(r) > rev_c and (v := _clean_float(r[rev_c])) is not None]
+                    if pat_c is not None:
+                        pat_series = [v for _, r in dated_rows if len(r) > pat_c and (v := _clean_float(r[pat_c])) is not None]
+                    if nw_c is not None:
+                        nw_series = [v for _, r in dated_rows if len(r) > nw_c and (v := _clean_float(r[nw_c])) is not None]
+                    if debt_c is not None:
+                        debt_series = [v for _, r in dated_rows if len(r) > debt_c and (v := _clean_float(r[debt_c])) is not None]
+
+        # Key-value rows from IPO Details & KPI tables
         for row in tbl:
             if len(row) < 2:
                 continue
@@ -275,30 +342,48 @@ def _parse_ipo_html_page(html_text: str, out: dict):
                 out["lot_size"] = int(v)
 
     if out["pe"] is None:
-        m_pe = re.search(r"(?:post[- ]?ipo\s*p/e|p/e\s*ratio|asking\s*p/e|p/e)\s*(?:of|at|is|:|-)?\s*(\d+(?:\.\d+)?)x?", low)
+        m_post = re.search(r"post[- ]?ipo\s*p/e\s*(?:ratio)?\s*(?:of|at|is|:|-)?\s*(\d+(?:\.\d+)?)x?", low)
+        m_pe = m_post or re.search(r"(?:p/e\s*ratio|asking\s*p/e|p/e)\s*(?:of|at|is|:|-)?\s*(\d+(?:\.\d+)?)x?", low)
         if m_pe:
             v = float(m_pe.group(1))
             if 1 <= v <= 300:
                 out["pe"] = round(v, 1)
 
     if out["roe_pct"] is None:
-        m_roe = re.search(r"(?:roe|ronw|return\s*on\s*net\s*worth|return\s*on\s*equity)\s*(?:of|at|is|:|-)?\s*(\d+(?:\.\d+)?)\s*%", low)
+        m_roe = re.search(r"(?:roe|ronw|return\s*on\s*net\s*worth|return\s*on\s*equity)\s*(?:of|at|is|stood\s*at|:|-)?\s*(\d+(?:\.\d+)?)\s*%", low)
         if m_roe:
             v = float(m_roe.group(1))
             if 0 < v <= 150:
                 out["roe_pct"] = round(v, 1)
 
-    if out["rev_growth_pct"] is None and len(rev_series) >= 2 and abs(rev_series[-2]) > 0:
-        out["rev_growth_pct"] = round(((rev_series[-1] - rev_series[-2]) / abs(rev_series[-2])) * 100, 1)
+    if out["rev_growth_pct"] is None:
+        if len(rev_series) >= 2 and abs(rev_series[-2]) > 0:
+            out["rev_growth_pct"] = round(((rev_series[-1] - rev_series[-2]) / abs(rev_series[-2])) * 100, 1)
+        else:
+            m_rev = re.search(r"(?:revenue|sales|topline)\s*(?:cagr|grew|growth|rose|jumped|increased)\s*(?:of|by)?\s*(\d+(?:\.\d+)?)\s*%", low)
+            if m_rev:
+                out["rev_growth_pct"] = round(float(m_rev.group(1)), 1)
 
-    if out["profit_growth_pct"] is None and len(pat_series) >= 2 and abs(pat_series[-2]) > 0:
-        out["profit_growth_pct"] = round(((pat_series[-1] - pat_series[-2]) / abs(pat_series[-2])) * 100, 1)
+    if out["profit_growth_pct"] is None:
+        if len(pat_series) >= 2 and abs(pat_series[-2]) > 0:
+            out["profit_growth_pct"] = round(((pat_series[-1] - pat_series[-2]) / abs(pat_series[-2])) * 100, 1)
+        else:
+            m_pat = re.search(r"(?:pat|net\s*profit|profit\s*after\s*tax)\s*(?:cagr|grew|growth|rose|jumped|surged|increased)\s*(?:of|by)?\s*(\d+(?:\.\d+)?)\s*%", low)
+            if m_pat:
+                out["profit_growth_pct"] = round(float(m_pat.group(1)), 1)
 
     if out["roe_pct"] is None and pat_series and nw_series and nw_series[-1] > 0:
         out["roe_pct"] = round((pat_series[-1] / nw_series[-1]) * 100, 1)
 
-    if out["debt_to_equity"] is None and debt_series and nw_series and nw_series[-1] > 0:
-        out["debt_to_equity"] = round(debt_series[-1] / nw_series[-1], 2)
+    if out["debt_to_equity"] is None:
+        if debt_series and nw_series and nw_series[-1] > 0:
+            out["debt_to_equity"] = round(debt_series[-1] / nw_series[-1], 2)
+        else:
+            m_de = re.search(r"(?:debt\s*(?:to|/)\s*equity|d/e\s*ratio)\s*(?:of|at|is|stood\s*at|:|-)?\s*(\d+(?:\.\d+)?)", low)
+            if m_de:
+                v = float(m_de.group(1))
+                if 0 <= v <= 25:
+                    out["debt_to_equity"] = round(v, 2)
 
     if out["pe"] is None and out.get("price_high") and out.get("_eps") and out["_eps"] > 0:
         out["pe"] = round(out["price_high"] / out["_eps"], 1)
@@ -318,6 +403,7 @@ def _enrich_ipo_details(company_name: str, out: dict):
 
     direct_candidates = [
         (f"{IPOWATCH_BASE}/{slug}-ipo-date-review-price-allotment-details/", "IPO Watch"),
+        (f"{IPOWATCH_BASE}/{slug}-ipo-gmp-date-price-band-details/", "IPO Watch"),
         (f"{GROWW_IPO_BASE}/{slug}-ipo", "Groww"),
     ]
     for url, src_name in direct_candidates:
@@ -331,7 +417,7 @@ def _enrich_ipo_details(company_name: str, out: dict):
         except Exception:
             continue
 
-    q = f'"{short_name}" IPO open close date lot size review'
+    q = f'"{short_name}" IPO financials revenue profit ROE PE review'
     try:
         rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
         r = requests.get(rss_url, headers=HEADERS, timeout=12)
@@ -360,7 +446,7 @@ def _enrich_ipo_details(company_name: str, out: dict):
                 elif "subscribe" in low_t or "apply" in low_t:
                     apply_hits += 1
 
-            for real_url, src_name in decoded_urls[:3]:
+            for real_url, src_name in decoded_urls[:4]:
                 if not out["review_url"] or "google.com" in out["review_url"]:
                     out["review_url"] = real_url
                     out["review_source"] = src_name
