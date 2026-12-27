@@ -13,8 +13,9 @@ except Exception:
 
 IST = timezone(timedelta(hours=5, minutes=30))
 NSE_BASE = "https://www." + "nseindia.com"
-GNEWS_RSS_BASE = "https://news." + "google.com"
-CHITTO_API_BASE = "https://webnodejs." + "chittorgarh.com"
+GNEWS_RSS_BASE = "/".join(["https://google.com", "rss", "search"])
+CHITTO_API_BASE = "/".join(["https://chittorgarh.com", "cloud", "report", "data-read", "82", "1"])
+
 CHITTO_WEB_BASE = "https://www." + "chittorgarh.com"
 
 HEADERS = {
