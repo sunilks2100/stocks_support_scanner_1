@@ -1,5 +1,5 @@
 {
-  "updated_at": "27 Dec 2026, 12:00 PM IST",
+  "updated_at": "27 Dec 2026, 12:13 PM IST",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -25,7 +25,7 @@
   "flag_count": 59,
   "long_flag_count": 120,
   "triangle_count": 188,
-  "news_count": 69,
+  "news_count": 70,
   "ipo_count": 4,
   "stocks": [
     {
@@ -22945,6 +22945,35 @@
       "pe": 10.5
     },
     {
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY 500",
+        "NIFTY 1000"
+      ],
+      "symbol": "PFOCUS",
+      "close": 255.02,
+      "support": 226.25,
+      "touches": 1,
+      "dist_pct": 5.04,
+      "resistance": null,
+      "status": "HOLDING_SUPPORT",
+      "catalyst_type": "Buyback / Bonus / Split",
+      "news_title": "Prime Focus (NSE:PFOCUS) Board Approves 3:1 Bonus Issue, DNEG Vancouver Transfer",
+      "news_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQOVBWeWtHaHBfZ3JUbTRubXloRzZfc2RITHZUbUYwWE9TYk5kQTJNcEhMSFdYQ3gyOHlPUWRFcHMzZmJPdmRpbjVfeC1jMVdvOXpmMWZUdzVwRjczSlVHRUxCLVBQWDFGMS1oZmE3bHNuV1RFbVZBdTRWOVBscWVINlFONHZQM04xX3lLMnJsVlVTUzNXOWkxb2F4N2w2QlVLNzU3SVFxRU5wbE1MREdkVzdyU1FiS3piS0hCcmljSmpUNktiNzdIWnVhc2poNlZjbmlDSDFSM3prVjQwWXlj?oc=5",
+      "news_date": "14 Dec 2026",
+      "news_ts": "2026-12-14T06:15:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://www.screener.in/company/PFOCUS/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:PFOCUS",
+      "strong_fundamentals": false,
+      "roe_pct": 8.3,
+      "rev_growth_pct": 33.1,
+      "profit_growth_pct": null,
+      "debt_to_equity": 2.81,
+      "pe": 123.4
+    },
+    {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
@@ -23961,12 +23990,7 @@
       "sub_qib": null,
       "sub_nii": null,
       "sub_retail": null,
-      "anchor_investors": [
-        {
-          "name": "Investment by Mutual Fund",
-          "amount_cr": null
-        }
-      ],
+      "anchor_investors": [],
       "roe_pct": 24.3,
       "rev_growth_pct": -4.7,
       "profit_growth_pct": -31.4,
@@ -23994,12 +24018,7 @@
       "sub_qib": null,
       "sub_nii": null,
       "sub_retail": null,
-      "anchor_investors": [
-        {
-          "name": "Investment by Mutual Fund",
-          "amount_cr": null
-        }
-      ],
+      "anchor_investors": [],
       "roe_pct": 7.5,
       "rev_growth_pct": 170.7,
       "profit_growth_pct": -11.4,
@@ -24027,12 +24046,7 @@
       "sub_qib": null,
       "sub_nii": null,
       "sub_retail": null,
-      "anchor_investors": [
-        {
-          "name": "Investment by Mutual Fund",
-          "amount_cr": null
-        }
-      ],
+      "anchor_investors": [],
       "roe_pct": 36.9,
       "rev_growth_pct": 31.7,
       "profit_growth_pct": 10.4,
@@ -24060,12 +24074,7 @@
       "sub_qib": null,
       "sub_nii": null,
       "sub_retail": null,
-      "anchor_investors": [
-        {
-          "name": "Investment by Mutual Fund",
-          "amount_cr": null
-        }
-      ],
+      "anchor_investors": [],
       "roe_pct": 5.0,
       "rev_growth_pct": 466.2,
       "profit_growth_pct": -3.4,
