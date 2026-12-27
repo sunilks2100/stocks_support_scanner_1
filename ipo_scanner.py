@@ -267,10 +267,24 @@ def _classify_verdict_label(text: str) -> str | None:
 
 def _add_anchor_investor(out: dict, name: str, amount_cr: float | None = None):
     clean_name = re.sub(r"\s+", " ", str(name or "")).strip(" -–:•,")
-    if len(clean_name) < 4 or len(clean_name) > 95:
+    if len(clean_name) < 5 or len(clean_name) > 95:
         return
     low = clean_name.lower()
-    if any(skip in low for skip in ("total", "investor name", "anchor investor", "category", "sr. no", "s.no", "particulars", "scheme")):
+    blocked_terms = (
+        "total", "investor name", "anchor investor", "anchor portion", "category",
+        "sr. no", "s.no", "particulars", "scheme", "reservation", "shares offered",
+        "sebi", "exchange", "book running", "lead manager", "registrar", "syndicate",
+        "ipo", "issue", "bid", "cut-off", "allotment", "basis"
+    )
+    if any(skip in low for skip in blocked_terms):
+        return
+    valid_inst_tags = (
+        "mutual fund", "amc", "asset management", "insurance", "fund", "goldman",
+        "morgan stanley", "nomura", "jpmorgan", "fidelity", "blackrock",
+        "societe generale", "copthall", "citigroup", "bnp paribas",
+        "abu dhabi", "government of singapore"
+    )
+    if not any(tag in low for tag in valid_inst_tags):
         return
     existing = out.setdefault("anchor_investors", [])
     norm_new = re.sub(r"[^a-z0-9]", "", low)
@@ -280,6 +294,7 @@ def _add_anchor_investor(out: dict, name: str, amount_cr: float | None = None):
         "name": clean_name,
         "amount_cr": round(amount_cr, 2) if (amount_cr is not None and amount_cr > 0) else None,
     })
+
 
 def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
     now_ist = datetime.now(IST)
@@ -325,20 +340,39 @@ def _parse_ipo_html_or_text(raw_content: str, out: dict, votes_by_source: dict):
                     out["sub_total"] = round(val, 2)
 
         # 3. Broker / Analyst Review Table
-        if any(k in header_joined for k in ("recommend", "review", "broker", "rating", "verdict")):
-            rec_col = next(
-                (i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("recommend", "rating", "verdict", "status"))),
-                1 if len(header_row) > 1 else 0,
-            )
-            for row in tbl[1:]:
-                if len(row) <= rec_col:
-                    continue
-                reviewer = re.sub(r"[^a-z0-9]", "", row[0].lower())
-                if not reviewer or reviewer in ("total", "summary", "broker", "reviewer"):
-                    continue
-                vote = _classify_verdict_label(row[rec_col])
-                if vote:
-                    votes_by_source[reviewer] = vote
+        if any(k in header_joined for k in ("recommend", "review", "broker", "rating", "verdict", "subscribe")):
+            # Case A: Chittorgarh summary table ["Review By", "Subscribe", "Neutral", "Avoid"]
+            sub_idx = next((i for i, h in enumerate(header_row) if "subscribe" in h.lower() and "may" not in h.lower()), None)
+            neu_idx = next((i for i, h in enumerate(header_row) if any(w in h.lower() for w in ("neutral", "may apply"))), None)
+            avo_idx = next((i for i, h in enumerate(header_row) if "avoid" in h.lower()), None)
+            if sub_idx is not None and (neu_idx is not None or avo_idx is not None):
+                for row in tbl[1:]:
+                    if not row or "broker" not in row[0].lower():
+                        continue
+                    s_cnt = int(_clean_float(row[sub_idx]) or 0) if len(row) > sub_idx else 0
+                    n_cnt = int(_clean_float(row[neu_idx]) or 0) if (neu_idx is not None and len(row) > neu_idx) else 0
+                    a_cnt = int(_clean_float(row[avo_idx]) or 0) if (avo_idx is not None and len(row) > avo_idx) else 0
+                    for idx_b in range(s_cnt):
+                        votes_by_source[f"chitto_broker_apply_{idx_b}"] = "APPLY"
+                    for idx_b in range(n_cnt):
+                        votes_by_source[f"chitto_broker_neutral_{idx_b}"] = "NEUTRAL"
+                    for idx_b in range(a_cnt):
+                        votes_by_source[f"chitto_broker_avoid_{idx_b}"] = "AVOID"
+            else:
+                # Case B: Individual broker rows ["Brokerage Name", "Subscribe / Neutral / Avoid"]
+                rec_col = next(
+                    (i for i, h in enumerate(header_row) if any(k in h.lower() for k in ("recommend", "rating", "verdict", "status", "review"))),
+                    1 if len(header_row) > 1 else 0,
+                )
+                for row in tbl[1:]:
+                    if len(row) <= rec_col:
+                        continue
+                    reviewer = re.sub(r"[^a-z0-9]", "", row[0].lower())
+                    if not reviewer or reviewer in ("total", "summary", "broker", "reviewer", "members"):
+                        continue
+                    vote = _classify_verdict_label(row[rec_col])
+                    if vote:
+                        votes_by_source[reviewer] = vote
 
         # 4. Multi-year Financial Summary Table
         fy_cols = [i for i, h in enumerate(header_row) if re.search(r"(?:202\d|fy\d{2}|mar|sep|dec|jun)", h, re.I)]
@@ -586,8 +620,8 @@ def _enrich_ipo_details(sess: requests.Session, company_name: str, symbol: str, 
                 pass
 
     rss_queries = [
-        f'"{short_name}" IPO subscribe OR avoid OR review',
-        f'"{short_name}" IPO anchor investors mutual fund OR subscription',
+        f"{short_name} IPO subscribe avoid review",
+        f"{short_name} IPO brokerage recommendation rating",
     ]
     decoded_urls = []
 
