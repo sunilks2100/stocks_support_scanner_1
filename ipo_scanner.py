@@ -562,7 +562,7 @@ def _enrich_ipo_details(sess: requests.Session, company_name: str, symbol: str, 
 
     for q in rss_queries:
         try:
-            rss_url = f"{GNEWS_RSS_BASE}/rss/search?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
+            rss_url = f"{GNEWS_RSS_BASE}?q={quote(q)}&hl=en-IN&gl=IN&ceid=IN:en"
             r = requests.get(rss_url, headers=HEADERS, timeout=12)
             if r.status_code != 200:
                 continue
