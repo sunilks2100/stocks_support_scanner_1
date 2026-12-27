@@ -63,6 +63,34 @@ function getSavedUIState() {
   }
 }
 
+function applyInitialSavedUIState() {
+  const saved = getSavedUIState();
+  if (!saved) return null;
+
+  if (['ALL', 'BUY', 'IPO'].includes(saved.tab)) {
+    currentTab = saved.tab;
+    document.getElementById('tabAll').classList.toggle('active', currentTab === 'ALL');
+    document.getElementById('tabBuy').classList.toggle('active', currentTab === 'BUY');
+    document.getElementById('tabIpo').classList.toggle('active', currentTab === 'IPO');
+  }
+  if (saved.horizon) {
+    const hEl = document.getElementById('horizonFilter');
+    if ([...hEl.options].some(o => o.value === saved.horizon)) hEl.value = saved.horizon;
+  }
+  if (typeof saved.search === 'string') {
+    document.getElementById('search').value = saved.search;
+  }
+  if (saved.status) {
+    const sEl = document.getElementById('statusFilter');
+    if ([...sEl.options].some(o => o.value === saved.status)) sEl.value = saved.status;
+  }
+  if (saved.board) {
+    userSelectedBoard = saved.board;
+  }
+  updateControlsVisibility();
+  return saved;
+}
+
 function mapLegacyTag(tag) {
   const t = String(tag || '').trim();
   if (t === 'Track') return 'Watch';
@@ -599,7 +627,9 @@ function openSubNotePopover(event, symbol, isHover = false) {
   );
   if (!ipo) return;
 
-  const fmtSub = (v) => (v !== null && v !== undefined) ? `${v}x` : '—';
+  const statusUpper = String(ipo.status || ipo.ipo_status || 'UPCOMING').toUpperCase();
+  const isUpcoming = statusUpper === 'UPCOMING';
+  const fmtSub = (v) => (v !== null && v !== undefined) ? `${v}x` : (isUpcoming ? 'Upcoming' : 'N/A');
   const anchors = Array.isArray(ipo.anchor_investors) ? ipo.anchor_investors : [];
 
   const anchorSectionHtml = anchors.length > 0
@@ -615,12 +645,12 @@ function openSubNotePopover(event, symbol, isHover = false) {
         </ul>
       </div>
     `
-    : `<div class="sub-text" style="color:#64748b;">Anchor mutual fund / institutional list will appear here 1 day before IPO opens.</div>`;
+    : `<div class="sub-text" style="color:#64748b;">${isUpcoming ? 'Bidding not yet opened. Anchor mutual fund & institutional list appears 1 day before open.' : 'Anchor mutual fund / institutional breakdown not yet disclosed.'}</div>`;
 
   pop.innerHTML = `
     <div class="sub-note-title">
       <span>${escapeHtmlAttr(sym)} Subscription</span>
-      <span style="font-size:0.68rem; color:#64748b; font-weight:600;">${escapeHtmlAttr(ipo.status || '')}</span>
+      <span style="font-size:0.68rem; color:#64748b; font-weight:600;">${escapeHtmlAttr(statusUpper)}</span>
     </div>
     <div class="sub-grid">
       <div class="sub-stat">
@@ -890,33 +920,10 @@ function refreshSummaryAndDropdown() {
 }
 
 async function loadData() {
+  const saved = applyInitialSavedUIState();
   await loadTrackedState();
   const res = await fetch('./data.json?t=' + Date.now());
   rawData = await res.json();
-
-  const saved = getSavedUIState();
-  if (saved) {
-    if (['ALL', 'BUY', 'IPO'].includes(saved.tab)) {
-      currentTab = saved.tab;
-      document.getElementById('tabAll').classList.toggle('active', currentTab === 'ALL');
-      document.getElementById('tabBuy').classList.toggle('active', currentTab === 'BUY');
-      document.getElementById('tabIpo').classList.toggle('active', currentTab === 'IPO');
-    }
-    if (saved.horizon) {
-      const hEl = document.getElementById('horizonFilter');
-      if ([...hEl.options].some(o => o.value === saved.horizon)) hEl.value = saved.horizon;
-    }
-    if (typeof saved.search === 'string') {
-      document.getElementById('search').value = saved.search;
-    }
-    if (saved.status) {
-      const sEl = document.getElementById('statusFilter');
-      if ([...sEl.options].some(o => o.value === saved.status)) sEl.value = saved.status;
-    }
-    if (saved.board) {
-      userSelectedBoard = saved.board;
-    }
-  }
 
   updateControlsVisibility();
   refreshSummaryAndDropdown();
@@ -1030,6 +1037,7 @@ function renderIpoRows(items) {
     const openDate = formatShortIpoDate(ipo.open_date || ipo.start_date);
     const closeDate = formatShortIpoDate(ipo.close_date || ipo.end_date);
     const statusText = ipo.status || ipo.ipo_status || 'UPCOMING';
+    const isUpcoming = String(statusText).toUpperCase() === 'UPCOMING';
 
     const priceBand = ipo.price_band || (
       (ipo.price_low && ipo.price_high)
@@ -1044,16 +1052,19 @@ function renderIpoRows(items) {
 
     const subVal = ipo.sub_total !== undefined ? ipo.sub_total : ipo.subscription_x;
     const hasSubNum = (subVal !== null && subVal !== undefined);
-    const hasCategorySub = [ipo.sub_qib, ipo.sub_nii, ipo.sub_retail].some(v => v !== null && v !== undefined);
     const anchors = Array.isArray(ipo.anchor_investors) ? ipo.anchor_investors : [];
-    const hasSubDetails = hasSubNum || hasCategorySub || anchors.length > 0;
 
-    let subCellHtml = '<strong>—</strong>';
-    if (hasSubDetails) {
-      const btnText = hasSubNum ? `${subVal}x ▼` : `Anchor (${anchors.length}) ▼`;
-      const extraCls = (!hasSubNum && anchors.length > 0) ? 'has-anchor' : '';
-      subCellHtml = `<button type="button" class="sub-trigger ${extraCls}" onclick="openSubNotePopover(event, '${sym}', false)" onmouseenter="openSubNotePopover(event, '${sym}', true)" onmouseleave="scheduleSubNoteClose()">${btnText}</button>`;
+    let btnText = 'N/A ▼';
+    let extraCls = '';
+    if (hasSubNum) {
+      btnText = `${subVal}x ▼`;
+    } else if (anchors.length > 0) {
+      btnText = `Anchor (${anchors.length}) ▼`;
+      extraCls = 'has-anchor';
+    } else if (isUpcoming) {
+      btnText = 'UPCOMING ▼';
     }
+    const subCellHtml = `<button type="button" class="sub-trigger ${extraCls}" onclick="openSubNotePopover(event, '${sym}', false)" onmouseenter="openSubNotePopover(event, '${sym}', true)" onmouseleave="scheduleSubNoteClose()">${btnText}</button>`;
 
     const line1Parts = [
       ipo.roe_pct !== null && ipo.roe_pct !== undefined ? `ROE ${ipo.roe_pct}%` : '',
