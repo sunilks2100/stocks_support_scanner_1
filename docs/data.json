@@ -1,5 +1,5 @@
 {
-  "updated_at": "26 Dec 2026, 11:45 PM IST",
+  "updated_at": "27 Dec 2026, 11:33 AM IST",
   "indices": [
     "NIFTY 50",
     "NIFTY NEXT 50",
@@ -25,7 +25,7 @@
   "flag_count": 59,
   "long_flag_count": 120,
   "triangle_count": 188,
-  "news_count": 65,
+  "news_count": 68,
   "ipo_count": 4,
   "stocks": [
     {
@@ -21998,36 +21998,6 @@
       "pe": 17.0
     },
     {
-      "index": "NIFTY SMALLCAP 250",
-      "indices": [
-        "NIFTY SMALLCAP 250",
-        "NIFTY 500",
-        "NIFTY 1000",
-        "NIFTY REALTY"
-      ],
-      "symbol": "ANANTRAJ",
-      "close": 411.55,
-      "support": 404.85,
-      "touches": 1,
-      "dist_pct": -2.28,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "Anant Raj Gets BSE Nod for Data Centre Demerger",
-      "news_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWmVhYUFjWDYwdGVpbHAzbkJYdnUyT3FCdGtGWFlTODZvMHRBUm0yTGpyTms0N1NpaU85cUVTMTVtR1Z3REZDQlFsN0E0TFRJNjBoN3hCNUxPRjEzRjNNUzR5MENNb3Z5SGpaLW02M3FwSXk5c3ozY003ZG9Dcnk4SjFSb21MNGlNbENmQg?oc=5",
-      "news_date": "25 Dec 2026",
-      "news_ts": "2026-12-25T14:37:13+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
-      "screener_url": "https://www.screener.in/company/ANANTRAJ/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:ANANTRAJ",
-      "strong_fundamentals": false,
-      "roe_pct": 11.4,
-      "rev_growth_pct": 12.3,
-      "profit_growth_pct": 16.4,
-      "debt_to_equity": 0.13,
-      "pe": 24.6
-    },
-    {
       "index": "NIFTY MICROCAP 250",
       "indices": [
         "NIFTY MICROCAP 250",
@@ -22085,6 +22055,36 @@
       "pe": 29.0
     },
     {
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY 500",
+        "NIFTY 1000",
+        "NIFTY REALTY"
+      ],
+      "symbol": "ANANTRAJ",
+      "close": 411.55,
+      "support": 404.85,
+      "touches": 1,
+      "dist_pct": -2.28,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "M&A / Acquisition",
+      "news_title": "Anant Raj Gets BSE, NSE Nod On Proposed Data Centre Demerger",
+      "news_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQalcxOVVWNUlxbzhvUWFab09nbGtYWkp6Uzl3WTJISkgtUWNYQVlfTlRsSHF0eGF0MXJqazlieUlqZDNEc2ItV2l1dC1nVmtwc3lRVTN4aTJNdlphOTZPakVERHpycFhHQkVPUXNVTWhRNkJRSXdoNFFtaGZWV2M3V3hMeVlPREpTNWJuc1ZkeWRKYkVCZUFoVHpn?oc=5",
+      "news_date": "25 Dec 2026",
+      "news_ts": "2026-12-24T20:43:08+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://www.screener.in/company/ANANTRAJ/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:ANANTRAJ",
+      "strong_fundamentals": false,
+      "roe_pct": 11.4,
+      "rev_growth_pct": 12.3,
+      "profit_growth_pct": 16.4,
+      "debt_to_equity": 0.13,
+      "pe": 24.6
+    },
+    {
       "index": "NIFTY NEXT 50",
       "indices": [
         "NIFTY NEXT 50",
@@ -22115,6 +22115,34 @@
       "pe": null
     },
     {
+      "index": "NIFTY MICROCAP 250",
+      "indices": [
+        "NIFTY MICROCAP 250",
+        "NIFTY 1000"
+      ],
+      "symbol": "SUDARSCHEM",
+      "close": 1171.6,
+      "support": 1075.05,
+      "touches": 1,
+      "dist_pct": 0.26,
+      "resistance": null,
+      "status": "HOLDING_SUPPORT",
+      "catalyst_type": "Buyback / Bonus / Split",
+      "news_title": "Sudarshan Chemical approves \u20b9210-crore buyback; check stock reaction",
+      "news_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQWjVvOVdwU3cwMTVRZjNsVl83bzZjT29saHNjQ1BHY2xNWVRkc3hITjlGLWV4M24tSkR3ZHpQdkFKeFlXUXI1LTFNM2tGTUlONWlha2lRTVRnZXFnQjYxaXlOTGpVWldJTTFnWU5HWFpORnUyMGpEWHcxRWtGNjREOGhzQ1FpZXFjaU52MHEtWDVjb0d0SVFoelhKVVJCMHdDYjhEQ1lzOENFS3prQ3dpbDlCdUdyanB0c1BpZk5oOTBLaDc2QjloQ25CWHcyTmxpaHfSAdcBQVVfeXFMUGlVTXFERTVROXFiZnNUUzJGbzJtUjI1QUVVcmJFenNhWm9vVHVzMHFRY2txRzdkNWViU3k3bGNaX1c0MmdTdk0wWGFhYWdZZ2VqRzF4WFZhOXpBVFFHXzAzV1E3aDNMUmNzNlhHM2FpSGRQR3lnbmN1OXNqSDZmY1pvSmFXOWMtUzJkcDU3M1d6bEpySGRQalNSM0k3cFFRQlR2WnRHX0pxaTRPazIxbGMzd19UQmtpRWV5WHpQSHp3TVVFN3g4SFVlMmhYUlhzbFRMckkxNU0?oc=5",
+      "news_date": "24 Dec 2026",
+      "news_ts": "2026-12-24T10:03:17+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
+      "screener_url": "https://www.screener.in/company/SUDARSCHEM/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:SUDARSCHEM",
+      "strong_fundamentals": false,
+      "roe_pct": 2.5,
+      "rev_growth_pct": 48.7,
+      "profit_growth_pct": 59.2,
+      "debt_to_equity": 0.64,
+      "pe": 104.4
+    },
+    {
       "index": "NIFTY 50",
       "indices": [
         "NIFTY 50",
@@ -22143,34 +22171,6 @@
       "profit_growth_pct": 11.6,
       "debt_to_equity": 0.09,
       "pe": 14.3
-    },
-    {
-      "index": "NIFTY MICROCAP 250",
-      "indices": [
-        "NIFTY MICROCAP 250",
-        "NIFTY 1000"
-      ],
-      "symbol": "SUDARSCHEM",
-      "close": 1171.6,
-      "support": 1075.05,
-      "touches": 1,
-      "dist_pct": 0.26,
-      "resistance": null,
-      "status": "HOLDING_SUPPORT",
-      "catalyst_type": "Buyback / Bonus / Split",
-      "news_title": "Sudarshan Chemical buyback: Board approves \u20b9210 crore share repurchase; check price, other key details",
-      "news_url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOYkJpejR6eVFXRE5CRjhJRnI3LVZvS3lyODZMMHgwZzk2NWlyZ09FWTZROTMzejB1LUs0dWN3b25qWnR6a0xLTEp5VnpqZWY2eThtWUloV2x1S21VUDg0U0VvSGtEbkZiMjFwT2tpWklGYUxreGNfUmJLNUhnYzZIVFVMMGZ2aTJmbmdUOVVfWWd4ZXlEWXBIUi1SNFV4bThiRHBBd3Q0dkVzaFRUZFZRMXlsSG5GSWZ2MUkwRlRMYmxaaDFHellWOEpYOTJWZUIzM0FzRmEwRGVXTkM2WmhLbHRwRHNQSUZsTVI1NmJGaGJvVVg4Vm9ybHpIQ1gtdXNZ0gGGAkFVX3lxTE5qdVRkaG04WWo3NW9lYUhPdFBfaXdVcWtfb1QyZGZqQTRtUmpyZmU3THJnbjZKZDQxSUFub3I1a19CQlBSamR0dGVkR1F6YUdEUU9JUjQybmRjSUdzWGJ6V19CV3ROREtaOHRJSGlTUUtqaU1hdFYwaUk3djVqUE02bkxkb29sTUxvOHBqR2FlWFRTWHdDZFNaUlh6eWRjQVRkemxnRTNUMW01WG1IYXVUZDZSSzAwSDhYQm1XR0FobEF3LU1vUXM2eVBrbHVIbEwxd0Z1NG5BVGJ6dkJxaFdFdFZmSE1nRWdValluLTRJUDNOTHhUalhld0pGNGRsTFFuc05PNXc?oc=5",
-      "news_date": "24 Dec 2026",
-      "news_ts": "2026-12-24T07:00:22+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
-      "screener_url": "https://www.screener.in/company/SUDARSCHEM/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:SUDARSCHEM",
-      "strong_fundamentals": false,
-      "roe_pct": 2.5,
-      "rev_growth_pct": 48.7,
-      "profit_growth_pct": 59.2,
-      "debt_to_equity": 0.64,
-      "pe": 104.4
     },
     {
       "index": "NIFTY NEXT 50",
@@ -22246,10 +22246,10 @@
       "resistance": null,
       "status": "FALLING_TO_SUPPORT",
       "catalyst_type": "M&A / Acquisition",
-      "news_title": "Chalet Hotels NSE:CHALET Acquires Six Senses Vana Dehradun",
-      "news_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdjdYS3N0WlZldUhvRXNSTlNKVnUwcVVVeC02bHIzVnVwU1RDRkpkN2JTWno1X3Z1Z2VCelpMcXNpX3RoVkNzQ3N2OUpCa3VqQXVuQkhoTXBSa2tkVWh3LWVqVjVjS3N5SVVtOVBKSlBCZkxUbTYzUkRpWVh0YmRPMGJIQ3hOMHMxMko1R2JDT05NcG1HQWxMVEUzVHFrZTl2aEFQRTNVazg2V3Fna3dNenNQTHpnU1pqV1E?oc=5",
+      "news_title": "Chalet Hotels to acquire Six Senses Vana in Dehradun for Rs.4,785 million",
+      "news_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTWpzY0FJbTA1b0x2MXByQUFMSWY0bDdaUEJzamozNXA4SmVGX09tTUFhb3RUc1I1ZUV0cVBZQkxQVjRFQUI1MjhsNGJmU3FZM3dyUnd3MU5MTkE1MkhydDduWWt2eVV4WVdUUHhCYjlpN3llZ1FRcTVycElwUWF5TWpWVjREc25aUWtybmZTYTNNS251ZE5WNXY4TTdmaEpjTThTQXhrNFhrclU5cWxF?oc=5",
       "news_date": "23 Dec 2026",
-      "news_ts": "2026-12-23T15:32:00+00:00",
+      "news_ts": "2026-12-23T15:47:53+00:00",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
       "screener_url": "https://www.screener.in/company/CHALET/",
       "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:CHALET",
@@ -22287,35 +22287,6 @@
       "profit_growth_pct": 2846.8,
       "debt_to_equity": 0.34,
       "pe": 30.5
-    },
-    {
-      "index": "NIFTY SMALLCAP 250",
-      "indices": [
-        "NIFTY SMALLCAP 250",
-        "NIFTY 500",
-        "NIFTY 1000"
-      ],
-      "symbol": "NBCC",
-      "close": 72.26,
-      "support": 71.35,
-      "touches": 1,
-      "dist_pct": -0.26,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "Order / Contract Win",
-      "news_title": "NBCC Signs Mizoram MoU and Secures Five Work Orders Worth \u20b9206.70 Crore Across India and Overseas Projects",
-      "news_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOOVpYZGM5dE5LcEMzcEtkQWVYZkttN3pkcjFXQ3NfSzM1MlZjNnQ1aTJJU0pEREVsck9fMVh0OG1lMkxjZEtVSnItQUkweFpoYUlvWER4STBTOC1Sc3NYVDJSSlllY0c4b2ZwSENLdTh5SjE1ZzB5T001MGg3b1ZzT0Z1azYwc1BsVnF4Mnh5VHdZYmwtZ2xVN1YyT1NGbUloS3lHY3dZWDBMTFJjcF83b0NIVjBZV0ZHQ2duaGpmSEp0TUtYTXo2LWQxd0ViLU1zN20yVjE5V3NrTVdkSHc?oc=5",
-      "news_date": "22 Dec 2026",
-      "news_ts": "2026-12-22T14:48:58+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
-      "screener_url": "https://www.screener.in/company/NBCC/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:NBCC",
-      "strong_fundamentals": true,
-      "roe_pct": 27.0,
-      "rev_growth_pct": 3.7,
-      "profit_growth_pct": 32.6,
-      "debt_to_equity": 0.0,
-      "pe": 24.5
     },
     {
       "index": "NIFTY 50",
@@ -22403,6 +22374,35 @@
       "pe": 121.2
     },
     {
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY 500",
+        "NIFTY 1000"
+      ],
+      "symbol": "CROMPTON",
+      "close": 216.0,
+      "support": 192.0,
+      "touches": 1,
+      "dist_pct": -1.46,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "Order / Contract Win",
+      "news_title": "Crompton Greaves shares gain 5% as firm bags order worth \u20b9125 crore for solar rooftop units from APSPDCL",
+      "news_url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQeUFMMTZUM1Z2UWI5am9Za1JFd3lzV19VdGRadTRuVE9oR0FZOGdTRjlCeS1ya3NmUkNvSWJaMEJsSHVpd09rOHBXSjgtU1BwQktObFIwM0FfYllac2hxZm9PaUhSSHg5TndPLW1Na2VMMDIzRENGOWpLM1Q0aWhob3BWcmtjYVA3b1NCLUdIVFhvc2RfRlFKTEM4ci1KR0M3bTJIeEZTWENjYUJUYklxdG1ld05ZbGVnOHhTMU9ERkwwQnBxQW5fakF3cUZwbjZGU00tVEV5bTBqUG5kVm5obGNoRWFOZ3ZyQ0FCT2NWN2JXbTZ1OVdYOHlsR1RiTXF3Y0p2dUxSWWszM0k1V0pXbQ?oc=5",
+      "news_date": "21 Dec 2026",
+      "news_ts": "2026-12-21T12:10:35+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://www.screener.in/company/CROMPTON/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:CROMPTON",
+      "strong_fundamentals": false,
+      "roe_pct": -5.5,
+      "rev_growth_pct": 12.1,
+      "profit_growth_pct": -137.2,
+      "debt_to_equity": 0.07,
+      "pe": null
+    },
+    {
       "index": "NIFTY MIDCAP 150",
       "indices": [
         "NIFTY MIDCAP 150",
@@ -22477,10 +22477,10 @@
       "resistance": null,
       "status": "HOLDING_SUPPORT",
       "catalyst_type": "M&A / Acquisition",
-      "news_title": "Belrise zooms 14% as Aercal's acquisition could boost aerospace ambition",
-      "news_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNU1BtcjRidHZIWFNDQnVsdXR1S0NKRENHXzY0TzBmb25TWjZpRnZTUnZfcktZbnRfZUtWdXctYWcwNk1QWGZMN0EwYjZZcGYxNWpPMXFaaHZNTDBnSzJLS1U3RmI0ZmM3LUtRTk1mWXV5QjR4NWdEVXV5RGtGclV6VXRnNVpzUVpicFo1bG83Wkp0QXRneTNwT0UtTnBtQkdUYjdJUVVhTk5SQmprTzNxZmNncjd1ZmJ4VU1jUUh2MnRkelBpYVhnUHcyYm1ORkF3WlhXOUQ4LW85ekl4N3JqVW5qbTfSAeoBQVVfeXFMTm91QWtrSTRHLU5FTVF5YnNJRGJpdE1tbE45Tm0ySnR6SG5FTkl6eDI2bi1ZN3l6X0JMNlJDVEFVUmQ2NEFQeTdmRzlaNm9VS0pYakdSOEhkQmRsdjB3YnJ6UHpUamhUTjhnZThxaUNpZVBuelE0ZHhjMGtKRmdoQlJBTVYwbjhwM2ltZi1lb3AwbGJZeWlhMHJyTzNLMWFKMlVSc2ZNdlh1UmtMNlhWWEhkR1EtckhPbHNuUkM3NHM0UFpaVTNuMmVlcHNIaERWTUNEamtNTHR3eFRkLWxCcmRfR2JPVjNtSWlB?oc=5",
+      "news_title": "Belrise Industries says aerospace revenue may more than double with Spain acquisition - CNBC TV18",
+      "news_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOcTZOY2dyMjZJTUJETk95b2ttU2NfaWlHVU13X1dMa19DTUJmdU1iVmcybHc1WGZ2X0k4Zlk5Z3g5THFVaXNaRFdaei1qb3JhS0w3TjBxRTUtYjA1UDhhdC0wbkhuZ2pLdjNTSHFlNjdzUVh4cE5vWldjb2UzQmFIMzdfajNBMjUwOHF2ZWVTX0pnbEFyWGhlUWJkM2ZhRFJmZzZVcW5rVUFPazNLallaWVZROWFQUnM?oc=5",
       "news_date": "21 Dec 2026",
-      "news_ts": "2026-12-21T06:10:08+00:00",
+      "news_ts": "2026-12-21T07:50:05+00:00",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
       "screener_url": "https://www.screener.in/company/BELRISE/",
       "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:BELRISE",
@@ -22945,6 +22945,35 @@
       "pe": 10.5
     },
     {
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY 500",
+        "NIFTY 1000"
+      ],
+      "symbol": "PFOCUS",
+      "close": 255.02,
+      "support": 226.25,
+      "touches": 1,
+      "dist_pct": 5.04,
+      "resistance": null,
+      "status": "HOLDING_SUPPORT",
+      "catalyst_type": "Buyback / Bonus / Split",
+      "news_title": "Prime Focus (NSE:PFOCUS) Board Approves 3:1 Bonus Issue, DNEG Vancouver Transfer",
+      "news_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQOVBWeWtHaHBfZ3JUbTRubXloRzZfc2RITHZUbUYwWE9TYk5kQTJNcEhMSFdYQ3gyOHlPUWRFcHMzZmJPdmRpbjVfeC1jMVdvOXpmMWZUdzVwRjczSlVHRUxCLVBQWDFGMS1oZmE3bHNuV1RFbVZBdTRWOVBscWVINlFONHZQM04xX3lLMnJsVlVTUzNXOWkxb2F4N2w2QlVLNzU3SVFxRU5wbE1MREdkVzdyU1FiS3piS0hCcmljSmpUNktiNzdIWnVhc2poNlZjbmlDSDFSM3prVjQwWXlj?oc=5",
+      "news_date": "14 Dec 2026",
+      "news_ts": "2026-12-14T06:15:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://www.screener.in/company/PFOCUS/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:PFOCUS",
+      "strong_fundamentals": false,
+      "roe_pct": 8.3,
+      "rev_growth_pct": 33.1,
+      "profit_growth_pct": null,
+      "debt_to_equity": 2.81,
+      "pe": 123.4
+    },
+    {
       "index": "NIFTY 1000",
       "indices": [
         "NIFTY 1000"
@@ -23028,6 +23057,33 @@
       "profit_growth_pct": 35.1,
       "debt_to_equity": 0.17,
       "pe": 29.6
+    },
+    {
+      "index": "NIFTY 1000",
+      "indices": [
+        "NIFTY 1000"
+      ],
+      "symbol": "HINDWAREAP",
+      "close": 196.54,
+      "support": 151.42,
+      "touches": 1,
+      "dist_pct": 0.0,
+      "resistance": null,
+      "status": "HOLDING_SUPPORT",
+      "catalyst_type": "M&A / Acquisition",
+      "news_title": "Hindware Home Innovation Record Date for Demerger Set",
+      "news_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOZENTR1FmYzV6S0hVblZuTnNWODlrTDZPRzhPUEdFeGUxNjFKdldUZzh4elNiMEQ5cmdxQkpoaGJYZ3lCQVBFdlZoUGVjZ1M2SDNuWmtMcjNnLTBSLXN2Q0psbTJoZllOc2tQVHk4X1Z6eFJoYkpQU0xuQ3cxTEh4Wm9BRXlMYVFhU09Pa1puYmJFaG5wWkVfNzUtNnN5MVdmR3lhdHozdV8zU0dRcG9qMkZiejU2alpmdlEtUGZTR2VuMHNDdmZYdFkwX1pSNGtMSk9IbzBmdXhCTGdoVDFLVDRYT08?oc=5",
+      "news_date": "11 Dec 2026",
+      "news_ts": "2026-12-11T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty1000_list.csv",
+      "screener_url": "https://www.screener.in/company/HINDWAREAP/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:HINDWAREAP",
+      "strong_fundamentals": false,
+      "roe_pct": -0.6,
+      "rev_growth_pct": 7.9,
+      "profit_growth_pct": 93.9,
+      "debt_to_equity": 1.04,
+      "pe": null
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -23114,6 +23170,35 @@
       "profit_growth_pct": 33.7,
       "debt_to_equity": 0.36,
       "pe": 83.5
+    },
+    {
+      "index": "NIFTY MIDCAP 150",
+      "indices": [
+        "NIFTY MIDCAP 150",
+        "NIFTY 500",
+        "NIFTY 1000"
+      ],
+      "symbol": "SWIGGY",
+      "close": 205.93,
+      "support": 174.7,
+      "touches": 1,
+      "dist_pct": -0.37,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "Demerger / Spin-off",
+      "news_title": "Swiggy Share Price Rises 9% as Instamart Plans to Exit 10 Smaller Cities Following 340 Job Cuts and Restructuring",
+      "news_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNLVBUR1NqbVNtWjRCeTFySVBGdWYtRnBGbC1LR0JKQURMZXk4dUJOdUVVaU8wRDRleGtfMU45eHVwYUNfLXNPTmtxclBOV2toUmJibTNQTkZWeWRMV2U3Z0xRMGI2UmJ6UkZYZ3hKdjJDMGRWZFZpZTlLSWZrcUdRVUtoOUo1RFZxZmg3ZnRDNGNkcFZkWmY5TDJsOHdUUER1cnREYmgxYkJQbHVYVk1MVExScnQ3ZEZIQ3MxTlY5T1Nsdk45bktlUnk4N3Q0dmxfZlV0RHhXSFRPenJvNGJnY2FoX0Z5V25abXNpaEpxcw?oc=5",
+      "news_date": "09 Dec 2026",
+      "news_ts": "2026-12-09T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
+      "screener_url": "https://www.screener.in/company/SWIGGY/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:SWIGGY",
+      "strong_fundamentals": false,
+      "roe_pct": -26.7,
+      "rev_growth_pct": 42.2,
+      "profit_growth_pct": 22.2,
+      "debt_to_equity": 0.15,
+      "pe": null
     },
     {
       "index": "NIFTY 1000",
@@ -23226,6 +23311,36 @@
       "profit_growth_pct": 29.3,
       "debt_to_equity": 0.07,
       "pe": 28.0
+    },
+    {
+      "index": "NIFTY NEXT 50",
+      "indices": [
+        "NIFTY NEXT 50",
+        "NIFTY 500",
+        "NIFTY 1000",
+        "NIFTY PSE"
+      ],
+      "symbol": "PFC",
+      "close": 304.8,
+      "support": 302.5,
+      "touches": 1,
+      "dist_pct": -0.05,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "M&A / Acquisition",
+      "news_title": "REC\u2013PFC Merger: 1,000 REC Shares Will Become 880 PFC Shares; Record Date Awaited",
+      "news_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaXRXUmNIUmE3azd1QWxQYnRITkw2SmRnczJuNWZMdzlObDNURzB0S1ZTNVF4MlRCb2o0b3A2U3NTeVRpSGNxOW5Zd3A1M2pJSFIyajhkZ05CZU5jUFRCWjg0WVRaaG1Ccml4MUktSzFWd1NGMGhJdnNoSnVOb3NEZldmeHdzWGpBaW41djNwWThORnI0QmdZOUhUX0R3dFhfYVFwN2Etb1pqQ1FCanBibWpLbW53Zw?oc=5",
+      "news_date": "07 Dec 2026",
+      "news_ts": "2026-12-07T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftynext50list.csv",
+      "screener_url": "https://www.screener.in/company/PFC/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:PFC",
+      "strong_fundamentals": false,
+      "roe_pct": 19.2,
+      "rev_growth_pct": 1.6,
+      "profit_growth_pct": 6.4,
+      "debt_to_equity": 6.94,
+      "pe": 3.8
     },
     {
       "index": "NIFTY MICROCAP 250",
@@ -23545,64 +23660,6 @@
       "pe": 28.5
     },
     {
-      "index": "NIFTY SMALLCAP 250",
-      "indices": [
-        "NIFTY SMALLCAP 250",
-        "NIFTY 500",
-        "NIFTY 1000"
-      ],
-      "symbol": "RAMCOCEM",
-      "close": 709.25,
-      "support": 709.25,
-      "touches": 1,
-      "dist_pct": -0.85,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "The Ramco Cements (NSE:RAMCOCEM): Has NCLT Approved the Ramco Windfarms Merger?",
-      "news_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNeU5zdHc2T3pyVGlXSFZNS09lQmlPWmwtMkRoN1llZG5qc0hQOVQzc3Q1Zi1xRldTc3MtXzYyR2txbzRJVk93NEw2N3EtZFlmU3gySzgteEczZkZ5c2M4enhlUC1UaE9iWW1jYkZkNkg0em5DazI2Y3k0Slp6SGdMTWU1YXJScVVqUl9kVENGb3QwTGF4OHk5ajZfZmxNR08wYnBfOTJ4ZVo4YS1yWk9zZVlTLThMLUFBZTlyQ1lGcw?oc=5",
-      "news_date": "01 Dec 2026",
-      "news_ts": "2026-12-01T08:00:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
-      "screener_url": "https://www.screener.in/company/RAMCOCEM/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:RAMCOCEM",
-      "strong_fundamentals": false,
-      "roe_pct": 7.8,
-      "rev_growth_pct": 8.7,
-      "profit_growth_pct": 63.4,
-      "debt_to_equity": 0.49,
-      "pe": 27.6
-    },
-    {
-      "index": "NIFTY MIDCAP 150",
-      "indices": [
-        "NIFTY MIDCAP 150",
-        "NIFTY 500",
-        "NIFTY 1000"
-      ],
-      "symbol": "ABCAPITAL",
-      "close": 401.85,
-      "support": 399.6,
-      "touches": 1,
-      "dist_pct": -0.01,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "Grasim Industries acquires 0.71% additional stake in Aditya Birla Capital in Rs 799 crore-block deal",
-      "news_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNRUdJNzBCaGNOSWpDbnVlNmtXMEdvcl9FbHJpWE9NZHRKWGJmeGJCLUREZUhOc2V6bFNqeXFGMlZxaGRabk9VMjJFOThNMkw1RTVzaHdxeG14UnBSVGpmbk5PRVFMaDFNMVJmS1ZBbEpSLUVFbnZxOEdKejYyMlUzSW0yOFVBZXY0MEVlOHJKVnhld1FHUnZFR3hPTEVtcDhaNG83d0F4TnB0YmZ3NlVwelh3eVc0UWpMbUFOVS1VTlo3Y1czQjJqZkRzck5rbjdoX05pdnVicVdZZjl1TVJUV0MwWllYbGZvbDVqMGZ5c19SdDhZWFZj0gH8AUFVX3lxTFA3V2JkaXJEdlZScXF5Q3lXUWV5VmpxeDhzRnNEdVRqdjFvck5IT2xMb2I2R1dUbEJLXy0wNFpBVGMwOFRsRlVOOHlCR3FKalcxcEJZMWdPY2RNSTEzRUN3Z0ZaM3pvY2p3RTdybFFmdlp3U2pSenNKcnlPTDlHYmNVbmw2bi1lN0Nocm9iMHoxclVTRnQ2cWpRYmpfVU1hM0YxeG5zNXp3aGIweXJfWWxOU2taUHJ2bEJ1Y2ZVNXJ5WFFfUlR5TkpyN1R0bWdyelItcFhYZERJWWdwbzFySldha2R1SHRGNVpLUVNKQUtoZjVmeldpQ25Dc1dxOQ?oc=5",
-      "news_date": "30 Nov 2026",
-      "news_ts": "2026-11-30T08:00:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
-      "screener_url": "https://www.screener.in/company/ABCAPITAL/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:ABCAPITAL",
-      "strong_fundamentals": true,
-      "roe_pct": 12.1,
-      "rev_growth_pct": 23.8,
-      "profit_growth_pct": 36.3,
-      "debt_to_equity": 4.62,
-      "pe": 23.8
-    },
-    {
       "index": "NIFTY 50",
       "indices": [
         "NIFTY 50",
@@ -23633,63 +23690,61 @@
       "pe": 28.6
     },
     {
+      "index": "NIFTY MICROCAP 250",
+      "indices": [
+        "NIFTY MICROCAP 250",
+        "NIFTY 1000"
+      ],
+      "symbol": "KANSAINER",
+      "close": 178.75,
+      "support": 178.75,
+      "touches": 1,
+      "dist_pct": -1.52,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "M&A / Acquisition",
+      "news_title": "Kansai Nerolac Paints (NSE:KANSAINER): Has Nerofix Merger Become Effective?",
+      "news_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY1diSWZEX2JGTjl5a09XS0lBeldsMU53d2hLdkx3WU81dUtlX3RaZkF2N28tWkRBdXM1SWgyQmlkM05iY1hwSjZVOUc5WWdBN1N4M3RVVW5xWEhYWnBjMnkza2U5MGsyUDFUR2otWjVWa0cyUTZTNEduUW53Y3BicHYwclg4bTlFYlV2cUJGbFlIcThzQmU5dzI0eFNhZS0wTExkcHJoQ250cFdDYk1oWUpKS3JYd2d5X2c?oc=5",
+      "news_date": "30 Nov 2026",
+      "news_ts": "2026-11-30T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymicrocap250_list.csv",
+      "screener_url": "https://www.screener.in/company/KANSAINER/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:KANSAINER",
+      "strong_fundamentals": false,
+      "roe_pct": 9.2,
+      "rev_growth_pct": 9.8,
+      "profit_growth_pct": -46.6,
+      "debt_to_equity": 0.04,
+      "pe": 23.6
+    },
+    {
       "index": "NIFTY SMALLCAP 250",
       "indices": [
         "NIFTY SMALLCAP 250",
         "NIFTY 500",
         "NIFTY 1000"
       ],
-      "symbol": "ZEEL",
-      "close": 59.38,
-      "support": 59.38,
+      "symbol": "RAILTEL",
+      "close": 234.96,
+      "support": 231.36,
       "touches": 1,
-      "dist_pct": -0.27,
+      "dist_pct": -1.2,
       "resistance": null,
       "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "Buyback / Bonus / Split",
-      "news_title": "Zee Entertainment Enterprises (NSE: ZEEL): Tender Buyback and Shareholder Participation",
-      "news_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSGpfQzB4eUVISF9WX2lTRmhrXzZDajByMEx4WXRzZDVfc29JQjNkNlhDc3VKZERYOWtfQ0wzQjlMUHV6LWlQdVVYUnBXc054RUUtMXlyLWpSR1hjaE85Z0ZFOThldDRqbDZ4M1FVLThudjRYSHRHUWFhNmxBSUJsUEp5cU8yZElZYTJnNXVMUlplNEFRZ2pyUG9KZkQxRGVRZ2oxM1FnNnRKcGxyUXBIaU1nQ3FQelZrdGxtMmZZQktENEQ3SUE?oc=5",
+      "catalyst_type": "Order / Contract Win",
+      "news_title": "RailTel Share Price Rises 1.76% After Securing \u20b9145.75 Crore Northern Railway Communication Network Order",
+      "news_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOFQ3UW9xTVJlV01XVDN5c2J0WFFneXVoZ0ZzNlEwNU9vN2pabzl5MXpMX09kOHlSZ2RZcEtnN2gzbXpsd0dkejJzTDRwcG9mQXVaQl9YZE9UVmZQMWRKd3FpQTVXVUZjTktTcER4NERWdmVlVkhYUFl3Z1BrbUJxTzlsRU0yR0NHWjJDdVJ0MnZXekdBQUNNS2h5cktVWEpvenBPTWJXTjc3bHFvSk9rNzIzdGVXM0o0VmlfaHhnSGtuQzg?oc=5",
       "news_date": "30 Nov 2026",
       "news_ts": "2026-11-30T08:00:00+00:00",
       "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
-      "screener_url": "https://www.screener.in/company/ZEEL/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:ZEEL",
-      "strong_fundamentals": false,
-      "roe_pct": 1.5,
-      "rev_growth_pct": 6.0,
-      "profit_growth_pct": -69.1,
-      "debt_to_equity": 0.01,
-      "pe": 32.2
-    },
-    {
-      "index": "NIFTY MIDCAP 150",
-      "indices": [
-        "NIFTY MIDCAP 150",
-        "NIFTY 500",
-        "NIFTY 1000",
-        "NIFTY PHARMA"
-      ],
-      "symbol": "LUPIN",
-      "close": 2122.8,
-      "support": 2016.0,
-      "touches": 1,
-      "dist_pct": -1.42,
-      "resistance": null,
-      "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "Regulatory / FDA",
-      "news_title": "Lupin shares soar over 5% on securing US FDA approval for launch of Sitagliptin Tablets in USA",
-      "news_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNTERWR2owbW1CWjJEUk9lVFVyR3NpbUtiTF9XS1hWY1VLTGJlUEhJV3dpN19fc0tZT1lFendMcFg1M01UR0hiekd6NVZ3SGZCUVhBUWIwNVhCek9aQmQzZVpJS2NweUtNY1p2ODQtYlhLT0FEVDl1XzR0NGdUaEl0NjNNaDIybEx2UjIwa0laVVJNNF8tbXNycFVhcXRiZ0RJY3F0Z3FzNkExSnpkUUJoXzhhWG4wSjlXTGoyZjg2bnBBbkk4THluZmF1eFdER0VUa2NQY19UYWt5d2NNNUw2X1ZvX09WdEE?oc=5",
-      "news_date": "30 Nov 2026",
-      "news_ts": "2026-11-30T08:00:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv",
-      "screener_url": "https://www.screener.in/company/LUPIN/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:LUPIN",
+      "screener_url": "https://www.screener.in/company/RAILTEL/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:RAILTEL",
       "strong_fundamentals": true,
-      "roe_pct": 23.8,
-      "rev_growth_pct": 24.2,
-      "profit_growth_pct": 20.3,
-      "debt_to_equity": 0.26,
-      "pe": 18.7
+      "roe_pct": 15.1,
+      "rev_growth_pct": 22.6,
+      "profit_growth_pct": 5.6,
+      "debt_to_equity": 0.03,
+      "pe": 22.3
     },
     {
       "index": "NIFTY 1000",
@@ -23717,6 +23772,35 @@
       "profit_growth_pct": 9.3,
       "debt_to_equity": 0.63,
       "pe": 23.8
+    },
+    {
+      "index": "NIFTY SMALLCAP 250",
+      "indices": [
+        "NIFTY SMALLCAP 250",
+        "NIFTY 500",
+        "NIFTY 1000"
+      ],
+      "symbol": "ZEEL",
+      "close": 59.38,
+      "support": 59.38,
+      "touches": 1,
+      "dist_pct": -0.27,
+      "resistance": null,
+      "status": "FALLING_TO_SUPPORT",
+      "catalyst_type": "Buyback / Bonus / Split",
+      "news_title": "Zee Entertainment Share Buyback Announced at \u20b991; \u20b9600 Crore Offer Opens on 1 December 2026",
+      "news_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNk5oVXlOY0VqRHpzbEx4MC1PdFhtMG1WTzlvRGJ0a2ZPb1hoR2EyODlQSDJlYzBtRjlOMVpXYWRzXzV2dUtkejlwaU1jR1hDb1o2MVJXTUpmejZjUHdJa1VURjF3dnhSTWFFbVdSVnd0cGgtVFpSNVFqRjdxR1N0MUp2ZWhmQ3Rsb09rLWZtNXg0T2RfUEZhemVGMHp3eXFFRjlVQVZxQ184U0hybkVDWDZwQkhSQXpiUXpv?oc=5",
+      "news_date": "28 Nov 2026",
+      "news_ts": "2026-11-28T08:00:00+00:00",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
+      "screener_url": "https://www.screener.in/company/ZEEL/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:ZEEL",
+      "strong_fundamentals": false,
+      "roe_pct": 1.5,
+      "rev_growth_pct": 6.0,
+      "profit_growth_pct": -69.1,
+      "debt_to_equity": 0.01,
+      "pe": 32.2
     },
     {
       "index": "NIFTY SMALLCAP 250",
@@ -23804,33 +23888,34 @@
       "pe": 7.8
     },
     {
-      "index": "NIFTY SMALLCAP 250",
+      "index": "NIFTY 50",
       "indices": [
-        "NIFTY SMALLCAP 250",
+        "NIFTY 50",
         "NIFTY 500",
-        "NIFTY 1000"
+        "NIFTY 1000",
+        "NIFTY PHARMA"
       ],
-      "symbol": "HEGAM",
-      "close": 323.25,
-      "support": 277.37,
+      "symbol": "CIPLA",
+      "close": 1536.6,
+      "support": 1433.2,
       "touches": 1,
-      "dist_pct": -2.08,
+      "dist_pct": -1.78,
       "resistance": null,
       "status": "FALLING_TO_SUPPORT",
-      "catalyst_type": "M&A / Acquisition",
-      "news_title": "HEG Advanced Materials promoter group entities acquire shares on November 25, 2026",
-      "news_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPb29ZVDQwZkhha240aEp5aTY1MThXMkJXY0lGMC1xMHE4WmpRU0d0NGNITk96aWlXazJ0RTBsQTNIZUU3S0FKNHdXTkM5WUJ2UWlHZkxCRUNldG9MYmRXN21tMHhNSUpnNk1aRldRTEQwcFZWdHp6ZUJzU0JiNDUyN3NvUUN5WTVZUDlfeWpvVWFtZFpMbURCcFRpVFNVazRZR1FEQWphSGNNZWZUZ0c2b1JXVVhIQmQ5dWc?oc=5",
+      "catalyst_type": "Regulatory / FDA",
+      "news_title": "Cipla, Teva get FDA nod for first generic Flovent HFA; eye $350-million US asthma market",
+      "news_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPX1ZLc3pPOV9VVjRVVXQ4SVoweTZxMEQ3aDhReEhCSjBoS1BPYlVpSW54QmFFaHBIT0hlMmM3ekRtOVFLYjd1SmpaRDduM2FDc3RkZ2xURnJRdEdnejlKV0d0Nk54SEo3eWw1cDlRNUNtV2FXLXd0S2RjbF9QVkFsR0NDNjlLYUZrRVoxNWZuTFZPRGZSSW1icUFseUtKQTl4WW1ZY2lFckV1YWVNbGJZRkRlTHNYSHpkNHdzNjNEdnJNWnkzN2lVVWwzeVZldC1NRGg3SnBIOTUyUdIB3wFBVV95cUxPTXU5OGZ3ZXhMQmpYc0Z3d01obF9aVDRSSUVMckxSVE44NElpV3hnOW1vQlpSVHNfbzBmWUFvNmFheTl0QWtZNi1STk4tRE1YZ1lVV21xdWRRaDh3dXdVTV80WjFYMUlDN0hnWThROWU2T3RZeC1ONnJhNVZzMlNDRlFoVGNvLUlIb1ZkM3lsTWNERG5NX0Q2VlRFTFFpS3NIQ3hBUDZrUUpiNDNwN0RmcWpfLTFqVXAxblhvTU94a0Z0NmNTa1JLeFlVdkpOWFgtMkRLRFJFVkcwblVMRmF3?oc=5",
       "news_date": "25 Nov 2026",
       "news_ts": "2026-11-25T08:00:00+00:00",
-      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv",
-      "screener_url": "https://www.screener.in/company/HEGAM/",
-      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:HEGAM",
+      "index_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+      "screener_url": "https://www.screener.in/company/CIPLA/",
+      "chart_url": "https://in.tradingview.com/chart/?symbol=NSE:CIPLA",
       "strong_fundamentals": false,
-      "roe_pct": 9.2,
-      "rev_growth_pct": 14.7,
-      "profit_growth_pct": 44.3,
-      "debt_to_equity": 0.21,
-      "pe": 16.8
+      "roe_pct": 8.5,
+      "rev_growth_pct": -0.7,
+      "profit_growth_pct": -46.8,
+      "debt_to_equity": 0.02,
+      "pe": 42.9
     }
   ],
   "upcoming_ipos": [
@@ -23856,11 +23941,11 @@
       "debt_to_equity": null,
       "pe": null,
       "valuation_label": "Unrated / Moderate",
-      "apply_votes": 3,
-      "total_votes": 3,
-      "review_verdict": "APPLY (3/3)",
-      "review_source": "IPO Watch",
-      "review_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBYMGx0d1JwQUxSWEpVSVFveE5oZVkxaU94ZDI2MUVOWXB6RDY5NFJWTXFKZy1tOUhhSEhvNHlDbmw1UHVLajlWS1JuT2lzQVlwS2ozWC1iYm0?oc=5"
+      "apply_votes": 0,
+      "total_votes": 0,
+      "review_verdict": "NEUTRAL (0/0)",
+      "review_source": "IPO Review",
+      "review_url": ""
     },
     {
       "symbol": "SFIL",
@@ -23884,11 +23969,11 @@
       "debt_to_equity": null,
       "pe": null,
       "valuation_label": "Unrated / Moderate",
-      "apply_votes": 1,
-      "total_votes": 1,
-      "review_verdict": "APPLY (1/1)",
-      "review_source": "IPO Watch",
-      "review_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5pTEtickxqRlZhdGgxb1pCZVFva2hoLTJHY0FKelNwYkU1R3lLcGp5dFd6LUF4ZzdGRUFVck5aZ2ZDSmhiVS1rejN1Q2FpYk52dENkQks4TkZqTFFfWmFFSDlGQzE?oc=5"
+      "apply_votes": 0,
+      "total_votes": 0,
+      "review_verdict": "NEUTRAL (0/0)",
+      "review_source": "IPO Review",
+      "review_url": ""
     },
     {
       "symbol": "TRANSLINE",
@@ -23912,11 +23997,11 @@
       "debt_to_equity": null,
       "pe": null,
       "valuation_label": "Unrated / Moderate",
-      "apply_votes": 2,
-      "total_votes": 2,
-      "review_verdict": "APPLY (2/2)",
-      "review_source": "Livemint",
-      "review_url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPN1ZHUXlZZUNLV29Nd093NlNJRjgzZWF5N19fWWFvTElyZ1A2cTdxbUpjTFJjdkNkNEN3LXpuRVpYVWV2c2NPTUNFVGtPV01WelRaQ2EzdVFJdXVVVnRDYUljVHlnZjNjbHZEZWJ2d2E2SmNxTjFwWkp2cTFNMTRDbjN5RnFNV3N5QU5lNjM1RmVTY3NXdDZPdlA4b0pfTi1PRDdOTk5tQzlXVUdSUDNKS0NzOGFfVU0yUmtodk54WnNUaTd5REFuY3BnSVBlMlpGQTJ2eURzcnRHbUZfRW1WS3VoNU9pWU5PWVhmRXprRHE1b0pVX2Nfd0c3V0YwRjdJ0gGGAkFVX3lxTFA2WFhXTzNIeEJsUi0tSDIzdzJoWUY3dGp6bVFOanhLMnpCc2h2LWl5aE9CRzJrOVZjeHFUaE8tNGlIOGNQZmQ5dVZXTW9LeVZHZ2xjc2FOQmc5Yi1DVWFDS3Jmc09fQWgwVEN0SHY4YUlSOHBJRHFzU3I2TjdRWTZMX0hNYzg2MXJpMkM5cTQwUGRadm54c2NIRl82ZVd0QUsybmItM0J2ak5YOURXTE5JZHh1Z2NnRUQydGV2MGdYREZSY3dwazlIZ3hFMXRhbVQyUnVoME1MOXk2Q204VHJ2M0Fxc1ZUeTBpOTdwWHlvR1d2Wm1wV0hFaFAxdkRKT2pURWROcWc?oc=5"
+      "apply_votes": 0,
+      "total_votes": 0,
+      "review_verdict": "NEUTRAL (0/0)",
+      "review_source": "IPO Review",
+      "review_url": ""
     },
     {
       "symbol": "CONCEPTIA",
@@ -23940,11 +24025,11 @@
       "debt_to_equity": null,
       "pe": null,
       "valuation_label": "Unrated / Moderate",
-      "apply_votes": 1,
-      "total_votes": 1,
-      "review_verdict": "APPLY (1/1)",
-      "review_source": "IPO Watch",
-      "review_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5XMWtxREt2bXF6dk82ZHFjQS1vOGxuTExTRUFEcE5LZDJ2RjBqVTBvb2dSU0NjY2RSLWxiWWFROXZ5U1hEOVQyMVZRbmplZVdwN2c0TG1CSTBTbEc4OFNQd3Z3ajFWQQ?oc=5"
+      "apply_votes": 0,
+      "total_votes": 0,
+      "review_verdict": "NEUTRAL (0/0)",
+      "review_source": "IPO Review",
+      "review_url": ""
     }
   ]
 }
