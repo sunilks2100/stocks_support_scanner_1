@@ -5,6 +5,7 @@ const GH_API_BASE = 'https://api.' + 'github.com';
 const TRACK_STATUSES = ['Watch', 'Bought', 'Alert'];
 const LOCAL_TRACK_KEY = 'nse_scanner_tracked_v1';
 const GH_CFG_KEY = 'nse_scanner_gh_sync_v1';
+const UI_STATE_KEY = 'nse_scanner_ui_state_v1';
 
 let rawData = {
   stocks: [],
@@ -37,6 +38,30 @@ const BROAD_INDEX_HIERARCHY = [
   'NIFTY 500',
   'NIFTY 1000'
 ];
+
+function saveUIState() {
+  try {
+    const state = {
+      tab: currentTab,
+      page: currentPage,
+      horizon: document.getElementById('horizonFilter')?.value || 'LONG',
+      search: document.getElementById('search')?.value || '',
+      index: document.getElementById('indexFilter')?.value || 'ALL',
+      status: document.getElementById('statusFilter')?.value || 'ALL',
+      track: document.getElementById('trackFilter')?.value || 'ALL',
+      board: userSelectedBoard || document.getElementById('boardFilter')?.value || 'MAINBOARD'
+    };
+    localStorage.setItem(UI_STATE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function getSavedUIState() {
+  try {
+    return JSON.parse(localStorage.getItem(UI_STATE_KEY) || 'null');
+  } catch (e) {
+    return null;
+  }
+}
 
 function mapLegacyTag(tag) {
   const t = String(tag || '').trim();
@@ -868,8 +893,49 @@ async function loadData() {
   await loadTrackedState();
   const res = await fetch('./data.json?t=' + Date.now());
   rawData = await res.json();
+
+  const saved = getSavedUIState();
+  if (saved) {
+    if (['ALL', 'BUY', 'IPO'].includes(saved.tab)) {
+      currentTab = saved.tab;
+      document.getElementById('tabAll').classList.toggle('active', currentTab === 'ALL');
+      document.getElementById('tabBuy').classList.toggle('active', currentTab === 'BUY');
+      document.getElementById('tabIpo').classList.toggle('active', currentTab === 'IPO');
+    }
+    if (saved.horizon) {
+      const hEl = document.getElementById('horizonFilter');
+      if ([...hEl.options].some(o => o.value === saved.horizon)) hEl.value = saved.horizon;
+    }
+    if (typeof saved.search === 'string') {
+      document.getElementById('search').value = saved.search;
+    }
+    if (saved.status) {
+      const sEl = document.getElementById('statusFilter');
+      if ([...sEl.options].some(o => o.value === saved.status)) sEl.value = saved.status;
+    }
+    if (saved.board) {
+      userSelectedBoard = saved.board;
+    }
+  }
+
   updateControlsVisibility();
   refreshSummaryAndDropdown();
+
+  if (saved) {
+    if (saved.index) {
+      const iEl = document.getElementById('indexFilter');
+      if ([...iEl.options].some(o => o.value === saved.index)) iEl.value = saved.index;
+    }
+    if (saved.track) {
+      const tEl = document.getElementById('trackFilter');
+      if ([...tEl.options].some(o => o.value === saved.track)) tEl.value = saved.track;
+    }
+    refreshSummaryAndDropdown();
+    if (saved.page && Number.isInteger(saved.page) && saved.page >= 1) {
+      currentPage = saved.page;
+    }
+  }
+
   render();
 }
 
@@ -1108,6 +1174,7 @@ function renderRows(items, isNewsMode) {
 }
 
 function render() {
+  saveUIState();
   const trk = document.getElementById('trackFilter').value;
   const q = document.getElementById('search').value.trim().toUpperCase();
 
@@ -1152,6 +1219,7 @@ function render() {
     document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages} (${filteredIpos.length} IPOs)`;
     document.getElementById('prevBtn').disabled = currentPage <= 1;
     document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+    saveUIState();
     return;
   }
 
@@ -1206,6 +1274,7 @@ function render() {
   document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages} (${filtered.length} stocks)`;
   document.getElementById('prevBtn').disabled = currentPage <= 1;
   document.getElementById('nextBtn').disabled = currentPage >= totalPages;
+  saveUIState();
 }
 
 document.getElementById('horizonFilter').addEventListener('change', () => {

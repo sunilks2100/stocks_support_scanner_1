@@ -274,7 +274,9 @@ def _add_anchor_investor(out: dict, name: str, amount_cr: float | None = None):
         "total", "investor name", "anchor investor", "anchor portion", "category",
         "sr. no", "s.no", "particulars", "scheme", "reservation", "shares offered",
         "sebi", "exchange", "book running", "lead manager", "registrar", "syndicate",
-        "ipo", "issue", "bid", "cut-off", "allotment", "basis"
+        "ipo", "issue", "bid", "cut-off", "allotment", "basis", "including",
+        "qualified", "qib", "retail", "institutional", "non-institutional", "portion",
+        "investment by"
     )
     if any(skip in low for skip in blocked_terms):
         return
